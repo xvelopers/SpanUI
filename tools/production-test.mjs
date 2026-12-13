@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url"
 import { strFromU8, unzipSync } from "fflate"
 import { loadEnv } from "vite"
 import { chromium } from "playwright-core"
+import { checkHomepage } from "./homepage-test.mjs"
 
 const app = fileURLToPath(new URL("../", import.meta.url))
 const host = "127.0.0.1"
@@ -47,6 +48,7 @@ try {
   const page = await browser.newPage()
   const errors = []
   page.on("pageerror", (error) => errors.push(error.message))
+  await checkHomepage(page, base)
   for (const fw of ["react", "vue"]) {
     const route = base + "/docs/components/" + fw + "/select"
     const res = await page.goto(route, { waitUntil: "domcontentloaded" })

@@ -10,6 +10,7 @@ import {
   guides,
 } from "@spanui/navigation"
 
+import { HomeHeader } from "./home/header"
 import { ModeSwitcher } from "./mode-switcher"
 import {
   GroupedNavigation,
@@ -18,7 +19,7 @@ import {
 import { DocsSearch } from "./spanui-search"
 import { FrameworkSwitcher } from "./spanui-framework-switcher"
 
-function useFramework(path: string) {
+export function useFramework(path: string) {
   const [saved, setSaved] = React.useState<"react" | "vue">("react")
   // Shared guides have no framework in the URL. The unprefixed block
   // categories and hooks, however, are explicit React destinations.
@@ -67,6 +68,16 @@ function useNavigation() {
 
 export function SpanUIHeader() {
   const { path, pages, items, examples, framework } = useNavigation()
+  if (path === "/")
+    return (
+      <HomeHeader
+        key={framework}
+        path={path}
+        framework={framework}
+        pages={pages}
+        items={items}
+      />
+    )
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
       <div className="container-wrapper px-3 sm:px-5 lg:ps-2">

@@ -1,73 +1,55 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { IconArrowRight } from "@tabler/icons-react"
 import { pageHead } from "@/lib/head"
 import Link from "@/components/site-link"
-import { components } from "@spanui/navigation"
-import { IconArrowRight } from "@tabler/icons-react"
+import { useFramework } from "@/components/spanui-nav"
+import { Showcase } from "@/components/home/showcase"
+import "@/components/home/showcase.css"
 
-import { StandalonePreview } from "@/components/standalone-preview"
+const title = "The Foundation for your Design System"
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("/"),
+  head: () => pageHead("/", title),
   component: Home,
 })
-const picks = ["select", "calendar", "switch", "tabs", "input-otp", "chart"]
+
 function Home() {
+  const framework = useFramework("/")
   return (
-    <div className="container-wrapper flex-1">
-      <div className="container py-12 md:py-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-semibold tracking-tight text-balance md:text-6xl">
-            SpanUI for React and Vue
+    <div className="flex flex-1 flex-col">
+      <section className="container-wrapper">
+        <div className="container flex flex-col items-center gap-2 px-6 py-8 text-center md:pt-16 md:pb-8 lg:pt-20 lg:pb-12 xl:gap-4">
+          <Link
+            href={"/docs/components/" + framework + "/trace"}
+            className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-[3px] text-xs font-medium hover:bg-muted/70"
+          >
+            Trace, Code Block and Chat <IconArrowRight size={12} />
+          </Link>
+          <h1 className="max-w-4xl text-3xl font-semibold tracking-tight text-balance text-primary lg:leading-[1.1] xl:text-5xl xl:tracking-tighter">
+            {title}
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-balance text-muted-foreground">
-            Copy any of {components.length} components into your project. Each
-            file includes its own styles and behavior, with no extra packages to
-            install.
+          <p className="max-w-4xl text-base text-balance sm:text-lg">
+            Copy beautifully designed components for React and Vue. Each file
+            includes its own styles and behavior, ready to customize and make
+            your own.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
+          <div className="flex w-full flex-wrap items-center justify-center gap-2 pt-2 text-sm font-medium">
             <Link
-              href="/standalone/react"
-              className="rounded-lg bg-primary px-4 py-2 text-primary-foreground"
+              href="/docs/installation"
+              className="inline-flex h-[35px] items-center rounded-full bg-primary px-[13px] text-primary-foreground hover:bg-primary/85"
             >
-              Browse React
+              Get Started
             </Link>
             <Link
-              href="/standalone/vue"
-              className="rounded-lg border px-4 py-2 hover:bg-muted"
+              href={"/standalone/" + framework}
+              className="inline-flex h-9 items-center rounded-full bg-muted px-[13px] hover:bg-muted/70"
             >
-              Browse Vue
-            </Link>
-            <Link
-              href="/docs"
-              className="inline-flex items-center gap-1 px-2 py-2 hover:underline"
-            >
-              Read the docs <IconArrowRight className="size-4" />
+              View Components
             </Link>
           </div>
         </div>
-        <div className="mt-14 mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-medium tracking-tight">
-            Try a component
-          </h2>
-          <Link
-            href="/standalone/react/examples"
-            className="inline-flex items-center gap-1 text-sm hover:underline"
-          >
-            All examples <IconArrowRight className="size-4" />
-          </Link>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {picks.map((name) => (
-            <StandalonePreview
-              key={name}
-              name={name}
-              framework="react"
-              file={name + ".tsx"}
-              heading={components.find((item) => item.name === name)?.title}
-            />
-          ))}
-        </div>
-      </div>
+      </section>
+      <Showcase />
     </div>
   )
 }
