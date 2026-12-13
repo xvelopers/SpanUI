@@ -51,22 +51,20 @@ export function Chat() {
       </CardHeader>
       <MessageScroller aria-label="Demo conversation">
         {messages.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-            <div className="rounded-xl bg-muted p-2.5">
+          <div className="chat-empty">
+            <div className="chat-icon">
               <IconMessageCircle strokeDasharray="3 3" size={20} />
             </div>
-            <strong className="mt-1 text-lg font-medium">
-              Morning, SpanUI!
-            </strong>
-            <p className="max-w-40 leading-6 text-muted-foreground">
+            <strong className="chat-title">Morning, SpanUI!</strong>
+            <p className="chat-hint">
               What are we working on today? Press send to start a new
               conversation.
             </p>
           </div>
         ) : (
           messages.map((message, index) => (
-            <div key={index} className="mb-3 grid gap-3 wrap-anywhere">
-              <div className="ml-4 rounded-2xl bg-muted p-3">{message}</div>
+            <div key={index} className="chat-message">
+              <div className="chat-bubble">{message}</div>
               <p>
                 {index === 0
                   ? "Try the Message Scroller. Scroll up to read older messages, then send another one to see how it handles your position."
@@ -78,7 +76,7 @@ export function Chat() {
       </MessageScroller>
       <div>
         <form
-          className="rounded-[20px] bg-foreground/5 p-2.5"
+          className="chat-composer"
           onSubmit={(e) => {
             e.preventDefault()
             send()
@@ -101,20 +99,20 @@ export function Chat() {
               }
             }}
           />
-          <div className="mt-2 flex items-center justify-between gap-2">
-            <label className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full border bg-background focus-within:ring-2">
+          <div className="chat-actions">
+            <label className="chat-attach">
               <IconPlus size={16} />
               <input
                 aria-label="Attach file to preview"
                 type="file"
-                className="sr-only"
+                className="visually-hidden"
                 onChange={(e) => {
                   setFile(e.currentTarget.files?.[0]?.name || "")
                   e.currentTarget.value = ""
                 }}
               />
             </label>
-            <span className="truncate text-xs">{file}</span>
+            <span className="file-label">{file}</span>
             <Button
               size="icon"
               type="submit"

@@ -1,11 +1,6 @@
 import Link from "@/components/site-link"
 import { readFileFromRoot } from "@/lib/read-file"
-import {
-  apiLinks,
-  apiPath,
-  formsPath,
-  type ApiTopic,
-} from "@spanui/navigation"
+import { apiLinks, apiPath, formsPath, type ApiTopic } from "@spanui/navigation"
 import { DocsBaseSwitcher } from "./docs-base-switcher"
 import {
   ExportActions,
@@ -329,25 +324,22 @@ export function ModuleGuide({
   const utility = topic.section === "Utilities"
   const isHook = topic.slug === "use-form"
   return (
-    <article className="mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-5 px-4 py-8 lg:py-10">
-      <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
+    <article className="docs-article">
+      <div className="module-tools">
         <span>{topic.section}</span>
-        <Link
-          href={formsPath(framework, info.guide)}
-          className="hover:text-foreground"
-        >
+        <Link href={formsPath(framework, info.guide)} className="quiet-link">
           Related form guide ↗
         </Link>
       </div>
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">{topic.title}</h1>
-        <p className="text-base text-muted-foreground">{info.description}</p>
+      <header className="section-heading">
+        <h1 className="page-title">{topic.title}</h1>
+        <p className="page-description">{info.description}</p>
       </header>
       <DocsBaseSwitcher base={framework} component={topic.slug} section="api" />
-      <nav aria-label="Form API" className="flex flex-wrap gap-2 lg:hidden">
+      <nav aria-label="Form API" className="mobile-topics">
         {links.map(({ href, title }) => (
           <Link
-            className="rounded-md border px-2 py-1 text-xs aria-[current=page]:bg-muted"
+            className="mobile-topic"
             href={href}
             key={href}
             aria-current={href === topic.href ? "page" : undefined}
@@ -356,7 +348,7 @@ export function ModuleGuide({
           </Link>
         ))}
       </nav>
-      <div className="typeset min-w-0">
+      <div className="typeset">
         <p>{info.exercise}</p>
         <StandaloneExample
           key={demo}
@@ -441,15 +433,11 @@ export function ModuleGuide({
         <pre>
           <code>{info.signature}</code>
         </pre>
-        <dl className="divide-y" data-not-typeset>
+        <dl className="module-entries" data-not-typeset>
           {info.entries.map(([term, text]) => (
-            <div key={term} className="py-3">
-              <dt className="font-mono text-[13px] leading-5 font-medium [overflow-wrap:anywhere]">
-                {term}
-              </dt>
-              <dd className="mt-1 text-sm leading-6 text-muted-foreground">
-                {text}
-              </dd>
+            <div key={term} className="module-entry">
+              <dt className="module-name">{term}</dt>
+              <dd className="module-description">{text}</dd>
             </div>
           ))}
         </dl>
@@ -468,14 +456,11 @@ export function ModuleGuide({
           </code>
         </pre>
       </div>
-      <nav
-        aria-label="Related API pages"
-        className="flex flex-wrap gap-x-4 gap-y-2 border-t pt-5 text-sm font-medium"
-      >
+      <nav aria-label="Related API pages" className="module-links">
         {links
           .filter((item) => item.href !== topic.href)
           .map((item) => (
-            <Link className="hover:underline" key={item.href} href={item.href}>
+            <Link className="module-link" key={item.href} href={item.href}>
               {item.title}
             </Link>
           ))}

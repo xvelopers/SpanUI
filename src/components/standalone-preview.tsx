@@ -1,3 +1,4 @@
+import { Inline } from "@/generated/layouts/inline"
 import * as React from "react"
 import Link from "@/components/site-link"
 import { Button } from "@spanui/react/button"
@@ -200,8 +201,7 @@ export function CopySource(
         }
         value = await response.text()
       }
-      if (!value || !(await copyToClipboard(value)))
-        throw Error("Copy failed")
+      if (!value || !(await copyToClipboard(value))) throw Error("Copy failed")
       setFeedback(modular ? "Copied modular" : "Copied")
     } catch {
       setFeedback("Copy failed")
@@ -216,13 +216,11 @@ export function CopySource(
       aria-label={label}
     >
       {feedback && feedback !== "Copy failed" ? <IconCheck /> : <IconCopy />}
-      <span className="grid">
-        <span
-          className={"col-start-1 row-start-1" + (feedback ? " invisible" : "")}
-        >
+      <span className="feedback-label">
+        <span className={"feedback-text" + (feedback ? " is-pending" : "")}>
           {label}
         </span>
-        <span className="col-start-1 row-start-1" aria-live="polite">
+        <span className="feedback-text" aria-live="polite">
           {feedback}
         </span>
       </span>
@@ -260,19 +258,16 @@ export function ExportActions({
   downloadLabel?: string
 }) {
   return (
-    <div
-      data-not-typeset
-      className={"flex flex-wrap items-center gap-2 " + className}
-    >
+    <div data-not-typeset className={"export-actions " + className}>
       <CopySource path={path} code={code} />
       <a
-        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+        className="download-link"
         href={path + ".zip"}
         aria-label={downloadLabel}
         title={downloadLabel}
         download
       >
-        <IconDownload className="size-4" aria-hidden />{" "}
+        <IconDownload className="link-icon" aria-hidden />{" "}
         <span>Download ZIP</span>
       </a>
     </div>
@@ -298,48 +293,48 @@ export function StandaloneExample({
       data-not-typeset
       data-slot="standalone-example"
       aria-label={title}
-      className="mt-4 mb-8 overflow-hidden rounded-2xl border [color-scheme:light] dark:[color-scheme:dark]"
+      className="example-frame"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
-        <div className="flex gap-1">
+      <Inline gap="sm" justify="between" className="preview-toolbar">
+        <div className="view-switch">
           {["Preview", "Code"].map((item, i) => (
-            <button
+            <Button
+              variant="ghost"
+              size="sm"
               type="button"
               key={item}
               aria-pressed={showCode === (i === 1)}
               onClick={() => setShowCode(i === 1)}
-              className="rounded-lg px-2.5 py-1 text-sm font-medium text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
+              className="view-option"
             >
               {item}
-            </button>
+            </Button>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <Inline gap="sm">
           <a
             href={src}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={"Open " + title + " in a new tab"}
-            className="hidden text-muted-foreground hover:text-foreground sm:block"
+            className="open-preview"
           >
-            <IconArrowUpRight className="size-4" />
+            <IconArrowUpRight className="link-icon" />
           </a>
           <ExportActions code={code} path={src.slice(0, -5)} />
-        </div>
-      </div>
+        </Inline>
+      </Inline>
       <iframe
         ref={frame}
         title={title + " example"}
         loading="lazy"
         src={src}
         style={{ height }}
-        className={showCode ? "hidden" : "block w-full border-0"}
+        hidden={showCode}
+        className="preview-frame"
       />
       {showCode && (
-        <pre
-          style={{ height }}
-          className="m-0 overflow-auto bg-code p-4 text-[13px] leading-6"
-        >
+        <pre style={{ height }} className="source-plain">
           <code>
             {code.replace(
               /data:image\/(avif|jpeg|png);base64,[A-Za-z0-9+/=]+/g,
@@ -468,10 +463,7 @@ export function StandalonePreview({
       data-not-typeset
       data-slot="standalone-preview"
       className={
-        "[color-scheme:light] dark:[color-scheme:dark] " +
-        (heading
-          ? "flex flex-col overflow-hidden rounded-2xl border"
-          : "mt-4 mb-12 overflow-hidden rounded-2xl border")
+        "component-preview " + (heading ? "gallery-preview" : "docs-preview")
       }
     >
       {name === "sonner" && (
@@ -481,22 +473,19 @@ export function StandalonePreview({
         </div>
       )}
       {heading && (
-        <h2 className="px-4 pt-3">
+        <h2 className="preview-heading">
           <Link
             href={"/docs/components/" + framework + "/" + name}
-            className="inline-flex items-center gap-1 text-sm font-medium hover:underline"
+            className="preview-link"
           >
             {heading}
-            <IconArrowUpRight
-              className="size-4 text-muted-foreground"
-              aria-hidden
-            />
+            <IconArrowUpRight className="link-arrow" aria-hidden />
           </Link>
         </h2>
       )}
       {heading ? (
         <div
-          className="relative grow"
+          className="preview-stage"
           style={{
             height: [
               "select",
@@ -517,7 +506,7 @@ export function StandalonePreview({
               ref={frame}
               onLoad={applyTheme}
               title={framework + " " + name + " preview"}
-              className="absolute inset-0 size-full border-0"
+              className="preview-canvas"
               src={path + ".html"}
             />
           )}
@@ -526,19 +515,19 @@ export function StandalonePreview({
         <iframe
           ref={frame}
           title={framework + " " + name + " preview"}
-          className="block w-full border-0"
+          className="preview-frame"
           style={{ height: previewHeights[name] ?? 288 }}
           src={path + ".html"}
         />
       )}
-      <div className="flex items-center justify-between gap-2 border-t bg-code px-4 py-3">
+      <div className="preview-source">
         <a
           href={
             heading
               ? "/docs/components/" + framework + "/" + name + "#installation"
               : "#installation"
           }
-          className="truncate font-mono text-sm hover:underline"
+          className="source-file"
         >
           {file}
         </a>

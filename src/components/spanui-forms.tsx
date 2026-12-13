@@ -93,27 +93,27 @@ export function FormGuide({
   const [name, summary, exercise, details] = lessons[slug]
   const title = slug === "state" ? links[index].title : name
   return (
-    <article className="mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-5 px-4 py-8 lg:py-10">
-      <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <Link href={links[0].href} className="hover:text-foreground">
+    <article className="docs-article">
+      <div className="article-tools">
+        <Link href={links[0].href} className="quiet-link">
           Forms
         </Link>
         <Link
           href={blocksPath(framework, "forms") + "#" + block}
-          className="hover:text-foreground"
+          className="quiet-link"
         >
           View in Blocks ↗
         </Link>
       </div>
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-        <p className="text-base text-muted-foreground">{summary}</p>
+      <header className="section-heading">
+        <h1 className="page-title">{title}</h1>
+        <p className="page-description">{summary}</p>
       </header>
       <DocsBaseSwitcher base={framework} component={slug} section="forms" />
-      <nav aria-label="Form guides" className="flex flex-wrap gap-2 lg:hidden">
+      <nav aria-label="Form guides" className="mobile-topics">
         {links.map((link) => (
           <Link
-            className="rounded-md border px-2 py-1 text-xs aria-[current=page]:bg-muted"
+            className="mobile-topic"
             key={link.href}
             aria-current={link === links[index] ? "page" : undefined}
             href={link.href}
@@ -122,7 +122,7 @@ export function FormGuide({
           </Link>
         ))}
       </nav>
-      <div className="typeset min-w-0">
+      <div className="typeset">
         <p>{exercise}</p>
         <StandaloneExample
           title={entry.title}
@@ -307,11 +307,11 @@ export function FormGuide({
           framework <code>{framework}</code> and mode <code>standalone</code> or{" "}
           <code>full</code> for the modular files.
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="tag-list">
           {entry.parts.map((part) => (
             <Link
               key={part}
-              className="rounded-md bg-muted px-2 py-1 font-mono text-xs"
+              className="api-chip"
               href={"/docs/components/" + framework + "/" + part}
             >
               {part}
@@ -319,15 +319,12 @@ export function FormGuide({
           ))}
         </div>
       </div>
-      <nav
-        aria-label="Other form guides"
-        className="mt-4 flex gap-2 border-t pt-5 text-sm font-medium"
-      >
+      <nav aria-label="Other form guides" className="topic-pager">
         {links[index - 1] && (
           <Link href={links[index - 1].href}>← {links[index - 1].title}</Link>
         )}
         {links[index + 1] && (
-          <Link className="ml-auto" href={links[index + 1].href}>
+          <Link className="trailing-action" href={links[index + 1].href}>
             {links[index + 1].title} →
           </Link>
         )}

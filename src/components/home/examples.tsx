@@ -27,15 +27,15 @@ export function AccountAccess() {
         <CardTitle>Account Access</CardTitle>
         <CardDescription>Preview the account security form.</CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-6">
+      <CardContent className="account-fields">
         <Field>
           <FieldLabel htmlFor="demo-email">Email Address</FieldLabel>
           <Input id="demo-email" readOnly value="artist@studio.inc" />
         </Field>
         <Field>
-          <div className="flex items-center justify-between">
+          <div className="metric-row">
             <FieldLabel htmlFor="demo-password">Current Password</FieldLabel>
-            <span className="text-xs text-muted-foreground">DEMO</span>
+            <span className="demo-label">DEMO</span>
           </div>
           <Input id="demo-password" readOnly value="••••••••••••••••••••••" />
         </Field>
@@ -44,10 +44,10 @@ export function AccountAccess() {
           Update Security
         </Button>
         <Item variant="muted">
-          <IconAlertCircle className="text-destructive" size={16} />
-          <div className="min-w-0 flex-1">
+          <IconAlertCircle className="danger-icon" size={16} />
+          <div className="account-info">
             <strong>Danger Zone</strong>
-            <p className="truncate">Archive account and remove catalog</p>
+            <p className="account-detail">Archive account and remove catalog</p>
           </div>
           <IconChevronRight size={16} />
         </Item>
@@ -79,32 +79,29 @@ export function Payments() {
   const [active, setActive] = useState("")
   return (
     <Card>
-      <CardContent className="grid gap-4">
-        <div className="mb-2 flex items-center gap-3 text-muted-foreground">
+      <CardContent className="holdings">
+        <div className="payments-title">
           <Link href="/">Home</Link>
           <IconChevronRight size={12} />
           •••
           <IconChevronRight size={12} />
-          <span className="text-foreground">Payments</span>
+          <span className="foreground">Payments</span>
         </div>
         {actions.map(([Icon, title, desc, detail]) => (
           <button
-            className="text-left"
+            className="payment-choice"
             key={title}
             aria-expanded={active === title}
             onClick={() => setActive(active === title ? "" : title)}
           >
-            <span className="flex items-start gap-3 rounded-[18px] bg-muted/50 p-4 hover:bg-muted">
-              <Icon className="mt-0.5 shrink-0" size={17} />
-              <span className="grid gap-1">
-                <strong className="font-medium">{title}</strong>
-                <span className="text-muted-foreground">{desc}</span>
+            <span className="payment-option">
+              <Icon className="payment-icon" size={17} />
+              <span className="detail-stack">
+                <strong className="emphasis">{title}</strong>
+                <span className="muted">{desc}</span>
                 {active === title && detail}
               </span>
-              <IconChevronRight
-                size={14}
-                className="ml-auto shrink-0 self-center"
-              />
+              <IconChevronRight size={14} className="payment-arrow" />
             </span>
           </button>
         ))}
@@ -116,20 +113,20 @@ export function DistributeTrack() {
   const [name, setName] = useState("")
   return (
     <Card>
-      <CardContent className="flex flex-col items-center gap-3 py-4 text-center">
-        <IconPlus className="rounded-xl bg-muted p-2" size={38} />
+      <CardContent className="upload-panel">
+        <IconPlus className="upload-icon" size={38} />
         <CardTitle>Distribute Track</CardTitle>
         <CardDescription>
           Choose your first master to preview your release. Files stay on this
           device.
         </CardDescription>
-        <label className="max-w-full cursor-pointer truncate rounded-full bg-primary px-3 py-1.5 font-medium text-primary-foreground focus-within:ring-2">
+        <label className="upload-label">
           {name || "Create Release"}
           <input
             type="file"
             accept="audio/*"
             aria-label="Choose audio file"
-            className="sr-only"
+            className="visually-hidden"
             onChange={(event) => setName(event.target.files?.[0]?.name || "")}
           />
         </label>

@@ -44,12 +44,12 @@ function SidePreviews() {
         <div key={index}>
           {heights.map((height, i) => (
             <Card key={i} style={{ height }}>
-              <Skeleton className="h-5 w-3/5" />
-              <Skeleton className="h-4 w-4/5" />
-              <Skeleton className="flex-1" />
-              <div className="flex gap-3">
-                <Skeleton className="h-8 flex-1" />
-                <Skeleton className="h-8 flex-1" />
+              <Skeleton className="rail-title" />
+              <Skeleton className="rail-subtitle" />
+              <Skeleton className="rail-body" />
+              <div className="rail-actions">
+                <Skeleton className="rail-button" />
+                <Skeleton className="rail-button" />
               </div>
             </Card>
           ))}
@@ -78,7 +78,7 @@ export function Showcase() {
         {expanded ? (
           "Show compact preview"
         ) : (
-          <span className="sr-only">Expand component examples</span>
+          <span className="visually-hidden">Expand component examples</span>
         )}
       </button>
       <div

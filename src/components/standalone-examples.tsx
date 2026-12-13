@@ -1,3 +1,6 @@
+import { Inline } from "@/generated/layouts/inline"
+import { CatalogTabs } from "./catalog-tabs"
+import { Button } from "@spanui/react/button"
 import * as React from "react"
 import Link from "@/components/site-link"
 import { blocksPath } from "@spanui/navigation"
@@ -42,46 +45,24 @@ export function StandaloneExamples({
   const count = filtered.reduce((sum, g) => sum + g.examples.length, 0)
   return (
     <>
-      <Link
-        href={"/standalone/" + framework}
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <IconArrowLeft className="size-4" />
+      <Link href={"/standalone/" + framework} className="back-link">
+        <IconArrowLeft className="link-icon" />
         Standalone components
       </Link>
-      <div className="mt-4 mb-8 flex flex-wrap items-end justify-between gap-5">
+      <div className="examples-heading">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">
-            Component examples
-          </h1>
-          <p className="mt-2 text-muted-foreground">
+          <h1 className="page-title">Component examples</h1>
+          <p className="catalog-lead">
             Try a component and copy its source. For complete pages,{" "}
-            <Link
-              href={blocksPath(framework)}
-              className="underline underline-offset-4"
-            >
+            <Link href={blocksPath(framework)} className="inline-link">
               browse Blocks
             </Link>
             .
           </p>
         </div>
-        <nav
-          aria-label="Framework"
-          className="inline-flex items-center gap-1 rounded-xl bg-muted p-1 text-sm font-medium"
-        >
-          {["react", "vue"].map((f) => (
-            <Link
-              key={f}
-              href={"/standalone/" + f + "/examples"}
-              aria-current={f === framework ? "page" : undefined}
-              className="rounded-lg px-4 py-1 text-foreground/75 hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm"
-            >
-              {f === "vue" ? "Vue" : "React"}
-            </Link>
-          ))}
-        </nav>
+        <CatalogTabs framework={framework} suffix="/examples" />
       </div>
-      <div className="mb-6 flex flex-wrap items-center gap-4">
+      <Inline gap="md" className="examples-filter">
         <Input
           type="search"
           aria-label="Search examples"
@@ -90,31 +71,28 @@ export function StandaloneExamples({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <span role="status" className="text-sm text-muted-foreground">
+        <span role="status" className="caption">
           {count} {count === 1 ? "example" : "examples"} in {filtered.length}{" "}
           {filtered.length === 1 ? "component" : "components"}
         </span>
-      </div>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      </Inline>
+      <div className="example-grid">
         {filtered.map(({ name, title, examples }) => {
           const href = "/docs/components/" + framework + "/" + name
           return (
-            <section key={name} className="rounded-2xl border p-5">
-              <h2 className="mb-3">
-                <Link
-                  href={href}
-                  className="inline-flex items-center gap-1 font-medium hover:underline"
-                >
+            <section key={name} className="example-group">
+              <h2 className="group-title">
+                <Link href={href} className="group-link">
                   {title}
-                  <IconArrowUpRight className="size-4 text-muted-foreground" />
+                  <IconArrowUpRight className="link-arrow" />
                 </Link>
               </h2>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="example-links">
                 {examples.map((example) => (
                   <a
                     key={example.hash}
                     href={href + example.hash}
-                    className="rounded-md bg-muted px-2.5 py-1 text-sm text-muted-foreground transition-colors hover:bg-foreground hover:text-background"
+                    className="example-link"
                   >
                     {example.title}
                   </a>
@@ -125,9 +103,9 @@ export function StandaloneExamples({
         })}
       </div>
       {!filtered.length && (
-        <button className="text-sm underline" onClick={() => setQuery("")}>
+        <Button variant="link" onClick={() => setQuery("")}>
           Clear search
-        </button>
+        </Button>
       )}
     </>
   )

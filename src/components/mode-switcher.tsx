@@ -1,3 +1,4 @@
+import { Button } from "@spanui/react/button"
 import * as React from "react"
 import { useTheme } from "@/components/theme-provider"
 
@@ -16,9 +17,11 @@ export function ModeSwitcher() {
   }, [resolvedTheme, setTheme])
 
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="icon"
       type="button"
-      className="extend-touch-target inline-flex size-8 items-center justify-center rounded-lg hover:bg-accent"
+      className="theme-toggle"
       onClick={toggleTheme}
     >
       <svg
@@ -31,7 +34,7 @@ export function ModeSwitcher() {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="size-4.5"
+        className="theme-icon"
       >
         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
         <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
@@ -40,7 +43,7 @@ export function ModeSwitcher() {
         <path d="M12 14.3l7.37 -7.37" />
         <path d="M12 19.6l8.85 -8.85" />
       </svg>
-      <span className="sr-only">Toggle theme</span>
-    </button>
+      <span className="visually-hidden">Toggle theme</span>
+    </Button>
   )
 }

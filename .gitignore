@@ -12,6 +12,7 @@ public/sitemap.xml
 public/_redirects
 public/404.html
 src/routeTree.gen.ts
+src/generated/layouts/
 *.tsbuildinfo
 .env*
 *.log

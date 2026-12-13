@@ -1,3 +1,4 @@
+import { Inline } from "@/generated/layouts/inline"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { pageHead } from "@/lib/head"
 import { frameworkOfParam } from "@/lib/framework"
@@ -35,47 +36,44 @@ function Page() {
   const ext = framework === "vue" ? ".vue" : ".tsx"
   const other = framework === "vue" ? "react" : "vue"
   return (
-    <div className="container-wrapper flex-1">
-      <div className="container max-w-6xl py-10 md:py-14">
+    <div className="catalog-page">
+      <div className="example-page">
         <Link
           href={blocksPath(framework, blockCategory(page)) + "#" + page}
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+          className="back-link"
         >
-          <IconArrowLeft className="size-4" />
+          <IconArrowLeft className="link-icon" />
           Back to Blocks
         </Link>
-        <div className="mt-4 mb-5 flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-3xl font-semibold tracking-tight">
+        <Inline gap="md" justify="between" className="example-meta">
+          <h1 className="page-title">
             {title} · {framework === "vue" ? "Vue" : "React"}
           </h1>
-          <div className="flex items-center gap-4 text-sm">
+          <div className="example-nav">
             <Link
               href={"/standalone/" + other + "/examples/" + page}
-              className="text-muted-foreground hover:text-foreground"
+              className="example-nav-link"
             >
               Switch to {other === "vue" ? "Vue" : "React"}
             </Link>
           </div>
-        </div>
-        <p className="text-sm text-muted-foreground">
+        </Inline>
+        <p className="caption">
           Save the standalone version as{" "}
-          <code className="text-foreground">{"page-" + page + ext}</code>. The
+          <code className="foreground">{"page-" + page + ext}</code>. The
           modular version imports the components below. Download the ZIP to get
           all the files together.
         </p>
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+        <div className="example-tags">
           <span>Included components</span>
           {record.helpers?.includes("icons.ts") && (
-            <Link
-              className="rounded-md bg-muted px-2 py-1 font-mono text-xs hover:underline"
-              href="/docs/icons"
-            >
+            <Link className="example-tag" href="/docs/icons">
               icons.ts
             </Link>
           )}
           {parts.map((part) => (
             <Link
-              className="rounded-md bg-muted px-2 py-1 font-mono text-xs hover:underline"
+              className="example-tag"
               key={part}
               href={"/docs/components/" + framework + "/" + part}
             >

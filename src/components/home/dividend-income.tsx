@@ -71,7 +71,7 @@ export function DividendIncome() {
             variant="ghost"
             size="icon-sm"
             onClick={() => setHidden(true)}
-            className="bg-muted"
+            className="subdued-action"
             aria-label="Dismiss dividend income"
           >
             <IconX size={15} />
@@ -79,22 +79,22 @@ export function DividendIncome() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <div role="list" className="grid gap-4">
+        <div role="list" className="holdings">
           {HOLDINGS.map((holding) => (
             <Item key={holding.name} role="listitem" variant="muted">
-              <div className="flex flex-1 flex-col gap-1">
-                <span className="font-medium">{holding.name}</span>
-                <span className="text-muted-foreground">{holding.shares}</span>
+              <div className="holding-name">
+                <span className="emphasis">{holding.name}</span>
+                <span className="muted">{holding.shares}</span>
               </div>
               <div
-                className="hidden h-8 w-24 items-end gap-1 md:flex"
+                className="sparkline"
                 role="img"
                 aria-label={`${holding.name} quarterly dividends`}
               >
                 {holding.data.map((item) => (
                   <div
                     key={item.q}
-                    className="min-h-1 flex-1 rounded-t-sm bg-chart-2"
+                    className="spark-bar"
                     style={{
                       height: `${(item.value / Math.max(...holding.data.map((point) => point.value))) * 100}%`,
                     }}

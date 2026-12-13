@@ -6,6 +6,9 @@ const upstreamName = /shadcn/i
 const creditLink = '<a href="https://ui.shadcn.com/">shadcn/ui</a>'
 
 const comparisonPaths = Object.values(comparisons).map(({ href }) => href)
+// Vite can split route components into their own content-hashed chunks.
+const comparisonChunk =
+  /(?:compare\.shadcn|docs\.shadcn(?:-vue)?-without-tailwind)-[\w-]+\.js/g
 const pages = new Set(sitePaths())
 
 // Keep the required credit and editorial comparisons separate from UI branding.
@@ -22,6 +25,7 @@ export function checkBranding(text, path) {
   // Only site pages and their router bundle contain comparison navigation.
   // Keep the original strict check for all exports, archives and previews.
   if (bundle || pages.has(page)) {
+    text = text.replaceAll(comparisonChunk, "")
     for (const href of comparisonPaths) text = text.replaceAll(href, "")
     text = text.replaceAll(comparisons.overview.title, "")
     if (page === "/" || bundle)
@@ -32,8 +36,16 @@ export function checkBranding(text, path) {
       /CompareShadcnRoute|DocsShadcn(Vue)?WithoutTailwindRoute/g,
       ""
     )
+  if (bundle && text.includes("credits")) {
+    // Only the exact Introduction credit link may appear in its lazy chunk.
+    text = text.replace(
+      /href:[`"']https:\/\/ui\.shadcn\.com\/[`"'],children:[`"']shadcn\/ui[`"']/,
+      ""
+    )
+  }
   if (
     comparisonPaths.includes(page) ||
+    (bundle && path.replace(comparisonChunk, "") === "/assets/") ||
     (bundle && text.includes("data-comparison"))
   ) {
     text = text

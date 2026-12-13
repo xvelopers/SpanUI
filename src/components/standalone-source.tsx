@@ -156,20 +156,14 @@ function Code({
   code: string
 }) {
   return (
-    <figure
-      data-rehype-pretty-code-figure=""
-      className="relative overflow-hidden rounded-xl border bg-code"
-    >
-      <figcaption
-        data-rehype-pretty-code-title=""
-        className="flex items-center border-b px-4 py-3 font-mono text-sm"
-      >
+    <figure data-rehype-pretty-code-figure="" className="source-panel">
+      <figcaption data-rehype-pretty-code-title="" className="source-header">
         {file}
       </figcaption>
       <CopyButton
         value={code}
         aria-label={"Copy " + file}
-        className="top-2 right-3"
+        className="copy-header"
       />
       <CodeBody key={path} path={path} code={code} />
     </figure>
@@ -201,9 +195,7 @@ export function StandaloneSource({
           </p>
           <ExportActions code={data.modular} path={data.path} />
           <details>
-            <summary className="cursor-pointer text-sm font-medium">
-              View modular component
-            </summary>
+            <summary className="mobile-summary">View modular component</summary>
             <Code
               file={data.file}
               path={data.path + "-modular"}
@@ -213,8 +205,8 @@ export function StandaloneSource({
         </>
       )}
       {data.family && (
-        <details className="my-4 rounded-lg border px-4 py-3">
-          <summary className="cursor-pointer text-sm font-medium">
+        <details className="source-details">
+          <summary className="mobile-summary">
             Grouped imports · {data.family.members.length} components
           </summary>
           <p>{data.family.rule}</p>
@@ -226,17 +218,17 @@ export function StandaloneSource({
             <code>spanui-parts/</code> folders next to your example. Keep the
             imports you use. Other families share the same parts folder.
           </p>
-          <div className="relative">
+          <div className="anchored">
             <CopyButton
               value={data.family.import}
               aria-label="Copy grouped import"
-              className="top-2 right-3"
+              className="copy-header"
             />
-            <pre className="whitespace-pre-wrap break-words rounded-lg bg-code py-4 pr-12 pl-4 text-sm">
+            <pre className="source-command">
               <code>{data.family.import}</code>
             </pre>
           </div>
-          <div className="flex flex-wrap gap-3 text-xs">
+          <div className="source-links">
             {data.family.members
               .filter((id) => id !== data.name)
               .map((id) => (
@@ -257,22 +249,16 @@ export function StandaloneSource({
         download the ZIP for all files.
       </p>
       {(data.parts.length > 1 || data.demoIcons) && (
-        <div
-          data-not-typeset
-          className="my-4 flex flex-wrap items-center gap-2 text-xs"
-        >
-          <span className="text-muted-foreground">Local imports</span>
+        <div data-not-typeset className="source-tags">
+          <span className="muted">Local imports</span>
           {data.demoIcons && (
-            <Link
-              className="rounded-md bg-muted px-2 py-1 font-mono hover:underline"
-              href="/docs/icons"
-            >
+            <Link className="source-tag" href="/docs/icons">
               icons.ts
             </Link>
           )}
           {data.parts.map((part) => (
             <Link
-              className="rounded-md bg-muted px-2 py-1 font-mono hover:underline"
+              className="source-tag"
               key={part}
               href={
                 "/docs/components/" +
@@ -298,7 +284,7 @@ export function StandaloneSource({
           </p>
           {data.examples.map(({ title, suffix, code, height }) => (
             <div key={suffix}>
-              <h3 id={"example-" + suffix} className="scroll-mt-24">
+              <h3 id={"example-" + suffix} className="api-section">
                 {title}
               </h3>
               <StandaloneExample

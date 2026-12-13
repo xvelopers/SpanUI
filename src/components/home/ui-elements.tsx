@@ -19,8 +19,8 @@ export function UIElements() {
   const [selected, setSelected] = useState("Button")
   return (
     <Card className="elements">
-      <CardContent className="flex flex-col gap-6">
-        <div className="flex gap-2">
+      <CardContent className="elements-content">
+        <div className="elements-buttons">
           {(["Button", "Secondary", "Outline"] as const).map((text, i) => (
             <Button
               key={text}
@@ -33,21 +33,18 @@ export function UIElements() {
             </Button>
           ))}
         </div>
-        <div className="relative">
+        <div className="anchored">
           <Input placeholder="Name" aria-label="Name" />
-          <IconSearch
-            className="pointer-events-none absolute top-2 right-2.5 text-muted-foreground"
-            size={16}
-          />
+          <IconSearch className="input-icon" size={16} />
         </div>
         <Textarea placeholder="Message" aria-label="Message" rows={2} />
-        <div className="flex items-center gap-2">
+        <div className="control-row">
           <Badge>Badge</Badge>
           <Badge variant="secondary">Secondary</Badge>
           <RadioGroup
             orientation="horizontal"
             aria-label="Fruit preference"
-            className="ml-auto"
+            className="trailing-action"
           >
             <input
               type="radio"
@@ -66,7 +63,7 @@ export function UIElements() {
           <Checkbox defaultChecked aria-label="Enable email alerts" />
           <Switch defaultChecked aria-label="Enable compact notifications" />
         </div>
-        <div className="flex items-center justify-between">
+        <div className="metric-row">
           <AlertDialog
             trigger="Alert Dialog"
             title="Allow accessory to connect?"

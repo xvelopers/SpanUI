@@ -24,8 +24,8 @@ export const Route = createFileRoute("/standalone/$framework/examples/")({
 function Examples() {
   const { framework, entries } = Route.useLoaderData()
   return (
-    <div className="container-wrapper flex-1">
-      <div className="container py-10 md:py-14">
+    <div className="catalog-page">
+      <div className="catalog-container">
         <StandaloneExamples framework={framework} entries={entries} />
       </div>
     </div>

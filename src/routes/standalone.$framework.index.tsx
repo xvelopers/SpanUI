@@ -25,8 +25,8 @@ export const Route = createFileRoute("/standalone/$framework/")({
 function Gallery() {
   const framework = Route.useLoaderData()
   return (
-    <div className="container-wrapper flex-1">
-      <div className="container py-10 md:py-14">
+    <div className="catalog-page">
+      <div className="catalog-container">
         <StandaloneGallery
           key={framework}
           entries={components}

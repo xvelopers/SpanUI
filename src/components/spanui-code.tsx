@@ -27,11 +27,11 @@ export function CodeBody({ path, code }: { path: string; code: string }) {
     }
   }, [path])
   return (
-    <div ref={ref} className="max-h-96 overflow-auto text-sm">
+    <div ref={ref} className="source-scroll">
       {html ? (
         <div dangerouslySetInnerHTML={{ __html: html }} />
       ) : (
-        <pre className="m-0 overflow-auto bg-code p-4 text-[13px] leading-6">
+        <pre className="source-plain">
           <code>
             {code.replace(
               /data:image\/(avif|jpeg|png);base64,[A-Za-z0-9+/=]+/g,

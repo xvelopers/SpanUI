@@ -11,7 +11,7 @@ export function DocsBaseSwitcher({
   section?: "forms" | "components" | "api" | "layouts"
 }) {
   return (
-    <nav aria-label="Framework" className="flex gap-6 border-b">
+    <nav aria-label="Framework" className="framework-tabs">
       {["react", "vue"].map((name) => (
         <Link
           key={name}
@@ -25,7 +25,7 @@ export function DocsBaseSwitcher({
                 (component ? "/" + component : "")
           }
           aria-current={base === name ? "page" : undefined}
-          className="-mb-px border-b-2 border-transparent pb-2 text-sm font-medium text-muted-foreground hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
+          className="framework-tab"
         >
           {name === "react" ? "React" : "Vue"}
         </Link>

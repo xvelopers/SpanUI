@@ -58,7 +58,7 @@ export function NotificationSettings() {
                 onChange={() => setSaved(false)}
                 defaultChecked={n.defaultChecked}
               />
-              <div className="grid gap-1">
+              <div className="detail-stack">
                 <FieldLabel htmlFor={`notify-${n.id}`}>{n.label}</FieldLabel>
                 <FieldDescription>{n.description}</FieldDescription>
               </div>
@@ -67,7 +67,7 @@ export function NotificationSettings() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full" onClick={() => setSaved(true)}>
+        <Button className="card-action" onClick={() => setSaved(true)}>
           {saved ? "Preferences Saved" : "Save Preferences"}
         </Button>
       </CardFooter>

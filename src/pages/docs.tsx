@@ -1,3 +1,5 @@
+import { Stack } from "@/generated/layouts/stack"
+import { Inline } from "@/generated/layouts/inline"
 import { LayoutGuide, loadLayout } from "@/components/spanui-layout-guide"
 import Link from "@/components/site-link"
 import { notFound } from "@tanstack/react-router"
@@ -124,10 +126,8 @@ function Article({ data }: { data: DocsData }) {
   if (data.kind === "form") return <FormGuide {...data.data} />
   if (data.kind === "guide")
     return (
-      <article className="mx-auto w-full max-w-3xl px-4 py-10 md:py-12">
-        <h1 className="mb-5 text-3xl font-semibold tracking-tight">
-          {data.title}
-        </h1>
+      <article className="guide-article">
+        <h1 className="article-title">{data.title}</h1>
         <div className="typeset">
           <Guide name={data.guide.name} />
         </div>
@@ -139,55 +139,43 @@ function Article({ data }: { data: DocsData }) {
   const previous = components[index - 1],
     next = components[index + 1]
   return (
-    <div data-slot="docs" className="flex items-stretch pb-8 text-[15px]">
-      <article className="mx-auto flex w-full max-w-160 min-w-0 flex-1 flex-col gap-5 px-4 py-8 md:px-0 lg:py-10">
-        <div className="flex items-center justify-between gap-2">
-          <Link
-            href={"/standalone/" + route.framework}
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <IconArrowLeft className="size-4" />
+    <div data-slot="docs" className="component-docs">
+      <article className="component-article">
+        <Inline justify="between" gap="sm">
+          <Link href={"/standalone/" + route.framework} className="back-link">
+            <IconArrowLeft className="link-icon" />
             All components
           </Link>
           <CopySource source={files.raw} label="Copy page" />
-        </div>
-        <div className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-          <p className="text-base text-muted-foreground">
+        </Inline>
+        <Stack gap="sm">
+          <h1 className="page-title">{title}</h1>
+          <p className="page-description">
             {route.name === "carousel"
               ? "Build a carousel without a slider library. CSS scroll snap aligns each slide after a swipe. Focus the carousel and use the left and right arrow keys to move between slides."
               : standaloneDescriptions[route.name]}
           </p>
-        </div>
+        </Stack>
         <DocsBaseSwitcher base={route.framework} component={route.name} />
-        <div className="typeset min-w-0">
+        <div className="typeset">
           <StandaloneSource data={files} />
         </div>
-        <nav
-          aria-label="Component pages"
-          className="flex items-center gap-2 border-t pt-6 text-sm font-medium"
-        >
+        <nav aria-label="Component pages" className="component-pager">
           {previous && (
-            <Link
-              className="inline-flex items-center gap-2"
-              href={prefix + previous.name}
-            >
-              <IconArrowLeft className="size-4" />
+            <Link className="pager-link" href={prefix + previous.name}>
+              <IconArrowLeft className="link-icon" />
               {previous.title}
             </Link>
           )}
           {next && (
-            <Link
-              className="ml-auto inline-flex items-center gap-2"
-              href={prefix + next.name}
-            >
+            <Link className="pager-next" href={prefix + next.name}>
               {next.title}
-              <IconArrowRight className="size-4" />
+              <IconArrowRight className="link-icon" />
             </Link>
           )}
         </nav>
       </article>
-      <aside className="sticky top-(--header-height) hidden max-h-[90svh] w-(--sidebar-width) overflow-y-auto overscroll-contain px-6 py-10 xl:block">
+      <aside className="docs-outline">
         <DocsTableOfContents toc={toc} />
       </aside>
     </div>

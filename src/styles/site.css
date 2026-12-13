@@ -1,0 +1,153 @@
+.site-shell {
+  --sidebar-width: 16rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 100svh;
+  background: var(--background);
+  overscroll-behavior: none;
+}
+.site-main,
+.home-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  padding-inline: 1.5rem;
+}
+.footer-brand {
+  margin-right: auto;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.missing-page,
+.catalog-container,
+.example-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1400px;
+  padding: 2.5rem 1rem;
+}
+.missing-page {
+  padding-block: 5rem;
+}
+.example-page {
+  max-width: 72rem;
+}
+.catalog-page,
+.home-intro {
+  padding-inline: 0.5rem;
+  width: 100%;
+  margin-inline: auto;
+}
+.catalog-page {
+  flex: 1;
+}
+@media (min-width: 48rem) {
+  .catalog-container,
+  .example-page {
+    padding-block: 3.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .catalog-container,
+  .example-page,
+  .missing-page {
+    padding-inline: 2rem;
+  }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.caption,
+.palette-note,
+.palette-label,
+.site-footer {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+}
+.muted {
+  color: var(--muted-foreground);
+}
+.foreground,
+.quiet-link:hover,
+.example-nav-link:hover {
+  color: var(--foreground);
+}
+.trailing-action,
+.selected-mark {
+  margin-inline-start: auto;
+}
+.anchored {
+  position: relative;
+}
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.link-icon,
+.link-arrow {
+  width: 1rem;
+  height: 1rem;
+}
+.link-arrow {
+  color: var(--muted-foreground);
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+}
+.back-link:hover {
+  color: var(--foreground);
+}
+.inline-link,
+.catalog-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.catalog-link {
+  color: var(--foreground);
+}
+.page-title,
+.guide-heading,
+.article-title {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.section-heading > * + * {
+  margin-top: 0.5rem;
+}
+.page-description {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.5;
+}

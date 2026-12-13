@@ -28,6 +28,18 @@ export async function checkHomepage(page, base) {
         width < 768 ? ".showcase-grid[inert]" : ".showcase-grid:not([inert])"
       )
       .waitFor()
+    if (width === 1440) {
+      const [overview, planning, support, account] = await page
+        .locator(".mini-grid > article")
+        .evaluateAll((cards) =>
+          cards.map((card) => {
+            const { x, y } = card.getBoundingClientRect()
+            return { x, y }
+          })
+        )
+      assert.ok(planning.y < overview.y && planning.x === overview.x)
+      assert.ok(support.y < account.y && support.x > planning.x)
+    }
     assert.equal(
       await page.locator(".showcase-grid > div:visible").count(),
       columns,

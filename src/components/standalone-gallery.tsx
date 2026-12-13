@@ -1,3 +1,6 @@
+import { Inline } from "@/generated/layouts/inline"
+import { Stack } from "@/generated/layouts/stack"
+import { CatalogTabs } from "./catalog-tabs"
 import * as React from "react"
 import Link from "@/components/site-link"
 import { useRouterState, useNavigate } from "@tanstack/react-router"
@@ -52,7 +55,6 @@ export function StandaloneGallery({
   const [hydrated, setHydrated] = React.useState(false)
   React.useEffect(() => setHydrated(true), [])
   const search = new URLSearchParams(hydrated ? searchStr : "")
-  const frameworks = ["react", "vue"]
   const [query, setQuery] = React.useState("")
   React.useEffect(() => {
     setQuery(new URLSearchParams(searchStr).get("q") ?? "")
@@ -82,47 +84,30 @@ export function StandaloneGallery({
   )
   return (
     <>
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight">
+      <div className="catalog-heading">
+        <Stack gap="sm">
+          <h1 className="page-title">
             {framework === "vue" ? "Vue" : "React"} components without Tailwind
           </h1>
-          <p className="text-muted-foreground">
+          <p className="muted">
             Copy any of {entries.length} components into your{" "}
             {framework === "vue" ? "Vue 3.5+" : "React 19"} app. Each file
             includes its own CSS.{" "}
             <Link
               href={"/standalone/" + framework + "/examples"}
-              className="text-foreground underline underline-offset-4"
+              className="catalog-link"
             >
               Browse examples
             </Link>
             {" · "}
-            <Link
-              href={comparisons[framework].href}
-              className="text-foreground underline underline-offset-4"
-            >
+            <Link href={comparisons[framework].href} className="catalog-link">
               Setup guide
             </Link>
           </p>
-        </div>
-        <nav
-          aria-label="Framework"
-          className="inline-flex items-center gap-1 rounded-xl bg-muted p-1 text-sm font-medium"
-        >
-          {frameworks.map((item) => (
-            <Link
-              key={item}
-              href={"/standalone/" + item + suffix}
-              aria-current={framework === item ? "page" : undefined}
-              className="rounded-lg px-4 py-1 text-foreground/75 capitalize hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm"
-            >
-              {item === "vue" ? "Vue" : "React"}
-            </Link>
-          ))}
-        </nav>
+        </Stack>
+        <CatalogTabs framework={framework} suffix={suffix} />
       </div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <Inline gap="md" justify="between" className="catalog-filter">
         <Input
           type="search"
           aria-label="Filter components"
@@ -137,11 +122,9 @@ export function StandaloneGallery({
         <div
           role="group"
           aria-label="Component accent color"
-          className="flex items-center gap-2"
+          className="control-row"
         >
-          <span className="mr-1 text-sm text-muted-foreground">
-            {colors[color][0]}
-          </span>
+          <span className="palette-label">{colors[color][0]}</span>
           {colors.map(([label, swatch], index) => (
             <button
               key={label}
@@ -149,27 +132,29 @@ export function StandaloneGallery({
               aria-label={label}
               title={label}
               aria-pressed={index === color}
-              className="grid size-6 place-items-center rounded-full text-white ring-1 ring-foreground/10 aria-pressed:ring-2 aria-pressed:ring-foreground aria-pressed:ring-offset-2 dark:ring-offset-background"
+              className="palette-swatch"
               style={{ background: swatch }}
               onClick={() => update("color", index ? label.toLowerCase() : "")}
             >
-              {index === color && <IconCheck className="size-4" aria-hidden />}
+              {index === color && (
+                <IconCheck className="link-icon" aria-hidden />
+              )}
             </button>
           ))}
         </div>
-      </div>
+      </Inline>
       {color !== 0 && (
-        <p className="mb-4 text-sm text-muted-foreground">
+        <p className="palette-note">
           Copy component includes the selected color. Documentation examples use
           neutral colors.
         </p>
       )}
       {!filtered.length && (
-        <p role="status" className="py-16 text-center text-muted-foreground">
+        <p role="status" className="catalog-empty">
           No matching components.
         </p>
       )}
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="catalog-grid">
         {filtered.map(({ name, title }) => (
           <StandalonePreview
             key={framework + name}

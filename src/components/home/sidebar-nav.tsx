@@ -28,7 +28,6 @@ const groups = [
   {
     label: "Overview",
     active: "Analytics",
-    position: "xl:col-start-1 xl:row-start-2",
     items: [
       ["Analytics", IconChartBar],
       ["Transactions", IconArrowsExchange],
@@ -40,7 +39,6 @@ const groups = [
   {
     label: "Planning",
     active: "",
-    position: "xl:col-start-1 xl:row-start-1",
     items: [
       ["Documents", IconFileText],
       ["Budget", IconWallet],
@@ -52,7 +50,6 @@ const groups = [
   {
     label: "Support",
     active: "",
-    position: "xl:col-start-2 xl:row-start-1",
     items: [
       ["Help Center", IconHelpCircle],
       ["Docs", IconBook],
@@ -64,7 +61,6 @@ const groups = [
   {
     label: "Account",
     active: "Billing",
-    position: "xl:col-start-2 xl:row-start-2",
     items: [
       ["Profile", IconUser],
       ["Billing", IconCreditCard],
@@ -78,11 +74,9 @@ const groups = [
 function Section({ group }: { group: (typeof groups)[number] }) {
   const [selected, setSelected] = useState<string>(group.active)
   return (
-    <Card className={"mini-nav " + group.position}>
-      <div className="flex h-8 items-center text-xs text-foreground/80">
-        {group.label}
-      </div>
-      <div className="grid gap-1">
+    <Card className="mini-nav">
+      <div className="mini-title">{group.label}</div>
+      <div className="detail-stack">
         {group.items.map(([label, Icon]) => (
           <Button
             key={label}
@@ -100,7 +94,7 @@ function Section({ group }: { group: (typeof groups)[number] }) {
 }
 export function SidebarNav() {
   return (
-    <div className="mini-grid grid w-full grid-cols-2 gap-4 xl:gap-6">
+    <div className="mini-grid">
       {groups.map((group) => (
         <Section key={group.label} group={group} />
       ))}

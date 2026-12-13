@@ -18,53 +18,33 @@ export function SavingsTargets() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div role="list" className="grid w-full gap-3">
-          <Item
-            role="listitem"
-            variant="muted"
-            className="flex-col items-stretch"
-          >
-            <div className="grid w-full gap-3">
-              <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Retirement
-              </span>
-              <span className="text-3xl font-semibold tabular-nums">
-                $420,000
-              </span>
+        <div role="list" className="metric-stack">
+          <Item role="listitem" variant="muted" className="metric-panel">
+            <div className="metric-stack">
+              <span className="metric-label">Retirement</span>
+              <span className="savings-value">$420,000</span>
               <Progress value={65} aria-label="Retirement savings progress" />
             </div>
-            <div className="flex w-full justify-between">
-              <span className="text-sm text-muted-foreground">
-                65% achieved
-              </span>
-              <span className="text-sm font-medium tabular-nums">$273,000</span>
+            <div className="savings-row">
+              <span className="caption">65% achieved</span>
+              <span className="metric-value">$273,000</span>
             </div>
           </Item>
-          <Item
-            role="listitem"
-            variant="muted"
-            className="flex-col items-stretch"
-          >
-            <div className="grid w-full gap-3">
-              <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Real Estate
-              </span>
-              <span className="text-3xl font-semibold tabular-nums">
-                $85,000
-              </span>
+          <Item role="listitem" variant="muted" className="metric-panel">
+            <div className="metric-stack">
+              <span className="metric-label">Real Estate</span>
+              <span className="savings-value">$85,000</span>
               <Progress value={32} aria-label="Real estate savings progress" />
             </div>
-            <div className="flex w-full justify-between">
-              <span className="text-sm text-muted-foreground">
-                32% achieved
-              </span>
-              <span className="text-sm font-medium tabular-nums">$27,200</span>
+            <div className="savings-row">
+              <span className="caption">32% achieved</span>
+              <span className="metric-value">$27,200</span>
             </div>
           </Item>
         </div>
       </CardContent>
       <CardFooter>
-        <CardDescription className="text-center">
+        <CardDescription className="card-center">
           You have not met your targets for this year.
         </CardDescription>
       </CardFooter>

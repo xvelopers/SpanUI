@@ -1,3 +1,4 @@
+import { Button } from "@spanui/react/button"
 import * as React from "react"
 import Link from "@/components/site-link"
 import { useLocation } from "@tanstack/react-router"
@@ -56,50 +57,45 @@ export function SpanUIHeader() {
         key={href}
         href={href}
         aria-current={active ? "page" : undefined}
-        className="block rounded-lg px-2.5 py-1.5 hover:bg-muted aria-[current=page]:bg-muted"
+        className="site-nav-link"
       >
         {title}
       </Link>
     )
   })
   return (
-    <header className="sticky top-0 z-50 bg-background">
-      <div className="flex h-(--header-height) items-center gap-1 px-3 sm:px-6 lg:gap-2">
+    <header className="site-header">
+      <div className="header-inner">
         <FrameworkSwitcher />
-        <nav
-          aria-label="Main"
-          className="hidden items-center text-sm font-medium lg:flex"
-        >
+        <nav aria-label="Main" className="primary-nav">
           {menuLinks}
         </nav>
-        <div className="ml-auto flex items-center gap-1 sm:gap-2 xl:gap-3">
-          <button
+        <div className="header-tools">
+          <Button
+            variant="ghost"
             popoverTarget="site-menu"
             aria-label="Menu"
-            className="flex h-8 items-center justify-center gap-2 rounded-lg px-2 text-sm font-medium hover:bg-muted lg:hidden"
+            className="menu-button"
           >
             <IconMenu2 size={17} />
-            <span className="hidden sm:inline">Menu</span>
-          </button>
+            <span className="menu-label">Menu</span>
+          </Button>
           <div
             key={path}
             popover="auto"
             id="site-menu"
-            className="fixed top-14 right-3 left-auto m-0 min-w-52 rounded-2xl border bg-popover p-2 text-sm font-medium text-popover-foreground shadow-lg lg:hidden"
+            className="site-menu"
             onClick={(event) => {
               if ((event.target as Element).closest("a"))
                 event.currentTarget.hidePopover()
             }}
           >
             {menuLinks}
-            <Link
-              className="block rounded-lg px-2.5 py-1.5 hover:bg-muted sm:hidden"
-              href="/docs/installation"
-            >
+            <Link className="mobile-link" href="/docs/installation">
               New project
             </Link>
             <a
-              className="block rounded-lg px-2.5 py-1.5 hover:bg-muted sm:hidden"
+              className="mobile-link"
               href="https://github.com/xvelopers/SpanUI"
             >
               GitHub
@@ -112,26 +108,23 @@ export function SpanUIHeader() {
             pages={pages}
             items={items}
           />
-          <div className="hidden h-4 w-px bg-border sm:block" />
+          <div className="nav-divider" />
           <a
-            className="hidden items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted-foreground hover:text-foreground sm:inline-flex"
+            className="repository-link"
             href="https://github.com/xvelopers/SpanUI"
             aria-label="SpanUI on GitHub"
           >
             <IconBrandGithub
               size={17}
-              className="text-foreground"
+              className="foreground"
               strokeWidth={2.2}
             />
-            <span className="hidden xl:inline">GitHub</span>
+            <span className="repository-label">GitHub</span>
           </a>
-          <div className="hidden h-4 w-px bg-border sm:block" />
+          <div className="nav-divider" />
           <ModeSwitcher />
-          <div className="hidden h-4 w-px bg-border sm:block" />
-          <Link
-            href="/docs/installation"
-            className="hidden h-8 items-center gap-1 rounded-lg bg-primary px-2.5 text-[13px] font-medium text-primary-foreground hover:bg-primary/85 sm:inline-flex"
-          >
+          <div className="nav-divider" />
+          <Link href="/docs/installation" className="new-project">
             <IconPlus size={14} /> New
           </Link>
         </div>
@@ -166,26 +159,19 @@ export function SpanUISidebar() {
       key={href}
       href={href}
       aria-current={path === href ? "page" : undefined}
-      className="block w-fit rounded-lg px-2 py-1 text-[13px] hover:bg-muted aria-[current=page]:bg-muted aria-[current=page]:font-medium"
+      className="sidebar-link"
     >
       {title}
     </Link>
   )
   return (
-    <aside
-      ref={ref}
-      className="sticky top-[calc(var(--header-height)+1px)] hidden h-[calc(100svh-var(--header-height)-1px)] scroll-pt-10 overflow-y-auto overscroll-contain px-4 lg:block"
-    >
-      <nav aria-label="Documentation" className="py-8">
-        <h2 className="mb-2 px-2 text-xs font-medium text-muted-foreground">
-          Getting started
-        </h2>
+    <aside ref={ref} className="docs-rail">
+      <nav aria-label="Documentation" className="rail-content">
+        <h2 className="rail-label">Getting started</h2>
         {guides.map(({ name, title }) =>
           link({ href: "/docs" + (name ? "/" + name : ""), title })
         )}
-        <h2 className="mt-6 mb-2 px-2 text-xs font-medium text-muted-foreground">
-          Comparisons
-        </h2>
+        <h2 className="rail-section">Comparisons</h2>
         {Object.values(comparisons).map(link)}
         <GroupedNavigation
           key={"layouts-" + path}
@@ -193,15 +179,11 @@ export function SpanUISidebar() {
           framework={framework}
           {...layouts}
         />
-        <h2 className="mt-6 mb-2 px-2 text-xs font-medium text-muted-foreground">
-          Forms
-        </h2>
+        <h2 className="rail-section">Forms</h2>
         {formLinks(framework).map(link)}
         {Array.from(new Set(api.map((item) => item.section))).map((section) => (
           <React.Fragment key={section}>
-            <h2 className="mt-6 mb-2 px-2 text-xs font-medium text-muted-foreground">
-              {section}
-            </h2>
+            <h2 className="rail-section">{section}</h2>
             {api.filter((item) => item.section === section).map(link)}
           </React.Fragment>
         ))}

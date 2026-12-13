@@ -45,11 +45,11 @@ const qrPath = qrCells
 export function QrConnect() {
   return (
     <Card>
-      <CardContent className="flex justify-center pt-6">
-        <a href="https://spanui.com" className="rounded-xl border bg-white p-4">
+      <CardContent className="qr-content">
+        <a href="https://spanui.com" className="qr-link">
           <svg
             viewBox="0 0 25 25"
-            className="size-40 text-black"
+            className="qr-image"
             role="img"
             aria-label="QR code for https://spanui.com"
             shapeRendering="crispEdges"
@@ -59,9 +59,9 @@ export function QrConnect() {
           </svg>
         </a>
       </CardContent>
-      <CardHeader className="text-center">
+      <CardHeader className="card-center">
         <CardTitle>Scan to open SpanUI on your phone</CardTitle>
-        <CardDescription className="text-balance">
+        <CardDescription className="card-description">
           Open your camera and scan this code to explore SpanUI on your device.
         </CardDescription>
       </CardHeader>

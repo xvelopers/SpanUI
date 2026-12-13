@@ -43,7 +43,7 @@ export function PayoutThreshold() {
             variant="ghost"
             size="icon-sm"
             onClick={() => setHidden(true)}
-            className="bg-muted"
+            className="subdued-action"
             aria-label="Dismiss payout threshold"
           >
             <IconX size={15} />
@@ -67,20 +67,18 @@ export function PayoutThreshold() {
             />
           </Field>
           <Field>
-            <div className="flex items-baseline justify-between">
+            <div className="threshold-row">
               <FieldLabel id="min-payout-label">
                 Minimum Payout Amount
               </FieldLabel>
-              <span className="text-2xl font-semibold tabular-nums">
-                {symbol}2500.00
-              </span>
+              <span className="threshold-value">{symbol}2500.00</span>
             </div>
             <Progress
               value={25}
               aria-labelledby="min-payout-label"
               aria-valuetext={symbol + "2,500 of " + symbol + "10,000"}
             />
-            <div className="flex items-center justify-between">
+            <div className="metric-row">
               <FieldDescription>{symbol}50 (MIN)</FieldDescription>
               <FieldDescription>{symbol}10,000 (MAX)</FieldDescription>
             </div>
@@ -97,7 +95,7 @@ export function PayoutThreshold() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full" onClick={() => setSaved(true)}>
+        <Button className="card-action" onClick={() => setSaved(true)}>
           {saved ? "Threshold Saved" : "Save Threshold"}
         </Button>
       </CardFooter>

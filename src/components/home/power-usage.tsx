@@ -1,3 +1,4 @@
+import { Grid } from "@/generated/layouts/grid"
 import { Card } from "@spanui/react/card"
 import { CardHeader } from "@spanui/react/card-header"
 import { CardTitle } from "@spanui/react/card-title"
@@ -25,40 +26,33 @@ export function PowerUsage() {
         <CardTitle>Power Usage</CardTitle>
         <CardDescription>Whole Home</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col gap-4">
+      <CardContent className="power-content">
         <div
-          className="flex h-[140px] w-full items-end gap-2"
+          className="power-chart"
           role="img"
           aria-label="Power usage by hour"
         >
           {chartData.map((item) => (
-            <div
-              key={item.hour}
-              className="flex h-full flex-1 flex-col justify-end gap-1.5"
-            >
+            <div key={item.hour} className="power-column">
               <div
-                className="min-h-2 rounded-t bg-chart-2"
+                className="power-bar"
                 style={{ height: `${(item.usage / maxUsage) * 100}%` }}
               />
-              <span className="text-center text-xs text-muted-foreground">
-                {item.hour}
-              </span>
+              <span className="chart-label">{item.hour}</span>
             </div>
           ))}
         </div>
         <Separator />
-        <div className="grid grid-cols-2 gap-4">
-          <div className="flex flex-col gap-0.5">
-            <span className="text-sm text-muted-foreground">
-              Currently Using
-            </span>
-            <span className="text-lg font-semibold tabular-nums">3.4 kW</span>
+        <Grid columns={2}>
+          <div className="power-reading">
+            <span className="caption">Currently Using</span>
+            <span className="power-value">3.4 kW</span>
           </div>
-          <div className="flex flex-col gap-0.5">
-            <span className="text-sm text-muted-foreground">Solar Gen</span>
-            <span className="text-lg font-semibold tabular-nums">+1.2 kW</span>
+          <div className="power-reading">
+            <span className="caption">Solar Gen</span>
+            <span className="power-value">+1.2 kW</span>
           </div>
-        </div>
+        </Grid>
       </CardContent>
     </Card>
   )

@@ -10,7 +10,21 @@ let entries = 0
 
 function check(bytes, file) {
   const path = file.replace(/^dist\/client\//, "/")
-  checkBranding(Buffer.from(bytes).toString("utf8"), path)
+  const text = Buffer.from(bytes).toString("utf8")
+  checkBranding(text, path)
+  if (path === "package-lock.json") {
+    const packages = Object.keys(JSON.parse(text).packages)
+    assert.deepEqual(
+      packages.filter((id) =>
+        /node_modules\/(?:tailwindcss$|@tailwindcss\/|tw-animate-css$)/.test(id)
+      ),
+      [],
+      "The site and component generator must build without Tailwind"
+    )
+  }
+  if (path.startsWith("/assets/") && path.endsWith(".css")) {
+    assert.doesNotMatch(text, /--tw-|@apply\b|@tailwind\b|@utility\b/, path)
+  }
   assets++
 }
 

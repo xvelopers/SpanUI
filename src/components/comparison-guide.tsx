@@ -33,26 +33,14 @@ export function ComparisonGuide({
 }) {
   return (
     <DocsLayout>
-      <article
-        data-comparison={page}
-        className="mx-auto w-full max-w-3xl px-4 py-10 md:py-12"
-      >
-        <h1 className="mb-4 text-3xl font-semibold tracking-tight text-balance">
-          {title}
-        </h1>
+      <article data-comparison={page} className="guide-article">
+        <h1 className="guide-heading">{title}</h1>
         <div className="typeset">{children}</div>
-        <nav
-          aria-label="Related guides"
-          className="mt-10 flex flex-wrap justify-between gap-4 border-t pt-5 text-sm font-medium"
-        >
+        <nav aria-label="Related guides" className="guide-links">
           {Object.values(comparisons)
             .filter((item) => item !== comparisons[page])
             .map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="hover:underline underline-offset-4"
-              >
+              <Link key={item.href} href={item.href} className="prose-link">
                 {item.title} →
               </Link>
             ))}

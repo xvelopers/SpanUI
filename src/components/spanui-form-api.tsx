@@ -11,11 +11,11 @@ export function FormFiles({
   main?: string
 }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="tag-list">
       {files.map((file) => (
         <a
           key={file}
-          className="rounded-md border px-2 py-1 font-mono text-xs"
+          className="api-tag"
           href={helperPath(framework, file, main)}
           download={file}
         >
@@ -89,7 +89,7 @@ export function FormApi({
   const example = starter(vue)
   return (
     <>
-      <h2 id="validator" className="scroll-mt-24">
+      <h2 id="validator" className="api-section">
         Reuse validation with useForm
       </h2>
       <p>
@@ -98,11 +98,11 @@ export function FormApi({
         the modules once, then put this example next to them. It runs locally
         with native controls.
       </p>
-      <div data-not-typeset className="flex flex-wrap items-center gap-3">
+      <div data-not-typeset className="api-actions">
         <a
           href={"/standalone/" + framework + "-forms.zip"}
           download
-          className="inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground"
+          className="api-download"
         >
           Download {vue ? "Vue" : "React"} forms ZIP
         </a>
@@ -175,10 +175,8 @@ export function FormApi({
           "form-persistence.ts",
         ]}
       />
-      <details className="mt-4 border-b py-3">
-        <summary className="cursor-pointer font-medium">
-          Rules, files and async checks
-        </summary>
+      <details className="api-intro">
+        <summary className="api-summary">Rules, files and async checks</summary>
         <p>
           Each rule receives the field value, all values, an AbortSignal and the
           field name. Return a message, several messages or nothing. Pass the
@@ -207,8 +205,8 @@ const form = useForm({
 })`}</code>
         </pre>
       </details>
-      <details className="border-b py-3">
-        <summary className="cursor-pointer font-medium">
+      <details className="api-entry">
+        <summary className="api-summary">
           Nested fields and repeatable rows
         </summary>
         <p>
@@ -226,10 +224,8 @@ function addAddress() {
 }`}</code>
         </pre>
       </details>
-      <details className="border-b py-3">
-        <summary className="cursor-pointer font-medium">
-          Schema validation
-        </summary>
+      <details className="api-entry">
+        <summary className="api-summary">Schema validation</summary>
         <p>
           Pass a function to <code>schema</code> that returns issues keyed by
           field name. If your project already uses a Standard Schema validator
@@ -244,10 +240,8 @@ import { profileSchema } from "./profile-schema"
 const form = useForm({ schema: standardSchema(profileSchema) })`}</code>
         </pre>
       </details>
-      <details className="border-b py-3">
-        <summary className="cursor-pointer font-medium">
-          Save a local draft
-        </summary>
+      <details className="api-entry">
+        <summary className="api-summary">Save a local draft</summary>
         <p>
           Opt in with a storage key and a list of safe top-level fields. Use a
           separate key per user. Keep secrets and files out of drafts. Call{" "}

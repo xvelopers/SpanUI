@@ -1,3 +1,4 @@
+import { Grid } from "@/generated/layouts/grid"
 import { Card } from "@spanui/react/card"
 import { CardHeader } from "@spanui/react/card-header"
 import { CardTitle } from "@spanui/react/card-title"
@@ -16,7 +17,7 @@ export function NewMilestone() {
   return (
     <Card>
       <form
-        className="contents"
+        className="milestone-form"
         onSubmit={(event) => {
           event.preventDefault()
           setGoal(String(new FormData(event.currentTarget).get("goal")))
@@ -42,7 +43,7 @@ export function NewMilestone() {
                 placeholder="e.g. New Car, Home Downpayment"
               />
             </Field>
-            <div className="grid grid-cols-2 gap-3">
+            <Grid columns={2} className="milestone-fields">
               <Field>
                 <FieldLabel htmlFor="target-amount">Target Amount</FieldLabel>
                 <Input id="target-amount" defaultValue="$15,000" />
@@ -51,14 +52,14 @@ export function NewMilestone() {
                 <FieldLabel htmlFor="target-date">Target Date</FieldLabel>
                 <Input id="target-date" defaultValue="Dec 2025" />
               </Field>
-            </div>
+            </Grid>
           </FieldGroup>
         </CardContent>
-        <CardFooter className="flex-col gap-2">
-          <Button type="submit" className="w-full">
+        <CardFooter className="milestone-actions">
+          <Button type="submit" className="card-action">
             {goal ? "Goal Created" : "Create Goal"}
           </Button>
-          <Button type="reset" variant="outline" className="w-full">
+          <Button type="reset" variant="outline" className="card-action">
             Cancel
           </Button>
         </CardFooter>

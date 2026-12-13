@@ -145,8 +145,8 @@ export function LayoutGuide({
           .replace(/ (columns|data)=\{(\w+)\}/g, ' :$1="$2"')
       : info.example
   return (
-    <article className="mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-5 px-4 py-8 lg:py-10">
-      <div className="flex items-center justify-between text-sm text-muted-foreground">
+    <article className="layout-article">
+      <div className="article-tools">
         <Link href={related}>View in Blocks ↗</Link>
         <Link
           href={"/standalone/" + framework + "-" + preview + ".html"}
@@ -155,9 +155,9 @@ export function LayoutGuide({
           Open preview ↗
         </Link>
       </div>
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">{topic.title}</h1>
-        <p className="max-w-3xl text-muted-foreground">{info.intro}</p>
+      <header className="section-heading">
+        <h1 className="page-title">{topic.title}</h1>
+        <p className="layout-lead">{info.intro}</p>
       </header>
       <DocsBaseSwitcher
         base={framework}
@@ -165,14 +165,14 @@ export function LayoutGuide({
         section="layouts"
       />
       <MobileLayoutNavigation path={topic.href} />
-      <p className="max-w-3xl text-sm leading-6">{info.tryIt}</p>
+      <p className="layout-help">{info.tryIt}</p>
       <BlockViewer
         block={item}
         framework={framework}
         key={framework + topic.slug}
         eager
       />
-      <div className="typeset min-w-0 max-w-3xl">
+      <div className="typeset article-prose">
         <h2>Install {topic.name}</h2>
         <p>
           Save the component as{" "}

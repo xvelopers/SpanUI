@@ -14,7 +14,7 @@ const strokePath = "M0 52L18 40L36 46L54 70L72 50L100 49"
 export function AnalyticsCard() {
   const [details, setDetails] = useState(false)
   return (
-    <Card className="mx-auto w-full max-w-sm data-[size=sm]:pb-0" size="sm">
+    <Card className="analytics-card" size="sm">
       <CardHeader>
         <CardTitle>Analytics</CardTitle>
         <CardDescription>
@@ -34,7 +34,7 @@ export function AnalyticsCard() {
       <svg
         viewBox="0 0 100 86"
         preserveAspectRatio="none"
-        className="aspect-[1/0.35] w-full text-chart-1"
+        className="analytics-line"
         role="img"
         aria-label="Visitor trend"
       >

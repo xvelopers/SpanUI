@@ -23,39 +23,33 @@ export function ClaimableBalance() {
     <Card>
       <CardHeader>
         <CardDescription>Claimable Balance</CardDescription>
-        <CardTitle className="text-4xl tabular-nums">
+        <CardTitle className="balance-total">
           ${formatCurrency(totalClaimable)}
         </CardTitle>
         <Badge variant="outline">
-          <span className="size-2 rounded-full bg-yellow-500" />
+          <span className="balance-status" />
           Pending Setup
         </Badge>
       </CardHeader>
-      <CardContent className="flex flex-1 flex-col justify-end">
-        <Item variant="muted" className="flex-col items-stretch">
-          <div className="grid w-full gap-3">
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">
-                Net Royalties
-              </span>
-              <span className="text-sm font-medium tabular-nums">
+      <CardContent className="balance-content">
+        <Item variant="muted" className="metric-panel">
+          <div className="metric-stack">
+            <div className="metric-row">
+              <span className="caption">Net Royalties</span>
+              <span className="metric-value">
                 ${formatCurrency(netRoyalties)}
               </span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">
-                Processing Fee
-              </span>
-              <span className="text-sm font-medium tabular-nums">
+            <div className="metric-row">
+              <span className="caption">Processing Fee</span>
+              <span className="metric-value">
                 -${formatCurrency(processingFee)}
               </span>
             </div>
             <Separator />
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">
-                Total Ready to Claim
-              </span>
-              <span className="text-sm font-semibold tabular-nums">
+            <div className="metric-row">
+              <span className="caption">Total Ready to Claim</span>
+              <span className="metric-total">
                 ${formatCurrency(totalClaimable)} USD
               </span>
             </div>

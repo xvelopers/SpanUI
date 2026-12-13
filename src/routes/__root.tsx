@@ -29,7 +29,7 @@ export const Route = createRootRoute({
   component: Outlet,
   shellComponent: Document,
   notFoundComponent: () => (
-    <div className="container py-20">
+    <div className="missing-page">
       <h1>Page not found</h1>
       <a href="/docs">Browse SpanUI documentation</a>
     </div>
@@ -45,11 +45,7 @@ const applyTheme = `(function(){
 
 function Document({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className="[--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)]"
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
@@ -59,7 +55,7 @@ function Document({ children }: { children: React.ReactNode }) {
           }}
         />
       </head>
-      <body className="group/body overscroll-none antialiased [--footer-height:calc(var(--spacing)*14)] xl:[--footer-height:calc(var(--spacing)*24)]">
+      <body>
         <ThemeProvider>
           <AppLayout>{children}</AppLayout>
         </ThemeProvider>

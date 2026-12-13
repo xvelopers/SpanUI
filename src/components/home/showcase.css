@@ -1,3 +1,4 @@
+@import "./examples.css";
 .showcase {
   --primary: #171717;
   --field-bg: #f1f1f1;
@@ -158,10 +159,10 @@
   .showcase .messages-column {
     display: none;
   }
-  .showcase[data-expanded="false"] .charts-column .grid-cols-1 {
+  .showcase[data-expanded="false"] .charts-column .contribution-plans {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .showcase[data-expanded="false"] .charts-column .ui-item.hidden {
+  .showcase[data-expanded="false"] .charts-column .ui-item.extra-plan {
     display: flex;
   }
   .showcase[data-expanded="false"] .mini-grid {
@@ -183,10 +184,10 @@
     0 1px 3px #0000000d,
     0 0 0 1px color-mix(in srgb, var(--foreground) 7%, transparent);
 }
-.showcase .ui-card > form.contents {
+.showcase .ui-card > form.milestone-form {
   padding: 0;
 }
-.showcase .ui-card > form.contents > * {
+.showcase .ui-card > form.milestone-form > * {
   padding-inline: var(--space);
 }
 .showcase .ui-card .ui-card-header {
@@ -200,7 +201,7 @@
   font-weight: 500;
   letter-spacing: normal;
 }
-.showcase .ui-card .ui-card-title.text-4xl {
+.showcase .ui-card .ui-card-title.balance-total {
   font-size: 36px;
   line-height: 40px;
 }
@@ -223,18 +224,19 @@
   padding: 14px 15px;
   gap: 12px;
 }
-.showcase .ui-item.flex-col {
+.showcase .ui-item.metric-panel,
+.showcase .ui-item.extra-plan {
   flex-direction: column;
   align-items: stretch;
 }
-.showcase .ui-item .font-semibold {
+.showcase .ui-item :is(.metric-total, .plan-name, .savings-value) {
   font-weight: 500;
 }
-.showcase .ui-item.hidden {
+.showcase .ui-item.extra-plan {
   display: none;
 }
 @media (min-width: 1280px) {
-  .showcase .ui-item.hidden {
+  .showcase .ui-item.extra-plan {
     display: flex;
   }
 }

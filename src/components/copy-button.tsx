@@ -1,3 +1,4 @@
+import { Button } from "@spanui/react/button"
 import * as React from "react"
 import { IconCheck, IconCopy } from "@tabler/icons-react"
 
@@ -69,14 +70,13 @@ export function CopyButton({
   }, [hasCopied])
 
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="icon-sm"
       data-slot="copy-button"
       data-copied={hasCopied}
       type="button"
-      className={
-        "absolute z-10 inline-flex size-7 items-center justify-center rounded-lg bg-code hover:bg-accent [&_svg]:size-4 " +
-        (className ?? "top-3 right-2")
-      }
+      className={"copy-control " + (className ?? "")}
       onClick={async () => {
         const hasCopied = await copyToClipboard(value)
         if (hasCopied) {
@@ -85,8 +85,8 @@ export function CopyButton({
       }}
       {...props}
     >
-      <span className="sr-only">Copy</span>
+      <span className="visually-hidden">Copy</span>
       {hasCopied ? <IconCheck /> : <IconCopy />}
-    </button>
+    </Button>
   )
 }

@@ -28,8 +28,8 @@ function Comparison() {
         packages according to the components you choose.
       </p>
       <h2>What goes into your project?</h2>
-      <div className="my-5">
-        <table className="w-full text-sm max-sm:[&_td]:px-1.5 max-sm:[&_th]:px-1.5 max-sm:[&_th]:text-xs">
+      <div className="comparison-wrap">
+        <table className="comparison-table">
           <thead>
             <tr>
               <th scope="col">Feature</th>
@@ -50,9 +50,7 @@ function Comparison() {
             </tr>
             <tr>
               <th scope="row">Styling</th>
-              <td>
-                Embedded CSS with custom properties for colors and radii.
-              </td>
+              <td>Embedded CSS with custom properties for colors and radii.</td>
               <td>
                 <a href="https://ui.shadcn.com/docs/installation/manual">
                   Tailwind utilities
@@ -110,11 +108,10 @@ function Comparison() {
         <Link href="/docs/components/react/carousel">React carousel</Link> or
         its <Link href="/docs/components/vue/carousel">Vue version</Link>.
       </p>
-      <p className="text-sm text-muted-foreground">
+      <p className="caption">
         We build SpanUI. Our <Link href="/docs#credits">design credits</Link>{" "}
         describe the work we adapted from shadcn/ui. The package comparisons
-        here apply to the code you copy. This documentation site itself uses
-        Tailwind.
+        here apply to the code you copy.
       </p>
     </ComparisonGuide>
   )

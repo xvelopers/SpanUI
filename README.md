@@ -1,6 +1,6 @@
 # [SpanUI](https://spanui.com)
 
-SpanUI is a collection of copyable TypeScript components, forms, layouts and complete examples for React 19 and Vue 3.5+. The components use native browser APIs and include their own CSS. The documentation site uses TanStack Start, Vite and Tailwind. Copied controls need only the host framework.
+SpanUI is a collection of copyable TypeScript components, forms, layouts and complete examples for React 19 and Vue 3.5+. The components use native browser APIs and include their own CSS. The documentation site uses SpanUI components and native CSS with TanStack Start and Vite. Neither the site nor the components require Tailwind. Copied controls need only the host framework.
 
 ## Use a component
 
@@ -23,7 +23,7 @@ Open [SpanUI](http://127.0.0.1:4000). One root package and lockfile cover the si
 ## Where to make changes
 
 - [Component sources](components) include React and Vue adapters, shared [TypeScript behaviors](components/core) and navigation.
-- [Site routes](src/routes) and [documentation components](src/components) render the public site.
+- [Site routes](src/routes) and [documentation components](src/components) render the public site. Shared [site styles](src/styles) define the theme and responsive layouts. The generator copies the modular React layout exports into `src/generated/layouts` for the site to use. Edit [layout sources](tools/layouts) and regenerate to update them.
 - [Example catalog](tools/examples/catalog.json) defines example order, titles and identifiers. Keep it in sync with the [templates](tools/examples).
 - [Standalone guide](tools/README.md) covers the generator, forms, layouts and local MCP server.
 - [Quality checks](tools/QA.md) and [migration notes](tools/SEPARATION.md) describe test coverage and remaining manual checks.

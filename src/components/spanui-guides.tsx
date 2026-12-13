@@ -5,12 +5,9 @@ import { IconBrowser } from "./spanui-icons"
 
 export function Sample({ code }: { code: string }) {
   return (
-    <div
-      data-not-typeset
-      className="relative my-5 overflow-hidden rounded-xl border bg-code"
-    >
+    <div data-not-typeset className="guide-snippet">
       <CopyButton value={code} aria-label="Copy snippet" />
-      <pre className="overflow-auto p-5 pr-14 text-[13px] leading-6">
+      <pre className="snippet-body">
         <code>{code}</code>
       </pre>
     </div>

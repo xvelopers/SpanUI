@@ -12,11 +12,7 @@ export function FrameworkSwitcher() {
   const { framework, selectFramework } = useFramework()
   return (
     <div role="group" aria-label="SpanUI" className={styles.switcher}>
-      <Link
-        href="/"
-        aria-label="SpanUI home"
-        className="rounded-lg px-2.5 py-1.5 text-sm font-medium hover:bg-muted"
-      >
+      <Link href="/" aria-label="SpanUI home" className="brand-link">
         SpanUI
       </Link>
       <DropdownMenu>
@@ -46,7 +42,7 @@ export function FrameworkSwitcher() {
             />
             {names[id]}
             {framework === id && (
-              <Check aria-hidden="true" size={14} className="ms-auto" />
+              <Check aria-hidden="true" size={14} className="selected-mark" />
             )}
           </DropdownMenuItem>
         ))}

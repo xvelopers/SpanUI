@@ -14,6 +14,14 @@ for (const [from, to] of redirects) {
   if (!pages.includes(to) || pages.includes(from))
     throw Error("Invalid redirect " + from + " to " + to)
 }
+// Use the very same layout components offered by the modular downloads.
+await mkdir("src/generated/layouts", { recursive: true })
+for (const name of ["container", "grid", "inline", "stack"]) {
+  await copyFile(
+    "public/standalone/react-" + name + "-modular.txt",
+    "src/generated/layouts/" + name + ".tsx"
+  )
+}
 await copyFile("LICENSE.md", "public/license.txt")
 const output = (name: string, body: string) => writeFile("public/" + name, body)
 await output(
@@ -89,8 +97,7 @@ for (const fw of ["react", "vue"]) {
         transformers: [
           {
             pre(node) {
-              node.properties["class"] =
-                "no-scrollbar min-w-0 overflow-x-auto overflow-y-auto overscroll-x-contain overscroll-y-auto px-4 py-3.5 outline-none has-[[data-highlighted-line]]:px-0 has-[[data-line-numbers]]:px-0 has-[[data-slot=tabs]]:p-0 !bg-transparent"
+              node.properties["class"] = "highlighted-source"
             },
             code(node) {
               node.properties["data-line-numbers"] = ""
