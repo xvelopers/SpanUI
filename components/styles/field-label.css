@@ -1,0 +1,7 @@
+.ui-label.ui-field-label {
+  line-height: 1.375;
+  align-items: center;
+}
+.ui-field-label:has(input) {
+  line-height: 1.5;
+}

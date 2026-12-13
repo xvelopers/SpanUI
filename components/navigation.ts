@@ -1,16 +1,21 @@
-import { standalone } from "./catalog.ts"
+import { componentIds } from "./catalog.ts"
+import {
+  defaultFramework,
+  adapterIds,
+  frameworks,
+  isFramework,
+  type Framework,
+} from "./frameworks.ts"
 
-export const components = Object.keys(standalone)
-  .sort()
-  .map((name) => ({
-    name,
-    title: name
-      .split("-")
-      .map((word) =>
-        word === "otp" ? "OTP" : word[0].toUpperCase() + word.slice(1)
-      )
-      .join(" "),
-  }))
+export const components = componentIds.map((name) => ({
+  name,
+  title: name
+    .split("-")
+    .map((word) =>
+      word === "otp" ? "OTP" : word[0].toUpperCase() + word.slice(1)
+    )
+    .join(" "),
+}))
 
 export const guides = [
   { name: "", title: "Introduction" },
@@ -47,13 +52,11 @@ export function formsPath(framework: string, slug = "") {
   return "/docs/forms/" + framework + (slug ? "/" + slug : "")
 }
 
-export function formLinks(framework: string) {
+export function formLinks(framework: Framework) {
+  if (framework === "html") return []
   return formTopics.map(({ title, slug }) => ({
     href: formsPath(framework, slug),
-    title:
-      slug === "state"
-        ? (framework === "vue" ? "Vue" : "React") + " forms"
-        : title,
+    title: slug === "state" ? frameworks[framework].label + " forms" : title,
   }))
 }
 
@@ -115,6 +118,7 @@ export function apiPath(framework: string, slug: string) {
   )
 }
 export function apiLinks(framework: string) {
+  if (framework === "html") return []
   return apiTopics.map((topic) => ({
     ...topic,
     section: apiSection(framework, topic.slug),
@@ -236,6 +240,7 @@ export const layouts = [
   },
 ] as const
 export function layoutLinks(framework: string) {
+  if (framework === "html") return []
   return layouts.map((item) => ({
     ...item,
     href: "/docs/layouts/" + framework + "/" + item.slug,
@@ -269,34 +274,49 @@ export function blockCategory(name: string) {
   return group === "dashboard" ? "dashboards" : group
 }
 
-export function blocksPath(framework: string, category = "featured") {
+export function blocksPath(framework: Framework, category = "featured") {
   return (
-    (framework === "vue" ? "/blocks/vue" : "/blocks") +
+    "/blocks" +
+    (framework === defaultFramework ? "" : "/" + framework) +
     (category === "featured" ? "" : "/" + category)
   )
 }
 
-export function frameworkOf(path: string): "react" | "vue" {
-  if (path === comparisons.vue.href) return "vue"
+const frameworkRoute =
+  /^\/(standalone|docs\/(?:components|layouts|forms|utilities))\/([^/]+)(?=\/|$)/
+
+export function frameworkOf(path: string): Framework {
+  const comparison = adapterIds.find((id) => comparisons[id].href === path)
+  if (comparison) return comparison
   if (path.startsWith("/docs/composables/")) return "vue"
-  return /^\/(standalone|blocks|docs\/components|docs\/layouts|docs\/utilities|docs\/forms)\/vue(\/|$)/.test(
-    path
-  )
-    ? "vue"
-    : "react"
+  const id = path.startsWith("/blocks/")
+    ? path.split("/")[2]
+    : frameworkRoute.exec(path)?.[2]
+  return isFramework(id) ? id : defaultFramework
 }
 
-export function frameworkPath(path: string, target: "react" | "vue") {
-  if (path === comparisons.react.href || path === comparisons.vue.href)
+export function frameworkPath(path: string, target: Framework) {
+  const current = frameworkOf(path)
+  if (
+    target === "html" &&
+    !path.startsWith("/docs/components/") &&
+    !/^\/standalone\/[^/]+\/?$/.test(path)
+  )
+    return "/standalone/html"
+  if (
+    current !== "html" &&
+    target !== "html" &&
+    path === comparisons[current].href
+  )
     return comparisons[target].href
-  const topic = apiLinks(frameworkOf(path)).find((item) => item.href === path)
+  const topic = apiLinks(current).find((item) => item.href === path)
   if (topic) return apiPath(target, topic.slug)
   if (path === "/blocks" || path.startsWith("/blocks/")) {
-    const category = path.replace(/^\/blocks(?:\/vue(?=\/|$))?\/?/, "")
+    const category = path.slice(blocksPath(current).length + 1)
     return blocksPath(target, category || "featured")
   }
-  const route =
-    /^\/(standalone|docs\/(?:components|layouts|forms))\/(react|vue)(?=\/|$)/
-  if (route.test(path)) return path.replace(route, "/$1/" + target)
+  const route = frameworkRoute.exec(path)
+  if (isFramework(route?.[2]))
+    return path.replace(frameworkRoute, "/$1/" + target)
   return "/standalone/" + target
 }

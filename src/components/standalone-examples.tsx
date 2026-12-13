@@ -1,3 +1,4 @@
+import { type Framework } from "@spanui/frameworks"
 import { Inline } from "@/generated/layouts/inline"
 import { CatalogTabs } from "./catalog-tabs"
 import { Button } from "@spanui/react/button"
@@ -17,7 +18,7 @@ export function StandaloneExamples({
   framework,
   entries,
 }: {
-  framework: string
+  framework: Framework
   entries: Group[]
 }) {
   const [query, setQuery] = React.useState("")

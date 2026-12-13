@@ -1,23 +1,6 @@
 import * as React from "react"
 import { LoaderCircleIcon } from "./icons"
-
-const css = /* CSS */ `
-.ui-spinner {
-  width: 1rem;
-  height: 1rem;
-  animation: ui-spin 1s linear infinite;
-}
-@keyframes ui-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ui-spinner {
-    animation: none;
-  }
-}
-`
+import css from "../styles/spinner.css?raw"
 
 type SpinnerProps = React.ComponentProps<"svg">
 

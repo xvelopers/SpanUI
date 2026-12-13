@@ -1,3 +1,4 @@
+import { type Framework } from "@spanui/frameworks"
 import * as React from "react"
 import Link from "@/components/site-link"
 import { frameworkOf } from "@spanui/navigation"
@@ -69,7 +70,7 @@ export function useNavigationPreferences(section: Section) {
 
 type Props = ReturnType<typeof useNavigationPreferences> & {
   path: string
-  framework: "react" | "vue"
+  framework: Framework
 }
 
 export function GroupedNavigation({

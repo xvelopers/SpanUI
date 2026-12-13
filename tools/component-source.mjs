@@ -4,36 +4,82 @@ import { readFile } from "node:fs/promises"
 const root = new URL("../components/", import.meta.url)
 const read = (path) => readFile(new URL(path, root), "utf8")
 
-// Ship the helper in the component itself, even in modular archives.
-export async function componentSource(framework, file) {
-  const source = await read(framework + "/" + file)
-  if (!source.includes("../core/")) return source
-  const match = source.match(
-    /^import \{ (setup\w+) \} from "\.\.\/core\/([\w-]+)"\r?$/m
-  )
-  assert.ok(match, file + " has an unsupported behavior import")
-  const [, name, id] = match
-  const helper = await inlineBehavior(name, id)
-  const code = source.replace(match[0], () => helper)
-  assert.doesNotMatch(code, /\.\.\/core\//)
-  return code
+// The site uses Vite's raw CSS imports and Vue supports external style blocks.
+// Downloads embed the same stylesheet in both standalone and modular files.
+async function inlineStyles(framework, file, source) {
+  const id = file.split(".")[0]
+  const path = "../styles/" + id + ".css"
+  const css = await read("styles/" + id + ".css")
+  assert.ok(css.trim(), "Empty stylesheet for " + file)
+  assert.doesNotMatch(css, /<\/style\b/i)
+  if (framework === "react") {
+    const statement = 'import css from "' + path + '?raw"'
+    assert.ok(
+      source.includes(statement),
+      "Missing stylesheet import in " + file
+    )
+    const escaped = css.replace(/\\|`|\$\{/g, "\\$&")
+    return source.replace(
+      statement,
+      () => "const css = /* CSS */ `\n" + escaped + "`"
+    )
+  }
+  if (framework === "vue") {
+    const block = '<style src="' + path + '"></style>'
+    assert.ok(source.includes(block), "Missing stylesheet in " + file)
+    return source.replace(block, () => "<style>\n" + css + "</style>")
+  }
+  throw Error("Missing stylesheet adapter for " + framework)
 }
 
-// Behaviors can compose another local behavior while keeping each export portable.
-async function inlineBehavior(name, id, parents = []) {
+// Core modules use named imports without aliases. Keep helpers private in the
+// copy unless the adapter explicitly re-exports a public API, such as toast.
+const coreImport =
+  /^import \{([^}]+)\} from "\.\.\/core\/([\w-]+)"(?:\r?\nexport \{ ([\w, ]+) \})?$/m
+const localImport = /^import \{([^}]+)\} from "\.\/([\w-]+)"\r?\n\s*/
+const names = (list) =>
+  list
+    .split(",")
+    .map((s) => s.trim().replace(/^type /, ""))
+    .filter(Boolean)
+
+export async function componentSource(framework, file) {
+  let source = await read(framework + "/" + file)
+  for (let match; (match = source.match(coreImport)); ) {
+    const [, imports, id, exported = ""] = match
+    const helper = await inlineBehavior(id, names(imports), names(exported))
+    source = source.replace(match[0], () => helper)
+  }
+  assert.doesNotMatch(
+    source,
+    /\.\.\/core\//,
+    "Unsupported core import in " + file
+  )
+  return inlineStyles(framework, file, source)
+}
+
+async function inlineBehavior(id, imports, exported = [], parents = []) {
   assert.ok(!parents.includes(id), "Circular behavior import: " + id)
   let source = (await read("core/" + id + ".ts")).trimEnd()
-  const dependency = source.match(
-    /^import \{ (setup\w+) \} from "\.\/([\w-]+)"\r?\n\s*/
-  )
+  const dependency = source.match(localImport)
   if (dependency) source = source.slice(dependency[0].length)
-  assert.ok(source.startsWith("export function " + name + "("))
-  assert.doesNotMatch(source, /^import\b/m)
-  const body = source.slice("export ".length)
+  assert.doesNotMatch(source, /^import\b/m, "Unsupported dependency in " + id)
+  const available = new Set()
+  const body = source.replace(
+    /^export (function|const|type) (\w+)/gm,
+    (all, kind, name) => {
+      available.add(name)
+      return exported.includes(name) ? all : kind + " " + name
+    }
+  )
+  for (const name of [...imports, ...exported])
+    assert.ok(available.has(name), "Missing " + name + " in " + id)
   if (!dependency) return body
-  const nested = await inlineBehavior(dependency[1], dependency[2], [
-    ...parents,
-    id,
-  ])
+  const nested = await inlineBehavior(
+    dependency[2],
+    names(dependency[1]),
+    [],
+    [...parents, id]
+  )
   return nested + "\n\n" + body
 }

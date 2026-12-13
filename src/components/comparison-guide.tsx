@@ -1,3 +1,4 @@
+import { type Framework } from "@spanui/frameworks"
 import type { ReactNode } from "react"
 import { comparisons } from "@spanui/navigation"
 import DocsLayout from "./docs-layout"
@@ -6,7 +7,7 @@ import { readExamples } from "./standalone-source"
 import { StandaloneExample } from "./standalone-preview"
 
 export async function loadDemo(
-  framework: "react" | "vue",
+  framework: Framework,
   name: string,
   suffix: string
 ) {

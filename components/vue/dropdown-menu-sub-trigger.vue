@@ -11,8 +11,4 @@
     <slot />
   </button>
 </template>
-<style>
-.ui-dropdown-menu-sub-trigger {
-  overflow-wrap: anywhere;
-}
-</style>
+<style src="../styles/dropdown-menu-sub-trigger.css"></style>

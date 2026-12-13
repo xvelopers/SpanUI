@@ -1,0 +1,100 @@
+import { useId, useState } from "react"
+import { SegmentedControl } from "@spanui/react/segmented-control"
+import { Inline } from "@/generated/layouts/inline"
+import { readFileFromRoot } from "@/lib/read-file"
+import { StandalonePreview } from "./standalone-preview"
+import { Code } from "./standalone-source"
+
+export const htmlToc = [
+  { title: "Installation", url: "#installation", depth: 2 },
+  { title: "Source files", url: "#usage", depth: 2 },
+]
+
+export async function readHtml(name: string) {
+  const path = "/standalone/html-" + name
+  const read = (suffix: string) => readFileFromRoot("public" + path + suffix)
+  const [code, modular, css, manifest] = await Promise.all([
+    read(".txt"),
+    read("-modular.txt"),
+    read("-css.txt"),
+    read("-manifest.json"),
+  ])
+  const { javascript } = JSON.parse(manifest) as { javascript: boolean }
+  const sources = [
+    { label: "HTML", file: name + ".html", suffix: "-modular", code: modular },
+    { label: "CSS", file: name + ".css", suffix: "-css", code: css },
+  ]
+  if (javascript)
+    sources.push({
+      label: "JavaScript",
+      file: name + ".js",
+      suffix: "-js",
+      code: await read("-js.txt"),
+    })
+  sources.push({ label: "All", file: name + ".html", suffix: "", code })
+  const raw =
+    "# " +
+    name +
+    "\n\nPaste this snippet into the body of an HTML page.\n\n```html\n" +
+    code +
+    "```"
+  return { name, path, code, sources, raw, javascript }
+}
+
+export function HtmlSource({
+  data,
+}: {
+  data: Awaited<ReturnType<typeof readHtml>>
+}) {
+  const [index, setIndex] = useState(0)
+  const group = useId()
+  const current = data.sources[index]
+  return (
+    <>
+      <StandalonePreview
+        framework="html"
+        name={data.name}
+        file={data.name + ".html"}
+        code={data.code}
+      />
+      <h2 id="installation">Installation</h2>
+      <p>
+        Choose <strong>Copy component</strong> and paste the snippet into the
+        body of your page.{" "}
+        {data.javascript
+          ? "It includes the styles and plain JavaScript. Keep the script immediately after the markup so it can find the component."
+          : "It uses HTML and CSS only. No JavaScript is required."}
+      </p>
+      <h2 id="usage">Source files</h2>
+      <p>
+        Download the ZIP and open <code>{data.name}.html</code> in a browser.
+        Keep the files together, or choose <strong>All</strong> for a single
+        snippet.
+      </p>
+      <Inline gap="sm" justify="between">
+        <SegmentedControl aria-label="Source files" size="sm">
+          {data.sources.map(({ label }, i) => (
+            <label key={label}>
+              <input
+                type="radio"
+                name={group}
+                checked={index === i}
+                onChange={() => setIndex(i)}
+              />
+              {label}
+            </label>
+          ))}
+        </SegmentedControl>
+        <a download href={data.path + ".zip"}>
+          Download ZIP
+        </a>
+      </Inline>
+      <Code
+        key={current.suffix}
+        file={current.file}
+        path={data.path + current.suffix}
+        code={current.code}
+      />
+    </>
+  )
+}

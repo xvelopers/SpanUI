@@ -1,4 +1,6 @@
 import * as React from "react"
+import css from "../styles/input-otp-separator.css?raw"
+
 export function InputOTPSeparator({
   children = "−",
   className = "",
@@ -6,10 +8,9 @@ export function InputOTPSeparator({
 }: React.ComponentProps<"div">) {
   return (
     <>
-      <style
-        href="native-input-otp-separator"
-        precedence="components"
-      >{`.ui-input-otp-separator {display:grid;place-items:center;padding-inline:.5rem}`}</style>
+      <style href="native-input-otp-separator" precedence="components">
+        {css}
+      </style>
       <div
         aria-hidden="true"
         {...props}

@@ -1,3 +1,4 @@
+import { type Framework } from "@spanui/frameworks"
 import Link from "@/components/site-link"
 import { readFileFromRoot } from "@/lib/read-file"
 import { apiLinks, apiPath, formsPath, type ApiTopic } from "@spanui/navigation"
@@ -304,7 +305,7 @@ export async function loadModule({
   framework,
   topic,
 }: {
-  framework: "react" | "vue"
+  framework: Framework
   topic: ReturnType<typeof apiLinks>[number]
 }) {
   const modulePath = "/standalone/" + framework + "-module-" + topic.module

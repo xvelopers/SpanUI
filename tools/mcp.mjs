@@ -1,5 +1,12 @@
 import { layoutIds } from "./layouts/index.mjs"
-import { readdir, readFile } from "node:fs/promises"
+import { componentIds as names } from "../components/catalog.ts"
+import {
+  defaultFramework,
+  adapterIds,
+  frameworkIds,
+  frameworks,
+} from "../components/frameworks.ts"
+import { readFile } from "node:fs/promises"
 import { createInterface } from "node:readline"
 
 import { registry, iconModule } from "./icons.mjs"
@@ -9,12 +16,9 @@ import { search } from "./mcp-search.mjs"
 import { pages } from "./pages.mjs"
 
 const folder = new URL("../components/", import.meta.url)
-const names = (await readdir(new URL("react/", folder)))
-  .filter((name) => /^[a-z0-9-]+\.tsx$/.test(name))
-  .map((name) => name.slice(0, -4))
-  .sort()
 const versions = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
-const framework = { type: "string", enum: ["react", "vue"] }
+const framework = { type: "string", enum: frameworkIds }
+const adapter = { type: "string", enum: adapterIds }
 const component = {
   type: "string",
   description: "Exact component ID from search_components or list_components.",
@@ -41,14 +45,14 @@ const tools = [
     "get_icons",
     "List local SVG icons, optionally filtered by query. Supply framework and comma-separated names to generate one icons.ts file.",
     {
-      framework,
+      framework: adapter,
       query: { type: "string", minLength: 1, maxLength: 100 },
       names: { type: "string", minLength: 1, maxLength: 5000 },
     }
   ),
   tool(
     "list_components",
-    "List component IDs available in both React and Vue.",
+    "List component IDs available in React, Vue and plain HTML.",
     {}
   ),
   tool(
@@ -81,7 +85,7 @@ const tools = [
   ),
   tool(
     "get_component",
-    "Component defaults to standalone. Example or variant defaults to modular source with local imports. Request standalone for a complete one-file example, manifest for filenames, files for all modular sources. Sample photos use placeholders unless includeAssets is true.",
+    "Component defaults to standalone. Example or variant defaults to modular source with local imports. Request standalone for a complete one-file example, manifest for filenames, files for all modular sources. HTML returns a paste-ready snippet or modular HTML, CSS and optional JavaScript files. Sample photos use placeholders unless includeAssets is true.",
     {
       name: component,
       framework,
@@ -104,7 +108,7 @@ const tools = [
     "Get a reusable layout module. Use format example for its working documentation preview.",
     {
       name: { type: "string", enum: layoutIds },
-      framework,
+      framework: adapter,
       format: {
         type: "string",
         enum: ["standalone", "modular", "files", "example"],
@@ -124,7 +128,7 @@ const tools = [
         default: "modular",
         description: "Standalone inlines local imports for a single file.",
       },
-      framework: { type: "string", enum: ["react", "vue", "javascript"] },
+      framework: { type: "string", enum: [...adapterIds, "javascript"] },
     },
     ["name", "framework"]
   ),
@@ -137,7 +141,7 @@ const tools = [
         description:
           "Block or page ID from search_components, e.g. login-01 or tasks.",
       },
-      framework,
+      framework: adapter,
       mode: {
         type: "string",
         enum: ["manifest", "entry", "standalone", "full"],
@@ -213,7 +217,7 @@ async function getPage({ name, framework, mode = "full" }) {
     return invalid("Unknown helper in page.")
   if (!parts.every((part) => names.includes(part) || layoutIds.includes(part)))
     return invalid("Unknown component in page.")
-  const ext = framework === "vue" ? ".vue" : ".tsx"
+  const ext = "." + frameworks[framework].extension
   const key = (block ? "block-" : "page-") + name
   const entry = key + ext
   const components = parts.map((part) => part + ext)
@@ -285,7 +289,7 @@ async function runTool({ name, inputSchema }, args = {}) {
   if (name === "list_components") return output(names.join("\n"))
   if (name === "get_layout") {
     const { name: id, framework, format = "standalone" } = args
-    const ext = framework === "react" ? ".tsx" : ".vue"
+    const ext = "." + frameworks[framework].extension
     if (format === "example") {
       const examples = JSON.parse(
         await preview(framework + "-layout-examples.json")
@@ -353,7 +357,7 @@ async function runTool({ name, inputSchema }, args = {}) {
   if (name === "get_page") return getPage(args)
   const {
     name: id,
-    framework = "react",
+    framework = defaultFramework,
     example,
     variant,
     includeAssets,
@@ -375,14 +379,38 @@ async function runTool({ name, inputSchema }, args = {}) {
       framework,
       description,
       ...api,
-      usage,
+      usage:
+        framework === "html"
+          ? "Paste the complete snippet in the page body or keep the files together and open " +
+            api.file +
+            "."
+          : usage,
       variants: examples.map((item) => item.suffix),
     })
   }
   if (!names.includes(id))
     return invalid("Unknown component. Try search_components.")
   const prefix = framework + "-" + id
-  const ext = framework === "vue" ? ".vue" : ".tsx"
+  if (framework === "html") {
+    if (name === "list_examples") return json([])
+    if (variant !== undefined)
+      return invalid("HTML has one ready-to-use example per component.")
+    const format = args.format ?? "standalone"
+    if (format === "standalone") return output(await preview(prefix + ".txt"))
+    const { file, files } = JSON.parse(await preview(prefix + "-manifest.json"))
+    if (format === "manifest")
+      return json({ entry: file, components: files.slice(1) })
+    const html = await preview(prefix + "-modular.txt")
+    if (format === "modular") return output(html)
+    const result = { [file]: html }
+    for (const asset of files.slice(1)) {
+      result[asset] = await preview(
+        prefix + "-" + asset.split(".").at(-1) + ".txt"
+      )
+    }
+    return json(result)
+  }
+  const ext = "." + frameworks[framework].extension
   const usage = example || variant !== undefined
   const format = args.format ?? (usage ? "modular" : "standalone")
   let key = prefix

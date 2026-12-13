@@ -1,3 +1,4 @@
+import { frameworkIds, frameworks } from "@spanui/frameworks"
 import { Container } from "@/generated/layouts/container"
 import { useLocation } from "@tanstack/react-router"
 import { FrameworkProvider } from "./framework-provider"
@@ -23,8 +24,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               SpanUI
             </Link>
             <Link href="/docs/installation">Installation</Link>
-            <Link href="/standalone/react">React</Link>
-            <Link href="/standalone/vue">Vue</Link>
+            {frameworkIds.map((id) => (
+              <Link key={id} href={"/standalone/" + id}>
+                {frameworks[id].label}
+              </Link>
+            ))}
             <Link href="/docs/mcp">MCP</Link>
           </Container>
         </footer>

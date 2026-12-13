@@ -7,8 +7,4 @@
     <slot />
   </div>
 </template>
-<style>
-.ui-dropdown-menu-group {
-  min-width: 0;
-}
-</style>
+<style src="../styles/dropdown-menu-group.css"></style>

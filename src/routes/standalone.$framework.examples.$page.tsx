@@ -1,7 +1,8 @@
+import { frameworks, adapterIds } from "@spanui/frameworks"
 import { Inline } from "@/generated/layouts/inline"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { pageHead } from "@/lib/head"
-import { frameworkOfParam } from "@/lib/framework"
+import { adapterOfParam } from "@/lib/framework"
 import Link from "@/components/site-link"
 
 import { blockCategory, blocksPath } from "@spanui/navigation"
@@ -12,7 +13,7 @@ import { readPageExamples } from "@/components/standalone-source"
 
 export const Route = createFileRoute("/standalone/$framework/examples/$page")({
   loader: async ({ params }) => {
-    const framework = frameworkOfParam(params.framework)
+    const framework = adapterOfParam(params.framework)
     const page = params.page
     const record = (await readPageExamples(framework)).find(
       (item) => item.name === page
@@ -33,8 +34,7 @@ function Page() {
   const { framework, page, record } = Route.useLoaderData()
   const { title, parts, code, height } = record
   const path = "/standalone/" + framework + "-page-" + page
-  const ext = framework === "vue" ? ".vue" : ".tsx"
-  const other = framework === "vue" ? "react" : "vue"
+  const ext = "." + frameworks[framework].extension
   return (
     <div className="catalog-page">
       <div className="example-page">
@@ -47,15 +47,20 @@ function Page() {
         </Link>
         <Inline gap="md" justify="between" className="example-meta">
           <h1 className="page-title">
-            {title} · {framework === "vue" ? "Vue" : "React"}
+            {title} · {frameworks[framework].label}
           </h1>
           <div className="example-nav">
-            <Link
-              href={"/standalone/" + other + "/examples/" + page}
-              className="example-nav-link"
-            >
-              Switch to {other === "vue" ? "Vue" : "React"}
-            </Link>
+            {adapterIds
+              .filter((id) => id !== framework)
+              .map((other) => (
+                <Link
+                  key={other}
+                  href={"/standalone/" + other + "/examples/" + page}
+                  className="example-nav-link"
+                >
+                  Switch to {frameworks[other].label}
+                </Link>
+              ))}
           </div>
         </Inline>
         <p className="caption">

@@ -3,8 +3,4 @@
     ><slot
   /></strong>
 </template>
-<style>
-.ui-dropdown-menu-label {
-  overflow-wrap: anywhere;
-}
-</style>
+<style src="../styles/dropdown-menu-label.css"></style>

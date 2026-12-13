@@ -1,3 +1,4 @@
+import { frameworks, type Framework } from "@spanui/frameworks"
 import { helperPath } from "@spanui/form-files"
 import { CopySource } from "./standalone-preview"
 
@@ -6,7 +7,7 @@ export function FormFiles({
   files,
   main,
 }: {
-  framework: string
+  framework: Framework
   files: string[]
   main?: string
 }) {
@@ -82,7 +83,7 @@ export function FormApi({
   framework,
   validator,
 }: {
-  framework: string
+  framework: Framework
   validator: string
 }) {
   const vue = framework === "vue"
@@ -104,7 +105,7 @@ export function FormApi({
           download
           className="api-download"
         >
-          Download {vue ? "Vue" : "React"} forms ZIP
+          Download {frameworks[framework].label} forms ZIP
         </a>
         <CopySource source={example} label="Copy starter" />
       </div>

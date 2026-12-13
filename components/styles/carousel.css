@@ -1,0 +1,26 @@
+.ui-carousel {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+.ui-carousel [data-track] {
+  display: flex;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  gap: 16px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.ui-carousel [data-track] > * {
+  flex: 0 0 var(--slide-width, 100%);
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+.ui-carousel > button {
+  padding: 0;
+  border-color: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-radius: 50%;
+  font-size: 1.25rem;
+}

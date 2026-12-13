@@ -13,8 +13,4 @@ defineOptions({ name: "DropdownMenuTrigger" })
     ><slot
   /></Button>
 </template>
-<style>
-.ui-dropdown-menu-trigger[aria-expanded="true"] {
-  background: var(--accent, light-dark(#f5f5f5, #262626));
-}
-</style>
+<style src="../styles/dropdown-menu-trigger.css"></style>

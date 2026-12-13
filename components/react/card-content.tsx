@@ -1,8 +1,6 @@
 import * as React from "react"
+import css from "../styles/card-content.css?raw"
 
-const css = /* CSS */ `
-.ui-card-content {min-width:0; overflow-wrap:anywhere;}
-`
 export function CardContent({
   className = "",
   ...props

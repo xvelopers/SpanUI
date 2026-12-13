@@ -1,3 +1,5 @@
+import { previewHead } from "./preview.mjs"
+import { publishHtml } from "./html.mjs"
 import { componentSource } from "./component-source.mjs"
 import { iconModule, registry, licenses } from "./icons.mjs"
 import { layoutExamples } from "./layouts/examples.mjs"
@@ -15,16 +17,19 @@ import { createExports, vueModule } from "./exports.mjs"
 
 import { formDemos } from "./forms.mjs"
 import { blocks } from "./blocks.mjs"
-import { componentApi, readCatalog } from "./mcp-index.mjs"
+import {
+  componentIds,
+  standalone,
+  standaloneDescriptions,
+} from "../components/catalog.ts"
+import { adapterIds, frameworks } from "../components/frameworks.ts"
+import { componentApi } from "./mcp-index.mjs"
 import { pages } from "./pages.mjs"
 
 process.chdir(fileURLToPath(new URL(".", import.meta.url)))
 const app = ".."
 const source = app + "/components"
 const destination = app + "/public/standalone"
-const { standalone, standaloneDescriptions } = readCatalog(
-  await readFile(source + "/catalog.ts", "utf8")
-)
 const mcpIndex = {}
 const entries = {}
 const singles = {}
@@ -32,10 +37,42 @@ const { inventory, renderExample } = await import("./examples/index.mjs")
 const examples = await inventory()
 for (const id of Object.keys(companionDemos)) examples[id] ??= []
 const docs = Object.keys(examples)
-const converted = (await readdir(source + "/react"))
-  .filter((name) => name.endsWith(".tsx") && !name.endsWith(".demo.tsx"))
-  .map((name) => name.slice(0, -4))
-  .sort()
+
+// Validate the full catalog before generating any downloads.
+assert.deepEqual(
+  (await readdir(source + "/styles")).sort(),
+  componentIds.map((id) => id + ".css").sort(),
+  "Each component needs one shared stylesheet"
+)
+assert.deepEqual(
+  Object.keys(standaloneDescriptions).sort(),
+  componentIds,
+  "Component descriptions"
+)
+for (const id of componentIds) {
+  assert.match(id, /^[a-z0-9-]+$/)
+  assert.ok(docs.includes(id), "Missing example catalog entry for " + id)
+  assert.ok(
+    standalone[id] && standaloneDescriptions[id],
+    "Missing component documentation for " + id
+  )
+}
+for (const framework of adapterIds) {
+  const { extension } = frameworks[framework]
+  const files = (await readdir(source + "/" + framework)).filter(
+    (file) => file !== "icons.ts"
+  )
+  const expected = componentIds.flatMap((id) =>
+    companionDemos[id]
+      ? [id + "." + extension]
+      : [id + "." + extension, id + ".demo." + extension]
+  )
+  assert.deepEqual(
+    files.sort(),
+    expected.sort(),
+    framework + " sources must match the component catalog"
+  )
+}
 
 await mkdir(destination, { recursive: true })
 // Browser ESM files also work with plain HTML and future framework adapters.
@@ -107,10 +144,8 @@ for (const filename of ["geist-latin-wght-normal.woff2", "LICENSE"]) {
 }
 
 // Compile copies of the actual files in isolation, outside the app, with no aliases.
-for (const [framework, extension] of [
-  ["react", "tsx"],
-  ["vue", "vue"],
-]) {
+for (const framework of adapterIds) {
+  const { extension } = frameworks[framework]
   const directory = "fixtures/" + framework
   await mkdir(directory, { recursive: true })
   const catalog = iconModule(framework)
@@ -120,24 +155,10 @@ for (const [framework, extension] of [
     )
   )
   await writeFile(destination + "/" + framework + "-icons.ts", catalog)
-  const files = (await readdir(source + "/" + framework)).filter(
-    (f) => f !== "icons.ts"
-  )
-  assert.deepEqual(
-    files.sort(),
-    converted
-      .flatMap((id) =>
-        companionDemos[id]
-          ? [id + "." + extension]
-          : [id + "." + extension, id + ".demo." + extension]
-      )
-      .sort(),
-    framework
-  )
   const sources = new Map()
   const isolated = "fixtures/single-" + framework
   await mkdir(isolated, { recursive: true })
-  for (const id of [...converted, ...layoutIds]) {
+  for (const id of [...componentIds, ...layoutIds]) {
     const file = id + "." + extension
     const code = layoutIds.includes(id)
       ? await layoutSource(id, framework)
@@ -206,8 +227,7 @@ for (const [framework, extension] of [
     destination + "/" + framework + "-layouts.json",
     JSON.stringify(layoutParts)
   )
-  for (const id of converted) {
-    assert.ok(docs.includes(id), id)
+  for (const id of componentIds) {
     const name = framework + "-" + id
     const main = companionDemos[id]
       ? (
@@ -232,7 +252,6 @@ for (const [framework, extension] of [
       false
     )
     await writeFile(isolated + "/" + id + "." + extension, component.single)
-    assert.ok(standalone[id] && standaloneDescriptions[id], id)
     mcpIndex[id] ??= {
       description: standaloneDescriptions[id],
       usage: standalone[id],
@@ -404,14 +423,15 @@ async function emitPreview(directory, framework, preview, key, id) {
                 : id === "progress"
                   ? "#app{padding-inline:40px}"
                   : ""
-  const mount =
-    framework === "react"
-      ? `import {createRoot} from "react-dom/client"
-import App from "./${key}.tsx"
-createRoot(document.getElementById("app")).render(<App />)`
-      : `import {createApp} from "vue"
-import App from "./${key}.vue"
-createApp(App).mount("#app")`
+  const mount = {
+    react: `import {createRoot} from "react-dom/client"
+import App from "./${key}.${frameworks[framework].extension}"
+createRoot(document.getElementById("app")).render(<App />)`,
+    vue: `import {createApp} from "vue"
+import App from "./${key}.${frameworks[framework].extension}"
+createApp(App).mount("#app")`,
+  }[framework]
+  assert.ok(mount, "Missing preview adapter for " + framework)
   const entry = directory + "/" + key + ".entry.jsx"
   await writeFile(entry, mount)
   entries[preview] = entry
@@ -424,20 +444,9 @@ createApp(App).mount("#app")`
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${id} · ${framework}</title>
-<style>
-@font-face { font-family: Geist; font-weight: 100 900; src: url(geist-latin-wght-normal.woff2) format("woff2"); }
-html.dark { color-scheme: dark; background: #0a0a0a; }
-${["attachment", "message-scroller"].includes(id) ? "html, html.dark { background: light-dark(#f8f8f8, #101010); }" : ""}
-body { margin: 0; color: light-dark(black, #fafafa); font: 1rem/1.5 Geist, system-ui, sans-serif; }
-#app { min-height: 100dvh; display: grid; grid-template-columns: minmax(0,1fr); place-items: center; padding: 1rem; box-sizing: border-box; }
-${layout}
-</style></head>
-<body><main id="app"></main><script>
-const scheme = matchMedia("(prefers-color-scheme: dark)")
-const applyTheme = () => document.documentElement.classList.toggle("dark", scheme.matches || location.search === "?dark")
-applyTheme()
-scheme.addEventListener("change", applyTheme)
-</script><script type="module" src="./${preview}.js"></script></body></html>`
+${previewHead(id, { layout })}
+</head>
+<body><main id="app"></main><script type="module" src="./${preview}.js"></script></body></html>`
   )
 }
 const previewOptions = {
@@ -483,16 +492,17 @@ await build({
   entryPoints: singles,
   outdir: "fixtures/single-dist",
 })
-const remaining = docs.filter((id) => !converted.includes(id))
+const remaining = docs.filter((id) => !componentIds.includes(id))
+await publishHtml(destination, mcpIndex)
 await publishGuides(mcpIndex, destination)
 await writeFile("fixtures/mcp-index.json", JSON.stringify(mcpIndex))
 await writeFile(
   destination + "/index.json",
-  JSON.stringify({ converted, remaining }, null, 2)
+  JSON.stringify({ converted: componentIds, remaining }, null, 2)
 )
 console.log(
-  "Standalone React and Vue pairs:",
-  converted.length,
+  "Standalone components (" + adapterIds.join(", ") + "):",
+  componentIds.length,
   "of",
   docs.length
 )

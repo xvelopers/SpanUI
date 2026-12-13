@@ -1,0 +1,58 @@
+<div>
+  <button
+    type="button"
+    class="ui-button ui-dialog"
+    data-variant="outline"
+    aria-haspopup="dialog"
+  >
+    Edit profile
+  </button>
+  <dialog class="ui-dialog-panel" aria-label="Edit profile">
+    <header>
+      <h2>Edit profile</h2>
+      <p>Choose the name displayed on your profile.</p>
+    </header>
+    <form method="dialog">
+      <label>
+        Display name
+        <input
+          class="ui-input"
+          name="name"
+          value="Alex Morgan"
+          required
+          autofocus
+        />
+      </label>
+      <footer>
+        <button
+          class="ui-button"
+          type="submit"
+          data-variant="outline"
+          value="cancel"
+          formnovalidate
+        >
+          Cancel
+        </button>
+        <button
+          class="ui-button"
+          type="submit"
+          data-variant="default"
+          value="confirm"
+        >
+          Save changes
+        </button>
+      </footer>
+      <button
+        class="ui-button close"
+        type="submit"
+        value="cancel"
+        data-variant="ghost"
+        data-size="icon-xs"
+        aria-label="Close"
+        formnovalidate
+      >
+        ×
+      </button>
+    </form>
+  </dialog>
+</div>

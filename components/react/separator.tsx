@@ -1,19 +1,5 @@
 import * as React from "react"
-
-const css = /* CSS */ `
-.ui-separator {
-  flex-shrink: 0;
-  background: var(--border, light-dark(#e5e5e5, #ffffff1a));
-}
-.ui-separator[aria-orientation="horizontal"] {
-  width: 100%;
-  height: 1px;
-}
-.ui-separator[aria-orientation="vertical"] {
-  width: 1px;
-  align-self: stretch;
-}
-`
+import css from "../styles/separator.css?raw"
 
 type SeparatorProps = React.ComponentProps<"div"> & {
   orientation?: "horizontal" | "vertical"

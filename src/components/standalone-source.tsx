@@ -1,3 +1,4 @@
+import { frameworks, type Framework } from "@spanui/frameworks"
 import Link from "@/components/site-link"
 import { standalone } from "@spanui/catalog"
 
@@ -21,7 +22,7 @@ type Example = {
 }
 
 export async function readPageExamples(
-  framework: string
+  framework: Framework
 ): Promise<Array<Omit<Example, "suffix"> & { parts: string[]; name: string }>> {
   return JSON.parse(
     await readFileFromRoot("public/standalone/" + framework + "-pages.json")
@@ -29,7 +30,7 @@ export async function readPageExamples(
 }
 
 export async function readExamples(
-  framework: string,
+  framework: Framework,
   name: string
 ): Promise<Example[]> {
   return JSON.parse(
@@ -59,11 +60,11 @@ export async function readStandalone(
     framework,
   }: {
     name: string
-    framework: string
+    framework: Framework
   },
   withExamples = false
 ) {
-  const ext = framework === "vue" ? "vue" : "tsx"
+  const { extension: ext, label, version } = frameworks[framework]
   const file = name + "." + ext
   const demo = name + ".demo." + ext
   const path = "/standalone/" + framework + "-" + name
@@ -101,7 +102,9 @@ export async function readStandalone(
     "Save " +
     file +
     " in your " +
-    (framework === "vue" ? "Vue 3.5+" : "React 19") +
+    label +
+    " " +
+    version +
     " app. The file includes its own CSS and uses only the framework and browser APIs."
   const raw = [
     "# " + name,
@@ -146,7 +149,7 @@ export async function readStandalone(
   }
 }
 
-function Code({
+export function Code({
   file,
   path,
   code,

@@ -1,5 +1,7 @@
 "use client"
 import * as React from "react"
+import css from "../styles/dropdown-menu-checkbox-item.css?raw"
+
 export function DropdownMenuCheckboxItem({
   checked,
   defaultChecked = false,
@@ -16,10 +18,9 @@ export function DropdownMenuCheckboxItem({
   const active = checked ?? local
   return (
     <>
-      <style
-        href="native-dropdown-menu-checkbox-item"
-        precedence="components"
-      >{`.ui-dropdown-menu-checkbox-item {&::before{content:'✓';visibility:hidden;width:1em} &[aria-checked=true]::before{visibility:visible}}`}</style>
+      <style href="native-dropdown-menu-checkbox-item" precedence="components">
+        {css}
+      </style>
       <button
         type="button"
         role="menuitemcheckbox"

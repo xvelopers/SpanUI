@@ -1,0 +1,36 @@
+.ui-chart {
+  width: 100%;
+  margin: 0;
+  max-width: 32rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.ui-chart figcaption {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ui-chart output {
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.ui-chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.ui-chart text {
+  font: 12px system-ui;
+  fill: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+.ui-chart line {
+  stroke: var(--border, light-dark(#e5e5e5, #ffffff1a));
+}
+.ui-chart g:is(:focus, :hover) {
+  opacity: 0.7;
+}
+.ui-chart g:focus-visible {
+  outline: 2px solid var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}

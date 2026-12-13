@@ -1,0 +1,42 @@
+.ui-data-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.ui-data-table > div {
+  overflow: auto;
+  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-radius: var(--radius, 0.625rem);
+}
+.ui-data-table tr:has(:checked) {
+  background: var(--muted, light-dark(#f5f5f5, #262626));
+}
+.ui-data-table footer {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ui-data-table output {
+  margin-inline-end: auto;
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+  font-size: 0.8rem;
+}
+.ui-data-table th button {
+  height: 1.5rem;
+  padding: 0;
+}
+.ui-data-table th button:after {
+  content: "↕";
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+.ui-data-table [aria-sort="ascending"] button:after {
+  content: "↑";
+}
+.ui-data-table [aria-sort="descending"] button:after {
+  content: "↓";
+}

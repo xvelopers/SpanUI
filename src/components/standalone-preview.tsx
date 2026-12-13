@@ -390,7 +390,7 @@ function withPalette(code: string, framework: string, theme: string) {
   // Only match the component's own top-level CSS. Bundled dependencies
   // declare their styles inside indented closures. Small parts use JSX.
   const start =
-    framework === "vue"
+    framework !== "react"
       ? /<style>\r?\n/
       : /^const css = .*?`\r?\n|<style\b[^>]*>\{\x60/m
   const match = start.exec(code)
@@ -429,7 +429,7 @@ export function StandalonePreview({
     return () => observer.disconnect()
   }, [mounted])
   const frame = usePreviewSize(!heading)
-  useSonnerPreview(frame, mounted && name === "sonner")
+  useSonnerPreview(frame, mounted && name === "sonner" && framework !== "html")
   const applyTheme = React.useCallback(() => {
     const doc = frame.current?.contentDocument
     if (!doc?.head) return
@@ -445,6 +445,12 @@ export function StandalonePreview({
   }, [theme, frame])
   React.useEffect(applyTheme, [applyTheme])
   const path = "/standalone/" + framework + "-" + name
+  const htmlHeight =
+    framework === "html" &&
+    (name.startsWith("dropdown-menu") ||
+      ["menubar", "context-menu", "alert-dialog", "popover"].includes(name))
+      ? 340
+      : undefined
   async function loadSource() {
     const response = await fetch(path + ".txt")
     if (
@@ -466,7 +472,7 @@ export function StandalonePreview({
         "component-preview " + (heading ? "gallery-preview" : "docs-preview")
       }
     >
-      {name === "sonner" && (
+      {name === "sonner" && framework !== "html" && (
         <div style={{ display: "contents" }}>
           {theme && <style>{theme}</style>}
           <Sonner />
@@ -487,18 +493,20 @@ export function StandalonePreview({
         <div
           className="preview-stage"
           style={{
-            height: [
-              "select",
-              "native-select",
-              "date-picker",
-              "calendar",
-              "dropdown-menu",
-              "dialog",
-              "sheet",
-              "drawer",
-            ].includes(name)
-              ? 384
-              : Math.min(384, previewHeights[name] ?? 192),
+            height:
+              htmlHeight ??
+              ([
+                "select",
+                "native-select",
+                "date-picker",
+                "calendar",
+                "dropdown-menu",
+                "dialog",
+                "sheet",
+                "drawer",
+              ].includes(name)
+                ? 384
+                : Math.min(384, previewHeights[name] ?? 192)),
           }}
         >
           {mounted && (
@@ -516,7 +524,7 @@ export function StandalonePreview({
           ref={frame}
           title={framework + " " + name + " preview"}
           className="preview-frame"
-          style={{ height: previewHeights[name] ?? 288 }}
+          style={{ height: htmlHeight ?? previewHeights[name] ?? 288 }}
           src={path + ".html"}
         />
       )}

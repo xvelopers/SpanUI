@@ -1,10 +1,7 @@
 import * as React from "react"
 import { Label } from "./label"
+import css from "../styles/field-label.css?raw"
 
-const css = /* CSS */ `
-.ui-label.ui-field-label {line-height:1.375;align-items:center;}
-.ui-field-label:has(input){line-height:1.5;}
-`
 export function FieldLabel({
   className = "",
   ...props

@@ -83,6 +83,8 @@ try {
     const suites = ["pages", "forms", "form-docs", "layouts", "blocks"]
     const checks = [
       ["static-site"],
+      ["html-site"],
+      ["parity"],
       ["gallery"],
       ["gallery-integration"],
       ["site-urls", "--all"],

@@ -1,0 +1,10 @@
+.ui-dropdown-menu-checkbox-item {
+  &::before {
+    content: "✓";
+    visibility: hidden;
+    width: 1em;
+  }
+  &[aria-checked="true"]::before {
+    visibility: visible;
+  }
+}

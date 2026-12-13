@@ -8,8 +8,4 @@
     <slot />
   </div>
 </template>
-<style>
-.ui-dropdown-menu-sub-content {
-  min-width: 0;
-}
-</style>
+<style src="../styles/dropdown-menu-sub-content.css"></style>

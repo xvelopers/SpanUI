@@ -1,14 +1,15 @@
 import * as React from "react"
+import css from "../styles/dropdown-menu-content.css?raw"
+
 export function DropdownMenuContent({
   className = "",
   ...props
 }: React.ComponentProps<"div">) {
   return (
     <>
-      <style
-        href="native-dropdown-menu-content"
-        precedence="components"
-      >{`.ui-dropdown-menu-content {min-width:0}`}</style>
+      <style href="native-dropdown-menu-content" precedence="components">
+        {css}
+      </style>
       <div
         {...props}
         className={`ui-dropdown-menu-content ${className}`}

@@ -1,0 +1,73 @@
+.ui-hover-card-panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  max-height: calc(100dvh - 12px);
+  max-width: calc(100vw - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius, 0.625rem);
+  padding: 10px;
+  background: var(--card, light-dark(white, #171717));
+  color: var(--foreground, light-dark(#000, #fafafa));
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  width: 16rem;
+  box-shadow:
+    0 0 0 1px #8883,
+    0 4px 10px -2px #0002;
+}
+.ui-hover-card-panel strong {
+  font-weight: 500;
+}
+.ui-hover-card-panel p {
+  margin: 4px 0;
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-hover-card-panel {
+    opacity: 0;
+    transform: translate(var(--shift-x, 0px), var(--shift-y, -6px)) scale(0.95);
+    transform-origin: center top;
+    transition:
+      opacity 130ms ease-out,
+      transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+  .ui-hover-card-panel[data-side="top"] {
+    --shift-y: 6px;
+    transform-origin: center bottom;
+  }
+  .ui-hover-card-panel[data-side="left"] {
+    --shift-x: 6px;
+    --shift-y: 0px;
+    transform-origin: right center;
+  }
+  .ui-hover-card-panel[data-side="right"] {
+    --shift-x: -6px;
+    --shift-y: 0px;
+    transform-origin: left center;
+  }
+  .ui-hover-card-panel[data-side="center"] {
+    --shift-y: 0px;
+  }
+  .ui-hover-card-panel:not(:popover-open) {
+    pointer-events: none;
+  }
+  .ui-hover-card-panel:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .ui-hover-card-panel:popover-open {
+      opacity: 0;
+      transform: translate(var(--shift-x, 0px), var(--shift-y, -6px))
+        scale(0.95);
+    }
+  }
+}

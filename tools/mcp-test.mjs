@@ -1,3 +1,5 @@
+import { componentIds } from "../components/catalog.ts"
+import { adapterIds, frameworkIds } from "../components/frameworks.ts"
 import { layoutIds } from "./layouts/index.mjs"
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
@@ -82,10 +84,7 @@ async function checkPage(framework, name, full, entry) {
   })
   const key = framework + "-" + entry.split(".")[0]
   const expected = await readFile(
-    new URL(
-      "../public/standalone/" + key + "-standalone.txt",
-      import.meta.url
-    ),
+    new URL("../public/standalone/" + key + "-standalone.txt", import.meta.url),
     "utf8"
   )
   assert.deepEqual(single, { [entry]: expected })
@@ -99,6 +98,17 @@ try {
   assert.ok(hello.capabilities.tools)
   await send("notifications/initialized", {}, true)
   const { tools } = await send("tools/list", {})
+  for (const tool of tools) {
+    const schema = tool.inputSchema.properties.framework
+    if (!schema) continue
+    const expected =
+      tool.name === "get_form_module"
+        ? [...adapterIds, "javascript"]
+        : ["get_icons", "get_layout", "get_page"].includes(tool.name)
+          ? adapterIds
+          : frameworkIds
+    assert.deepEqual(schema.enum, expected, tool.name)
+  }
   assert.deepEqual(tools.map((tool) => tool.name).sort(), [
     "describe_component",
     "get_component",
@@ -212,7 +222,9 @@ try {
     ["search_components", { query: " " }],
     ["search_components", { query: "select", limit: 21 }],
     ["describe_component", { name: "constructor", framework: "vue" }],
-    ["describe_component", { name: "select", framework: "html" }],
+    ["describe_component", { name: "select", framework: "unknown" }],
+    ["get_component", { name: "select", framework: "html", variant: "groups" }],
+    ["get_layout", { name: "stack", framework: "html" }],
     ["describe_component", { name: "select" }],
   ]) {
     assert.ok((await send("tools/call", { name, arguments: args })).isError)
@@ -309,10 +321,20 @@ try {
     await send("tools/call", { name: "list_components" })
   ).content[0].text.split("\n")
   const catalog = JSON.parse(
-    await readFile(
-      new URL("../public/standalone/index.json", import.meta.url)
-    )
+    await readFile(new URL("../public/standalone/index.json", import.meta.url))
   )
+  for (const name of names) {
+    const args = { name, framework: "html" }
+    const component = await call("get_component", args)
+    assert.match(component, /<style>/)
+    const files = await query("get_component", { ...args, format: "files" })
+    const api = await query("describe_component", args)
+    assert.deepEqual(Object.keys(files), api.files)
+    assert.ok(component.includes(files[name + ".css"]))
+    if (api.javascript) assert.ok(component.includes(files[name + ".js"]))
+  }
+  console.log("PASS MCP HTML sources for", names.length, "components")
+  assert.deepEqual(names, componentIds)
   assert.deepEqual(names, catalog.converted)
   for (const name of names) {
     const [match] = await query("search_components", { query: name })
@@ -367,11 +389,7 @@ try {
       const expected = JSON.parse(
         await readFile(
           new URL(
-            "../public/standalone/" +
-              framework +
-              "-" +
-              name +
-              ".json",
+            "../public/standalone/" + framework + "-" + name + ".json",
             import.meta.url
           )
         )
@@ -390,7 +408,10 @@ try {
       for (const example of [true, false]) {
         const expected = await readFile(
           new URL(
-            "../public/standalone/" + framework + "-" + name +
+            "../public/standalone/" +
+              framework +
+              "-" +
+              name +
               (example ? "-demo.txt" : "-modular.txt"),
             import.meta.url
           ),
@@ -408,11 +429,7 @@ try {
             single,
             await readFile(
               new URL(
-                "../public/standalone/" +
-                  framework +
-                  "-" +
-                  name +
-                  ".txt",
+                "../public/standalone/" + framework + "-" + name + ".txt",
                 import.meta.url
               ),
               "utf8"

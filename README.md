@@ -1,12 +1,14 @@
 # [SpanUI](https://spanui.com)
 
-SpanUI is an [MIT-licensed](LICENSE.md) collection of TypeScript components, forms, and layouts for React 19 and Vue 3.5+. Copy the source into your project and customize it there. Each component includes its own CSS and uses native browser APIs. No Tailwind setup is required.
+SpanUI is an [MIT-licensed](LICENSE.md) collection of components for plain HTML, React 19 and Vue 3.5+. React and Vue also include forms and layouts. Copy the source into your project and customize it there. Each component includes its own CSS and uses native browser APIs. No Tailwind setup is required.
 
-[Documentation](https://spanui.com/docs) · [React components](https://spanui.com/standalone/react) · [Vue components](https://spanui.com/standalone/vue) · [Blocks](https://spanui.com/blocks)
+[Documentation](https://spanui.com/docs) · [React components](https://spanui.com/standalone/react) · [Vue components](https://spanui.com/standalone/vue) · [HTML components](https://spanui.com/standalone/html) · [Blocks](https://spanui.com/blocks)
 
 ## Use a component
 
-Open a component in the React or Vue gallery. Choose **Copy component**, save the file with the name shown below the preview, and import it into your app.
+For plain HTML, open a component such as [Tabs](https://spanui.com/docs/components/html/tabs) and choose **Copy component**. Paste the snippet into your page body. It includes the styles and any JavaScript needed. Keep the script directly after the markup. To edit the files separately, choose **Download ZIP**, extract the archive and open the HTML file in a browser. No npm installation or build step is needed.
+
+For React or Vue, open a component in the gallery. Choose **Copy component**, save the file with the name shown below the preview, and import it into your app.
 
 For a complete example, choose the format that fits your project.
 
@@ -30,13 +32,16 @@ Open [SpanUI](http://127.0.0.1:4000). One root package and lockfile cover the si
 
 ## Contributing
 
-- [Component sources](components) include React and Vue adapters, shared [TypeScript behaviors](components/core) and navigation.
+- Edit a component’s CSS in [components/styles](components/styles). For example, changing `button.css` updates Button in React, Vue and HTML. Put shared browser behavior in [components/core](components/core). Keep rendering, state bindings and lifecycle hooks in the [React](components/react), [Vue](components/vue) and [HTML](components/html) adapters.
+- Run `npm run generate` after edits. The generator embeds shared CSS and behavior in both copy formats. To use a component outside this repository, copy it from the docs or use the generated files in `public/standalone`.
+- [The component catalog](components/catalog.ts) defines the public component IDs, usage notes and descriptions. The generator checks each registered framework for matching component files and demos before writing downloads. Some related components share [companion demos](tools/families.mjs).
+- [The framework registry](components/frameworks.ts) defines the available frameworks, display names, versions and file extensions for the docs, downloads and MCP server. Register a framework once its adapters, previews and exports are ready.
 - [Site routes](src/routes) and [documentation components](src/components) render the public site. Shared [site styles](src/styles) define the theme and responsive layouts. The generator copies the modular React layout exports into `src/generated/layouts` for the site to use. Edit [layout sources](tools/layouts) and regenerate to update them.
 - [Example catalog](tools/examples/catalog.json) defines example order, titles and identifiers. Keep it in sync with the [templates](tools/examples).
 - [Standalone guide](tools/README.md) covers the generator, forms, layouts and local MCP server.
 - [Quality checks](tools/QA.md) and [migration notes](tools/SEPARATION.md) describe test coverage and remaining manual checks.
 
-For component changes, include a regression test and verify both React and Vue in standalone and modular formats.
+For component changes, include a regression test and verify both copy formats. With the docs server running, use `npm run test:parity` to compare React, Vue and HTML. See [component parity checks](tools/QA.md#component-parity) for coverage and single-file testing.
 
 ## Build and verify
 

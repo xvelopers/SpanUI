@@ -1,3 +1,6 @@
+import { HtmlSource, htmlToc, readHtml } from "@/components/html-source"
+import { adapterOfParam } from "@/lib/framework"
+import { frameworks, defaultFramework } from "@spanui/frameworks"
 import { Stack } from "@/generated/layouts/stack"
 import { Inline } from "@/generated/layouts/inline"
 import { LayoutGuide, loadLayout } from "@/components/spanui-layout-guide"
@@ -30,17 +33,13 @@ import DocsLayout from "@/components/docs-layout"
 import { pageHead } from "@/lib/head"
 function resolve(slug: string[] = []) {
   if (slug[0] === "layouts") {
-    const framework = slug[1]
-    if (framework !== "react" && framework !== "vue") throw notFound()
+    const framework = adapterOfParam(slug[1])
     const links = layoutLinks(framework)
     const topic = links.find((item) => item.slug === slug[2])
     if (!topic || slug.length !== 3) throw notFound()
     return {
       layout: { framework, topic },
-      title:
-        topic.title +
-        " · Layouts · " +
-        (framework === "react" ? "React" : "Vue"),
+      title: topic.title + " · Layouts · " + frameworks[framework].label,
     }
   }
   if (["hooks", "composables", "utilities"].includes(slug[0])) {
@@ -55,12 +54,11 @@ function resolve(slug: string[] = []) {
         " · " +
         topic.section +
         " · " +
-        (framework === "vue" ? "Vue" : "React"),
+        frameworks[framework].label,
     }
   }
   if (slug[0] === "forms") {
-    const fw = slug[1]
-    if (fw !== "react" && fw !== "vue") throw notFound()
+    const fw = adapterOfParam(slug[1])
     const topic = formTopics.find((t) => t.slug === (slug[2] ?? ""))
     if (!topic || slug.length > 3) throw notFound()
     return {
@@ -68,7 +66,7 @@ function resolve(slug: string[] = []) {
       title:
         (topic.slug ? topic.title + " · " : "") +
         "Forms · " +
-        (fw === "react" ? "React" : "Vue"),
+        frameworks[fw].label,
     }
   }
   const guide = guides.find((item) => item.name === slug.join("/"))
@@ -83,7 +81,8 @@ export async function loadDocs(slug: string[] = []) {
   const section = resolve(slug)
   const { route, guide, title, index, form, api, layout } = section
   const path = "/docs" + (slug.length ? "/" + slug.join("/") : "")
-  const framework = (route ?? form)?.framework === "vue" ? "Vue" : "React"
+  const framework =
+    frameworks[(route ?? form)?.framework ?? defaultFramework].label
   let pageTitle = route ? title + " · " + framework : title
   let description = route
     ? standaloneDescriptions[route.name]
@@ -108,7 +107,10 @@ export async function loadDocs(slug: string[] = []) {
     route,
     title,
     index,
-    files: await readStandalone(route, true),
+    files:
+      route.framework === "html"
+        ? await readHtml(route.name)
+        : await readStandalone(route, true),
   }
 }
 
@@ -134,7 +136,7 @@ function Article({ data }: { data: DocsData }) {
       </article>
     )
   const { route, index, title, files } = data
-  const toc = standaloneToc(files.examples)
+  const toc = "sources" in files ? htmlToc : standaloneToc(files.examples)
   const prefix = "/docs/components/" + route.framework + "/"
   const previous = components[index - 1],
     next = components[index + 1]
@@ -158,7 +160,11 @@ function Article({ data }: { data: DocsData }) {
         </Stack>
         <DocsBaseSwitcher base={route.framework} component={route.name} />
         <div className="typeset">
-          <StandaloneSource data={files} />
+          {"sources" in files ? (
+            <HtmlSource key={route.name} data={files} />
+          ) : (
+            <StandaloneSource data={files} />
+          )}
         </div>
         <nav aria-label="Component pages" className="component-pager">
           {previous && (

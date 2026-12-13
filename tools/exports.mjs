@@ -1,3 +1,4 @@
+import { frameworks } from "../components/frameworks.ts"
 import { iconNames, stripIcons, iconModule } from "./icons.mjs"
 import { blockStyles } from "./block-css.mjs"
 import { createHash } from "node:crypto"
@@ -38,7 +39,7 @@ export function createExports(
   helpers = new Map()
 ) {
   const vue = framework === "vue"
-  const ext = vue ? ".vue" : ".tsx"
+  const ext = "." + frameworks[framework].extension
   const iconIndex = {}
   const modules = new Map()
   function dependencies(source) {

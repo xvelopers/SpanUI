@@ -1,5 +1,7 @@
 "use client"
 import * as React from "react"
+import css from "../styles/dropdown-menu-radio-group.css?raw"
+
 export function DropdownMenuRadioGroup({
   value,
   defaultValue,
@@ -16,10 +18,9 @@ export function DropdownMenuRadioGroup({
   const selected = value ?? local
   return (
     <>
-      <style
-        href="native-dropdown-menu-radio-group"
-        precedence="components"
-      >{`.ui-dropdown-menu-radio-group {min-width:0}`}</style>
+      <style href="native-dropdown-menu-radio-group" precedence="components">
+        {css}
+      </style>
       <div
         role="group"
         {...props}

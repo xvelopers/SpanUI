@@ -1,4 +1,6 @@
 import * as React from "react"
+import css from "../styles/input-otp-slot.css?raw"
+
 export function InputOTPSlot({
   code,
   index,
@@ -12,10 +14,9 @@ export function InputOTPSlot({
 }) {
   return (
     <>
-      <style
-        href="native-input-otp-slot"
-        precedence="components"
-      >{`.ui-input-otp-slot {min-width:0}`}</style>
+      <style href="native-input-otp-slot" precedence="components">
+        {css}
+      </style>
       <span
         aria-hidden="true"
         {...props}

@@ -3,8 +3,4 @@
     <slot />
   </div>
 </template>
-<style>
-.ui-dropdown-menu-content {
-  min-width: 0;
-}
-</style>
+<style src="../styles/dropdown-menu-content.css"></style>

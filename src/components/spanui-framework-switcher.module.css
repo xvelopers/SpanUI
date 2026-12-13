@@ -45,3 +45,7 @@
 .logo[data-framework="vue"] {
   background-image: url("./framework-logos/vue.svg");
 }
+
+.logo[data-framework="html"] {
+  background-image: url("./framework-logos/html.svg");
+}

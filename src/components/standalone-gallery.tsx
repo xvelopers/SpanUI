@@ -1,3 +1,4 @@
+import { frameworks, type Framework } from "@spanui/frameworks"
 import { Inline } from "@/generated/layouts/inline"
 import { Stack } from "@/generated/layouts/stack"
 import { CatalogTabs } from "./catalog-tabs"
@@ -46,7 +47,7 @@ export function StandaloneGallery({
   framework,
 }: {
   entries: Entry[]
-  framework: "react" | "vue"
+  framework: Framework
 }) {
   const searchStr = useRouterState({
     select: (state) => (state.resolvedLocation ?? state.location).searchStr,
@@ -87,22 +88,37 @@ export function StandaloneGallery({
       <div className="catalog-heading">
         <Stack gap="sm">
           <h1 className="page-title">
-            {framework === "vue" ? "Vue" : "React"} components without Tailwind
+            {frameworks[framework].label} components without Tailwind
           </h1>
           <p className="muted">
-            Copy any of {entries.length} components into your{" "}
-            {framework === "vue" ? "Vue 3.5+" : "React 19"} app. Each file
-            includes its own CSS.{" "}
-            <Link
-              href={"/standalone/" + framework + "/examples"}
-              className="catalog-link"
-            >
-              Browse examples
-            </Link>
-            {" · "}
-            <Link href={comparisons[framework].href} className="catalog-link">
-              Setup guide
-            </Link>
+            {framework === "html" ? (
+              <>
+                Copy any of {entries.length} components into a plain HTML page.
+                Each snippet includes its CSS and any JavaScript it needs.{" "}
+                <Link href="/docs/installation#html" className="catalog-link">
+                  Setup guide
+                </Link>
+              </>
+            ) : (
+              <>
+                Copy any of {entries.length} components into your{" "}
+                {frameworks[framework].label} {frameworks[framework].version}{" "}
+                app. Each file includes its own CSS.{" "}
+                <Link
+                  href={"/standalone/" + framework + "/examples"}
+                  className="catalog-link"
+                >
+                  Browse examples
+                </Link>
+                {" · "}
+                <Link
+                  href={comparisons[framework].href}
+                  className="catalog-link"
+                >
+                  Setup guide
+                </Link>
+              </>
+            )}
           </p>
         </Stack>
         <CatalogTabs framework={framework} suffix={suffix} />
@@ -158,7 +174,7 @@ export function StandaloneGallery({
         {filtered.map(({ name, title }) => (
           <StandalonePreview
             key={framework + name}
-            file={name + (framework === "vue" ? ".vue" : ".tsx")}
+            file={name + "." + frameworks[framework].extension}
             name={name}
             framework={framework}
             heading={title}

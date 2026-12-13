@@ -305,14 +305,17 @@ try {
     assert.equal(await active.innerText(), "Button Group")
     await field.press("Control+c")
     await dialog.getByText("Copied", { exact: true }).waitFor()
-    const ext = framework === "react" ? "tsx" : "vue"
+    // Search should copy the portable file with its CSS, just like the gallery.
+    const copied = await page.evaluate(() => window.lastCopy)
     assert.equal(
-      await page.evaluate(() => window.lastCopy),
+      copied,
       await readFile(
-        new URL("components/" + framework + "/button-group." + ext, app),
+        new URL("public/standalone/" + framework + "-button-group.txt", app),
         "utf8"
       )
     )
+    assert.match(copied, /\.ui-button-group\s*\{/)
+    assert.doesNotMatch(copied, /\.\.\/styles\//)
     await field.fill("no-result-556673")
     await dialog.getByText("No results found.").waitFor()
     assert.equal(await active.count(), 0)

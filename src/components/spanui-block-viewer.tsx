@@ -1,3 +1,4 @@
+import { frameworks, type Framework } from "@spanui/frameworks"
 import * as React from "react"
 import {
   Maximize2Icon,
@@ -48,9 +49,15 @@ function Glyph({ name }: { name: keyof typeof glyphs }) {
   const Icon = glyphs[name]
   return <Icon />
 }
-function Files({ block, framework }: { block: BlockInfo; framework: string }) {
+function Files({
+  block,
+  framework,
+}: {
+  block: BlockInfo
+  framework: Framework
+}) {
   const main = entryName(block)
-  const ext = framework === "vue" ? ".vue" : ".tsx"
+  const ext = "." + frameworks[framework].extension
   const [file, select] = React.useState(main)
   const helpers = block.helpers ?? []
   const filename = (id: string) => (helpers.includes(id) ? id : id + ext)
@@ -137,7 +144,7 @@ export function BlockViewer({
   eager,
 }: {
   block: BlockInfo
-  framework: string
+  framework: Framework
   eager: boolean
 }) {
   const [expanded, expand] = React.useState(false)
@@ -315,7 +322,7 @@ export function BlockBrowser({
   framework,
 }: {
   blocks: BlockInfo[]
-  framework: string
+  framework: Framework
 }) {
   const [query, search] = React.useState("")
   const [grid, setGrid] = React.useState(false)

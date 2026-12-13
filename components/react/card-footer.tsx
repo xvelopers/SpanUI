@@ -1,8 +1,6 @@
 import * as React from "react"
+import css from "../styles/card-footer.css?raw"
 
-const css = /* CSS */ `
-.ui-card-footer {min-width:0; overflow-wrap:anywhere;}
-`
 export function CardFooter({
   className = "",
   ...props

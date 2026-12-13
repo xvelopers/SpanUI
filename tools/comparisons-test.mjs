@@ -4,7 +4,7 @@ import { checkExports, mockClipboard } from "./block-exports-test.mjs"
 export async function checkComparisons(page, base) {
   await mockClipboard(page)
   const targets = new Map([
-    ["/", "React &amp; Vue Components Without Tailwind"],
+    ["/", "React, Vue &amp; HTML Components Without Tailwind"],
   ])
   for (const [id, name] of [
     ["react", "React"],

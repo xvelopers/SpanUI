@@ -1,0 +1,68 @@
+<div>
+  <button
+    type="button"
+    class="ui-button ui-sheet"
+    data-variant="outline"
+    aria-haspopup="dialog"
+  >
+    Edit workspace
+  </button>
+  <dialog class="ui-sheet-panel" data-side="right" aria-label="Edit workspace">
+    <header>
+      <h2>Edit workspace</h2>
+      <p>These settings apply to everyone in your team.</p>
+    </header>
+    <form method="dialog">
+      <label>
+        Workspace name
+        <input
+          class="ui-input"
+          name="workspace"
+          value="Design studio"
+          required
+          autofocus
+        />
+      </label>
+      <label>
+        Contact email
+        <input
+          class="ui-input"
+          name="contact"
+          type="email"
+          value="studio@example.com"
+          required
+        />
+      </label>
+      <footer>
+        <button
+          class="ui-button"
+          type="submit"
+          data-variant="outline"
+          value="cancel"
+          formnovalidate
+        >
+          Cancel
+        </button>
+        <button
+          class="ui-button"
+          type="submit"
+          data-variant="default"
+          value="confirm"
+        >
+          Save changes
+        </button>
+      </footer>
+      <button
+        class="ui-button close"
+        type="submit"
+        value="cancel"
+        data-variant="ghost"
+        data-size="icon-xs"
+        aria-label="Close"
+        formnovalidate
+      >
+        ×
+      </button>
+    </form>
+  </dialog>
+</div>

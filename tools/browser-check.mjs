@@ -1,3 +1,4 @@
+import { adapterIds } from "../components/frameworks.ts"
 import assert from "node:assert/strict"
 import { chromium, firefox, webkit } from "playwright-core"
 
@@ -53,7 +54,7 @@ async function audit(name) {
   if (results.length) errors.push([name, results])
 }
 try {
-  for (const fw of ["react", "vue"]) {
+  for (const fw of adapterIds) {
     for (const test of [
       "dialog",
       "select",

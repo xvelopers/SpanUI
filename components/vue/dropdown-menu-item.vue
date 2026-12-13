@@ -9,9 +9,4 @@
     <slot />
   </button>
 </template>
-<style>
-.ui-dropdown-menu-item {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-</style>
+<style src="../styles/dropdown-menu-item.css"></style>

@@ -1,3 +1,4 @@
+import { frameworks, frameworkIds, type Framework } from "@spanui/frameworks"
 import * as React from "react"
 import Link from "@/components/site-link"
 import { standaloneDescriptions } from "@spanui/catalog"
@@ -23,7 +24,7 @@ export function DocsSearch({
   items,
 }: {
   path: string
-  framework: "react" | "vue"
+  framework: Framework
   pages: Page[]
   items: (Page & { name: string })[]
 }) {
@@ -33,7 +34,6 @@ export function DocsSearch({
   const [component, setComponent] = React.useState<string | null>(null)
   const [feedback, setFeedback] = React.useState("")
   const [mac, setMac] = React.useState(false)
-  const alternate = framework === "vue" ? "react" : "vue"
   const api = apiLinks(framework)
   const links = [
     { title: "Home", href: "/" },
@@ -52,12 +52,12 @@ export function DocsSearch({
     { title: "Installation", href: "/docs/installation" },
     ...Object.values(comparisons),
   ]
-  const alternateHref = frameworkPath(path, alternate)
-  if (!links.some((item) => item.href === alternateHref)) {
-    links.push({
-      title: alternate === "vue" ? "Vue docs" : "React docs",
-      href: alternateHref,
-    })
+  for (const alternate of frameworkIds) {
+    if (alternate === framework) continue
+    const href = frameworkPath(path, alternate)
+    if (!links.some((item) => item.href === href)) {
+      links.push({ title: frameworks[alternate].label + " docs", href })
+    }
   }
 
   const open = React.useCallback(() => {
@@ -254,7 +254,7 @@ export function DocsSearch({
               <kbd>C</kbd>
               <span aria-live="polite">
                 {feedback ||
-                  "Copy " + component + (framework === "vue" ? ".vue" : ".tsx")}
+                  "Copy " + component + "." + frameworks[framework].extension}
               </span>
             </button>
           )}

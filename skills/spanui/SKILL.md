@@ -1,14 +1,15 @@
 ---
 name: spanui
-description: Use when adding, composing, or customizing SpanUI components, forms, and blocks in a React or Vue project. Applies to the native browser SpanUI library and its local MCP server.
+description: Use when adding, composing, or customizing SpanUI components, forms, and blocks in a React, Vue or plain HTML project. Applies to the native browser SpanUI library and its local MCP server.
 ---
 
 # SpanUI
 
-Match the existing project framework and import conventions. Components target React 19 or Vue 3.5+ with embedded CSS. They use browser APIs and need no extra UI packages.
+Match the existing project framework and import conventions. Components target plain HTML, React 19 or Vue 3.5+ with embedded CSS. They use browser APIs and need no extra UI packages.
 
 ## Find the right source
 
+- For plain HTML use `get_component` with `framework: "html"`. Copy the complete snippet from `/standalone/html-{id}.txt` or get separate HTML, CSS and optional JavaScript files from `/standalone/html-{id}.zip`. Keep the script immediately after the component. Blocks, layout modules and example variants are available for React and Vue.
 - With the SpanUI MCP server, call `search_components` with a name or intent. Read `describe_component` for the actual props, events, family, and related examples. Use `list_examples` to select a variant.
 - For shared files request `get_component` with `format: "manifest"` first, then `format: "files"`. Set `example: true` to include a working example. For a block or page use `get_page` with `mode: "manifest"` then `mode: "full"`. Request original assets with `includeAssets` where supported.
 - Without MCP, read `/llms.txt` and `/llms-full.txt` from the project's SpanUI site. Use `/standalone/{framework}-{id}-api.json` for the current interface. The demo ZIP at `/standalone/{framework}-{id}-demo.zip` contains all local imports. In this repository, generated files are under `public/standalone` after the standalone build.

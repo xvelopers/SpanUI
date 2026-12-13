@@ -1,3 +1,4 @@
+import { frameworkIds, frameworks } from "@spanui/frameworks"
 import { Check, ChevronDown } from "lucide-react"
 import { DropdownMenu } from "@spanui/react/dropdown-menu"
 import { DropdownMenuItem } from "@spanui/react/dropdown-menu-item"
@@ -5,8 +6,6 @@ import { DropdownMenuTrigger } from "@spanui/react/dropdown-menu-trigger"
 import { useFramework } from "./framework-provider"
 import Link from "./site-link"
 import styles from "./spanui-framework-switcher.module.css"
-
-const names = { react: "React", vue: "Vue" } as const
 
 export function FrameworkSwitcher() {
   const { framework, selectFramework } = useFramework()
@@ -19,17 +18,17 @@ export function FrameworkSwitcher() {
         <DropdownMenuTrigger
           variant="ghost"
           className={styles.trigger}
-          aria-label={`Switch framework, currently ${names[framework]} for SpanUI`}
+          aria-label={`Switch framework, currently ${frameworks[framework].label} for SpanUI`}
         >
           <span
             aria-hidden="true"
             data-framework={framework}
             className={styles.logo}
           />
-          {names[framework]}
+          {frameworks[framework].label}
           <ChevronDown aria-hidden="true" />
         </DropdownMenuTrigger>
-        {(["react", "vue"] as const).map((id) => (
+        {frameworkIds.map((id) => (
           <DropdownMenuItem
             key={id}
             aria-current={id === framework || undefined}
@@ -40,7 +39,7 @@ export function FrameworkSwitcher() {
               data-framework={id}
               className={styles.logo}
             />
-            {names[id]}
+            {frameworks[id].label}
             {framework === id && (
               <Check aria-hidden="true" size={14} className="selected-mark" />
             )}

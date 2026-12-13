@@ -14,15 +14,4 @@ const checked = defineModel<boolean>({ default: false })
     <slot />
   </button>
 </template>
-<style>
-.ui-dropdown-menu-checkbox-item {
-  &::before {
-    content: "✓";
-    visibility: hidden;
-    width: 1em;
-  }
-  &[aria-checked="true"]::before {
-    visibility: visible;
-  }
-}
-</style>
+<style src="../styles/dropdown-menu-checkbox-item.css"></style>

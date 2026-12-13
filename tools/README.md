@@ -2,6 +2,10 @@
 
 Open [SpanUI](http://127.0.0.1:4000) with the docs server running. Use **Copy component** to save a single file in a React 19 or Vue 3.5+ project that supports TypeScript. Click the component name for usage and examples. Each component includes its styles. The previews inherit the page color scheme and use Geist. Copied controls inherit typography from their host.
 
+## Plain HTML
+
+Each [HTML adapter](../components/html) has a single root element in its HTML file. Use the existing `ui-*` classes so the [generator](html.mjs) can include the matching styles. When interaction needs JavaScript, add a file with the same base name exporting `mount(root)`. Import shared behavior from `../core/` as needed. The generator bundles it into a classic browser script and places it after the root in both the copyable snippet and the separate-file ZIP.
+
 ## Examples
 
 Browse [React examples](http://127.0.0.1:4000/standalone/react/examples) or [Vue examples](http://127.0.0.1:4000/standalone/vue/examples). **Copy component** gives you the standalone component. Under Usage, **Copy standalone** gives you the entire example in one file. Open the arrow menu for **Copy modular** to keep local imports and **Download ZIP** includes the example and its component files. Save them together and reuse existing copies of shared controls.
@@ -19,6 +23,14 @@ import { Card, CardHeader, CardTitle, CardContent } from "./card"
 ```
 
 Vue standalone examples keep an editable setup script and template at the top. A second script bundles local components for the runtime-only Vue build. Use the modular ZIP to edit each component's own TypeScript and template.
+
+## Working on components
+
+Each component has one stylesheet in `components/styles/` with the same base name as its adapters. React imports the file as raw text for its style element. Vue references it with a style block’s `src` attribute. The HTML generator collects styles for the component and the other controls used in its markup and script. All three formats include the CSS in the download.
+
+Use named imports from `../core/` for browser behavior shared across adapters. Keep these modules independent of React and Vue. For React and Vue, the generator inlines the module and its local dependency, including shared types. The HTML generator compiles the same helpers to browser JavaScript. Use named function, constant and type exports without aliases. Keep helpers private in downloads unless the adapter explicitly re-exports them, as Sonner does for `toast`.
+
+See [Tabs for React](../components/react/tabs.tsx), [Tabs for Vue](../components/vue/tabs.vue), [HTML markup](../components/html/tabs.html), [HTML initialization](../components/html/tabs.js), [the shared behavior](../components/core/tabs.ts) and [the stylesheet](../components/styles/tabs.css) for an example.
 
 ## Production build
 
@@ -49,7 +61,7 @@ Run `npm run test:blocks` and `npm run test:pages` to check copy actions, docume
 
 The build reads the component preview names from [the local catalog](examples/catalog.json) and fails if a referenced example has no implementation. The example templates in `tools/examples`, `tools/blocks.mjs` and `tools/pages.mjs` generate framework-specific source. The build bundles the same source for preview.
 
-Edit components in `components/{react,vue}`. Tabs and Command share plain TypeScript in `components/core`. The [source loader](component-source.mjs) embeds each helper in both formats so copied files need no extra dependencies. Use the generated files for downloads and MCP responses. See the [pilot results](QA.md#dynamic-collections) and [repository assessment](SEPARATION.md). After editing a file, run `npm run generate` and refresh the browser. The production build runs it automatically. It generates isolated previews in `public/standalone`. The docs and preview tooling use development dependencies that are never imported by the copied components.
+Edit components in `components/{react,vue,html}`. After changing shared styles or behavior, compare all three previews with [the parity suite](QA.md#component-parity). Use the generated files for downloads and MCP responses. See the [pilot results](QA.md#dynamic-collections) and [repository assessment](SEPARATION.md). After editing a file, run `npm run generate` and refresh the browser. The production build runs it automatically. It generates isolated previews in `public/standalone`. The docs and preview tooling use development dependencies that are never imported by the copied components.
 
 ## Themes
 

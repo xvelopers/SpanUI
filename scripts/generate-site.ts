@@ -1,3 +1,8 @@
+import {
+  frameworks,
+  frameworkIds,
+  isAdapter,
+} from "../components/frameworks.ts"
 import { mkdir, readFile, writeFile, copyFile } from "node:fs/promises"
 import { loadEnv } from "vite"
 import { createHighlighter } from "shiki"
@@ -49,42 +54,51 @@ await copyFile("public/standalone/llms-full.txt", "public/llms-full.txt")
 await mkdir("public/highlight", { recursive: true })
 const highlighter = await createHighlighter({
   themes: ["github-light", "github-dark"],
-  langs: ["tsx", "vue"],
+  langs: [
+    ...frameworkIds.map((fw) => frameworks[fw].extension),
+    "css",
+    "javascript",
+  ],
 })
 let count = 0
-for (const fw of ["react", "vue"]) {
-  const entries = await Promise.all(
-    components.map(async ({ name, title }) => {
-      const variants: Array<{ title: string; suffix: string }> = JSON.parse(
-        await readFile("public/standalone/" + fw + "-" + name + ".json", "utf8")
-      )
-      return {
-        name,
-        title,
-        examples: [
-          { title: "Overview", hash: "" },
-          ...variants.map(({ title, suffix }) => ({
-            title,
-            hash: "#example-" + suffix,
-          })),
-        ],
-      }
-    })
-  )
-  await output(
-    "standalone/" + fw + "-examples-index.json",
-    JSON.stringify(entries)
-  )
+for (const fw of frameworkIds) {
+  if (isAdapter(fw)) {
+    const entries = await Promise.all(
+      components.map(async ({ name, title }) => {
+        const variants: Array<{ title: string; suffix: string }> = JSON.parse(
+          await readFile(
+            "public/standalone/" + fw + "-" + name + ".json",
+            "utf8"
+          )
+        )
+        return {
+          name,
+          title,
+          examples: [
+            { title: "Overview", hash: "" },
+            ...variants.map(({ title, suffix }) => ({
+              title,
+              hash: "#example-" + suffix,
+            })),
+          ],
+        }
+      })
+    )
+    await output(
+      "standalone/" + fw + "-examples-index.json",
+      JSON.stringify(entries)
+    )
+  }
   for (const { name } of components) {
     const key = fw + "-" + name
     const manifest = JSON.parse(
       await readFile("public/standalone/" + key + "-manifest.json", "utf8")
     )
-    for (const suffix of [
-      "",
-      "-demo",
-      ...(manifest.dependencies.length ? ["-modular"] : []),
-    ]) {
+    const suffixes =
+      fw === "html"
+        ? ["", "-modular", "-css", ...(manifest.javascript ? ["-js"] : [])]
+        : ["", "-demo", ...(manifest.dependencies.length ? ["-modular"] : [])]
+    for (const suffix of suffixes) {
       const id = key + suffix
       const source = await readFile("public/standalone/" + id + ".txt", "utf8")
       const code = source.replace(
@@ -92,7 +106,12 @@ for (const fw of ["react", "vue"]) {
         "data:image/$1;base64,…"
       )
       const html = highlighter.codeToHtml(code, {
-        lang: fw === "react" ? "tsx" : "vue",
+        lang:
+          suffix === "-css"
+            ? "css"
+            : suffix === "-js"
+              ? "javascript"
+              : frameworks[fw].extension,
         themes: { dark: "github-dark", light: "github-light" },
         transformers: [
           {

@@ -1,14 +1,15 @@
 import * as React from "react"
+import css from "../styles/dropdown-menu-radio-item.css?raw"
+
 export function DropdownMenuRadioItem({
   className = "",
   ...props
 }: React.ComponentProps<"button"> & { value: string }) {
   return (
     <>
-      <style
-        href="native-dropdown-menu-radio-item"
-        precedence="components"
-      >{`.ui-dropdown-menu-radio-item {&::before{content:'●';visibility:hidden;width:1em} &[aria-checked=true]::before{visibility:visible}}`}</style>
+      <style href="native-dropdown-menu-radio-item" precedence="components">
+        {css}
+      </style>
       <button
         type="button"
         role="menuitemradio"

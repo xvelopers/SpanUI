@@ -1,0 +1,10 @@
+.ui-dropdown-menu-radio-item {
+  &::before {
+    content: "●";
+    visibility: hidden;
+    width: 1em;
+  }
+  &[aria-checked="true"]::before {
+    visibility: visible;
+  }
+}

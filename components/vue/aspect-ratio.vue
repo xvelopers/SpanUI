@@ -11,18 +11,4 @@ withDefaults(defineProps<{ ratio?: number }>(), { ratio: 1 })
     <slot />
   </div>
 </template>
-<style>
-.ui-aspect-ratio {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-}
-.ui-aspect-ratio > :is(img, video, iframe) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  object-fit: cover;
-}
-</style>
+<style src="../styles/aspect-ratio.css"></style>

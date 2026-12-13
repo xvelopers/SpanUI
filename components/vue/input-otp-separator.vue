@@ -7,10 +7,4 @@
     <slot>−</slot>
   </div>
 </template>
-<style>
-.ui-input-otp-separator {
-  display: grid;
-  place-items: center;
-  padding-inline: 0.5rem;
-}
-</style>
+<style src="../styles/input-otp-separator.css"></style>

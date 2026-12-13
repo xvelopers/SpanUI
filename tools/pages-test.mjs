@@ -61,10 +61,12 @@ for (const framework of ["react", "vue"]) {
           /<nav aria-label="Framework"[^>]*>([\s\S]+?)<\/nav>/
         )?.[1]
         assert.ok(
-          switcher?.includes(">React</a>") && switcher.includes(">Vue</a>"),
+          switcher?.includes(">React</a>") &&
+            switcher.includes(">Vue</a>") &&
+            switcher.includes(">HTML</a>"),
           path + " missing switcher"
         )
-        assert.equal(switcher.match(/<a /g).length, 2, path)
+        assert.equal(switcher.match(/<a /g).length, 3, path)
         const variants = await read(key)
         for (const suffix of ["", ...variants.map((v) => v.suffix)]) {
           const src =

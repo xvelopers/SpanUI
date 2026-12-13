@@ -1,14 +1,15 @@
 import * as React from "react"
+import css from "../styles/dropdown-menu-sub-trigger.css?raw"
+
 export function DropdownMenuSubTrigger({
   className = "",
   ...props
 }: React.ComponentProps<"button">) {
   return (
     <>
-      <style
-        href="native-dropdown-menu-sub-trigger"
-        precedence="components"
-      >{`.ui-dropdown-menu-sub-trigger {overflow-wrap:anywhere}`}</style>
+      <style href="native-dropdown-menu-sub-trigger" precedence="components">
+        {css}
+      </style>
       <button
         role="menuitem"
         type="button"

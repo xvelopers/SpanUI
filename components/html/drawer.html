@@ -1,0 +1,61 @@
+<div>
+  <button
+    type="button"
+    class="ui-button ui-drawer"
+    data-variant="outline"
+    aria-haspopup="dialog"
+  >
+    Set daily goal
+  </button>
+  <dialog class="ui-drawer-panel" data-side="bottom" aria-label="Daily goal">
+    <div class="handle" aria-hidden="true"></div>
+    <header>
+      <h2>Daily goal</h2>
+      <p>Choose a target for your daily activity.</p>
+    </header>
+    <form method="dialog">
+      <label>
+        Steps per day
+        <input
+          class="ui-input"
+          name="steps"
+          type="number"
+          value="7500"
+          min="500"
+          step="500"
+          required
+        />
+      </label>
+      <footer>
+        <button
+          class="ui-button"
+          type="submit"
+          data-variant="outline"
+          value="cancel"
+          formnovalidate
+        >
+          Cancel
+        </button>
+        <button
+          class="ui-button"
+          type="submit"
+          data-variant="default"
+          value="confirm"
+        >
+          Save goal
+        </button>
+      </footer>
+      <button
+        class="ui-button close"
+        type="submit"
+        value="cancel"
+        data-variant="ghost"
+        data-size="icon-xs"
+        aria-label="Close"
+        formnovalidate
+      >
+        ×
+      </button>
+    </form>
+  </dialog>
+</div>

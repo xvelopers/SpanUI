@@ -13,7 +13,12 @@ import {
   guides,
 } from "@spanui/navigation"
 
-type Framework = "react" | "vue"
+import {
+  defaultFramework,
+  isFramework,
+  type Framework,
+} from "@spanui/frameworks"
+
 const FrameworkContext = createContext<{
   framework: Framework
   selectFramework: (target: Framework) => void
@@ -22,7 +27,7 @@ const FrameworkContext = createContext<{
 export function FrameworkProvider({ children }: { children: ReactNode }) {
   const path = useLocation({ select: (location) => location.pathname })
   const navigate = useNavigate()
-  const [saved, setSaved] = useState<Framework>("react")
+  const [saved, setSaved] = useState<Framework>(defaultFramework)
   // The homepage and shared guides have no framework segment in their URL.
   const shared =
     path === "/" ||
@@ -40,9 +45,8 @@ export function FrameworkProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (current) return remember(current)
     try {
-      setSaved(
-        localStorage.getItem("spanui:framework") === "vue" ? "vue" : "react"
-      )
+      const preference = localStorage.getItem("spanui:framework")
+      setSaved(isFramework(preference) ? preference : defaultFramework)
     } catch {
       /* Keep the current in-memory choice. */
     }

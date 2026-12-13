@@ -1,8 +1,6 @@
 import * as React from "react"
+import css from "../styles/dropdown-menu-item.css?raw"
 
-const css = /* CSS */ `
-.ui-dropdown-menu-item {min-width:0; overflow-wrap:anywhere;}
-`
 export function DropdownMenuItem({
   className = "",
   ...props

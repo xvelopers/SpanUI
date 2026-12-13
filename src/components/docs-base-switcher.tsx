@@ -1,3 +1,9 @@
+import {
+  adapterIds,
+  frameworkIds,
+  frameworks,
+  type Framework,
+} from "@spanui/frameworks"
 import { apiPath } from "@spanui/navigation"
 import Link from "@/components/site-link"
 
@@ -6,13 +12,13 @@ export function DocsBaseSwitcher({
   component,
   section = "components",
 }: {
-  base: string
+  base: Framework
   component: string
   section?: "forms" | "components" | "api" | "layouts"
 }) {
   return (
     <nav aria-label="Framework" className="framework-tabs">
-      {["react", "vue"].map((name) => (
+      {(section === "components" ? frameworkIds : adapterIds).map((name) => (
         <Link
           key={name}
           href={
@@ -27,7 +33,7 @@ export function DocsBaseSwitcher({
           aria-current={base === name ? "page" : undefined}
           className="framework-tab"
         >
-          {name === "react" ? "React" : "Vue"}
+          {frameworks[name].label}
         </Link>
       ))}
     </nav>

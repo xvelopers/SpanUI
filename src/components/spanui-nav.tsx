@@ -1,9 +1,11 @@
+import { defaultFramework } from "@spanui/frameworks"
 import { Button } from "@spanui/react/button"
 import * as React from "react"
 import Link from "@/components/site-link"
 import { useLocation } from "@tanstack/react-router"
 import {
   apiLinks,
+  blocksPath,
   components,
   comparisons,
   formLinks,
@@ -24,13 +26,14 @@ import { FrameworkSwitcher } from "./spanui-framework-switcher"
 export function SpanUIHeader() {
   const path = useLocation({ select: (location) => location.pathname })
   const { framework } = useFramework()
+  const adapter = framework === "html" ? defaultFramework : framework
   const examples = "/standalone/" + framework + "/examples"
   const pages = [
     { href: "/docs", title: "Docs" },
     { href: "/standalone/" + framework, title: "Components" },
-    { href: framework === "vue" ? "/blocks/vue" : "/blocks", title: "Blocks" },
+    { href: blocksPath(adapter), title: "Blocks" },
     { title: "Charts", href: "/docs/components/" + framework + "/chart" },
-    { href: formsPath(framework), title: "Forms" },
+    { href: formsPath(adapter), title: "Forms" },
     { href: "/docs/theming", title: "Theming" },
     { href: "/docs/mcp", title: "MCP" },
   ]
@@ -173,20 +176,26 @@ export function SpanUISidebar() {
         )}
         <h2 className="rail-section">Comparisons</h2>
         {Object.values(comparisons).map(link)}
-        <GroupedNavigation
-          key={"layouts-" + path}
-          path={path}
-          framework={framework}
-          {...layouts}
-        />
-        <h2 className="rail-section">Forms</h2>
-        {formLinks(framework).map(link)}
-        {Array.from(new Set(api.map((item) => item.section))).map((section) => (
-          <React.Fragment key={section}>
-            <h2 className="rail-section">{section}</h2>
-            {api.filter((item) => item.section === section).map(link)}
-          </React.Fragment>
-        ))}
+        {framework !== "html" && (
+          <>
+            <GroupedNavigation
+              key={"layouts-" + path}
+              path={path}
+              framework={framework}
+              {...layouts}
+            />
+            <h2 className="rail-section">Forms</h2>
+            {formLinks(framework).map(link)}
+            {Array.from(new Set(api.map((item) => item.section))).map(
+              (section) => (
+                <React.Fragment key={section}>
+                  <h2 className="rail-section">{section}</h2>
+                  {api.filter((item) => item.section === section).map(link)}
+                </React.Fragment>
+              )
+            )}
+          </>
+        )}
         <GroupedNavigation
           key={"components-" + path}
           path={path}

@@ -1,8 +1,6 @@
 import * as React from "react"
+import css from "../styles/card-header.css?raw"
 
-const css = /* CSS */ `
-.ui-card-header {min-width:0; overflow-wrap:anywhere;}
-`
 export function CardHeader({
   className = "",
   ...props

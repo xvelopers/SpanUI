@@ -1,0 +1,72 @@
+.ui-tooltip-panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  max-height: calc(100dvh - 12px);
+  max-width: calc(100vw - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius, 0.625rem);
+  padding: 6px 12px;
+  border-radius: calc(var(--radius, 0.625rem) * 0.8);
+  background: var(--primary, light-dark(black, #e5e5e5));
+  color: var(--primary-foreground, light-dark(#fafafa, #171717));
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  width: fit-content;
+  box-shadow: none;
+}
+.ui-tooltip-panel strong {
+  font-weight: 500;
+}
+.ui-tooltip-panel p {
+  margin: 4px 0;
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-tooltip-panel {
+    opacity: 0;
+    transform: translate(var(--shift-x, 0px), var(--shift-y, -6px)) scale(0.95);
+    transform-origin: center top;
+    transition:
+      opacity 130ms ease-out,
+      transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+  .ui-tooltip-panel[data-side="top"] {
+    --shift-y: 6px;
+    transform-origin: center bottom;
+  }
+  .ui-tooltip-panel[data-side="left"] {
+    --shift-x: 6px;
+    --shift-y: 0px;
+    transform-origin: right center;
+  }
+  .ui-tooltip-panel[data-side="right"] {
+    --shift-x: -6px;
+    --shift-y: 0px;
+    transform-origin: left center;
+  }
+  .ui-tooltip-panel[data-side="center"] {
+    --shift-y: 0px;
+  }
+  .ui-tooltip-panel:not(:popover-open) {
+    pointer-events: none;
+  }
+  .ui-tooltip-panel:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .ui-tooltip-panel:popover-open {
+      opacity: 0;
+      transform: translate(var(--shift-x, 0px), var(--shift-y, -6px))
+        scale(0.95);
+    }
+  }
+}

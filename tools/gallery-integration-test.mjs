@@ -42,9 +42,9 @@ async function checkFrameworkSwitcher() {
   const reactWidth = await checkBrand("React")
   await trigger.click()
   await menu.waitFor()
-  assert.equal(await menu.getByRole("menuitem").count(), 2)
+  assert.equal(await menu.getByRole("menuitem").count(), 3)
   assert.ok((await menu.boundingBox()).width <= 140)
-  for (const id of ["react", "vue"]) {
+  for (const id of ["react", "vue", "html"]) {
     const mark = menu.locator('[data-framework="' + id + '"]')
     await mark.evaluate(async (el) => {
       const url = getComputedStyle(el).backgroundImage.slice(5, -2)

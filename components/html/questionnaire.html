@@ -1,0 +1,48 @@
+<form class="ui-questionnaire">
+  <output aria-label="Progress"></output>
+  <fieldset>
+    <legend>What are you building?</legend>
+    <label>
+      <input type="radio" name="project" value="site" required />
+      A website
+    </label>
+    <label>
+      <input type="radio" name="project" value="app" />
+      An application
+    </label>
+    <label>
+      <input type="radio" name="project" value="library" />
+      A design system
+    </label>
+  </fieldset>
+  <fieldset hidden>
+    <legend>Which tools do you use?</legend>
+    <label>
+      <input type="checkbox" class="ui-checkbox" name="tools" value="html" />
+      HTML
+    </label>
+    <label>
+      <input type="checkbox" class="ui-checkbox" name="tools" value="react" />
+      React
+    </label>
+    <label>
+      <input type="checkbox" class="ui-checkbox" name="tools" value="vue" />
+      Vue
+    </label>
+  </fieldset>
+  <fieldset hidden>
+    <legend>What would make your work easier?</legend>
+    <textarea
+      class="ui-textarea"
+      aria-label="Feedback"
+      name="feedback"
+      placeholder="Add a note (optional)"
+    ></textarea>
+  </fieldset>
+  <footer>
+    <button class="ui-button" type="button" data-variant="outline" data-prev>
+      Back
+    </button>
+    <button class="ui-button" type="submit" data-next>Next</button>
+  </footer>
+</form>

@@ -1,3 +1,4 @@
+import { frameworks, type Framework } from "@spanui/frameworks"
 import Link from "@/components/site-link"
 import { apiPath, formLinks, formTopics, blocksPath } from "@spanui/navigation"
 import { readFileFromRoot } from "@/lib/read-file"
@@ -61,7 +62,7 @@ export async function loadForm({
   framework,
   topic,
 }: {
-  framework: string
+  framework: Framework
   topic: (typeof formTopics)[number]
 }) {
   const { slug, block } = topic
@@ -285,8 +286,8 @@ export function FormGuide({
         <h2>Use this form</h2>
         <p>
           Choose <strong>Copy standalone</strong> and save the file as{" "}
-          <code>{vue ? "Example.vue" : "Example.tsx"}</code>. For shared
-          components, open the arrow menu and choose{" "}
+          <code>{"Example." + frameworks[framework].extension}</code>. For
+          shared components, open the arrow menu and choose{" "}
           <strong>Copy modular</strong>. The example ZIP includes its components
           and the following shared files.
         </p>

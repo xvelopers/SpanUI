@@ -1,0 +1,80 @@
+<div>
+  <button
+    type="button"
+    class="ui-button ui-dropdown-menu ui-dropdown-menu-trigger"
+    data-variant="outline"
+    aria-haspopup="menu"
+    aria-expanded="false"
+  >
+    Assign to
+  </button>
+  <div
+    class="ui-dropdown-menu-panel"
+    popover="auto"
+    role="menu"
+    aria-label="Assign to"
+  >
+    <div class="ui-dropdown-menu-content">
+      <button
+        type="button"
+        class="ui-dropdown-menu-item"
+        role="menuitem"
+        tabindex="-1"
+      >
+        Me
+      </button>
+      <div class="ui-dropdown-menu-sub">
+        <button
+          type="button"
+          class="ui-dropdown-menu-sub-trigger"
+          role="menuitem"
+          tabindex="-1"
+          aria-haspopup="menu"
+          aria-expanded="false"
+        >
+          Team
+          <kbd aria-hidden="true">›</kbd>
+        </button>
+        <div
+          class="ui-dropdown-menu-panel ui-dropdown-menu-sub-content"
+          popover="auto"
+          role="menu"
+          aria-label="Team"
+        >
+          <button
+            type="button"
+            class="ui-dropdown-menu-item"
+            role="menuitem"
+            tabindex="-1"
+          >
+            Design
+          </button>
+          <button
+            type="button"
+            class="ui-dropdown-menu-item"
+            role="menuitem"
+            tabindex="-1"
+          >
+            Engineering
+          </button>
+          <button
+            type="button"
+            class="ui-dropdown-menu-item"
+            role="menuitem"
+            tabindex="-1"
+          >
+            Marketing
+          </button>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="ui-dropdown-menu-item"
+        role="menuitem"
+        tabindex="-1"
+      >
+        Unassigned
+      </button>
+    </div>
+  </div>
+</div>

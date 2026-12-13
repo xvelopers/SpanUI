@@ -1,3 +1,4 @@
+import { defaultFramework } from "../components/frameworks.ts"
 import { blocks } from "./blocks.mjs"
 import { pages } from "./pages.mjs"
 
@@ -22,7 +23,8 @@ const aliases = {
   "input-otp": "pin two factor 2fa one time password passcode",
   kbd: "keyboard shortcut hotkey",
   "message-scroller": "chat history infinite scroll",
-  "multi-select": "multiselect multiple searchable dropdown chips filter options",
+  "multi-select":
+    "multiselect multiple searchable dropdown chips filter options",
   "navigation-menu": "navbar header links",
   "number-field": "numeric input counter spinner",
   progress: "progress bar loading",
@@ -141,7 +143,7 @@ export function search(index, { query, kind, limit = 5 }) {
       "component",
       entry.description,
       entry.usage,
-      entry.react.examples
+      entry[defaultFramework].examples
     )
   }
   for (const [type, group] of [

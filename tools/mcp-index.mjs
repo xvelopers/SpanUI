@@ -3,26 +3,6 @@ import assert from "node:assert/strict"
 import { parse } from "@vue/compiler-sfc"
 import ts from "typescript"
 
-export function readCatalog(source) {
-  const file = ts.createSourceFile("catalog.ts", source, ts.ScriptTarget.Latest)
-  const catalog = {}
-  for (const statement of file.statements) {
-    if (!ts.isVariableStatement(statement)) continue
-    for (const { name, initializer } of statement.declarationList
-      .declarations) {
-      if (!["standalone", "standaloneDescriptions"].includes(name.text))
-        continue
-      catalog[name.text] = Object.fromEntries(
-        initializer.properties.map(({ name, initializer }) => {
-          assert.ok(ts.isStringLiteralLike(initializer), name.text)
-          return [name.text, initializer.text]
-        })
-      )
-    }
-  }
-  return catalog
-}
-
 const printer = ts.createPrinter({ removeComments: true })
 export function componentApi(filename, source, demo) {
   const vue = filename.endsWith(".vue")

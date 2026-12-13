@@ -1,3 +1,4 @@
+import { adapterIds, frameworks } from "../components/frameworks.ts"
 import { componentSource } from "./component-source.mjs"
 import { iconNames, iconModule } from "./icons.mjs"
 import { layoutIds } from "./layouts/index.mjs"
@@ -24,13 +25,21 @@ assert.deepEqual(
   await iconsFor("vue"),
   "React and Vue should use the same icon sets"
 )
-for (const framework of ["react", "vue"]) {
-  const ext = framework === "vue" ? ".vue" : ".tsx"
+for (const framework of adapterIds) {
+  const ext = "." + frameworks[framework].extension
   const modules = new Map()
   for (const name of converted) {
     const file = name + ext
     const code = await componentSource(framework, file)
-    assert.doesNotMatch(code, /\.\.\/core\//)
+    const css = await readFile(
+      new URL("components/styles/" + name + ".css", app),
+      "utf8"
+    )
+    const standalone = await read(framework + "-" + name + ".txt")
+    for (const copy of [code, standalone]) {
+      assert.doesNotMatch(copy, /\.\.\/(?:core|styles)\/|\.css\?raw/, file)
+      assert.ok(copy.includes(css.trim()), file + " must embed the shared CSS")
+    }
     assert.equal(await read(framework + "-" + name + "-modular.txt"), code)
     modules.set(file, code)
   }

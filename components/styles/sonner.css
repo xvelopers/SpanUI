@@ -1,0 +1,183 @@
+.ui-sonner {
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
+  font-size: 14px;
+  max-width: 100%;
+}
+.ui-sonner [popover] {
+  --edge: 24px;
+  --direction: 1;
+  position: fixed;
+  inset: var(--edge) 0 auto;
+  margin: 0 auto;
+  width: min(356px, 100% - 2 * var(--edge));
+  background: none;
+  overflow: visible;
+  border: none;
+  color: inherit;
+  padding: 0;
+  max-height: calc(100dvh - 2 * var(--edge));
+  height: var(--stack-height);
+  font:
+    400 13px/1.5 ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+.ui-sonner [data-position^="bottom"] {
+  --direction: -1;
+  top: auto;
+  bottom: var(--edge);
+}
+.ui-sonner [data-position$="left"] {
+  left: var(--edge);
+  right: auto;
+}
+.ui-sonner [data-position$="right"] {
+  right: var(--edge);
+  left: auto;
+}
+@media (max-width: 600px) {
+  .ui-sonner [popover] {
+    --edge: 16px;
+    width: calc(100% - 32px);
+  }
+}
+.ui-sonner [data-notice] {
+  --translate: calc(var(--direction) * var(--offset));
+  --scale: 1;
+  position: absolute;
+  inset: 0 0 auto;
+  box-sizing: border-box;
+  background: var(--popover, var(--background, light-dark(white, #0a0a0a)));
+  color: var(
+    --popover-foreground,
+    var(--foreground, light-dark(#0a0a0a, #fafafa))
+  );
+  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  box-shadow: 0 4px 12px #0000001a;
+  border-radius: var(--radius, 0.625rem);
+  height: var(--height);
+  transform: translateY(var(--translate)) scale(var(--scale));
+  overflow-wrap: anywhere;
+  touch-action: pan-x;
+}
+.ui-sonner [data-position^="bottom"] [data-notice] {
+  top: auto;
+  bottom: 0;
+}
+.ui-sonner [data-content] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 16px;
+  font-weight: 500;
+}
+.ui-sonner [data-content] > div {
+  min-width: 0;
+}
+.ui-sonner [data-notice] p {
+  font:
+    400 13px/1.4 ui-sans-serif,
+    system-ui,
+    sans-serif;
+  margin: 2px 0 0;
+  color: color-mix(in srgb, currentColor 75%, transparent);
+}
+.ui-sonner [data-notice] button {
+  border: none;
+  font:
+    500 12px/1.5 ui-sans-serif,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  color: var(--primary-foreground, light-dark(white, #171717));
+  background: var(--primary, light-dark(black, #e5e5e5));
+  margin-inline-start: auto;
+  border-radius: 4px;
+  padding: 0 8px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.ui-sonner [data-notice] [aria-label] {
+  position: absolute;
+  inset-inline-start: -6px;
+  top: -6px;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
+  background: var(--background, light-dark(white, #0a0a0a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  opacity: 0;
+}
+.ui-sonner [data-notice] [aria-label]:focus-visible {
+  opacity: 1;
+}
+
+.ui-sonner [data-type] [data-content] {
+  padding-inline-start: 12px;
+  gap: 12px;
+}
+.ui-sonner [data-notice] svg {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-sonner [data-notice] [aria-label] svg {
+  width: 13px;
+  height: 13px;
+  margin: auto;
+}
+.ui-sonner [popover]:not([data-expanded]) [data-notice] {
+  --translate: calc(var(--direction) * var(--index) * 14px);
+  --scale: calc(1 - var(--index) * 0.05);
+  height: var(--front-height);
+}
+.ui-sonner [popover]:not([data-expanded]) [data-behind] [data-content] {
+  opacity: 0;
+  pointer-events: none;
+}
+.ui-sonner [data-leaving] {
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 calc(var(--direction) * -22px);
+}
+.ui-sonner [data-scroll] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-sonner [data-notice] {
+    transition:
+      transform 0.4s,
+      opacity 0.4s,
+      height 0.4s,
+      translate 0.4s,
+      box-shadow 0.2s;
+  }
+  .ui-sonner [data-content] {
+    transition: opacity 0.4s;
+  }
+  @starting-style {
+    .ui-sonner [data-notice] {
+      opacity: 0;
+      translate: 0 calc(var(--direction) * (-100% - var(--edge)));
+    }
+  }
+  .ui-sonner [data-type="loading"] [data-content] > svg {
+    animation: ui-sonner-spin 0.8s linear infinite;
+  }
+  @keyframes ui-sonner-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

@@ -1,14 +1,15 @@
 import * as React from "react"
+import css from "../styles/dropdown-menu-group.css?raw"
+
 export function DropdownMenuGroup({
   className = "",
   ...props
 }: React.ComponentProps<"div">) {
   return (
     <>
-      <style
-        href="native-dropdown-menu-group"
-        precedence="components"
-      >{`.ui-dropdown-menu-group {min-width:0}`}</style>
+      <style href="native-dropdown-menu-group" precedence="components">
+        {css}
+      </style>
       <div
         role="group"
         {...props}

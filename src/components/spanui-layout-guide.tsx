@@ -1,3 +1,4 @@
+import { frameworks, type Framework } from "@spanui/frameworks"
 import { extraGuides } from "@spanui/layout-guides"
 import Link from "@/components/site-link"
 import { readFileFromRoot } from "@/lib/read-file"
@@ -110,7 +111,7 @@ export async function loadLayout({
   framework,
   topic,
 }: {
-  framework: string
+  framework: Framework
   topic: ReturnType<typeof layoutLinks>[number]
 }) {
   const path = "/standalone/" + framework + "-" + topic.slug
@@ -176,10 +177,10 @@ export function LayoutGuide({
         <h2>Install {topic.name}</h2>
         <p>
           Save the component as{" "}
-          <code>{topic.slug + (framework === "vue" ? ".vue" : ".tsx")}</code>.
-          Use the modular ZIP to share components across pages and keep all
-          their style variants. The standalone example above bundles the styles
-          used in the example.
+          <code>{topic.slug + "." + frameworks[framework].extension}</code>. Use
+          the modular ZIP to share components across pages and keep all their
+          style variants. The standalone example above bundles the styles used
+          in the example.
         </p>
         <div data-slot="layout-module">
           <ExportActions path={path} code={source} />

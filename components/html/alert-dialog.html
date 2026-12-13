@@ -1,0 +1,42 @@
+<div>
+  <button
+    type="button"
+    class="ui-button ui-alert-dialog"
+    data-variant="outline"
+    aria-haspopup="dialog"
+  >
+    Discard draft
+  </button>
+  <dialog
+    class="ui-alert-dialog-panel"
+    role="alertdialog"
+    aria-label="Discard draft?"
+  >
+    <header>
+      <h2>Discard draft?</h2>
+      <p>This will remove your unsaved changes. You can’t undo this action.</p>
+    </header>
+    <form method="dialog">
+      <footer>
+        <button
+          class="ui-button"
+          type="submit"
+          data-variant="outline"
+          value="cancel"
+          formnovalidate
+          autofocus
+        >
+          Cancel
+        </button>
+        <button
+          class="ui-button"
+          type="submit"
+          data-variant="destructive"
+          value="confirm"
+        >
+          Discard
+        </button>
+      </footer>
+    </form>
+  </dialog>
+</div>

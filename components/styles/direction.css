@@ -1,0 +1,5 @@
+.ui-direction {
+  unicode-bidi: isolate;
+  text-align: start;
+  min-width: 0;
+}

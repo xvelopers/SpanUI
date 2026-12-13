@@ -1,0 +1,37 @@
+<div>
+  <button
+    type="button"
+    class="ui-select"
+    role="combobox"
+    aria-label="Fruit"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+  >
+    <span>Select a fruit</span>
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </button>
+  <div
+    class="ui-select-menu"
+    role="listbox"
+    popover="auto"
+    aria-label="Fruits"
+  ></div>
+  <select name="fruit" hidden>
+    <option value="">Select a fruit</option>
+    <option value="apple">Apple</option>
+    <option value="banana">Banana</option>
+    <option value="blueberry">Blueberry</option>
+    <option value="grapes">Grapes</option>
+    <option value="pineapple">Pineapple</option>
+  </select>
+</div>

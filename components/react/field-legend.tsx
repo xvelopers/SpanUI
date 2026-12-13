@@ -1,8 +1,6 @@
 import * as React from "react"
+import css from "../styles/field-legend.css?raw"
 
-const css = /* CSS */ `
-.ui-field-legend {max-width:100%; overflow-wrap:anywhere;}
-`
 export function FieldLegend({
   className = "",
   ...props

@@ -1,3 +1,4 @@
+import { frameworks } from "@spanui/frameworks"
 import { createFileRoute } from "@tanstack/react-router"
 import { pageHead } from "@/lib/head"
 import { frameworkOfParam } from "@/lib/framework"
@@ -12,12 +13,17 @@ export const Route = createFileRoute("/standalone/$framework/")({
   }),
   loader: ({ params }) => frameworkOfParam(params.framework),
   head: ({ params }) => {
-    const vue = params.framework === "vue"
-    const name = vue ? "Vue" : "React"
+    const {
+      label: name,
+      version,
+      extension,
+    } = frameworks[frameworkOfParam(params.framework)]
     return pageHead(
       "/standalone/" + params.framework,
       `Copy-Paste ${name} Components Without Tailwind`,
-      `Preview ${components.length} ${vue ? "Vue 3.5+" : "React 19"} components and copy each as a single .${vue ? "vue" : "tsx"} file with embedded CSS. No Tailwind or additional UI packages required.`
+      params.framework === "html"
+        ? `Copy ${components.length} HTML components with plain CSS and vanilla JavaScript. No build tools or packages required.`
+        : `Preview ${components.length} ${name} ${version} components and copy each as a single .${extension} file with embedded CSS. No Tailwind or additional UI packages required.`
     )
   },
   component: Gallery,

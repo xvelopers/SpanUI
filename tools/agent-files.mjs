@@ -1,3 +1,9 @@
+import {
+  frameworks,
+  frameworkIds,
+  adapterIds,
+  defaultFramework,
+} from "../components/frameworks.ts"
 import { readFile, writeFile } from "node:fs/promises"
 import { strToU8, zipSync } from "fflate"
 import { familyOf, symbolName } from "./families.mjs"
@@ -14,7 +20,7 @@ const families = {
 
 // Every family uses the same module paths. Merging archives shares dependencies.
 export async function publishFamilies(index, fw, sources, destination) {
-  const ext = fw === "vue" ? ".vue" : ".tsx"
+  const ext = "." + frameworks[fw].extension
   for (const [name, rule] of Object.entries(families)) {
     const members = Object.keys(index).filter((id) => familyOf(id) === name)
     const files = {}
@@ -68,7 +74,7 @@ export async function publishGuides(index, folder) {
   const heading = [
     "# SpanUI",
     "",
-    "> Native controls for React 19 and Vue 3.5+. No additional runtime packages or Tailwind. Paths are relative to the SpanUI site root.",
+    "> Native controls for HTML, React 19 and Vue 3.5+. No additional runtime packages or Tailwind. Paths are relative to the SpanUI site root.",
     "",
     "## Guides",
     "- [Installation](/docs/installation)",
@@ -81,7 +87,8 @@ export async function publishGuides(index, folder) {
     "- [MCP](/docs/mcp) and [agent skill](/standalone/SKILL.md)",
     "- [Complete API guide](/llms-full.txt)",
     "",
-    "For one ready-to-run example use /standalone/{framework}-{id}-demo-standalone.txt. For editable shared modules use /standalone/{framework}-{id}-demo.zip. Use the same module once per project. API metadata is at /standalone/{framework}-{id}-api.json.",
+    "For plain HTML, copy /standalone/html-{id}.txt or download /standalone/html-{id}.zip with separate HTML, CSS and optional JavaScript files.",
+    "For a React or Vue example use /standalone/{framework}-{id}-demo-standalone.txt. For editable shared modules use /standalone/{framework}-{id}-demo.zip. Use the same module once per project. API metadata is at /standalone/{framework}-{id}-api.json.",
     "",
     "## Composition",
     ...Object.values(families).map((rule) => "- " + rule),
@@ -91,30 +98,35 @@ export async function publishGuides(index, folder) {
   const short = [...heading],
     full = [...heading]
   for (const [id, entry] of Object.entries(index)) {
-    short.push(
-      "- [" +
-        symbolName(id) +
-        "](/docs/components/react/" +
-        id +
-        ") · [Vue](/docs/components/vue/" +
-        id +
-        ") — " +
-        entry.description
-    )
+    const links = frameworkIds.map((fw) => {
+      const label =
+        fw === defaultFramework ? symbolName(id) : frameworks[fw].label
+      return "[" + label + "](/docs/components/" + fw + "/" + id + ")"
+    })
+    short.push("- " + links.join(" · ") + " — " + entry.description)
     full.push("", "### " + symbolName(id), "", entry.usage)
-    for (const fw of ["react", "vue"]) {
+    for (const fw of frameworkIds) {
       const api = entry[fw]
       full.push(
         "",
         "[" + fw + "](/docs/components/" + fw + "/" + id + ")",
-        api.import,
+        fw === "html"
+          ? "Copy /standalone/html-" +
+              id +
+              ".txt or download /standalone/html-" +
+              id +
+              ".zip."
+          : api.import,
         JSON.stringify(api)
       )
     }
   }
   for (const kind of ["blocks", "pages"]) {
     const list = JSON.parse(
-      await readFile(folder + "/react-" + kind + ".json", "utf8")
+      await readFile(
+        folder + "/" + defaultFramework + "-" + kind + ".json",
+        "utf8"
+      )
     )
     for (const lines of [short, full]) {
       lines.push("", kind === "blocks" ? "## Blocks" : "## Pages")
@@ -123,11 +135,19 @@ export async function publishGuides(index, folder) {
         lines.push(
           "- " +
             item.title +
-            " · [React](/standalone/react-" +
-            file +
-            ".zip) · [Vue](/standalone/vue-" +
-            file +
-            ".zip)" +
+            " · " +
+            adapterIds
+              .map(
+                (fw) =>
+                  "[" +
+                  frameworks[fw].label +
+                  "](/standalone/" +
+                  fw +
+                  "-" +
+                  file +
+                  ".zip)"
+              )
+              .join(" · ") +
             (lines === full
               ? " — " + [...item.parts, ...(item.helpers ?? [])].join(", ")
               : "")

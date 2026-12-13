@@ -2,6 +2,14 @@
 
 Run these commands from the repository root after [building the exports](README.md#local-development) and starting the docs server. Set `PREVIEW_URL` to change the server under test. The default is `http://127.0.0.1:4000`.
 
+## Component parity
+
+`npm run test:parity` checks the React, Vue and HTML previews in Chrome. Run `npm run test:parity -- --standalone` to substitute the single-file React and Vue exports. HTML previews include the plain JavaScript directly. The production suite runs the default check against the static build.
+
+Every main preview must load its shared CSS, follow the light and dark color schemes and fit at 320px and 768px. For examples with matching states, the suite also compares computed colors, typography, borders and spacing. Example content and variants can differ between frameworks.
+
+The interaction checks cover keyboard navigation, selection, one-time codes and focus restoration. Chrome touch emulation at 390px checks Segmented Control, Select and Dialog in dark mode.
+
 ## Browser checks
 
 ```sh

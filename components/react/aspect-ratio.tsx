@@ -1,20 +1,6 @@
 import * as React from "react"
+import css from "../styles/aspect-ratio.css?raw"
 
-const css = /* CSS */ `
-.ui-aspect-ratio {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-}
-.ui-aspect-ratio > :is(img, video, iframe) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  object-fit: cover;
-}
-`
 type Props = React.ComponentProps<"div"> & { ratio?: number }
 export function AspectRatio({ ratio = 1, className = "", ...props }: Props) {
   return (

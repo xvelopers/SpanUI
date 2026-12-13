@@ -12,8 +12,4 @@ withDefaults(defineProps<{ code: string; index: number; length?: number }>(), {
     >{{ code[index] }}</span
   >
 </template>
-<style>
-.ui-input-otp-slot {
-  min-width: 0;
-}
-</style>
+<style src="../styles/input-otp-slot.css"></style>

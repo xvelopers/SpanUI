@@ -1,4 +1,6 @@
-// An entry is added when both standalone files and both demos are available.
+import { isFramework } from "./frameworks.ts"
+
+// Each public component has an adapter and a demo for every registered framework.
 export const standalone: Record<string, string> = {
   "number-field":
     "Provide a label and set min, max and step to bound the value. Arrow keys adjust the number. Home and End jump to the limits. Enter or blur commits typed input. Set locale and formatOptions for Intl.NumberFormat. A named field submits the raw number, so 25% submits 0.25. Use defaultValue or value and onValueChange in React, or v-model in Vue.",
@@ -225,7 +227,8 @@ export const standaloneDescriptions: Record<string, string> = {
   "code-block":
     "Show code with optional line numbers, highlighted changes and a copy action.",
   collapsible: "Show or hide details with a native disclosure control.",
-  "multi-select": "Search a list and select multiple options as removable chips or a count.",
+  "multi-select":
+    "Search a list and select multiple options as removable chips or a count.",
   combobox: "Filter suggestions as you type and choose a matching result.",
   command: "Find commands by typing or navigating with the keyboard.",
   "context-menu": "Open actions with a right click or the keyboard.",
@@ -295,7 +298,8 @@ export const standaloneDescriptions: Record<string, string> = {
     "Keep long content inside a scrollable region with styled scrollbars.",
   separator: "Divide groups of content with a horizontal or vertical rule.",
   sheet: "Open a panel from an edge of the screen for a secondary task.",
-  sidebar: "Organize navigation in a fixed sidebar, an icon rail, or an offcanvas panel.",
+  sidebar:
+    "Organize navigation in a fixed sidebar, an icon rail, or an offcanvas panel.",
   skeleton: "Reserve space for content while it loads.",
   spinner: "Indicate an operation is in progress when its duration is unknown.",
   switch: "Turn a setting on or off.",
@@ -328,11 +332,13 @@ export const standaloneDescriptions: Record<string, string> = {
   slider: "A single-value range input with a styled track and thumb.",
 }
 
+export const componentIds = Object.keys(standalone).sort()
+
 export function standaloneRoute(slug?: string[]) {
   if (
     slug?.length !== 3 ||
     slug[0] !== "components" ||
-    (slug[1] !== "react" && slug[1] !== "vue") ||
+    !isFramework(slug[1]) ||
     !Object.hasOwn(standalone, slug[2])
   )
     return null

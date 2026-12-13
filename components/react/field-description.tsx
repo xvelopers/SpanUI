@@ -1,8 +1,6 @@
 import * as React from "react"
+import css from "../styles/field-description.css?raw"
 
-const css = /* CSS */ `
-.ui-field-description {margin:0;color:var(--muted-foreground,light-dark(#737373,#a1a1a1));font-size:.8125rem;line-height:1.5;overflow-wrap:anywhere;}
-`
 export function FieldDescription({
   className = "",
   ...props

@@ -1,22 +1,5 @@
 import * as React from "react"
-
-const css = /* CSS */ `
-.ui-field-error {
-  margin: 0;
-  color: var(--destructive, light-dark(#b91c1c, #ff8080));
-  font: inherit;
-  font-size: .8125rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-.ui-field-error:empty {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-`
+import css from "../styles/field-error.css?raw"
 
 export function FieldError({
   className = "",

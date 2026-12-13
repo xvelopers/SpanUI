@@ -1,0 +1,83 @@
+.ui-popover-panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  max-height: calc(100dvh - 12px);
+  max-width: calc(100vw - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius, 0.625rem);
+  padding: 16px;
+  background: var(--card, light-dark(white, #171717));
+  color: var(--foreground, light-dark(#000, #fafafa));
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  width: 20rem;
+  box-shadow:
+    0 0 0 1px #8883,
+    0 4px 10px -2px #0002;
+}
+.ui-popover-panel strong {
+  font-weight: 500;
+}
+.ui-popover-panel p {
+  margin: 4px 0;
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+.ui-popover-panel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ui-popover-panel input {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-popover-panel {
+    opacity: 0;
+    transform: translate(var(--shift-x, 0px), var(--shift-y, -6px)) scale(0.95);
+    transform-origin: center top;
+    transition:
+      opacity 130ms ease-out,
+      transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+  .ui-popover-panel[data-side="top"] {
+    --shift-y: 6px;
+    transform-origin: center bottom;
+  }
+  .ui-popover-panel[data-side="left"] {
+    --shift-x: 6px;
+    --shift-y: 0px;
+    transform-origin: right center;
+  }
+  .ui-popover-panel[data-side="right"] {
+    --shift-x: -6px;
+    --shift-y: 0px;
+    transform-origin: left center;
+  }
+  .ui-popover-panel[data-side="center"] {
+    --shift-y: 0px;
+  }
+  .ui-popover-panel:not(:popover-open) {
+    pointer-events: none;
+  }
+  .ui-popover-panel:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .ui-popover-panel:popover-open {
+      opacity: 0;
+      transform: translate(var(--shift-x, 0px), var(--shift-y, -6px))
+        scale(0.95);
+    }
+  }
+}

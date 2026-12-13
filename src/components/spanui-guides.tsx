@@ -19,9 +19,9 @@ export function Guide({ name }: { name: string }) {
     return (
       <>
         <p>
-          Start with a TypeScript project using React 19 or Vue 3.5 and later.
-          Each component is a local file with embedded CSS. It inherits the font
-          from your page.
+          Use plain HTML or start with a TypeScript project using React 19 or
+          Vue 3.5 and later. Each component is a local file with embedded CSS.
+          It inherits the font from your page.
         </p>
         <h2>React</h2>
         <p>
@@ -47,6 +47,19 @@ export function Guide({ name }: { name: string }) {
             '<script setup lang="ts">\nimport Button from "./button.vue"\n</script>\n\n<template>\n  <Button variant="outline">Save</Button>\n</template>'
           }
         />
+        <h2 id="html">HTML</h2>
+        <p>
+          Open <Link href="/docs/components/html/button">Button for HTML</Link>,
+          choose <strong>Copy component</strong> and paste it into your page.
+          The CSS is included. Interactive components like{" "}
+          <Link href="/docs/components/html/tabs">Tabs</Link> also include plain
+          JavaScript. Keep the script immediately after the component.
+        </p>
+        <p>
+          For separate files, choose <strong>Download ZIP</strong>, extract it
+          and open the HTML file directly in your browser. You don't need npm or
+          a build step.
+        </p>
         <h2>Browser support</h2>
         <p>
           Use a browser with native dialog and popover support and CSS
@@ -56,7 +69,7 @@ export function Guide({ name }: { name: string }) {
           emulation. Safari, iOS Safari and Android Chrome still need device
           testing.
         </p>
-        <h2>Choose an example format</h2>
+        <h2>React and Vue example formats</h2>
         <p>
           <strong>Copy standalone</strong> gives you the complete example in one
           file, including styles and behavior. Save it as{" "}
@@ -146,8 +159,9 @@ export function Guide({ name }: { name: string }) {
     return (
       <>
         <p>
-          Choose a color in the <Link href="/standalone/react">React</Link> or{" "}
-          <Link href="/standalone/vue">Vue</Link> gallery. The preview updates
+          Choose a color in the <Link href="/standalone/react">React</Link>,{" "}
+          <Link href="/standalone/vue">Vue</Link> or{" "}
+          <Link href="/standalone/html">HTML</Link> gallery. The preview updates
           immediately. Copy the component to include that palette in its style
           block.
         </p>
@@ -255,6 +269,15 @@ export function Guide({ name }: { name: string }) {
           <Link href="/docs/components/vue/select">Select</Link>.
         </p>
         <h2>Read the source</h2>
+        <p>
+          For a plain HTML snippet, call <code>get_component</code> with the
+          following arguments. Add <code>format</code> set to <code>files</code>{" "}
+          for separate HTML, CSS and JavaScript files. Each HTML component has
+          one working example.
+        </p>
+        <Sample
+          code={JSON.stringify({ name: "tabs", framework: "html" }, null, 2)}
+        />
         <ul>
           <li>
             <code>list_components</code> returns component names.
@@ -269,7 +292,7 @@ export function Guide({ name }: { name: string }) {
           </li>
           <li>
             <code>list_examples</code> returns example titles and variant names
-            for a component.
+            for React and Vue components.
           </li>
           <li>
             <code>get_component</code> reads the component file. Add{" "}
@@ -375,9 +398,9 @@ export function Guide({ name }: { name: string }) {
   return (
     <>
       <p>
-        SpanUI is a collection of React and Vue components you can copy into
-        your project. Each file contains its markup, styles and behavior. You
-        can edit it just like any other source file in your app.
+        SpanUI is a collection of React, Vue and HTML components you can copy
+        into your project. Each file contains its markup, styles and behavior.
+        You can edit it just like any other source file in your app.
       </p>
       <p id="credits">
         Thanks to the <a href="https://ui.shadcn.com/">shadcn/ui</a>{" "}
@@ -387,9 +410,10 @@ export function Guide({ name }: { name: string }) {
       </p>
       <h2>Choose your framework</h2>
       <p>
-        Browse <Link href="/standalone/react">React components</Link> or{" "}
-        <Link href="/standalone/vue">Vue components</Link>. Every component page
-        lets you switch frameworks, try examples and inspect the source.
+        Browse <Link href="/standalone/react">React components</Link>,{" "}
+        <Link href="/standalone/vue">Vue components</Link> or{" "}
+        <Link href="/standalone/html">HTML components</Link>. Every component
+        page lets you switch frameworks, try examples and inspect the source.
       </p>
       <h2>Copy your first component</h2>
       <ol>
@@ -399,15 +423,16 @@ export function Guide({ name }: { name: string }) {
         </li>
         <li>Save it with the filename shown below the preview.</li>
         <li>
-          Use <strong>Copy modular</strong> under Usage to reuse local
-          components. Choose <strong>Download ZIP</strong> if you need the other
-          imports too.
+          For HTML, choose <strong>Download ZIP</strong> for separate files. In
+          React and Vue, use <strong>Copy modular</strong> under Usage to reuse
+          local components. Choose <strong>Download ZIP</strong> if you need the
+          other imports too.
         </li>
       </ol>
       <p>
         The <Link href="/docs/installation">installation guide</Link> walks
-        through a button in both frameworks. Use a modern browser for features
-        such as native dialogs, popovers and CSS color functions.
+        through a button in React, Vue and HTML. Use a modern browser for
+        features such as native dialogs, popovers and CSS color functions.
       </p>
       <h2>Build a form</h2>
       <p>

@@ -13,8 +13,8 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "/",
-      "React & Vue Components Without Tailwind",
-      `Copy and paste ${components.length} React and Vue components without Tailwind CSS. Each TypeScript file includes its own styles and needs only your framework.`
+      "React, Vue & HTML Components Without Tailwind",
+      `Copy and paste ${components.length} components for React, Vue and HTML without Tailwind CSS. Each file includes its own styles.`
     ),
   component: Home,
 })
@@ -37,9 +37,9 @@ function Home() {
             <span className="hero-ending">No extra dependencies.</span>
           </h1>
           <p className="hero-description">
-            Copy and paste {components.length} React and Vue components built
-            with plain CSS and native browser APIs. The code is yours to
-            customize.
+            Copy and paste {components.length} components for React, Vue and
+            HTML built with plain CSS and native browser APIs. The code is yours
+            to customize.
           </p>
           <Inline gap="sm" className="hero-actions">
             <Link href="/docs/installation" className="hero-primary">

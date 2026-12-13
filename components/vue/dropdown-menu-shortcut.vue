@@ -3,8 +3,4 @@
     ><slot
   /></kbd>
 </template>
-<style>
-.ui-dropdown-menu-shortcut {
-  white-space: nowrap;
-}
-</style>
+<style src="../styles/dropdown-menu-shortcut.css"></style>

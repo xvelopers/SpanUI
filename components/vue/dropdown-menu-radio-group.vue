@@ -12,8 +12,4 @@ provide("spanui-menu-radio", selected)
     <slot />
   </div>
 </template>
-<style>
-.ui-dropdown-menu-radio-group {
-  min-width: 0;
-}
-</style>
+<style src="../styles/dropdown-menu-radio-group.css"></style>

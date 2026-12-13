@@ -1,3 +1,4 @@
+import { adapterIds, frameworks, type Framework } from "@spanui/frameworks"
 import Link from "@/components/site-link"
 import {
   blockCategory,
@@ -23,7 +24,7 @@ export async function loadBlocks({
   framework,
   category,
 }: {
-  framework: "react" | "vue"
+  framework: Framework
   category: string
 }) {
   const [manifest, pages] = await Promise.all([
@@ -52,7 +53,8 @@ export function BlocksPage({
   selected,
   count,
 }: Awaited<ReturnType<typeof loadBlocks>>) {
-  const path = (group: string, fw: string = framework) => blocksPath(fw, group)
+  const path = (group: string, fw: Framework = framework) =>
+    blocksPath(fw, group)
   const next =
     groups[
       (groups.findIndex((g) => g.toLowerCase() === category) + 1) %
@@ -90,15 +92,13 @@ export function BlocksPage({
           })}
         </nav>
         <nav className={styles.switch} aria-label="Framework">
-          {["React", "Vue"].map((name) => (
+          {adapterIds.map((id) => (
             <Link
-              key={name}
-              href={path(category, name.toLowerCase()) + "#blocks"}
-              aria-current={
-                framework === name.toLowerCase() ? "page" : undefined
-              }
+              key={id}
+              href={path(category, id) + "#blocks"}
+              aria-current={framework === id ? "page" : undefined}
             >
-              {name}
+              {frameworks[id].label}
             </Link>
           ))}
         </nav>
