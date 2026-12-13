@@ -179,6 +179,8 @@ export const standalone: Record<string, string> = {
   kbd: "Wrap each key name or icon in a kbd element. Use a flex row to group shortcuts. Bind the actual shortcut in the host application.",
   switch:
     'Use size="sm" for the small switch. React supports checked, defaultChecked and onCheckedChange. In Vue use v-model:checked. Name, value, disabled and required work with native forms.',
+  "color-picker":
+    'Drag across the color field or use the arrow keys to adjust saturation and brightness. Switch between HEX and RGB, enter an opacity percentage, or pick a preset. Use variant="circle", "swatch" or "inline". The native option opens the browser picker for opaque colors. Set name to submit #rrggbb or #rrggbbaa. Bind value and onValueChange in React or v-model in Vue.',
   checkbox:
     "Use checked and onCheckedChange or defaultChecked in React, and v-model:checked in Vue. Set indeterminate for a mixed state. The browser handles Space, labels, validation and form submission.",
   input:
@@ -223,6 +225,8 @@ export const standaloneDescriptions: Record<string, string> = {
   "card-description": "Place below CardTitle for supporting text.",
   "card-action": "Place a button in the action column of CardHeader.",
   card: "Group content and actions in a panel with a header and footer.",
+  "color-picker":
+    "Choose a color with a gradient, presets, HEX or RGB values and opacity.",
   checkbox: "Select independent options in a form.",
   "code-block":
     "Show code with optional line numbers, highlighted changes and a copy action.",

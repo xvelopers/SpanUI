@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import { useLocation, useNavigate } from "@tanstack/react-router"
+import { useHydrated, useLocation, useNavigate } from "@tanstack/react-router"
 import {
   comparisons,
   frameworkOf,
@@ -26,6 +26,13 @@ const FrameworkContext = createContext<{
 
 export function FrameworkProvider({ children }: { children: ReactNode }) {
   const path = useLocation({ select: (location) => location.pathname })
+  const hydrated = useHydrated()
+  const presetFramework = useLocation({
+    select: (location) =>
+      location.pathname === "/create"
+        ? new URLSearchParams(location.searchStr).get("framework")
+        : null,
+  })
   const navigate = useNavigate()
   const [saved, setSaved] = useState<Framework>(defaultFramework)
   // The homepage and shared guides have no framework segment in their URL.
@@ -33,7 +40,14 @@ export function FrameworkProvider({ children }: { children: ReactNode }) {
     path === "/" ||
     path === comparisons.overview.href ||
     guides.some(({ name }) => path === (name ? "/docs/" + name : "/docs"))
-  const current = shared ? null : frameworkOf(path)
+  const current =
+    path === "/create"
+      ? hydrated && isFramework(presetFramework)
+        ? presetFramework
+        : null
+      : shared
+        ? null
+        : frameworkOf(path)
   function remember(target: Framework) {
     setSaved(target)
     try {
@@ -53,6 +67,16 @@ export function FrameworkProvider({ children }: { children: ReactNode }) {
   }, [current])
 
   function selectFramework(target: Framework) {
+    if (path === "/create") {
+      remember(target)
+      void navigate({
+        to: "/create",
+        search: (prev) => ({ ...prev, framework: target }),
+        replace: true,
+        resetScroll: false,
+      })
+      return
+    }
     if (shared) return remember(target)
     if (target !== current)
       void navigate({

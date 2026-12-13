@@ -19,6 +19,7 @@ import {
 export function sitePaths() {
   const paths = [
     "/",
+    "/create",
     ...Object.values(comparisons).map(({ href }) => href),
     ...guides.map(({ name }) => (name ? "/docs/" + name : "/docs")),
   ]

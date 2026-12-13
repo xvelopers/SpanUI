@@ -8,14 +8,14 @@ import Link from "@/components/site-link"
 import { SpanUIHeader } from "@/components/spanui-nav"
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const home = useLocation({ select: (location) => location.pathname === "/" })
+  const path = useLocation({ select: (location) => location.pathname })
   return (
     <div data-slot="layout" className="site-shell">
       <FrameworkProvider>
         <SpanUIHeader />
         <main className="site-main">{children}</main>
       </FrameworkProvider>
-      {home ? (
+      {path === "/create" ? null : path === "/" ? (
         <HomeFooter />
       ) : (
         <footer className="site-footer">

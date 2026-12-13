@@ -2,6 +2,10 @@
 
 Run these commands from the repository root after [building the exports](README.md#local-development) and starting the docs server. Set `PREVIEW_URL` to change the server under test. The default is `http://127.0.0.1:4000`.
 
+## SpanUI Create
+
+Run `node tools/create-test.mjs` to exercise the editor, preset links, clipboard, mobile controls and framework previews. The test checks the contents of all three ZIP downloads. The production suite repeats it against the prerendered site so shared links are checked on a fresh page load.
+
 ## Component parity
 
 `npm run test:parity` checks the React, Vue and HTML previews in Chrome. Run `npm run test:parity -- --standalone` to substitute the single-file React and Vue exports. HTML previews include the plain JavaScript directly. The production suite runs the default check against the static build.

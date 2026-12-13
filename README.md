@@ -4,6 +4,10 @@ SpanUI is an [MIT-licensed](LICENSE.md) collection of components for plain HTML,
 
 [Documentation](https://spanui.com/docs) · [React components](https://spanui.com/standalone/react) · [Vue components](https://spanui.com/standalone/vue) · [HTML components](https://spanui.com/standalone/html) · [Blocks](https://spanui.com/blocks)
 
+## Create a theme
+
+Open [SpanUI Create](https://spanui.com/create) or choose **New** in the header. Try the overview or select an individual component. Customize colors, typography and corners, then share a preset link or choose **Get Code**. Copy the CSS into an app that already loads your font, or download a ZIP with components, theme CSS, the selected font and the overview icons. The HTML download opens offline with `index.html`.
+
 ## Use a component
 
 For plain HTML, open a component such as [Tabs](https://spanui.com/docs/components/html/tabs) and choose **Copy component**. Paste the snippet into your page body. It includes the styles and any JavaScript needed. Keep the script directly after the markup. To edit the files separately, choose **Download ZIP**, extract the archive and open the HTML file in a browser. No npm installation or build step is needed.

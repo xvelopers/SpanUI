@@ -84,6 +84,7 @@ try {
     const checks = [
       ["static-site"],
       ["html-site"],
+      ["create"],
       ["parity"],
       ["gallery"],
       ["gallery-integration"],

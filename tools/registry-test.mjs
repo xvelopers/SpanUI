@@ -44,6 +44,7 @@ assert.equal(
 )
 const shared = new Set([
   "/",
+  "/create",
   comparisons.overview.href,
   ...guides.map(({ name }) => (name ? "/docs/" + name : "/docs")),
 ])
@@ -53,7 +54,7 @@ for (const path of paths) {
     const next = frameworkPath(path, target)
     assert.ok(paths.has(next), path + " links to missing " + next)
     assert.equal(frameworkOf(next), target, next)
-    // The homepage and shared guides have no framework segment.
+    // Shared routes have no framework segment. Create stores its selection in the query.
     if (
       shared.has(path) ||
       (target === "html" &&

@@ -93,6 +93,29 @@ try {
       () => document.documentElement.scrollWidth <= innerWidth
     )
   )
+  await page.goto(base + "/docs/components/html/color-picker")
+  const styles = page.getByRole("group", { name: "Picker style" })
+  for (const style of ["Circle", "Swatch", "Inline", "Default"]) {
+    await styles.getByText(style, { exact: true }).click()
+    const variant = style.toLowerCase()
+    const picker = demo.locator(
+      '.ui-color-picker[data-variant="' + variant + '"]'
+    )
+    if (style !== "Inline")
+      await picker.getByRole("button", { name: "Accent color" }).click()
+    await picker.getByRole("slider", { name: "Hue" }).waitFor()
+    await copy.click()
+    await page.waitForFunction(
+      (value) => window.lastCopy?.includes('data-variant="' + value + '"'),
+      variant
+    )
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth
+      )
+    )
+  }
+  console.log("PASS HTML picker styles and variant-specific copies")
   assert.deepEqual(errors, [])
   console.log(
     "PASS HTML gallery, theming, preview interaction, snippets, separate files, framework switching and mobile layout"

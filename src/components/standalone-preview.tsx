@@ -104,8 +104,10 @@ function usePreviewSize(enabled = true) {
             : popup
               ? Math.min(540, popup.scrollHeight + 32)
               : 0
-        const trigger = popup?.matches("[data-calendar]")
-          ? popup.closest(".ui-date-picker")?.querySelector("[data-trigger]")
+        const trigger = popup?.matches("[data-calendar], [data-color-panel]")
+          ? popup
+              .closest(".ui-date-picker, .ui-color-picker")
+              ?.querySelector("[data-trigger], [data-color-trigger]")
           : null
         // Keep the trigger centered in the original preview as the frame grows.
         const pickerHeight =
@@ -119,10 +121,12 @@ function usePreviewSize(enabled = true) {
       const observe = () => {
         resize.disconnect()
         if (app.firstElementChild) resize.observe(app.firstElementChild)
-        const calendar = app.querySelector(".ui-date-picker [data-calendar]")
-        if (calendar) {
+        const panel = app.querySelector(
+          ".ui-date-picker [data-calendar], .ui-color-picker [data-color-panel]"
+        )
+        if (panel) {
           app.style.minHeight = iframe.style.height
-          resize.observe(calendar)
+          resize.observe(panel)
         }
         fit()
       }
@@ -352,6 +356,7 @@ const previewHeights: Record<string, number> = {
   "multi-select": 464,
   combobox: 400,
   "range-calendar": 416,
+  "color-picker--inline": 380,
   sonner: 288,
   accordion: 300,
   "alert-dialog": 224,

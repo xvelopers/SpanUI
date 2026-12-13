@@ -122,6 +122,15 @@ export async function publishHtml(destination, index) {
         )
       ),
     }
+    if (id === "color-picker") {
+      for (const variant of ["circle", "swatch", "inline"]) {
+        const example = markup.replace(
+          'data-variant="default"',
+          'data-variant="' + variant + '"'
+        )
+        outputs["--" + variant + ".html"] = preview(id, example, css, script)
+      }
+    }
     await Promise.all(
       Object.entries(outputs).map(([suffix, data]) =>
         writeFile(prefix + suffix, data)

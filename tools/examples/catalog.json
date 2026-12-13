@@ -743,6 +743,43 @@
       "suffix": "markdown"
     }
   ],
+  "color-picker": [
+    {
+      "name": "color-picker-circular",
+      "title": "Circular",
+      "suffix": "circular"
+    },
+    {
+      "name": "color-picker-inline",
+      "title": "Inline",
+      "suffix": "inline"
+    },
+    {
+      "name": "color-picker-native",
+      "title": "Native",
+      "suffix": "native"
+    },
+    {
+      "name": "color-picker-swatch-only",
+      "title": "Swatch Only",
+      "suffix": "swatch-only"
+    },
+    {
+      "name": "color-picker-controlled",
+      "title": "Controlled",
+      "suffix": "controlled"
+    },
+    {
+      "name": "color-picker-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "color-picker-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
   "collapsible": [
     {
       "name": "collapsible-basic",

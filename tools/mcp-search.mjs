@@ -11,6 +11,7 @@ const aliases = {
   bubble: "chat message",
   carousel: "slideshow image gallery",
   chart: "graph analytics visualization",
+  "color-picker": "colorpicker colour picker hex rgb color input swatch native opacity eyedropper circle",
   combobox:
     "search searchable dropdown select autocomplete typeahead filter options",
   command: "command palette spotlight shortcut search cmd ctrl k",

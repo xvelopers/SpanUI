@@ -1,0 +1,322 @@
+.ui-color-picker {
+  --cp-border: var(--border, light-dark(#e4e4e7, #ffffff24));
+  --cp-muted: var(--muted-foreground, light-dark(#71717a, #a1a1aa));
+  --cp-bg: var(--popover, light-dark(#fff, #1c1c1e));
+  --cp-check: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0/10px 10px;
+  --cp-ring: 0 0 0 2px var(--cp-bg), 0 0 0 4px var(--ring, #999);
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  max-width: 100%;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--foreground, light-dark(#18181b, #fafafa));
+}
+.ui-color-picker *,
+.ui-color-picker {
+  box-sizing: border-box;
+}
+.ui-color-picker [hidden] {
+  display: none !important;
+}
+.ui-color-picker [data-picker-body] {
+  display: contents;
+}
+.ui-color-picker :is(button, input) {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  min-width: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.ui-color-picker :is(button, input[type="color"], input[type="range"]) {
+  cursor: pointer;
+}
+.ui-color-picker :is(button, input):focus-visible {
+  outline: 2px solid var(--ring, #888);
+  outline-offset: 2px;
+}
+.ui-color-picker:has(> input:disabled) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ui-color-picker svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-color-picker [data-color-trigger],
+.ui-color-picker:has(> input[type="color"]) {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  background: var(--background, light-dark(#fff, #ffffff08));
+  padding: 6px 10px 6px 7px;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--radius, 9px);
+  height: 36px;
+  box-shadow: 0 1px 2px #0000000a;
+  font-variant-numeric: tabular-nums;
+}
+.ui-color-picker [data-color-trigger]:hover {
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+.ui-color-picker [data-color-trigger] svg {
+  color: var(--cp-muted);
+  margin-inline-start: 5px;
+}
+.ui-color-picker [data-color-trigger] i,
+.ui-color-picker > input[type="color"] {
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  background:
+    linear-gradient(var(--cp-value), var(--cp-value)), var(--cp-check);
+  box-shadow: inset 0 0 0 1px #0002;
+}
+.ui-color-picker > input[type="color"] {
+  appearance: none;
+  overflow: hidden;
+}
+.ui-color-picker > input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.ui-color-picker > input[type="color"]::-webkit-color-swatch {
+  border: 0;
+}
+.ui-color-picker > input[type="color"]::-moz-color-swatch {
+  border: 0;
+}
+.ui-color-picker:has(> input[type="color"]) [type="text"] {
+  width: 8ch;
+}
+.ui-color-picker:is([data-variant="circle"], [data-variant="swatch"]) {
+  --cp-shape: 9px;
+}
+.ui-color-picker[data-variant="circle"] {
+  --cp-shape: 50%;
+}
+.ui-color-picker:is([data-variant="circle"], [data-variant="swatch"])
+  :is([data-color-trigger] span, [data-color-trigger] svg) {
+  display: none;
+}
+.ui-color-picker:is([data-variant="circle"], [data-variant="swatch"])
+  [data-color-trigger],
+.ui-color-picker:is([data-variant="circle"], [data-variant="swatch"]):has(
+    > input[type="color"]
+  ) {
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  border-radius: var(--cp-shape);
+}
+.ui-color-picker:is([data-variant="circle"], [data-variant="swatch"])
+  :is([data-color-trigger] i, input[type="color"]) {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--cp-shape) - 3px);
+}
+.ui-color-picker[data-variant="circle"]
+  :is([data-color-trigger] i, input[type="color"]) {
+  border-radius: 50%;
+}
+.ui-color-picker [data-color-panel] {
+  background: var(--cp-bg);
+  color: var(--popover-foreground, inherit);
+  border: 1px solid var(--cp-border);
+  border-radius: 15px;
+  padding: 12px;
+  width: 284px;
+  max-width: 100%;
+  gap: 15px;
+  box-shadow: 0 1px 3px #0000000d;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ui-color-picker [data-color-panel]:not([popover]),
+.ui-color-picker [data-color-panel]:popover-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ui-color-picker [data-color-panel][popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow:
+    0 12px 36px #0002,
+    0 2px 6px #0001;
+}
+.ui-color-picker [data-plane] {
+  position: relative;
+  height: 150px;
+  touch-action: none;
+  cursor: crosshair;
+  background-image:
+    linear-gradient(transparent, #000),
+    linear-gradient(90deg, white, transparent);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.ui-color-picker [data-plane] input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ui-color-picker [data-plane]:focus-within {
+  box-shadow: var(--cp-ring);
+}
+.ui-color-picker [data-plane] i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--cp-solid);
+  box-shadow:
+    0 0 0 1px #0002,
+    0 1px 4px #0006;
+}
+.ui-color-picker [data-rails] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ui-color-picker [data-rails] button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--cp-border);
+  border-radius: 8px;
+}
+.ui-color-picker [data-rails] button:hover,
+.ui-color-picker [data-format]:hover {
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
+}
+.ui-color-picker [data-rails] svg {
+  width: 17px;
+  height: 17px;
+}
+.ui-color-picker [data-rails] span {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 3px 0;
+}
+.ui-color-picker [data-rails] input {
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, red, #ff0, #0f0, #0ff, #00f, #f0f, red);
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.ui-color-picker [data-rails] input + input {
+  background:
+    linear-gradient(90deg, transparent, var(--cp-solid)), var(--cp-check);
+}
+.ui-color-picker [data-rails] input::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 1px #0002,
+    0 1px 3px #0004;
+}
+.ui-color-picker [data-rails] input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  background: transparent;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 1px #0002,
+    0 1px 3px #0004;
+}
+.ui-color-picker [data-fields] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  font-size: 12px;
+}
+.ui-color-picker [data-fields] > :is(button, input, label),
+.ui-color-picker [data-rgb] input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  text-align: center;
+  border-radius: 7px;
+  border: 1px solid var(--cp-border);
+}
+.ui-color-picker [data-format] {
+  padding: 0 7px;
+  gap: 4px;
+}
+.ui-color-picker [data-format] svg {
+  width: 13px;
+  color: var(--cp-muted);
+}
+.ui-color-picker [data-fields] label {
+  padding: 0 7px;
+  color: var(--cp-muted);
+  gap: 2px;
+}
+.ui-color-picker [data-fields] label input {
+  width: 3.3ch;
+  text-align: end;
+  color: var(--foreground, light-dark(#18181b, #fafafa));
+}
+.ui-color-picker [data-fields] label:focus-within {
+  box-shadow: var(--cp-ring);
+}
+.ui-color-picker [data-fields] label input:focus-visible {
+  outline: none;
+}
+.ui-color-picker [data-rgb] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+}
+.ui-color-picker [data-presets] {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  border-top: 1px solid var(--cp-border);
+  padding: 14px 2px 3px;
+}
+.ui-color-picker [data-presets] button {
+  width: 19px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #8080803d;
+}
+.ui-color-picker [data-presets] button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--cp-bg),
+    0 0 0 3px currentColor;
+}
+.ui-color-picker [data-presets] button:hover {
+  transform: scale(1.1);
+}

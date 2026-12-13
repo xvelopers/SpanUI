@@ -1,3 +1,4 @@
+import { checkColorPicker } from "./check-color-picker.mjs"
 import assert from "node:assert/strict"
 import { once } from "node:events"
 import { readFile } from "node:fs/promises"
@@ -363,6 +364,37 @@ const checks = {
   async collapsible(el) {
     await el.locator("summary").click()
     assert.ok(await el.evaluate((e) => e.open))
+  },
+  async "color-picker"(el) {
+    await checkColorPicker(el)
+    const prefix = page.url().replace(/\.html$/, "")
+    await page.goto(prefix + "--controlled.html")
+    await el.getByRole("button", { name: "Brand color" }).click()
+    const field = el.locator("[data-hex]")
+    await field.fill("#6c9")
+    await field.press("Enter")
+    assert.equal(await page.locator("output").innerText(), "#66cc99")
+    await el.getByRole("slider", { name: "Opacity" }).fill("50")
+    assert.equal(await page.locator("output").innerText(), "#66cc9980")
+    for (const variant of ["swatch-only", "circular"]) {
+      await page.goto(prefix + "--" + variant + ".html")
+      const trigger = el.locator("[data-color-trigger]")
+      await trigger.waitFor()
+      assert.equal(await trigger.innerText(), "")
+      await trigger.click()
+      await field.waitFor()
+      await page.mouse.click(1, 1)
+      await field.waitFor({ state: "hidden" })
+    }
+    await page.goto(prefix + "--inline.html")
+    await field.waitFor()
+    assert.equal(await el.locator("[data-color-trigger]").count(), 0)
+    await page.goto(prefix + "--native.html")
+    await el.locator("input[type=color]").fill("#a41d85")
+    assert.equal(await el.locator("input[type=text]").inputValue(), "#A41D85")
+    await page.goto(prefix + "--disabled.html")
+    await el.waitFor()
+    assert.ok(await el.locator("[data-color-trigger]").isDisabled())
   },
   async "segmented-control"(el) {
     const radios = el.getByRole("radio")
@@ -919,7 +951,9 @@ try {
       for (const { suffix, height } of list)
         examples.push({
           name:
-            name === "combobox" && suffix === "multiple" ? "multi-select" : name,
+            name === "combobox" && suffix === "multiple"
+              ? "multi-select"
+              : name,
           height,
           src: base + "/" + key + "--" + suffix + ".html",
         })

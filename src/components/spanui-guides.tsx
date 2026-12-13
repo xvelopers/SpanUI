@@ -159,6 +159,11 @@ export function Guide({ name }: { name: string }) {
     return (
       <>
         <p>
+          Open <Link href="/create">SpanUI Create</Link> to preview a theme
+          across components. Choose colors, typography and corner radius, then
+          copy the CSS or download the themed files for your framework.
+        </p>
+        <p>
           Choose a color in the <Link href="/standalone/react">React</Link>,{" "}
           <Link href="/standalone/vue">Vue</Link> or{" "}
           <Link href="/standalone/html">HTML</Link> gallery. The preview updates

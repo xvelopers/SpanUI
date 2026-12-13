@@ -4,6 +4,7 @@ const componentCategories: Record<string, string[]> = {
   Actions: ["button", "button-group", "toggle", "toggle-group"],
   "Form Controls": [
     "checkbox",
+    "color-picker",
     "field",
     "input",
     "input-group",

@@ -19,6 +19,7 @@ const matched = [
   "badge",
   "button",
   "checkbox",
+  "color-picker",
   "dialog",
   "dropdown-menu-trigger",
   "input",

@@ -1,3 +1,4 @@
+import { checkColorPicker } from "./check-color-picker.mjs"
 import assert from "node:assert/strict"
 import { mkdtemp, readFile, rmdir, unlink, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
@@ -65,7 +66,9 @@ try {
       }))
       assert.ok(result.styled && result.root, id + " " + format)
       if (result.overflow > 1) errors.push([id, format, result.overflow])
-      if (id === "button") {
+      if (id === "color-picker") {
+        await checkColorPicker(page.locator(".ui-color-picker"))
+      } else if (id === "button") {
         assert.equal(
           await page
             .getByRole("button")

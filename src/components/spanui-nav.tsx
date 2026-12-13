@@ -94,7 +94,7 @@ export function SpanUIHeader() {
             }}
           >
             {menuLinks}
-            <Link className="mobile-link" href="/docs/installation">
+            <Link className="mobile-link" href="/create">
               New project
             </Link>
             <a
@@ -127,9 +127,22 @@ export function SpanUIHeader() {
           <div className="nav-divider" />
           <ModeSwitcher />
           <div className="nav-divider" />
-          <Link href="/docs/installation" className="new-project">
-            <IconPlus size={14} /> New
-          </Link>
+          {path === "/create" ? (
+            <Button
+              className="create-header-export"
+              onClick={() =>
+                document
+                  .querySelector<HTMLDialogElement>("#create-export")
+                  ?.showModal()
+              }
+            >
+              Get Code
+            </Button>
+          ) : (
+            <Link href="/create" className="new-project">
+              <IconPlus size={14} /> New
+            </Link>
+          )}
         </div>
       </div>
     </header>

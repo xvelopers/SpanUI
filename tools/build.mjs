@@ -1,3 +1,4 @@
+import { publishCreate } from "./create.mjs"
 import { previewHead } from "./preview.mjs"
 import { publishHtml } from "./html.mjs"
 import { componentSource } from "./component-source.mjs"
@@ -494,6 +495,7 @@ await build({
 })
 const remaining = docs.filter((id) => !componentIds.includes(id))
 await publishHtml(destination, mcpIndex)
+await publishCreate(destination)
 await publishGuides(mcpIndex, destination)
 await writeFile("fixtures/mcp-index.json", JSON.stringify(mcpIndex))
 await writeFile(

@@ -48,14 +48,43 @@ export function HtmlSource({
 }) {
   const [index, setIndex] = useState(0)
   const group = useId()
+  const [variant, setVariant] = useState("default")
+  const picker = data.name === "color-picker"
   const current = data.sources[index]
   return (
     <>
+      {picker && (
+        <SegmentedControl aria-label="Picker style" size="sm">
+          {["Default", "Circle", "Swatch", "Inline"].map((title) => (
+            <label key={title}>
+              <input
+                type="radio"
+                name={group + "-variant"}
+                checked={variant === title.toLowerCase()}
+                onChange={() => setVariant(title.toLowerCase())}
+              />
+              {title}
+            </label>
+          ))}
+        </SegmentedControl>
+      )}
       <StandalonePreview
+        key={variant}
         framework="html"
-        name={data.name}
+        name={
+          picker && variant !== "default"
+            ? data.name + "--" + variant
+            : data.name
+        }
         file={data.name + ".html"}
-        code={data.code}
+        code={
+          picker
+            ? data.code.replace(
+                'data-variant="default"',
+                'data-variant="' + variant + '"'
+              )
+            : data.code
+        }
       />
       <h2 id="installation">Installation</h2>
       <p>
@@ -65,6 +94,14 @@ export function HtmlSource({
           ? "It includes the styles and plain JavaScript. Keep the script immediately after the markup so it can find the component."
           : "It uses HTML and CSS only. No JavaScript is required."}
       </p>
+      {picker && (
+        <p>
+          Set <code>data-variant</code> to <code>circle</code>,{" "}
+          <code>swatch</code> or <code>inline</code>. Choose a style above to
+          copy its markup. For the browser picker, change the input type from{" "}
+          <code>hidden</code> to <code>color</code>.
+        </p>
+      )}
       <h2 id="usage">Source files</h2>
       <p>
         Download the ZIP and open <code>{data.name}.html</code> in a browser.

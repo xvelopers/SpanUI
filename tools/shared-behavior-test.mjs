@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { colorHex, fromHSV, toHSV } from "../components/core/color-math.ts"
 import { syncDialog } from "../components/core/dialog.ts"
 import { otpPattern, otpValue } from "../components/core/input-otp.ts"
 import { sliderFill } from "../components/core/slider.ts"
@@ -12,6 +13,26 @@ assert.equal(sliderFill(30, 20, 40), "50%")
 assert.equal(sliderFill(50, 20, 40), "100%")
 assert.equal(sliderFill(5, 20, 40), "0%")
 assert.equal(sliderFill(5, 5, 5), "0%")
+
+assert.equal(colorHex("  #AbC  "), "#aabbcc")
+assert.equal(colorHex("abcd"), "#aabbccdd")
+assert.equal(colorHex("#abcdefFF"), "#abcdef")
+assert.equal(colorHex("not a color"), undefined)
+for (const hex of [
+  "#000000",
+  "#ffffff",
+  "#ff0000",
+  "#00ff00",
+  "#0000ff",
+  "#135790cc",
+  "#fdbd4100",
+  "#7c3aed",
+]) {
+  assert.equal(fromHSV(toHSV(hex)), hex)
+}
+const black = toHSV("#000000", toHSV("#0000ff"))
+assert.equal(fromHSV({ ...black, v: 1 }), "#0000ff")
+assert.equal(toHSV("#808080", black).h, 240)
 
 const calls = []
 const dialog = {
@@ -43,4 +64,4 @@ place(button, popup, { x: 638, y: 465 })
 assert.equal(popup.dataset.side, "top")
 assert.equal(popup.style.left, "554px")
 assert.equal(popup.style.top, "425px")
-console.log("PASS shared dialog, OTP, slider and popup behavior")
+console.log("PASS shared color math, dialog, OTP, slider and popup behavior")

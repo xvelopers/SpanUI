@@ -1,0 +1,491 @@
+import { ColorPicker } from "@spanui/react/color-picker"
+import { useState, useRef, useEffect, type ReactNode } from "react"
+import { createFileRoute, useHydrated } from "@tanstack/react-router"
+import { pageHead } from "@/lib/head"
+import { isFramework, frameworks, frameworkIds } from "@spanui/frameworks"
+import { components } from "@spanui/navigation"
+import { Button } from "@spanui/react/button"
+import { DropdownMenu } from "@spanui/react/dropdown-menu"
+import { DropdownMenuTrigger } from "@spanui/react/dropdown-menu-trigger"
+import { DropdownMenuItem } from "@spanui/react/dropdown-menu-item"
+import { SegmentedControl } from "@spanui/react/segmented-control"
+import { Select } from "@spanui/react/select"
+import { useFramework } from "@/components/framework-provider"
+import { copyToClipboard } from "@/components/copy-button"
+import { Overview } from "@/components/create-overview"
+import {
+  bases,
+  colors,
+  fonts,
+  styles,
+  radii,
+  iconSets,
+  modes,
+  keys,
+  initial,
+  encode,
+  decode,
+  shuffle,
+  themeCSS,
+  palette,
+  type Preset,
+} from "@/lib/create-theme"
+import {
+  Check,
+  Link2,
+  Shuffle,
+  RotateCcw,
+  Download,
+  Copy,
+  Sun,
+  Moon,
+  Monitor,
+  SlidersHorizontal,
+  X,
+  PanelsTopLeft,
+  Shapes,
+  Radius,
+  Type,
+} from "lucide-react"
+
+const previews = [
+  { value: "overview", label: "Overview" },
+  ...components.map(({ name, title }) => ({ value: name, label: title })),
+]
+export const Route = createFileRoute("/create")({
+  validateSearch: (
+    search: Record<string, unknown>
+  ): {
+    framework?: keyof typeof frameworks
+    preset?: string
+    preview?: string
+  } => ({
+    framework: isFramework(search.framework) ? search.framework : undefined,
+    preset:
+      typeof search.preset === "string"
+        ? encode(decode(search.preset))
+        : undefined,
+    preview: previews.find((p) => p.value === search.preview)?.value,
+  }),
+  head: () =>
+    pageHead(
+      "/create",
+      "Create a theme",
+      "Customize colors, typography and shape, preview SpanUI components and export your theme for React, Vue or HTML."
+    ),
+  component: Create,
+})
+
+function Choice<T extends string>({
+  label,
+  value,
+  options,
+  icon,
+  change,
+  swatch,
+}: {
+  label: string
+  value: T
+  options: readonly T[]
+  icon?: ReactNode
+  change: (value: T) => void
+  swatch?: (v: T) => string
+}) {
+  return (
+    <div className="cr-choice">
+      <DropdownMenu>
+        <DropdownMenuTrigger variant="ghost" className="cr-trigger">
+          <span>
+            <small>{label}</small>
+            {value}
+          </span>
+          {!swatch && icon}
+        </DropdownMenuTrigger>
+        {options.map((v) => (
+          <DropdownMenuItem
+            key={v}
+            onClick={() => change(v)}
+            aria-current={v === value || undefined}
+          >
+            {swatch && (
+              <i className="cr-dot" style={{ background: swatch(v) }} />
+            )}
+            {v}
+            {v === value && <Check size={14} className="cr-check" />}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenu>
+      {swatch && (
+        <ColorPicker
+          variant="circle"
+          aria-label={"Custom " + label.toLowerCase()}
+          title={"Pick a custom " + label.toLowerCase()}
+          value={swatch(value)}
+          onValueChange={(next) => change(next as T)}
+        />
+      )}
+    </div>
+  )
+}
+
+function FrameworkPicker() {
+  const { framework, selectFramework } = useFramework()
+  return (
+    <SegmentedControl fullWidth aria-label="Export framework">
+      {frameworkIds.map((id) => (
+        <label key={id}>
+          <input
+            type="radio"
+            name="framework"
+            value={id}
+            checked={id === framework}
+            onChange={() => selectFramework(id)}
+          />
+          {frameworks[id].label}
+        </label>
+      ))}
+    </SegmentedControl>
+  )
+}
+
+function fontPath(p: Preset) {
+  return p.font === "System"
+    ? ""
+    : "/standalone/" + p.font.toLowerCase() + "-latin-wght-normal.woff2"
+}
+function Example({ id, preset }: { id: string; preset: Preset }) {
+  const { framework } = useFramework()
+  const ref = useRef<HTMLIFrameElement>(null)
+  const css =
+    themeCSS(preset, "html:root", fontPath(preset)) +
+    "\nhtml:root body {font-family:var(--font-sans);color:var(--foreground)}"
+  function styleFrame() {
+    const doc = ref.current?.contentDocument
+    if (!doc?.head) return
+    const style =
+      doc.getElementById("create-theme") ?? doc.createElement("style")
+    style.id = "create-theme"
+    style.textContent = css
+    if (!style.isConnected) doc.head.append(style)
+  }
+  useEffect(styleFrame, [css])
+  return (
+    <iframe
+      ref={ref}
+      title={frameworks[framework].label + " " + id + " preview"}
+      src={"/standalone/" + framework + "-" + id + ".html"}
+      onLoad={styleFrame}
+    />
+  )
+}
+
+function Create() {
+  // The static document always contains the default overview. Apply shared links after hydration.
+  const hydrated = useHydrated()
+  const search = Route.useSearch()
+  const navigate = Route.useNavigate()
+  const { framework } = useFramework()
+  const p = hydrated ? decode(search.preset) : initial
+  const preview = hydrated ? (search.preview ?? "overview") : "overview"
+  const [expanded, setExpanded] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [message, setMessage] = useState("")
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState("")
+  const canvas = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    canvas.current?.scrollTo(0, 0)
+  }, [preview])
+  useEffect(() => {
+    if (!message) return
+    const timeout = setTimeout(() => setMessage(""), 2200)
+    return () => clearTimeout(timeout)
+  }, [message])
+  function update(patch: Partial<Preset>, target = preview) {
+    const next = { ...p, ...patch }
+    void navigate({
+      replace: true,
+      resetScroll: false,
+      search: {
+        framework,
+        preset: encode(next),
+        preview: target === "overview" ? undefined : target,
+      },
+    })
+  }
+  function link() {
+    const url = new URL("/create", location.origin)
+    url.searchParams.set("framework", framework)
+    url.searchParams.set("preset", encode(p))
+    if (preview !== "overview") url.searchParams.set("preview", preview)
+    return url.href
+  }
+  async function copy(value: string, label: string) {
+    setMessage(
+      (await copyToClipboard(value)) ? label + " copied" : "Copy failed"
+    )
+  }
+  async function save() {
+    setBusy(true)
+    setError("")
+    try {
+      const { download } = await import("@/lib/create-download")
+      await download(p, framework, link())
+    } catch {
+      setError(
+        "Could not download the files. Check your connection and try again."
+      )
+    } finally {
+      setBusy(false)
+    }
+  }
+  const css = themeCSS(p)
+  const baseColor = (value: Preset["base"]) => bases[value][6]
+  return (
+    <div className="cr-shell" data-not-typeset>
+      <h1 className="cr-hidden">SpanUI Create</h1>
+      <aside
+        className="cr-rail"
+        aria-label="Customize theme"
+        data-expanded={expanded}
+      >
+        <div className="cr-top">
+          <Select
+            aria-label="Preview"
+            className="cr-preview-select"
+            items={previews}
+            value={preview}
+            alignItemWithTrigger={false}
+            onValueChange={(id) => {
+              update({}, id)
+              setExpanded(false)
+            }}
+          />
+          <Button
+            className="cr-mobile"
+            variant="ghost"
+            onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+            aria-controls="create-settings"
+          >
+            {expanded ? <X /> : <SlidersHorizontal />}
+            {expanded ? "Done" : "Customize"}
+          </Button>
+        </div>
+        <div className="cr-scroll" id="create-settings">
+          <div className="cr-group">
+            <Choice
+              label="Style"
+              value={p.style}
+              options={styles}
+              icon={<PanelsTopLeft />}
+              change={(style) =>
+                update({
+                  style,
+                  radius: (
+                    {
+                      Default: "Medium",
+                      Minimal: "Small",
+                      Rounded: "Large",
+                      Compact: "Small",
+                    } as const
+                  )[style],
+                })
+              }
+            />
+          </div>
+          <div className="cr-group">
+            <Choice
+              label="Base color"
+              value={p.base}
+              options={keys(bases)}
+              icon={
+                <i
+                  className="cr-dot"
+                  style={{ background: baseColor(p.base) }}
+                />
+              }
+              change={(base) => update({ base })}
+            />
+            <Choice
+              label="Primary color"
+              value={p.primary}
+              options={keys(colors)}
+              swatch={(v) => palette(v)[0]}
+              change={(primary) => update({ primary })}
+            />
+            <Choice
+              label="Chart color"
+              value={p.chart}
+              options={["Auto", ...keys(colors)]}
+              swatch={(v) => palette(v === "Auto" ? p.primary : v)[0]}
+              change={(chart) => update({ chart })}
+            />
+          </div>
+          <div className="cr-group">
+            <Choice
+              label="Font"
+              value={p.font}
+              options={fonts}
+              icon={<Type />}
+              change={(font) => update({ font })}
+            />
+            <Choice
+              label="Icon library"
+              value={p.icons}
+              options={iconSets}
+              icon={<Shapes />}
+              change={(icons) => update({ icons })}
+            />
+            <Choice
+              label="Radius"
+              value={p.radius}
+              options={keys(radii)}
+              icon={<Radius />}
+              change={(radius) => update({ radius })}
+            />
+            <div className="cr-appearance">
+              <Choice
+                label="Appearance"
+                value={p.mode}
+                options={modes}
+                icon={<Monitor />}
+                change={(mode) => update({ mode })}
+              />
+            </div>
+          </div>
+        </div>
+        <div className="cr-actions">
+          <Button
+            variant="outline"
+            aria-label="Shuffle theme"
+            onClick={() => update(shuffle(p.mode))}
+          >
+            <Shuffle /> Shuffle
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Reset theme"
+            title="Reset theme"
+            onClick={() => update(initial)}
+          >
+            <RotateCcw />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Share preset"
+            title="Copy preset link"
+            onClick={() => copy(link(), "Link")}
+          >
+            <Link2 />
+          </Button>
+          <Button
+            className="cr-code"
+            onClick={() => dialog.current?.showModal()}
+          >
+            Get Code
+          </Button>
+        </div>
+      </aside>
+      <div className="cr-stage">
+        <style>{themeCSS(p, "#create-preview", fontPath(p))}</style>
+        <div id="create-preview" ref={canvas} data-view={preview}>
+          {preview === "overview" ? (
+            <Overview icons={p.icons} />
+          ) : (
+            <Example key={framework + "-" + preview} id={preview} preset={p} />
+          )}
+        </div>
+        <SegmentedControl
+          aria-label="Preview appearance"
+          className="cr-mode"
+          size="sm"
+        >
+          {modes.map((mode, i) => {
+            const Icon = [Sun, Moon, Monitor][i]
+            return (
+              <label key={mode} title={mode}>
+                <input
+                  type="radio"
+                  name="appearance"
+                  aria-label={mode}
+                  checked={p.mode === mode}
+                  onChange={() => update({ mode })}
+                />
+                <Icon size={15} />
+              </label>
+            )
+          })}
+        </SegmentedControl>
+        <div role="status" className="cr-status">
+          {message}
+        </div>
+      </div>
+      <dialog
+        id="create-export"
+        ref={dialog}
+        aria-labelledby="create-title"
+        onClose={() => {
+          setMessage("")
+          setError("")
+        }}
+      >
+        <div className="cr-dialog">
+          <div className="cr-line">
+            <h2 id="create-title">Get Code</h2>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              aria-label="Close"
+              onClick={() => dialog.current?.close()}
+            >
+              <X />
+            </Button>
+          </div>
+          <FrameworkPicker />
+          <p>
+            Download all {components.length} {frameworks[framework].label}{" "}
+            components with theme.css
+            {p.font === "System" ? "" : ", " + p.font + " font files"} and the{" "}
+            {p.icons} icons from the overview.
+          </p>
+          <div className="cr-line">
+            <strong>theme.css</strong>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => copy(css, "CSS")}
+            >
+              <Copy /> Copy CSS
+            </Button>
+          </div>
+          <pre tabIndex={0}>
+            <code>{css}</code>
+          </pre>
+          <p>
+            {framework === "html"
+              ? "Open index.html to browse the examples offline."
+              : "Import theme.css once in your app entry."}
+            {p.font !== "System"
+              ? " If you copy only the CSS, load " +
+                p.font +
+                " in your project."
+              : ""}
+          </p>
+          <div className="cr-line">
+            <Button variant="outline" onClick={() => copy(link(), "Link")}>
+              <Link2 /> Share preset
+            </Button>
+            <Button disabled={busy} onClick={save}>
+              <Download />
+              {busy ? "Preparing…" : "Download ZIP"}
+            </Button>
+          </div>
+          <div role="status">{error || message}</div>
+        </div>
+      </dialog>
+    </div>
+  )
+}
