@@ -358,8 +358,8 @@ export function Select({
     const field = proxy.current
     if (!field || value !== undefined) return
     const sync = () => setLocal(field.value)
-    field.addEventListener("pureui-sync", sync)
-    return () => field.removeEventListener("pureui-sync", sync)
+    field.addEventListener("spanui-sync", sync)
+    return () => field.removeEventListener("spanui-sync", sync)
   }, [name, required, value])
   React.useEffect(() => {
     const form = trigger.current?.form
@@ -370,7 +370,7 @@ export function Select({
         setInvalid(false)
         if (
           proxy.current?.name &&
-          proxy.current.closest("form[data-pureui-form]")
+          proxy.current.closest("form[data-spanui-form]")
         )
           return
         if (value === undefined) setLocal(defaultValue)

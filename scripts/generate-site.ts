@@ -34,7 +34,7 @@ await output(
 )
 await output(
   "404.html",
-  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · PureUI</title><main style="font:1rem system-ui;max-width:34rem;margin:14vh auto;padding:2rem"><h1>Page not found</h1><a href="/docs">Browse PureUI documentation</a></main></html>'
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · SpanUI</title><main style="font:1rem system-ui;max-width:34rem;margin:14vh auto;padding:2rem"><h1>Page not found</h1><a href="/docs">Browse SpanUI documentation</a></main></html>'
 )
 await copyFile("public/standalone/llms-full.txt", "public/llms-full.txt")
 await mkdir("public/highlight", { recursive: true })

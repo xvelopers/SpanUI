@@ -7,13 +7,13 @@ import { sitePaths, aliases } from "./src/lib/paths.ts"
 export default defineConfig({
   resolve: {
     alias: {
-      "@pureui": fileURLToPath(new URL("./components", import.meta.url)),
+      "@spanui": fileURLToPath(new URL("./components", import.meta.url)),
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
   plugins: [
     {
-      name: "pureui-redirects",
+      name: "spanui-redirects",
       configureServer(server) {
         const routes = aliases()
         server.middlewares.use((request, response, next) => {

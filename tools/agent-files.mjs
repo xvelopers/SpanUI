@@ -24,7 +24,7 @@ export async function publishFamilies(index, fw, sources, destination) {
         "export { " +
         alias +
         symbolName(id) +
-        ' } from "../pureui-parts/' +
+        ' } from "../spanui-parts/' +
         id +
         (fw === "vue" ? ext : "") +
         '"'
@@ -34,7 +34,7 @@ export async function publishFamilies(index, fw, sources, destination) {
     files[entry] = strToU8(imports.join("\n") + "\n")
     for (const id of members)
       for (const dep of [id, ...index[id][fw].dependencies])
-        files["pureui-parts/" + dep + ext] ??= strToU8(sources.get(dep))
+        files["spanui-parts/" + dep + ext] ??= strToU8(sources.get(dep))
     const key = fw + "-" + name + "-family"
     const family = {
       name,
@@ -66,9 +66,9 @@ export async function publishFamilies(index, fw, sources, destination) {
 }
 export async function publishGuides(index, folder) {
   const heading = [
-    "# PureUI",
+    "# SpanUI",
     "",
-    "> Native controls for React 19 and Vue 3.5+. No additional runtime packages or Tailwind. Paths are relative to the PureUI site root.",
+    "> Native controls for React 19 and Vue 3.5+. No additional runtime packages or Tailwind. Paths are relative to the SpanUI site root.",
     "",
     "## Guides",
     "- [Installation](/docs/installation)",
@@ -139,6 +139,6 @@ export async function publishGuides(index, folder) {
   await writeFile(folder + "/llms-full.txt", full.join("\n") + "\n")
   await writeFile(
     folder + "/SKILL.md",
-    await readFile("../skills/pureui/SKILL.md")
+    await readFile("../skills/spanui/SKILL.md")
   )
 }

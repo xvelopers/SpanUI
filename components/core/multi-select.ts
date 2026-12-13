@@ -110,9 +110,9 @@ export function setupMultiSelect(
     write(values, true)
     state().sync(values)
   }
-  proxy.addEventListener("pureui-sync", sync, { signal })
+  proxy.addEventListener("spanui-sync", sync, { signal })
   // Vue can attach the parent form before running the child's mounted hook.
-  if (proxy.name && proxy.form?.hasAttribute("data-pureui-form")) sync()
+  if (proxy.name && proxy.form?.hasAttribute("data-spanui-form")) sync()
   proxy.addEventListener(
     "invalid",
     (e) => {
@@ -129,7 +129,7 @@ export function setupMultiSelect(
         if (signal.aborted || e.defaultPrevented) return
         close()
         field.removeAttribute("aria-invalid")
-        if (!proxy.name || !proxy.form?.hasAttribute("data-pureui-form"))
+        if (!proxy.name || !proxy.form?.hasAttribute("data-spanui-form"))
           write(state().reset(), true)
       })
     },

@@ -1,8 +1,8 @@
 import * as React from "react"
-import { Button } from "@pureui/react/button"
-import { Input } from "@pureui/react/input"
-import { CheckIcon, CopyIcon, SearchIcon } from "@pureui/react/icons"
-import styles from "./pureui-icons.module.css"
+import { Button } from "@spanui/react/button"
+import { Input } from "@spanui/react/input"
+import { CheckIcon, CopyIcon, SearchIcon } from "@spanui/react/icons"
+import styles from "./spanui-icons.module.css"
 
 type Glyph = {
   library: "lucide" | "tabler"

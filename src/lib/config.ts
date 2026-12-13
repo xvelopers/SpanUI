@@ -1,9 +1,12 @@
 import { siteOrigin } from "./origin"
 
 export const siteConfig = {
-  name: "PureUI",
-  url: siteOrigin(import.meta.env.VITE_SITE_URL),
-  ogImage: "/pureui.svg",
+  name: "SpanUI",
+  url: siteOrigin(
+    import.meta.env.VITE_SITE_URL ||
+      (import.meta.env.DEV ? "http://127.0.0.1:4000" : undefined)
+  ),
+  ogImage: "/spanui.svg",
   description:
     "Copy standalone React and Vue components with embedded styles and native browser behavior.",
   navItems: [

@@ -1,6 +1,6 @@
 import { notFound } from "@tanstack/react-router"
-import { blockCategories, blocksPath } from "@pureui/navigation"
-import { loadBlocks, BlocksPage } from "@/components/pureui-blocks"
+import { blockCategories, blocksPath } from "@spanui/navigation"
+import { loadBlocks, BlocksPage } from "@/components/spanui-blocks"
 import { pageHead } from "@/lib/head"
 
 export async function loadCategory(slug = "") {
@@ -14,7 +14,7 @@ export async function loadCategory(slug = "") {
     head: pageHead(
       path,
       label + " Blocks · " + (framework === "vue" ? "Vue" : "React"),
-      "Preview and download complete dashboards, sidebars and authentication forms built with PureUI for React and Vue."
+      "Preview and download complete dashboards, sidebars and authentication forms built with SpanUI for React and Vue."
     ),
     blocks: await loadBlocks({ framework, category }),
   }

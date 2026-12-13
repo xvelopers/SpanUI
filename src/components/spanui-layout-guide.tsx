@@ -1,10 +1,10 @@
-import { extraGuides } from "@pureui/layout-guides"
+import { extraGuides } from "@spanui/layout-guides"
 import Link from "@/components/site-link"
 import { readFileFromRoot } from "@/lib/read-file"
-import { blockCategory, blocksPath, layoutLinks } from "@pureui/navigation"
-import { MobileLayoutNavigation } from "./pureui-grouped-nav"
+import { blockCategory, blocksPath, layoutLinks } from "@spanui/navigation"
+import { MobileLayoutNavigation } from "./spanui-grouped-nav"
 import { DocsBaseSwitcher } from "./docs-base-switcher"
-import { BlockViewer, type BlockInfo } from "./pureui-block-viewer"
+import { BlockViewer, type BlockInfo } from "./spanui-block-viewer"
 import { ExportActions, CopySource } from "./standalone-preview"
 
 const guides = {
@@ -79,7 +79,7 @@ const guides = {
       "Use Block as a direct child and keep its id stable. BlockPage includes SidePanelLayout. Use the list prop in React or the list slot in Vue for an optional record list. Set nav to false to hide the section rail.",
       "Focus a handle and press Up or Down to reorder. Left and Right move between columns and links. Keep open pins a section. Side cards also support fullscreen and Escape.",
       "Dispatch a reveal-block CustomEvent on .pl-page with the section id in detail to open it. Dispatch reset-layout to reset the arrangement. Listen for layout-change to read changes.",
-      "Place a single form around the entire page so moving controls remain associated with it. Fields with aria-invalid mark their sections. The example uses PureUI useForm and runs locally.",
+      "Place a single form around the entire page so moving controls remain associated with it. Fields with aria-invalid mark their sections. The example uses SpanUI useForm and runs locally.",
     ],
   },
   block: {

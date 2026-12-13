@@ -6,6 +6,11 @@ const pages = new Set(sitePaths())
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    if (url.hostname === "www.spanui.com") {
+      url.hostname = "spanui.com"
+      url.protocol = "https:"
+      return Response.redirect(url, 308)
+    }
     const path = url.pathname.replace(/\/$/, "") || "/"
     const target = redirects.get(path)
     if (target) {
@@ -17,7 +22,7 @@ export default {
     if (pages.has(path)) {
       url.pathname = path === "/" ? "/index.html" : path + "/index.html"
     } else if (path === "/favicon.ico") {
-      url.pathname = "/pureui.svg"
+      url.pathname = "/spanui.svg"
     }
     return env.ASSETS.fetch(new Request(url, request))
   },

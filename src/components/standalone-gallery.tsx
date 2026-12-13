@@ -1,7 +1,7 @@
 import * as React from "react"
 import Link from "@/components/site-link"
 import { useRouterState, useNavigate } from "@tanstack/react-router"
-import { Input } from "@pureui/react/input"
+import { Input } from "@spanui/react/input"
 import { IconCheck } from "@tabler/icons-react"
 
 import { StandalonePreview } from "./standalone-preview"

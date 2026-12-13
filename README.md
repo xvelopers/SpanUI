@@ -1,10 +1,10 @@
-# PureUI
+# [SpanUI](https://spanui.com)
 
-PureUI is a collection of copyable TypeScript components, forms, layouts and complete examples for React 19 and Vue 3.5+. The components use native browser APIs and include their own CSS. The documentation site uses TanStack Start, Vite and Tailwind. Copied controls need only the host framework.
+SpanUI is a collection of copyable TypeScript components, forms, layouts and complete examples for React 19 and Vue 3.5+. The components use native browser APIs and include their own CSS. The documentation site uses TanStack Start, Vite and Tailwind. Copied controls need only the host framework.
 
 ## Use a component
 
-Open the [React gallery](http://127.0.0.1:4000/standalone/react) or [Vue gallery](http://127.0.0.1:4000/standalone/vue) on the local site. Choose **Copy component** for a single file. In an example, **Copy standalone** includes all dependencies, **Copy modular** keeps local imports and **Download ZIP** includes those imports as separate files. Compare shared files before replacing customized components.
+Open the [React gallery](https://spanui.com/standalone/react) or [Vue gallery](https://spanui.com/standalone/vue). Choose **Copy component** for a single file. In an example, **Copy standalone** includes all dependencies, **Copy modular** keeps local imports and **Download ZIP** includes those imports as separate files. Compare shared files before replacing customized components.
 
 See the [standalone guide](tools/README.md) for forms, grouped imports, layouts, icons, agent files and the local MCP server. Example submissions are local simulations.
 
@@ -18,7 +18,7 @@ npm run generate
 npm run dev
 ```
 
-Open [PureUI](http://127.0.0.1:4000). One root package and lockfile cover the site, generator and tests. The generator builds the ZIPs, previews, component source and MCP index under `public/standalone`. Run `npm run generate` after changing those sources.
+Open [SpanUI](http://127.0.0.1:4000). One root package and lockfile cover the site, generator and tests. The generator builds the ZIPs, previews, component source and MCP index under `public/standalone`. Run `npm run generate` after changing those sources.
 
 ## Where to make changes
 
@@ -32,10 +32,10 @@ See the [release checklist](TODO.md) for outstanding work.
 
 ## Build and verify
 
-For a release, set `VITE_SITE_URL` to the intended public origin before building. It defaults to `http://127.0.0.1:4000`. Use a clean checkout and install Chrome for the browser checks.
+For a custom deployment, set `VITE_SITE_URL` to the intended public origin before building. The production origin defaults to `https://spanui.com`. Use a clean checkout and install Chrome for the browser checks.
 
 ```sh
-npm run build:pureui
+npm run build:spanui
 npm run typecheck
 npm test
 npm run test:production
@@ -51,7 +51,7 @@ Publish only `dist/client/` at the site root. Serve directory indexes, apply the
 
 ### Cloudflare Workers
 
-Set `VITE_SITE_URL` to `https://pureui.xvelopers.workers.dev` before building. Run `npm run build:pureui` and `npm run test:production`, then deploy from the project root with `npx wrangler@4 deploy`. The Worker serves the prerendered pages, preserves preview filenames and redirects legacy URLs with their query strings.
+The Worker serves [SpanUI](https://spanui.com) and redirects www to the main domain. Run `npm run build:spanui` and `npm run test:production`, then deploy from the project root with `npx wrangler@4 deploy`. The Worker serves the prerendered pages, preserves preview filenames and redirects legacy URLs with their query strings.
 
 ## Contributors
 

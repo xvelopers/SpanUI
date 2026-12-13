@@ -52,5 +52,5 @@ createServer((req, res) => {
     .on("error", () => res.destroy())
     .pipe(res)
 }).listen(port, "127.0.0.1", () =>
-  console.log("PureUI static preview at http://127.0.0.1:" + port)
+  console.log("SpanUI static preview at http://127.0.0.1:" + port)
 )

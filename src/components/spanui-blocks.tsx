@@ -3,12 +3,12 @@ import {
   blockCategory,
   blocksPath,
   blockCategories as groups,
-} from "@pureui/navigation"
+} from "@spanui/navigation"
 
 import { readFileFromRoot } from "@/lib/read-file"
 
-import { BlockBrowser, type BlockInfo } from "./pureui-block-viewer"
-import styles from "./pureui-blocks.module.css"
+import { BlockBrowser, type BlockInfo } from "./spanui-block-viewer"
+import styles from "./spanui-blocks.module.css"
 import { readPageExamples } from "./standalone-source"
 
 const featured = [

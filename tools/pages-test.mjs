@@ -22,7 +22,7 @@ async function load(path) {
   const html = await response.text()
   assert.ok(html.includes("<h1"), path + " needs prerendered content")
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, "")
-  assert.ok(visible.includes("PureUI"), path + " missing PureUI branding")
+  assert.ok(visible.includes("SpanUI"), path + " missing SpanUI branding")
   assert.ok(!upstreamName.test(visible), path + " contains upstream branding")
   const legacy = visible.match(
     /Base UI|React Aria|Radix UI|v0\.dev|vercel\.com|\/docs\/components\/(base|aria|radix)\//i

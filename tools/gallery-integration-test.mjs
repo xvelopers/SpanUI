@@ -14,8 +14,8 @@ const components = sidebar.getByRole("region", { name: "Components" })
 const toggle = (name) =>
   components.getByRole("button", { name, exact: true, disabled: false })
 async function checkFrameworkSwitcher() {
-  const brand = page.getByRole("group", { name: "PureUI", exact: true })
-  const home = brand.getByRole("link", { name: "PureUI" })
+  const brand = page.getByRole("group", { name: "SpanUI", exact: true })
+  const home = brand.getByRole("link", { name: "SpanUI" })
   const trigger = brand.getByRole("button", { name: /Switch framework/ })
   const menu = brand.getByRole("menu")
   const topic = "/docs/layouts/react/sidebar-header?color=violet#usage"
@@ -36,7 +36,7 @@ async function checkFrameworkSwitcher() {
       await image.decode()
     })
     const title = await trigger
-      .getByText("PureUI", { exact: true })
+      .getByText("SpanUI", { exact: true })
       .boundingBox()
     const subtitle = await trigger
       .getByText(name, { exact: true })
@@ -62,15 +62,15 @@ async function checkFrameworkSwitcher() {
   )
   await trigger.click()
   const active = menu.locator('[role="menuitem"][aria-current="true"]')
-  assert.match(await active.innerText(), /PureUI React/)
-  await menu.getByRole("menuitem", { name: /PureUI Vue/ }).click()
+  assert.match(await active.innerText(), /SpanUI React/)
+  await menu.getByRole("menuitem", { name: /SpanUI Vue/ }).click()
   await page.waitForURL(base + topic.replace("/react/", "/vue/"))
   await page
     .getByRole("button", { name: /Switch framework, currently Vue/ })
     .waitFor()
   assert.equal(await checkBrand("Vue"), reactWidth)
   await trigger.press("ArrowDown")
-  assert.match(await active.innerText(), /PureUI Vue/)
+  assert.match(await active.innerText(), /SpanUI Vue/)
   await page.keyboard.press("Home")
   await page.keyboard.press("Enter")
   await page.waitForURL(base + topic)
@@ -171,7 +171,7 @@ try {
     await page.getByRole("searchbox").waitFor()
     // The static gallery renders before React saves the framework preference.
     await page.waitForFunction(
-      (name) => localStorage.getItem("pureui:framework") === name,
+      (name) => localStorage.getItem("spanui:framework") === name,
       fw
     )
     for (const route of ["theming", "mcp"]) {

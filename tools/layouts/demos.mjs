@@ -82,7 +82,7 @@ const files =
     )
     .join("") +
   "</div>"
-const shell = (body) => `<AppShell storageKey="pureui.demo.project">
+const shell = (body) => `<AppShell storageKey="spanui.demo.project">
  <Sidebar data-shell-nav="" aria-label="Studio"><SidebarHeader><div className="docbrand"><i>${svg("brand")}</i><span>Northwind Studio</span></div></SidebarHeader>
  <SidebarContent aria-label="Workspace">${[
    ["overview", "folder", "Project"],
@@ -121,7 +121,7 @@ root.addEventListener("click",event=>{
  if(id){select(id);page?.dispatchEvent(new CustomEvent("reveal-block",{detail:id}))}
  if(el.closest("[data-reset-layout]")){page?.dispatchEvent(new Event("reset-layout"));select("overview")}
 },{signal})`
-const detail = `<SidePanelLayout storageKey="pureui.demo.records">
+const detail = `<SidePanelLayout storageKey="spanui.demo.records">
  <aside data-list=""><Stack><Inline><h2>Projects</h2><Button variant="ghost" size="sm" data-list-close="" className="end">Close</Button></Inline>
  ${["Website launch", "Brand refresh", "Product photos"].map((n, i) => '<Button variant="outline" data-project="' + i + '">' + n + "</Button>").join("")}</Stack></aside>
  <div data-main=""><Stack className="pad"><Inline><Button variant="outline" size="sm" data-list-toggle="">${svg("panel")} Projects</Button><Badge variant="secondary" className="end">In progress</Badge></Inline>
@@ -171,7 +171,7 @@ function project(vue) {
       "",
       "Textarea"
     )
-  const content = `<form ${vue ? ':ref="form.ref"' : "ref={form.ref}"}><BlockPage storageKey="pureui.demo.board">
+  const content = `<form ${vue ? ':ref="form.ref"' : "ref={form.ref}"}><BlockPage storageKey="spanui.demo.board">
  <Block id="overview" iconPath="${symbol("folder")}" title="Project details"><Stack>${
    vue
      ? fields

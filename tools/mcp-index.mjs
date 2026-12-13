@@ -92,7 +92,7 @@ export function componentApi(filename, source, demo) {
     }
     if (ts.isNewExpression(node) && node.expression.text === "CustomEvent") {
       const event = node.arguments?.[0]?.text
-      if (event && !event.startsWith("pureui:")) events.add(event)
+      if (event && !event.startsWith("spanui:")) events.add(event)
     }
     ts.forEachChild(node, visit)
   }

@@ -7,18 +7,18 @@ import {
   ExternalLinkIcon,
   RotateCcwIcon,
   FileTextIcon,
-} from "@pureui/react/icons"
+} from "@spanui/react/icons"
 import Link from "@/components/site-link"
-import { Input } from "@pureui/react/input"
-import { helperPath } from "@pureui/form-files"
+import { Input } from "@spanui/react/input"
+import { helperPath } from "@spanui/form-files"
 import {
   formTopics,
   formsPath,
   layoutLinks,
   partPath,
-} from "@pureui/navigation"
+} from "@spanui/navigation"
 
-import styles from "./pureui-blocks.module.css"
+import styles from "./spanui-blocks.module.css"
 import { CopySource, ExportActions } from "./standalone-preview"
 
 export type BlockInfo = {

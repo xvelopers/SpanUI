@@ -1,5 +1,5 @@
 {
-  "name": "pureui",
+  "name": "spanui",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -13,7 +13,7 @@
     "generate": "npm run generate:exports && node scripts/generate-site.ts",
     "dev": "vite --host 127.0.0.1 --port 4000 --strictPort",
     "build": "npm run generate && vite build",
-    "build:pureui": "npm ci && npm run build",
+    "build:spanui": "npm ci && npm run build",
     "start": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit && vue-tsc --noEmit -p tools/tsconfig.json",
     "test": "npm run test:p0 && npm run test:integration && npm run test:exports",

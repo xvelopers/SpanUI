@@ -1,4 +1,4 @@
-import { PureSidebar } from "@/components/pureui-nav"
+import { SpanUISidebar } from "@/components/spanui-nav"
 
 export default function DocsLayout({
   children,
@@ -7,7 +7,7 @@ export default function DocsLayout({
 }) {
   return (
     <div className="container-wrapper flex-1 px-2 [--top-spacing:0px] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--top-spacing:1rem]">
-      <PureSidebar />
+      <SpanUISidebar />
       <div className="min-w-0">{children}</div>
     </div>
   )

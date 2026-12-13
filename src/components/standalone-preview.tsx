@@ -1,11 +1,11 @@
 import * as React from "react"
 import Link from "@/components/site-link"
-import { Button } from "@pureui/react/button"
-import { ButtonGroup } from "@pureui/react/button-group"
-import { DropdownMenu } from "@pureui/react/dropdown-menu"
-import { DropdownMenuItem } from "@pureui/react/dropdown-menu-item"
-import { DropdownMenuTrigger } from "@pureui/react/dropdown-menu-trigger"
-import { Sonner } from "@pureui/react/sonner"
+import { Button } from "@spanui/react/button"
+import { ButtonGroup } from "@spanui/react/button-group"
+import { DropdownMenu } from "@spanui/react/dropdown-menu"
+import { DropdownMenuItem } from "@spanui/react/dropdown-menu-item"
+import { DropdownMenuTrigger } from "@spanui/react/dropdown-menu-trigger"
+import { Sonner } from "@spanui/react/sonner"
 import {
   IconArrowUpRight,
   IconCheck,
@@ -27,7 +27,7 @@ function useSonnerPreview(
   React.useEffect(() => {
     const node = frame.current
     if (!enabled || !node) return
-    const events = ["pureui:notify", "pureui:dismiss", "pureui:settle"]
+    const events = ["spanui:notify", "spanui:dismiss", "spanui:settle"]
     let cleanup: (() => void) | undefined
     function connect() {
       cleanup?.()
@@ -41,7 +41,7 @@ function useSonnerPreview(
         document.dispatchEvent(
           new CustomEvent(event.type, {
             detail:
-              event.type === "pureui:dismiss"
+              event.type === "spanui:dismiss"
                 ? detail
                 : {
                     ...detail,

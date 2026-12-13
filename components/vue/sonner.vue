@@ -47,10 +47,10 @@ type Notice = {
 }
 type Message = Notice & { title: string; id: symbol }
 function send(message: Message) {
-  document.dispatchEvent(new CustomEvent("pureui:notify", { detail: message }))
+  document.dispatchEvent(new CustomEvent("spanui:notify", { detail: message }))
   return () =>
     document.dispatchEvent(
-      new CustomEvent("pureui:dismiss", { detail: message.id })
+      new CustomEvent("spanui:dismiss", { detail: message.id })
     )
 }
 export function toast(title: string, options: Notice = {}) {
@@ -75,7 +75,7 @@ toast.promise = function <T>(
   })
   function settle(title: string, type: "success" | "error") {
     document.dispatchEvent(
-      new CustomEvent("pureui:settle", { detail: { id, title, type } })
+      new CustomEvent("spanui:settle", { detail: { id, title, type } })
     )
   }
   task.then(
@@ -285,7 +285,7 @@ function mount(host: HTMLElement, limit: number) {
     }
   }
   document.addEventListener(
-    "pureui:notify",
+    "spanui:notify",
     (event) => {
       const message = (event as CustomEvent<Message>).detail
       const position =
@@ -303,7 +303,7 @@ function mount(host: HTMLElement, limit: number) {
     { signal }
   )
   document.addEventListener(
-    "pureui:dismiss",
+    "spanui:dismiss",
     (event) =>
       stacks.forEach((group) =>
         group.dismiss((event as CustomEvent<symbol>).detail)
@@ -311,7 +311,7 @@ function mount(host: HTMLElement, limit: number) {
     { signal }
   )
   document.addEventListener(
-    "pureui:settle",
+    "spanui:settle",
     (event) =>
       stacks.forEach((group) =>
         group.settle((event as CustomEvent<Message>).detail)

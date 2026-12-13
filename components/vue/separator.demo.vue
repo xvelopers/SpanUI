@@ -13,7 +13,7 @@ import Separator from "./separator.vue"
   >
     <div>
       <div style="font-weight: 500; line-height: 1; margin-bottom: 6px">
-        PureUI
+        SpanUI
       </div>
       <div style="color: light-dark(#737373, #a1a1a1)">
         The Foundation for your Design System

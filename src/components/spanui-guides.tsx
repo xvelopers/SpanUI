@@ -1,7 +1,7 @@
 import Link from "@/components/site-link"
 
 import { CopyButton } from "./copy-button"
-import { IconBrowser } from "./pureui-icons"
+import { IconBrowser } from "./spanui-icons"
 
 function Sample({ code }: { code: string }) {
   return (
@@ -91,7 +91,7 @@ export function Guide({ name }: { name: string }) {
     return (
       <>
         <p>
-          PureUI uses Lucide for controls and Tabler for dashboard navigation
+          SpanUI uses Lucide for controls and Tabler for dashboard navigation
           and metrics. Both sets inherit the current text color. Search by name,
           then copy an SVG for plain HTML or an import for React or Vue.
         </p>
@@ -186,7 +186,7 @@ export function Guide({ name }: { name: string }) {
       <>
         <p>
           The local Model Context Protocol server lets a coding assistant read
-          PureUI components, examples and pages. It runs over standard input and
+          SpanUI components, examples and pages. It runs over standard input and
           output and does not edit your project.
         </p>
         <h2>Agent guides</h2>
@@ -197,17 +197,17 @@ export function Guide({ name }: { name: string }) {
           <a href="/standalone/react-card-api.json">React Card metadata</a>.
         </p>
         <p>
-          For Codex, copy the repository folder <code>skills/pureui</code> into
+          For Codex, copy the repository folder <code>skills/spanui</code> into
           your project under <code>.agents/skills/</code> or download{" "}
           <a href="/standalone/SKILL.md" download>
             SKILL.md
           </a>{" "}
-          into <code>.agents/skills/pureui/</code>. Invoke it with{" "}
-          <code>$pureui</code>.
+          into <code>.agents/skills/spanui/</code>. Invoke it with{" "}
+          <code>$spanui</code>.
         </p>
         <h2>Prepare the files</h2>
         <p>
-          From the PureUI repository root, build the examples and API index with
+          From the SpanUI repository root, build the examples and API index with
           Node.js and npm. Repeat the build after changing components, examples
           or catalog descriptions.
         </p>
@@ -225,9 +225,9 @@ export function Guide({ name }: { name: string }) {
           code={JSON.stringify(
             {
               mcpServers: {
-                pureui: {
+                spanui: {
                   command: "node",
-                  args: ["/absolute/path/to/pureUI/tools/mcp.mjs"],
+                  args: ["/absolute/path/to/SpanUI/tools/mcp.mjs"],
                 },
               },
             },
@@ -382,7 +382,7 @@ export function Guide({ name }: { name: string }) {
   return (
     <>
       <p>
-        PureUI is a collection of React and Vue components you can copy into
+        SpanUI is a collection of React and Vue components you can copy into
         your project. Each file contains its markup, styles and behavior. You
         can edit it just like any other source file in your app.
       </p>

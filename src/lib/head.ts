@@ -7,7 +7,7 @@ export function pageHead(
 ) {
   return {
     meta: [
-      { title: title ? title + " · PureUI" : "PureUI" },
+      { title: title ? title + " · SpanUI" : "SpanUI" },
       { name: "description", content: description },
     ],
     links: [{ rel: "canonical", href: new URL(path, siteConfig.url).href }],

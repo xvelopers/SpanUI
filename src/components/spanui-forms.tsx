@@ -4,12 +4,12 @@ import {
   formLinks,
   formTopics,
   blocksPath,
-} from "@pureui/navigation"
+} from "@spanui/navigation"
 import { readFileFromRoot } from "@/lib/read-file"
 import { DocsBaseSwitcher } from "./docs-base-switcher"
-import { FormApi, FormFiles } from "./pureui-form-api"
+import { FormApi, FormFiles } from "./spanui-form-api"
 import { StandaloneExample } from "./standalone-preview"
-import type { BlockInfo } from "./pureui-block-viewer"
+import type { BlockInfo } from "./spanui-block-viewer"
 
 const lessons: Record<string, [string, string, string, string]> = {
   "": [
@@ -56,7 +56,7 @@ const lessons: Record<string, [string, string, string, string]> = {
   ],
   integrations: [
     "Integrations",
-    "Keep PureUI controls and adapt validation to a schema or form library when you need one.",
+    "Keep SpanUI controls and adapt validation to a schema or form library when you need one.",
     "Submit a five-digit ZIP code. The local adapter rejects 00000 even though it matches the HTML pattern.",
     "Replace validateAddress with your schema check and map each issue to its input name. If another library handles submission, remove the form.ref binding and let that library own the errors and submit handler.",
   ],

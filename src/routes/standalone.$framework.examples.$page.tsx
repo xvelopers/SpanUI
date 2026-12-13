@@ -3,7 +3,7 @@ import { pageHead } from "@/lib/head"
 import { frameworkOfParam } from "@/lib/framework"
 import Link from "@/components/site-link"
 
-import { blockCategory, blocksPath } from "@pureui/navigation"
+import { blockCategory, blocksPath } from "@spanui/navigation"
 import { IconArrowLeft } from "@tabler/icons-react"
 
 import { StandaloneExample } from "@/components/standalone-preview"

@@ -128,7 +128,7 @@ function form(opts) {
     setup
   const send =
     submit ||
-    'form.dispatchEvent(new CustomEvent("pureui:submit",{detail:data,bubbles:true}))'
+    'form.dispatchEvent(new CustomEvent("spanui:submit",{detail:data,bubbles:true}))'
   const controller =
     (opts.core ? "createForm" : "useForm") +
     "({mode:" +
@@ -373,7 +373,7 @@ const formBlocks = {
     back.addEventListener("click",()=>step(false),{signal})
     form.addEventListener("reset",()=>queueMicrotask(()=>{ step(false);business.hidden=true;business.querySelector('input')!.disabled=true }),{signal})`,
     submit: `if(site.disabled){step(true);return ""}
-    form.dispatchEvent(new CustomEvent("pureui:submit",{detail:data,bubbles:true}))
+    form.dispatchEvent(new CustomEvent("spanui:submit",{detail:data,bubbles:true}))
     return "Both steps validated locally."`,
     height: 550,
     action: "Continue",
@@ -464,7 +464,7 @@ export const formDemos = {
       "workspace",
       "Name",
       'required placeholder="Design studio"',
-      "The name PureUI is reserved."
+      "The name SpanUI is reserved."
     ),
     setup: `import {standardSchema} from "./schema-adapter"
    // This local schema illustrates the Standard Schema validation contract.
@@ -472,7 +472,7 @@ export const formDemos = {
      "~standard": {
        validate(value: unknown) {
          const {workspace} = value as {workspace:string}
-         if(workspace.trim().toLowerCase()==="pureui")
+         if(workspace.trim().toLowerCase()==="spanui")
            return {issues:[{path:["workspace"],message:"This name is reserved."}]}
          return {value,issues:undefined}
        }
@@ -499,7 +499,7 @@ export const formDemos = {
     setup: `import {persistForm} from "./form-persistence"
    import {type FormController} from "./form-validation"
    function restoreDraft(form:FormController<{note:string}>){
-      const draft=persistForm(form,{key:"pureui:demo:note",fields:["note"],storage:sessionStorage})
+      const draft=persistForm(form,{key:"spanui:demo:note",fields:["note"],storage:sessionStorage})
       draft.restore()
       return draft.dispose
    }`,

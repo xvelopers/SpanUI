@@ -587,7 +587,7 @@ function mountBlocks(root: HTMLElement, storageKey?: string) {
       dragged = row.id
       const rect = item.getBoundingClientRect()
       e.dataTransfer.effectAllowed = "move"
-      e.dataTransfer.setData("application/x-pureui-block", row.id)
+      e.dataTransfer.setData("application/x-spanui-block", row.id)
       e.dataTransfer.setDragImage(
         item,
         e.clientX - rect.left,

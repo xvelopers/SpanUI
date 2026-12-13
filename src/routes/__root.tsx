@@ -16,12 +16,12 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "keywords", content: "PureUI, React, Vue, Components" },
+      { name: "keywords", content: "SpanUI, React, Vue, Components" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#ffffff" },
     ],
     links: [
-      { rel: "icon", href: "/pureui.svg" },
+      { rel: "icon", href: "/spanui.svg" },
       { rel: "stylesheet", href: globalStyles },
       { rel: "stylesheet", href: typography },
     ],
@@ -31,7 +31,7 @@ export const Route = createRootRoute({
   notFoundComponent: () => (
     <div className="container py-20">
       <h1>Page not found</h1>
-      <a href="/docs">Browse PureUI documentation</a>
+      <a href="/docs">Browse SpanUI documentation</a>
     </div>
   ),
 })

@@ -53,7 +53,7 @@ const tools = [
   ),
   tool(
     "search_components",
-    "Find PureUI components, blocks and pages by name or intent. Returns ranked IDs and matching example suffixes.",
+    "Find SpanUI components, blocks and pages by name or intent. Returns ranked IDs and matching example suffixes.",
     {
       query: { type: "string", minLength: 1, maxLength: 200 },
       kind: { type: "string", enum: ["component", "block", "page"] },
@@ -456,7 +456,7 @@ async function handle(request) {
       capabilities: { tools: {} },
       serverInfo: { name: "standalone-ui", version: "1.1.0" },
       instructions:
-        "Search by intent, inspect describe_component, then fetch only the PureUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
+        "Search by intent, inspect describe_component, then fetch only the SpanUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
     }
   } else if (method === "ping") result = {}
   else if (!initialized) return error(-32002, "Initialize first")
@@ -470,7 +470,7 @@ async function handle(request) {
     } catch (error) {
       if (error.code !== "ENOENT") throw error
       result = invalid(
-        "Missing PureUI files. Run npm run generate from the PureUI repository root."
+        "Missing SpanUI files. Run npm run generate from the SpanUI repository root."
       )
     }
   } else return error(-32601, "Method not found")

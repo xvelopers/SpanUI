@@ -1,7 +1,7 @@
 import * as React from "react"
 import Link from "@/components/site-link"
-import { frameworkOf } from "@pureui/navigation"
-import { navigationSections, type NavItem } from "@pureui/navigation-groups"
+import { frameworkOf } from "@spanui/navigation"
+import { navigationSections, type NavItem } from "@spanui/navigation-groups"
 import { ArrowDownAZ, ChevronRight, ListTree } from "lucide-react"
 
 type Section = keyof typeof navigationSections
@@ -28,8 +28,8 @@ const views = [
 export function useNavigationPreferences(section: Section) {
   const storageKey =
     section === "layouts"
-      ? "pureui:layout-navigation"
-      : "pureui:component-navigation"
+      ? "spanui:layout-navigation"
+      : "spanui:component-navigation"
   const [saved, setSaved] = React.useState<Preferences | null>(null)
   React.useEffect(() => {
     try {

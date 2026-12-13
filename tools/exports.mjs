@@ -202,7 +202,7 @@ export function createExports(
       charset: "utf8",
       plugins: [
         {
-          name: "pureui",
+          name: "spanui",
           setup(builder) {
             builder.onResolve({ filter: /^\.\/icons$/ }, () => ({
               path: "icons",
@@ -241,14 +241,14 @@ export function createExports(
     assert.match(js, /return \w+;$/)
     return [
       "<script setup>",
-      "const { " + symbols + " } = pureuiComponents",
+      "const { " + symbols + " } = spanuiComponents",
       setup.code.trim(),
       "</script>",
       "<template>" + descriptor.template.content + "</template>",
-      "<!-- Bundled PureUI components -->",
+      "<!-- Bundled SpanUI components -->",
       "<script>",
       'import * as __vue from "vue"',
-      "const pureuiComponents = (() => {",
+      "const spanuiComponents = (() => {",
       js,
       "})()",
       "</script>",

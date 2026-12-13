@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject, type Ref } from "vue"
 const props = defineProps<{ value: string }>()
-const selected = inject<Ref<string>>("pureui-menu-radio")
+const selected = inject<Ref<string>>("spanui-menu-radio")
 function choose() {
   if (selected) selected.value = props.value
 }

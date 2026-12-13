@@ -51,7 +51,7 @@ const form=useForm({
  mode:"blur",
  rules:{confirm:matchesField("password","Passwords must match.")},
  success:"Form validated. Connect your authentication service to continue.",
- async submit(data,signal,form){form.dispatchEvent(new CustomEvent("pureui:submit",{detail:data,bubbles:true}))},
+ async submit(data,signal,form){form.dispatchEvent(new CustomEvent("spanui:submit",{detail:data,bubbles:true}))},
  mount(form,signal){
 const status=form.querySelector("output")!
 const password=form.querySelector<HTMLInputElement>("[name=password]")
@@ -984,7 +984,7 @@ Object.assign(blocks, formBlocks)
 register(
   "layout",
   1,
-  dashboard("App shell with collapsible navigation", "pureui.demo.shell")
+  dashboard("App shell with collapsible navigation", "spanui.demo.shell")
 )
 Object.assign(blocks, layoutBlocks)
 export { blocks }

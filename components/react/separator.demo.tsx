@@ -15,7 +15,7 @@ export default function Example() {
     >
       <div>
         <div style={{ fontWeight: 500, lineHeight: 1, marginBottom: 6 }}>
-          PureUI
+          SpanUI
         </div>
         <div style={{ color: "light-dark(#737373,#a1a1a1)" }}>
           The Foundation for your Design System

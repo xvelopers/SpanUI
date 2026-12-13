@@ -274,7 +274,7 @@ try {
     await page.setViewportSize({ width: 1366, height: 840 })
     const trigger = page.getByRole("button", { name: "Search documentation" })
     await trigger.click()
-    const dialog = page.getByRole("dialog", { name: "Search PureUI" })
+    const dialog = page.getByRole("dialog", { name: "Search SpanUI" })
     const field = dialog.getByRole("combobox")
     const active = dialog.locator('[data-active="true"]')
     await field.waitFor()

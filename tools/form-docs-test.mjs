@@ -119,7 +119,7 @@ async function checkPage(fw, slug, id, demo) {
     const note = frame.locator("[name=note]")
     await note.fill("A test draft")
     await page.waitForFunction(() =>
-      sessionStorage.getItem("pureui:demo:note")?.includes("A test draft")
+      sessionStorage.getItem("spanui:demo:note")?.includes("A test draft")
     )
     await page.reload()
     await preview.scrollIntoViewIfNeeded()
@@ -133,12 +133,12 @@ async function checkPage(fw, slug, id, demo) {
     )
     await frame.locator("[type=reset]").click()
     await page.waitForFunction(
-      () => !sessionStorage.getItem("pureui:demo:note")
+      () => !sessionStorage.getItem("spanui:demo:note")
     )
   } else if (slug === "schema-adapter" || slug === "create-form") {
     const input = frame.locator("input").first()
     const schema = slug === "schema-adapter"
-    await input.fill(schema ? "PureUI" : "bad")
+    await input.fill(schema ? "SpanUI" : "bad")
     await frame.locator("[type=submit]").click()
     await frame.locator("[aria-invalid=true]").waitFor()
     await input.fill(schema ? "My workspace" : "alex@example.com")

@@ -1,7 +1,7 @@
-import { LayoutGuide, loadLayout } from "@/components/pureui-layout-guide"
+import { LayoutGuide, loadLayout } from "@/components/spanui-layout-guide"
 import Link from "@/components/site-link"
 import { notFound } from "@tanstack/react-router"
-import { standaloneDescriptions, standaloneRoute } from "@pureui/catalog"
+import { standaloneDescriptions, standaloneRoute } from "@spanui/catalog"
 import {
   components,
   guides,
@@ -9,14 +9,14 @@ import {
   apiLinks,
   layoutLinks,
   frameworkOf,
-} from "@pureui/navigation"
+} from "@spanui/navigation"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
 
 import { DocsBaseSwitcher } from "@/components/docs-base-switcher"
 import { DocsTableOfContents } from "@/components/docs-toc"
-import { ModuleGuide, loadModule } from "@/components/pureui-module-guide"
-import { FormGuide, loadForm } from "@/components/pureui-forms"
-import { Guide } from "@/components/pureui-guides"
+import { ModuleGuide, loadModule } from "@/components/spanui-module-guide"
+import { FormGuide, loadForm } from "@/components/spanui-forms"
+import { Guide } from "@/components/spanui-guides"
 import { CopySource } from "@/components/standalone-preview"
 import {
   readStandalone,
@@ -88,7 +88,7 @@ export async function loadDocs(slug: string[] = []) {
       : title,
     route
       ? standaloneDescriptions[route.name]
-      : title + " for the PureUI component library."
+      : title + " for the SpanUI component library."
   )
   if (layout)
     return { head, kind: "layout" as const, data: await loadLayout(layout) }

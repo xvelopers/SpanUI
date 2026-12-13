@@ -1,4 +1,4 @@
-import { helperPath } from "@pureui/form-files"
+import { helperPath } from "@spanui/form-files"
 import { CopySource } from "./standalone-preview"
 
 export function FormFiles({
@@ -113,7 +113,7 @@ export function FormApi({
       </pre>
       <p>
         Attach <code>form.ref</code> once. It listens for input, blur, reset and
-        submit on named controls. In a PureUI Field, the helper fills FieldError
+        submit on named controls. In a SpanUI Field, the helper fills FieldError
         automatically. For other markup, render <code>form.errors.email</code>{" "}
         as shown above.
       </p>

@@ -55,7 +55,7 @@ export async function primitiveSource(id, framework) {
  ${component ? 'import { Card } from "./card"' : ""}
  const css=\`${css}\`
  export function ${name}({className="",children,${keys.map((k) => k + ",").join("")}...props}:React.ComponentPropsWithoutRef<${component ? "typeof Card" : JSON.stringify(tag)}> & {${decl}}) {
- return <><style href="pureui-${id}" precedence="components">{css}</style><${tag} ${attrs} {...props} className={"pl-${id} "+className} ${bindings}>{children}</${tag}></>
+ return <><style href="spanui-${id}" precedence="components">{css}</style><${tag} ${attrs} {...props} className={"pl-${id} "+className} ${bindings}>{children}</${tag}></>
  }`
   return format(code, {
     parser: vue ? "vue" : "typescript",

@@ -1,5 +1,5 @@
 export function siteOrigin(value: string | undefined) {
-  const url = new URL(value || "http://127.0.0.1:4000")
+  const url = new URL(value || "https://spanui.com")
   if (
     !["http:", "https:"].includes(url.protocol) ||
     url.username ||

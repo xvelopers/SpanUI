@@ -1,4 +1,4 @@
-// PureUI forms. The state and rules work without a DOM. Attaching ref is optional.
+// SpanUI forms. The state and rules work without a DOM. Attaching ref is optional.
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
 type Problems = Record<string, string>
 type Issues = Record<string, string | readonly string[]>
@@ -382,7 +382,7 @@ function createForm<T extends object = Record<string, unknown>>(
         field instanceof HTMLSelectElement &&
         field.hasAttribute("data-select-proxy")
       )
-        field.dispatchEvent(new Event("pureui-sync"))
+        field.dispatchEvent(new Event("spanui-sync"))
     })
   }
   function writeControls(name?: string) {
@@ -675,7 +675,7 @@ function createForm<T extends object = Record<string, unknown>>(
     binding = new AbortController()
     const { signal } = binding
     const native = node.noValidate
-    node.setAttribute("data-pureui-form", "")
+    node.setAttribute("data-spanui-form", "")
     node.noValidate = true
     mountedSubmit = options.mount?.(node, signal) || undefined
     scan(true)
@@ -723,7 +723,7 @@ function createForm<T extends object = Record<string, unknown>>(
       "abort",
       () => {
         node.noValidate = native
-        node.removeAttribute("data-pureui-form")
+        node.removeAttribute("data-spanui-form")
         node.removeAttribute("aria-busy")
         for (const [button, wasDisabled] of submitDisabled)
           button.disabled = wasDisabled

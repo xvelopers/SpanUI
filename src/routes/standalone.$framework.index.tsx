@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { pageHead } from "@/lib/head"
 import { frameworkOfParam } from "@/lib/framework"
-import { components } from "@pureui/navigation"
+import { components } from "@spanui/navigation"
 import { StandaloneGallery } from "@/components/standalone-gallery"
 export const Route = createFileRoute("/standalone/$framework/")({
   validateSearch: (

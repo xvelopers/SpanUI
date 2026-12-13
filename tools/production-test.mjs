@@ -38,7 +38,7 @@ try {
       null,
       "Production server exited during startup"
     )
-    if (await fetch(base + "/pureui.svg").catch(() => null)) break
+    if (await fetch(base + "/spanui.svg").catch(() => null)) break
     await delay(500)
   }
   browser = await chromium.launch({
@@ -69,7 +69,7 @@ try {
     console.log("PASS production", fw, "docs, interactive preview, ZIP and API")
   }
   const guide = await (await get("/llms-full.txt")).text()
-  assert.match(guide, /^# PureUI/)
+  assert.match(guide, /^# SpanUI/)
   assert.match(guide, /Select/)
   assert.deepEqual(errors, [])
   console.log("PASS production /llms-full.txt")
@@ -93,7 +93,7 @@ try {
           PREVIEW_URL: base,
           VITE_SITE_URL:
             loadEnv("production", app, "VITE_").VITE_SITE_URL ||
-            "http://127.0.0.1:4000",
+            "https://spanui.com",
         },
         stdio: "inherit",
         windowsHide: true,

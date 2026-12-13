@@ -8,15 +8,15 @@ import {
   formsPath,
   frameworkOf,
   guides,
-} from "@pureui/navigation"
+} from "@spanui/navigation"
 
 import { ModeSwitcher } from "./mode-switcher"
 import {
   GroupedNavigation,
   useNavigationPreferences,
-} from "./pureui-grouped-nav"
-import { DocsSearch } from "./pureui-search"
-import { FrameworkSwitcher } from "./pureui-framework-switcher"
+} from "./spanui-grouped-nav"
+import { DocsSearch } from "./spanui-search"
+import { FrameworkSwitcher } from "./spanui-framework-switcher"
 
 function useFramework(path: string) {
   const [saved, setSaved] = React.useState<"react" | "vue">("react")
@@ -28,10 +28,10 @@ function useFramework(path: string) {
   const current = shared ? null : frameworkOf(path)
   React.useEffect(() => {
     try {
-      if (current) localStorage.setItem("pureui:framework", current)
+      if (current) localStorage.setItem("spanui:framework", current)
       else
         setSaved(
-          localStorage.getItem("pureui:framework") === "vue" ? "vue" : "react"
+          localStorage.getItem("spanui:framework") === "vue" ? "vue" : "react"
         )
     } catch {
       // Storage may be disabled.
@@ -65,7 +65,7 @@ function useNavigation() {
   }
 }
 
-export function PureHeader() {
+export function SpanUIHeader() {
   const { path, pages, items, examples, framework } = useNavigation()
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
@@ -117,7 +117,7 @@ export function PureHeader() {
   )
 }
 
-export function PureSidebar() {
+export function SpanUISidebar() {
   const { path, framework } = useNavigation()
   const components = useNavigationPreferences("components")
   const layouts = useNavigationPreferences("layouts")

@@ -1,6 +1,6 @@
-# Independent PureUI project
+# Independent SpanUI project
 
-PureUI uses one npm package for the TanStack Start site, export generator and tests. The React and Vue outputs have no site dependencies. The site uses local fonts, a theme provider, native buttons, the PureUI component catalog and a small set of documentation routes. The generator reads [the example catalog](examples/catalog.json) directly. Adding or removing an example requires updating its entry and template together.
+SpanUI uses one npm package for the TanStack Start site, export generator and tests. The React and Vue outputs have no site dependencies. The site uses local fonts, a theme provider, native buttons, the SpanUI component catalog and a small set of documentation routes. The generator reads [the example catalog](examples/catalog.json) directly. Adding or removing an example requires updating its entry and template together.
 
 ## Migration checks on 13 December 2026
 

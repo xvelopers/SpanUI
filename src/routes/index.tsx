@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { pageHead } from "@/lib/head"
 import Link from "@/components/site-link"
-import { components } from "@pureui/navigation"
+import { components } from "@spanui/navigation"
 import { IconArrowRight } from "@tabler/icons-react"
 
 import { StandalonePreview } from "@/components/standalone-preview"
@@ -17,7 +17,7 @@ function Home() {
       <div className="container py-12 md:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="text-4xl font-semibold tracking-tight text-balance md:text-6xl">
-            PureUI for React and Vue
+            SpanUI for React and Vue
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-balance text-muted-foreground">
             Copy any of {components.length} components into your project. Each

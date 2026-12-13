@@ -27,7 +27,7 @@ export function iconModule(framework, names = Object.keys(registry)) {
     return (
       "export const " +
       name +
-      " = /* @__PURE__ */ pureIcon(" +
+      " = /* @__PURE__ */ spanUIIcon(" +
       JSON.stringify(nodes) +
       (filled ? ", true" : "") +
       ")"
@@ -39,10 +39,10 @@ export function iconModule(framework, names = Object.keys(registry)) {
   return `${notice}
 import { ${vue ? "h" : "createElement"} as createIconElement } from "${framework}"
 
-type PureIconProps = ${vue ? 'import("vue").SVGAttributes' : 'import("react").SVGProps<SVGSVGElement>'} & { size?: number | string; strokeWidth?: number | string }
+type SpanUIIconProps = ${vue ? 'import("vue").SVGAttributes' : 'import("react").SVGProps<SVGSVGElement>'} & { size?: number | string; strokeWidth?: number | string }
 
-function pureIcon(nodes: [string, Record<string, string>][], filled = false) {
-  function Icon({ size = 16, color = "currentColor", strokeWidth = 2, ...attrs }: PureIconProps) {
+function spanUIIcon(nodes: [string, Record<string, string>][], filled = false) {
+  function Icon({ size = 16, color = "currentColor", strokeWidth = 2, ...attrs }: SpanUIIconProps) {
     return createIconElement("svg", {
       width: size, height: size, viewBox: "0 0 24 24",
       fill: filled ? color : "none", stroke: filled ? "none" : color,

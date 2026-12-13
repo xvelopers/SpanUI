@@ -1,13 +1,13 @@
 import * as React from "react"
 import Link from "@/components/site-link"
-import { standaloneDescriptions } from "@pureui/catalog"
+import { standaloneDescriptions } from "@spanui/catalog"
 import {
   apiLinks,
   formLinks,
   frameworkPath,
   layoutLinks,
-} from "@pureui/navigation"
-import { Command } from "@pureui/react/command"
+} from "@spanui/navigation"
+import { Command } from "@spanui/react/command"
 import {
   IconArrowBack,
   IconArrowRight,
@@ -16,7 +16,7 @@ import {
 } from "@tabler/icons-react"
 
 import { copyToClipboard } from "./copy-button"
-import styles from "./pureui-search.module.css"
+import styles from "./spanui-search.module.css"
 
 type Page = { title: string; href: string }
 
@@ -140,7 +140,7 @@ export function DocsSearch({
       <dialog
         className={styles.dialog}
         ref={dialog}
-        aria-label="Search PureUI"
+        aria-label="Search SpanUI"
         onClick={(event) => {
           if (event.target === event.currentTarget) {
             const box = event.currentTarget.getBoundingClientRect()

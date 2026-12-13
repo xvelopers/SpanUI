@@ -175,7 +175,7 @@ watchEffect((cleanup) => {
     queueMicrotask(() => {
       if (event.defaultPrevented) return
       invalid.value = false
-      if (proxy.value?.name && proxy.value.closest("form[data-pureui-form]"))
+      if (proxy.value?.name && proxy.value.closest("form[data-spanui-form]"))
         return
       selected.value = initial
       if (proxy.value) proxy.value.value = initial
@@ -261,7 +261,7 @@ function hover(event: PointerEvent, item: Item) {
   <select
     v-if="name || required"
     data-select-proxy=""
-    @pureui-sync="selected = ($event.target as HTMLSelectElement).value"
+    @spanui-sync="selected = ($event.target as HTMLSelectElement).value"
     hidden
     tabindex="-1"
     ref="proxy"

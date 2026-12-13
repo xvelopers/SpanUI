@@ -1,4 +1,4 @@
-# PureUI
+# SpanUI
 
 Read [README.md](README.md) before changing tooling. Run `npm run generate` after editing manual sources. Add regression tests for component fixes in React and Vue and verify both copy formats.
 

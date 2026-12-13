@@ -192,7 +192,7 @@ export async function layoutSource(id, framework) {
      : `const [shown,setShown]=React.useState(!lazy)
  React.useLayoutEffect(()=>{const el=host.current!;const show=()=>setShown(true);el.addEventListener("show-block",show,{once:true});return ()=>el.removeEventListener("show-block",show)},[])`
  }
- return <><style href="pureui-${id}" precedence="components">{css}</style>${jsx}</>
+ return <><style href="spanui-${id}" precedence="components">{css}</style>${jsx}</>
  }`
   }
   return format(code, {

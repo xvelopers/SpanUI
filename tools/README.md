@@ -1,6 +1,6 @@
 # Standalone components
 
-Open [PureUI](http://127.0.0.1:4000) with the docs server running. Use **Copy component** to save a single file in a React 19 or Vue 3.5+ project that supports TypeScript. Click the component name for usage and examples. Each component includes its styles. The previews inherit the page color scheme and use Geist. Copied controls inherit typography from their host.
+Open [SpanUI](http://127.0.0.1:4000) with the docs server running. Use **Copy component** to save a single file in a React 19 or Vue 3.5+ project that supports TypeScript. Click the component name for usage and examples. Each component includes its styles. The previews inherit the page color scheme and use Geist. Copied controls inherit typography from their host.
 
 ## Examples
 
@@ -12,7 +12,7 @@ Use **Grid** on [Blocks](http://127.0.0.1:4000/blocks/all#blocks) for compact pr
 
 ## Grouped imports
 
-Card, Dropdown Menu, Input OTP and Field offer a **Grouped imports** ZIP in both frameworks. Extract it alongside your example. Keep the family folder and the sibling `pureui-parts/` folder together. Other families use the same path for shared modules. Compare any customizations before replacing an existing module.
+Card, Dropdown Menu, Input OTP and Field offer a **Grouped imports** ZIP in both frameworks. Extract it alongside your example. Keep the family folder and the sibling `spanui-parts/` folder together. Other families use the same path for shared modules. Compare any customizations before replacing an existing module.
 
 ```ts
 import { Card, CardHeader, CardTitle, CardContent } from "./card"
@@ -22,10 +22,10 @@ Vue standalone examples keep an editable setup script and template at the top. A
 
 ## Production build
 
-Use Node.js 24 and npm. Set `VITE_SITE_URL` before building. The clean build installs the locked dependencies and generates the catalog, templates, downloads and agent files before prerendering the site with TanStack Start and Vite. Chrome is required for browser tests.
+Use Node.js 24 and npm. Production builds use https://spanui.com by default. Set `VITE_SITE_URL` for a different origin. The clean build installs the locked dependencies and generates the catalog, templates, downloads and agent files before prerendering the site with TanStack Start and Vite. Chrome is required for browser tests.
 
 ```sh
-npm run build:pureui
+npm run build:spanui
 npm run typecheck
 npm test
 npm run test:production
@@ -57,7 +57,7 @@ Use the color swatches in the gallery before copying a component. The chosen pal
 
 ## Agent files
 
-The build generates /llms.txt, /llms-full.txt, and /standalone/{framework}-{id}-api.json from the catalog. The API files describe local options, inherited types, events, example dependencies and grouped imports. The MCP server reads the same data. The [PureUI skill](../skills/pureui/SKILL.md) contains framework and file selection instructions. The build publishes a copy at /standalone/SKILL.md.
+The build generates /llms.txt, /llms-full.txt, and /standalone/{framework}-{id}-api.json from the catalog. The API files describe local options, inherited types, events, example dependencies and grouped imports. The MCP server reads the same data. The [SpanUI skill](../skills/spanui/SKILL.md) contains framework and file selection instructions. The build publishes a copy at /standalone/SKILL.md.
 
 ## Local MCP server
 
@@ -70,7 +70,7 @@ Launch `node tools/mcp.mjs` as a stdio server from the repository root. The serv
   "mcpServers": {
     "standalone-ui": {
       "command": "node",
-      "args": ["/absolute/path/to/pureUI/tools/mcp.mjs"]
+      "args": ["/absolute/path/to/SpanUI/tools/mcp.mjs"]
     }
   }
 }

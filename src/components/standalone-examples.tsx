@@ -1,7 +1,7 @@
 import * as React from "react"
 import Link from "@/components/site-link"
-import { blocksPath } from "@pureui/navigation"
-import { Input } from "@pureui/react/input"
+import { blocksPath } from "@spanui/navigation"
+import { Input } from "@spanui/react/input"
 import { IconArrowLeft, IconArrowUpRight } from "@tabler/icons-react"
 
 type Group = {

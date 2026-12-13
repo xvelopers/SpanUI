@@ -5,7 +5,7 @@ import {
   apiPath,
   formsPath,
   type ApiTopic,
-} from "@pureui/navigation"
+} from "@spanui/navigation"
 import { DocsBaseSwitcher } from "./docs-base-switcher"
 import {
   ExportActions,
@@ -229,9 +229,9 @@ const rules = {
   },
   "schema-adapter": {
     description:
-      "Translate validation issues from an existing schema into messages keyed by PureUI field names.",
+      "Translate validation issues from an existing schema into messages keyed by SpanUI field names.",
     exercise:
-      "Enter PureUI as the workspace name, then try another name. The demo uses a local schema so it runs without extra packages.",
+      "Enter SpanUI as the workspace name, then try another name. The demo uses a local schema so it runs without extra packages.",
     guide: "integrations",
     signature:
       "standardSchema(schema) → (values: object) => Promise<Issues>\nyupSchema(schema) → (values: object) => Promise<Issues>",

@@ -88,20 +88,20 @@ for (const framework of ["react", "vue"]) {
     })
     const barrel = strFromU8(files[api.family.entry])
     for (const part of api.family.members) {
-      assert.ok(barrel.includes("../pureui-parts/" + part))
+      assert.ok(barrel.includes("../spanui-parts/" + part))
       assert.equal(
-        strFromU8(files["pureui-parts/" + part + ext]),
+        strFromU8(files["spanui-parts/" + part + ext]),
         modules.get(part + ext)
       )
     }
     for (const [path, bytes] of Object.entries(files)) {
-      if (!path.startsWith("pureui-parts/")) continue
+      if (!path.startsWith("spanui-parts/")) continue
       for (const [, dependency] of strFromU8(bytes).matchAll(
         /from "\.\/([^"]+)"/g
       ))
         assert.ok(
           files[
-            "pureui-parts/" + dependency + (framework === "vue" ? "" : ext)
+            "spanui-parts/" + dependency + (framework === "vue" ? "" : ext)
           ],
           path + " imports " + dependency
         )

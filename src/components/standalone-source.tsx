@@ -1,7 +1,7 @@
 import Link from "@/components/site-link"
-import { standalone } from "@pureui/catalog"
+import { standalone } from "@spanui/catalog"
 
-import { CodeBody } from "./pureui-code"
+import { CodeBody } from "./spanui-code"
 import { readFileFromRoot } from "@/lib/read-file"
 
 import { CopyButton } from "./copy-button"
@@ -223,7 +223,7 @@ export function StandaloneSource({
               Download grouped ZIP
             </a>{" "}
             and extract the <code>{data.family.name}/</code> and{" "}
-            <code>pureui-parts/</code> folders next to your example. Keep the
+            <code>spanui-parts/</code> folders next to your example. Keep the
             imports you use. Other families share the same parts folder.
           </p>
           <div className="relative">

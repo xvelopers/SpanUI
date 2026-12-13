@@ -1,4 +1,4 @@
-# PureUI browser and performance checks
+# SpanUI browser and performance checks
 
 Run these commands from the repository root after [building the exports](README.md#local-development) and starting the docs server. Set `PREVIEW_URL` to change the server under test. The default is `http://127.0.0.1:4000`.
 

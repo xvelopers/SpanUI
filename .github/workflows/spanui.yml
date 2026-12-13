@@ -1,4 +1,4 @@
-name: PureUI release checks
+name: SpanUI release checks
 
 on: [push, pull_request, workflow_dispatch]
 
@@ -18,7 +18,7 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: package-lock.json
-      - run: npm run build:pureui
+      - run: npm run build:spanui
       - run: npm run typecheck
       - run: npm test
       - run: npm run test:production

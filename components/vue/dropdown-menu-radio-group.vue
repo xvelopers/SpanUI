@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { provide } from "vue"
 const selected = defineModel<string>()
-provide("pureui-menu-radio", selected)
+provide("spanui-menu-radio", selected)
 </script>
 <template>
   <div

@@ -1,4 +1,4 @@
-import { apiPath } from "@pureui/navigation"
+import { apiPath } from "@spanui/navigation"
 import Link from "@/components/site-link"
 
 export function DocsBaseSwitcher({
