@@ -14,32 +14,6 @@
   margin-top: 0.5rem;
   color: var(--muted-foreground);
 }
-.catalog-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  border-radius: var(--radius-xl);
-  background: var(--muted);
-  padding: 0.25rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 500;
-}
-.catalog-tab {
-  border-radius: var(--radius);
-  padding: 0.25rem 1rem;
-  color: color-mix(in oklab, var(--foreground) 75%, transparent);
-}
-.catalog-tab:hover,
-.catalog-tab[aria-current="page"] {
-  color: var(--foreground);
-}
-.catalog-tab[aria-current="page"] {
-  background: var(--background);
-  box-shadow:
-    0 1px 3px #0002,
-    0 1px 2px -1px #0001;
-}
 .catalog-filter,
 .examples-filter {
   margin-bottom: 1.5rem;

@@ -127,6 +127,8 @@ export const standalone: Record<string, string> = {
     "Nest a FieldLabel, control and optional FieldDescription. Associate them with matching IDs. Use FieldError for errors and set aria-invalid on the control. Orientation accepts vertical, horizontal or responsive.",
   "input-group":
     'Place inputs or textareas next to icons, buttons or text. Add data-align="block-start" or "block-end" for stacked content.',
+  "segmented-control":
+    'Give the group an accessible name with aria-label. Wrap each input and its content in a label. Use radios with a shared name and distinct values for one choice, or checkboxes for multiple choices. Arrow keys move between radios. Space toggles a focused checkbox. Bind the inputs with checked and onChange in React or v-model in Vue. Set size to sm, md or lg, fullWidth to stretch the group, or disabled to disable the fieldset. For page navigation, use as="nav" with links and aria-current="page" on the active link.',
   "radio-group":
     'Give native radios a shared name and unique values. The browser manages arrow keys, focus and form submission. Use orientation="horizontal" for a row.',
   table:
@@ -284,6 +286,8 @@ export const standaloneDescriptions: Record<string, string> = {
     "Show contextual content near a trigger using the browser Popover API.",
   progress: "Show how much of a task has finished.",
   questionnaire: "Collect answers through a sequence of questions.",
+  "segmented-control":
+    "Choose one or more options in a compact row, or use links to switch between pages.",
   "radio-group": "Choose one option from a set of related choices.",
   resizable:
     "Adjust the space between panels by dragging a divider or using the keyboard.",

@@ -364,6 +364,75 @@ const checks = {
     await el.locator("summary").click()
     assert.ok(await el.evaluate((e) => e.open))
   },
+  async "segmented-control"(el) {
+    const radios = el.getByRole("radio")
+    assert.equal(await radios.count(), 3)
+    assert.ok(await radios.nth(1).isChecked())
+    await radios.nth(1).press("ArrowRight")
+    assert.ok(await radios.last().isChecked())
+    assert.equal(await el.locator(":checked").count(), 1)
+    await radios.first().click()
+    assert.ok(await radios.first().isChecked())
+    const prefix = page.url().replace(/\.html$/, "")
+    const example = async (suffix) => {
+      await page.goto(prefix + "--" + suffix + ".html")
+      await el.waitFor()
+    }
+    await example("sizes")
+    const heights = await page
+      .locator(".ui-segmented-control")
+      .evaluateAll((groups) => groups.map((group) => group.offsetHeight))
+    assert.ok(heights[0] < heights[1] && heights[1] < heights[2])
+    await example("full-width")
+    assert.ok(
+      await el.evaluate(
+        (group) => group.offsetWidth === group.parentElement.clientWidth
+      )
+    )
+    await example("icons")
+    assert.equal(await el.locator("svg").count(), 3)
+    await el.getByRole("radio", { name: "List" }).click()
+    assert.ok(await radios.nth(1).isChecked())
+    await example("controlled")
+    await el.getByRole("radio", { name: "Annual" }).click()
+    assert.equal(await page.locator("output").innerText(), "$120 per year")
+    await example("multiple")
+    const boxes = el.getByRole("checkbox")
+    await boxes.nth(1).press("Space")
+    assert.equal(await el.locator(":checked").count(), 2)
+    await boxes.first().click()
+    assert.ok(await boxes.nth(1).isChecked())
+    assert.equal(await el.locator(":checked").count(), 1)
+    await example("disabled")
+    assert.ok(await radios.nth(1).isDisabled())
+    await radios.first().press("ArrowRight")
+    assert.ok(await radios.last().isChecked())
+    await example("form")
+    assert.equal(
+      await el.evaluate((group) => group.form.checkValidity()),
+      false
+    )
+    await radios.last().click()
+    await page.getByRole("button", { name: "Save" }).click()
+    assert.equal(
+      await page.locator("output").innerText(),
+      "Saved Express delivery"
+    )
+    await page.getByRole("button", { name: "Reset" }).click()
+    assert.equal(await el.locator(":checked").count(), 0)
+    assert.equal(await page.locator("output").innerText(), "")
+    await example("navigation")
+    await el.getByRole("link", { name: "Vue" }).click()
+    await el.locator('a[href="#vue"][aria-current="page"]').waitFor()
+    assert.equal(await el.locator("[aria-current]").count(), 1)
+    await example("rtl")
+    assert.equal(
+      await el.evaluate((group) => getComputedStyle(group).direction),
+      "rtl"
+    )
+    await radios.nth(1).press("ArrowLeft")
+    assert.ok(await radios.last().isChecked())
+  },
   async "radio-group"(el) {
     const radios = el.getByRole("radio")
     await radios.nth(1).press("ArrowDown")

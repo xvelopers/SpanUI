@@ -1,12 +1,20 @@
 # [SpanUI](https://spanui.com)
 
-SpanUI is a collection of copyable TypeScript components, forms, layouts and complete examples for React 19 and Vue 3.5+. The components use native browser APIs and include their own CSS. The documentation site uses SpanUI components and native CSS with TanStack Start and Vite. Neither the site nor the components require Tailwind. Copied controls need only the host framework.
+SpanUI is an [MIT-licensed](LICENSE.md) collection of TypeScript components, forms, and layouts for React 19 and Vue 3.5+. Copy the source into your project and customize it there. Each component includes its own CSS and uses native browser APIs. No Tailwind setup is required.
+
+[Documentation](https://spanui.com/docs) · [React components](https://spanui.com/standalone/react) · [Vue components](https://spanui.com/standalone/vue) · [Blocks](https://spanui.com/blocks)
 
 ## Use a component
 
-Open the [React gallery](https://spanui.com/standalone/react) or [Vue gallery](https://spanui.com/standalone/vue). Choose **Copy component** for a single file. In an example, **Copy standalone** includes all dependencies, **Copy modular** keeps local imports and **Download ZIP** includes those imports as separate files. Compare shared files before replacing customized components.
+Open a component in the React or Vue gallery. Choose **Copy component**, save the file with the name shown below the preview, and import it into your app.
 
-See the [standalone guide](tools/README.md) for forms, grouped imports, layouts, icons, agent files and the local MCP server. Example submissions are local simulations.
+For a complete example, choose the format that fits your project.
+
+- **Copy standalone** bundles the example and its local dependencies into one file.
+- **Copy modular** keeps local imports so you can reuse components you already have.
+- **Download ZIP** includes the example and its dependencies as separate files.
+
+See the [standalone guide](tools/README.md) for forms, grouped imports, layouts, icons, and the local MCP server. Example forms simulate submission locally.
 
 ## Run the site locally
 
@@ -20,7 +28,7 @@ npm run dev
 
 Open [SpanUI](http://127.0.0.1:4000). One root package and lockfile cover the site, generator and tests. The generator builds the ZIPs, previews, component source and MCP index under `public/standalone`. Run `npm run generate` after changing those sources.
 
-## Where to make changes
+## Contributing
 
 - [Component sources](components) include React and Vue adapters, shared [TypeScript behaviors](components/core) and navigation.
 - [Site routes](src/routes) and [documentation components](src/components) render the public site. Shared [site styles](src/styles) define the theme and responsive layouts. The generator copies the modular React layout exports into `src/generated/layouts` for the site to use. Edit [layout sources](tools/layouts) and regenerate to update them.
@@ -28,11 +36,11 @@ Open [SpanUI](http://127.0.0.1:4000). One root package and lockfile cover the si
 - [Standalone guide](tools/README.md) covers the generator, forms, layouts and local MCP server.
 - [Quality checks](tools/QA.md) and [migration notes](tools/SEPARATION.md) describe test coverage and remaining manual checks.
 
-See the [release checklist](TODO.md) for outstanding work.
+For component changes, include a regression test and verify both React and Vue in standalone and modular formats.
 
 ## Build and verify
 
-For a custom deployment, set `VITE_SITE_URL` to the intended public origin before building. The production origin defaults to `https://spanui.com`. Use a clean checkout and install Chrome for the browser checks.
+Use a clean checkout with Node.js 24 and npm. The browser tests also require Chrome.
 
 ```sh
 npm run build:spanui
@@ -43,15 +51,13 @@ npm run test:production
 
 The first command installs locked dependencies, generates exports and prerenders every page with TanStack Start and Vite. For later builds with dependencies installed, use `npm run build`. The production suite checks the built files and launches a temporary loopback server. Use `npm start` to serve the production build on port 4000.
 
-### Static deployment
+### Self-host the documentation
 
-Publish only `dist/client/` at the site root. Serve directory indexes, apply the 307 rules in `_redirects` with query strings intact and serve `404.html` with status 404 for missing pages. Configure equivalent rules if the host ignores that file. Avoid an SPA fallback. The build uses `dist/server/` to render HTML, and the deployed site runs without a Node server.
+The documentation site uses TanStack Start and Vite. Set `VITE_SITE_URL` to your public origin before building, then publish `dist/client/` at the site root. The generated site runs on a static host without a Node.js server.
 
-[Site paths](src/lib/paths.ts) drive prerendering and sitemap generation. [The site generator](scripts/generate-site.ts) also writes redirects, robots.txt, example indexes and highlighted code. After deployment, set `PREVIEW_URL` to the public site and run `node tools/site-urls-test.mjs --all` with the same origin setting.
+Serve directory indexes, preserve query strings on redirects in `_redirects`, and return `404.html` with HTTP status 404 for missing pages. If your host ignores `_redirects`, configure equivalent 307 redirects.
 
-### Cloudflare Workers
-
-The Worker serves [SpanUI](https://spanui.com) and redirects www to the main domain. Run `npm run build:spanui` and `npm run test:production`, then deploy from the project root with `npx wrangler@4 deploy`. The Worker serves the prerendered pages, preserves preview filenames and redirects legacy URLs with their query strings.
+To check the published site, set `PREVIEW_URL` to its URL and run `node tools/site-urls-test.mjs --all` with the same `VITE_SITE_URL`.
 
 ## Contributors
 

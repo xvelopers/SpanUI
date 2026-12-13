@@ -28,6 +28,8 @@ const aliases = {
   progress: "progress bar loading",
   questionnaire: "survey multi step form wizard",
   "range-calendar": "date range picker start end dates",
+  "segmented-control":
+    "selectbutton segmented buttons single multiple choice radio checkbox pills",
   select: "dropdown options single choice",
   sheet: "side panel slide over",
   sidebar: "side navigation",

@@ -158,6 +158,7 @@ try {
     ["searchable dropdown", "combobox"],
     ["searchable multi select", "multi-select"],
     ["multiselect", "multi-select"],
+    ["selectbutton", "segmented-control"],
     ["confirm before deleting", "alert-dialog"],
     ["sortable table", "data-table"],
     ["date range picker", "range-calendar"],

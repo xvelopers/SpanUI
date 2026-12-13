@@ -20,6 +20,7 @@ const componentCategories: Record<string, string[]> = {
     "combobox",
     "multi-select",
     "native-select",
+    "segmented-control",
     "select",
     "tags-input",
   ],

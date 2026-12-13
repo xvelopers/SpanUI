@@ -1959,6 +1959,53 @@
       "suffix": "rtl"
     }
   ],
+  "segmented-control": [
+    {
+      "name": "segmented-control-controlled",
+      "title": "Controlled value",
+      "suffix": "controlled"
+    },
+    {
+      "name": "segmented-control-multiple",
+      "title": "Multiple selection",
+      "suffix": "multiple"
+    },
+    {
+      "name": "segmented-control-icons",
+      "title": "Icons and labels",
+      "suffix": "icons"
+    },
+    {
+      "name": "segmented-control-sizes",
+      "title": "Sizes",
+      "suffix": "sizes"
+    },
+    {
+      "name": "segmented-control-full-width",
+      "title": "Full width",
+      "suffix": "full-width"
+    },
+    {
+      "name": "segmented-control-disabled",
+      "title": "Disabled options",
+      "suffix": "disabled"
+    },
+    {
+      "name": "segmented-control-form",
+      "title": "Form submission",
+      "suffix": "form"
+    },
+    {
+      "name": "segmented-control-navigation",
+      "title": "Page navigation",
+      "suffix": "navigation"
+    },
+    {
+      "name": "segmented-control-rtl",
+      "title": "Right to left",
+      "suffix": "rtl"
+    }
+  ],
   "select": [
     {
       "name": "select-align-item",
