@@ -9,10 +9,14 @@ Match the existing project framework and import conventions. Components target p
 
 ## Find the right source
 
-- For plain HTML use `get_component` with `framework: "html"`. Copy the complete snippet from `/standalone/html-{id}.txt` or get separate HTML, CSS and optional JavaScript files from `/standalone/html-{id}.zip`. Keep the script immediately after the component. Blocks, layout modules and example variants are available for React and Vue.
-- With the SpanUI MCP server, call `search_components` with a name or intent. Read `describe_component` for the actual props, events, family, and related examples. Use `list_examples` to select a variant.
-- For shared files request `get_component` with `format: "manifest"` first, then `format: "files"`. Set `example: true` to include a working example. For a block or page use `get_page` with `mode: "manifest"` then `mode: "full"`. Request original assets with `includeAssets` where supported.
-- Without MCP, read `/llms.txt` and `/llms-full.txt` from the project's SpanUI site. Use `/standalone/{framework}-{id}-api.json` for the current interface. The demo ZIP at `/standalone/{framework}-{id}-demo.zip` contains all local imports. In this repository, generated files are under `public/standalone` after the standalone build.
+With the SpanUI CLI installed, use `spanui search <query>` and `spanui view <id> --framework vue`. Substitute the project framework. Preview changes with `spanui add <id> --dry-run` before writing. Use `spanui diff <id>` to compare local edits. Run `spanui mcp` for the packaged stdio server.
+
+- For plain HTML use `get_component` with `framework: "html"`. Copy the complete snippet from `/standalone/html-{id}.txt` or get separate HTML, CSS and optional JavaScript files from `/standalone/html-{id}.zip`. Keep the script immediately after the component. For HTML styles, call `list_examples` with `framework: "html"` and pass the exact suffix to `get_component`. For example, `color-picker` supports `circle`, `swatch` and `inline`. Blocks, pages and layout modules require React or Vue.
+- The local SpanUI MCP server is read-only. Use `get_guide` with name `index`, `skill` or `full` for offline guidance. Call `search_components` with a name or intent. Specify the target framework consistently for search, metadata, examples and source. Read `describe_component` for the actual props, events, family, and related examples. Use `list_examples` to select a variant.
+- For shared files request `get_component` with `format: "manifest"` first, then `format: "files"`. For React and Vue, set `example: true` to include a working example. For a block or page use `get_page` with `mode: "manifest"` then `mode: "full"`. Request original assets with `includeAssets` where supported.
+- Without MCP, read `/llms.txt` and `/llms-full.txt` from the project's SpanUI site. Use `/standalone/{framework}-{id}-api.json` for the current interface. The React or Vue demo ZIP at `/standalone/{framework}-{id}-demo.zip` contains all local imports. In this repository, generated files are under `public/standalone` after the standalone build.
+
+For themes, open [SpanUI Create](https://spanui.com/create). Share a preset link or export theme CSS and files through Get Code. A preset link describes the theme and framework, not the contents of a project.
 
 ## Compose and verify
 

@@ -22,6 +22,25 @@ For a complete example, choose the format that fits your project.
 
 See the [standalone guide](tools/README.md) for forms, grouped imports, layouts, icons, and the local MCP server. Example forms simulate submission locally.
 
+## Command line
+
+The [SpanUI CLI](packages/cli/README.md) includes the component catalog and an offline MCP server. To build it from this checkout, use Node.js 24 and run the following commands at the repository root.
+
+```sh
+npm ci
+npm run generate
+npm run build:cli
+npm run cli -- search "searchable dropdown"
+npm run cli -- add button color-picker --framework vue --dry-run
+npm run test:cli
+```
+
+To use this build in another project, run `npm pack ./packages/cli`, then install the resulting tarball as a dev dependency there. Run `npx spanui --help` after installing it. See [CLI releases](packages/cli/RELEASING.md) for publishing.
+
+## Coding assistants
+
+Read the [component index](https://spanui.com/llms.txt), [full API guide](https://spanui.com/llms-full.txt) or [SpanUI skill](skills/spanui/SKILL.md). The [local MCP server](https://spanui.com/docs/mcp) runs over stdio after generation. It can search by framework and return source files without editing your project.
+
 ## Run the site locally
 
 Use Node.js 24 and npm. From this directory run the following commands.
@@ -32,7 +51,7 @@ npm run generate
 npm run dev
 ```
 
-Open [SpanUI](http://127.0.0.1:4000). One root package and lockfile cover the site, generator and tests. The generator builds the ZIPs, previews, component source and MCP index under `public/standalone`. Run `npm run generate` after changing those sources.
+Open [SpanUI](http://127.0.0.1:4000). The root lockfile covers the site, generator, CLI build and tests. The generator builds the ZIPs, previews, component source and MCP index under `public/standalone`. Run `npm run generate` after changing those sources.
 
 ## Contributing
 

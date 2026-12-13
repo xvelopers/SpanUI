@@ -6,7 +6,7 @@ import {
   frameworkIds,
   frameworks,
 } from "../components/frameworks.ts"
-import { readFile } from "node:fs/promises"
+import { loadIndex, preview } from "./catalog-files.mjs"
 import { createInterface } from "node:readline"
 
 import { registry, iconModule } from "./icons.mjs"
@@ -15,7 +15,6 @@ import { blocks } from "./blocks.mjs"
 import { search } from "./mcp-search.mjs"
 import { pages } from "./pages.mjs"
 
-const folder = new URL("../components/", import.meta.url)
 const versions = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
 const framework = { type: "string", enum: frameworkIds }
 const adapter = { type: "string", enum: adapterIds }
@@ -40,7 +39,18 @@ function tool(name, description, properties, required = []) {
     },
   }
 }
+const guides = {
+  index: "../llms.txt",
+  full: "llms-full.txt",
+  skill: "SKILL.md",
+}
 const tools = [
+  tool(
+    "get_guide",
+    "Read the generated SpanUI library index, integration skill or full API guide. Prefer describe_component for a single component. The full guide is large.",
+    { name: { type: "string", enum: Object.keys(guides) } },
+    ["name"]
+  ),
   tool(
     "get_icons",
     "List local SVG icons, optionally filtered by query. Supply framework and comma-separated names to generate one icons.ts file.",
@@ -57,9 +67,10 @@ const tools = [
   ),
   tool(
     "search_components",
-    "Find SpanUI components, blocks and pages by name or intent. Returns ranked IDs and matching example suffixes.",
+    "Find SpanUI components, blocks and pages by name or intent. Pass framework for matching example suffixes. HTML excludes blocks and pages.",
     {
       query: { type: "string", minLength: 1, maxLength: 200 },
+      framework,
       kind: { type: "string", enum: ["component", "block", "page"] },
       limit: { type: "integer", minimum: 1, maximum: 20, default: 5 },
     },
@@ -85,7 +96,7 @@ const tools = [
   ),
   tool(
     "get_component",
-    "Component defaults to standalone. Example or variant defaults to modular source with local imports. Request standalone for a complete one-file example, manifest for filenames, files for all modular sources. HTML returns a paste-ready snippet or modular HTML, CSS and optional JavaScript files. Sample photos use placeholders unless includeAssets is true.",
+    "Component defaults to standalone. React and Vue examples and variants default to modular source with local imports. Request standalone for a complete one-file example, manifest for filenames, files for all modular sources. HTML returns a paste-ready snippet or modular HTML, CSS and optional JavaScript files. Sample photos use placeholders unless includeAssets is true.",
     {
       name: component,
       framework,
@@ -158,8 +169,6 @@ const output = (text, isError = false) => ({
 })
 const json = (value) => output(JSON.stringify(value))
 const invalid = (message) => output(message, true)
-const preview = (path) =>
-  readFile(new URL("../public/standalone/" + path, folder), "utf8")
 const componentFile = (framework, file) =>
   preview(framework + "-" + file.split(".")[0] + "-modular.txt")
 
@@ -266,6 +275,7 @@ function exampleCode(code, includeAssets) {
 async function runTool({ name, inputSchema }, args = {}) {
   const error = validate(inputSchema, args)
   if (error) return invalid(error)
+  if (name === "get_guide") return output(await preview(guides[args.name]))
   if (name === "get_icons") {
     if (!args.names)
       return json(
@@ -363,12 +373,7 @@ async function runTool({ name, inputSchema }, args = {}) {
     includeAssets,
   } = args
   if (name === "search_components" || name === "describe_component") {
-    const index = JSON.parse(
-      await readFile(
-        new URL("./fixtures/mcp-index.json", import.meta.url),
-        "utf8"
-      )
-    )
+    const index = await loadIndex()
     if (name === "search_components") return json(search(index, args))
     if (!Object.hasOwn(index, id))
       return invalid("Unknown component. Try search_components.")
@@ -379,12 +384,7 @@ async function runTool({ name, inputSchema }, args = {}) {
       framework,
       description,
       ...api,
-      usage:
-        framework === "html"
-          ? "Paste the complete snippet in the page body or keep the files together and open " +
-            api.file +
-            "."
-          : usage,
+      usage: api.usage ?? usage,
       variants: examples.map((item) => item.suffix),
     })
   }
@@ -392,15 +392,19 @@ async function runTool({ name, inputSchema }, args = {}) {
     return invalid("Unknown component. Try search_components.")
   const prefix = framework + "-" + id
   if (framework === "html") {
-    if (name === "list_examples") return json([])
-    if (variant !== undefined)
-      return invalid("HTML has one ready-to-use example per component.")
+    const { file, files, examples } = JSON.parse(
+      await preview(prefix + "-manifest.json")
+    )
+    if (name === "list_examples") return json(examples)
+    const item = examples.find((item) => item.suffix === variant)
+    if (variant !== undefined && !item)
+      return invalid("Unknown HTML variant. Try list_examples.")
+    const key = item ? prefix + "--" + item.suffix : prefix
     const format = args.format ?? "standalone"
-    if (format === "standalone") return output(await preview(prefix + ".txt"))
-    const { file, files } = JSON.parse(await preview(prefix + "-manifest.json"))
+    if (format === "standalone") return output(await preview(key + ".txt"))
     if (format === "manifest")
       return json({ entry: file, components: files.slice(1) })
-    const html = await preview(prefix + "-modular.txt")
+    const html = await preview(key + "-modular.txt")
     if (format === "modular") return output(html)
     const result = { [file]: html }
     for (const asset of files.slice(1)) {
@@ -482,9 +486,9 @@ async function handle(request) {
     result = {
       protocolVersion,
       capabilities: { tools: {} },
-      serverInfo: { name: "standalone-ui", version: "1.1.0" },
+      serverInfo: { name: "spanui", version: "1.2.0" },
       instructions:
-        "Search by intent, inspect describe_component, then fetch only the SpanUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
+        "Use get_guide for the library index or skill. SpanUI Create at /create previews and exports themes. Search by intent and framework (react, vue or html), inspect describe_component, then fetch only the SpanUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
     }
   } else if (method === "ping") result = {}
   else if (!initialized) return error(-32002, "Initialize first")

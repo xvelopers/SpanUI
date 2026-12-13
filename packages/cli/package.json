@@ -1,0 +1,35 @@
+{
+  "name": "spanui",
+  "version": "0.1.0",
+  "description": "Copy editable React, Vue and plain HTML components with built-in CSS. Includes a read-only MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "spanui": "dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xvelopers/SpanUI.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://spanui.com",
+  "bugs": "https://github.com/xvelopers/SpanUI/issues",
+  "keywords": [
+    "cli",
+    "components",
+    "react",
+    "vue",
+    "html",
+    "css",
+    "mcp"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -17,3 +17,6 @@ src/generated/layouts/
 .env*
 *.log
 .DS_Store
+
+/spanui-*.tgz
+/packages/cli/LICENSE.md

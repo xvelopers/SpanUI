@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readFile, readdir } from "node:fs/promises"
+import { readFile, readdir, stat } from "node:fs/promises"
 import { unzipSync } from "fflate"
 import { checkBranding } from "./branding.mjs"
 
@@ -38,6 +38,24 @@ for (const file of ["package-lock.json", "dist/client/llms.txt"]) {
 }
 for (const folder of ["dist/client/"]) {
   const files = await readdir(new URL(folder, project), { recursive: true })
+  const links = new Set()
+  for (const file of ["llms.txt", "llms-full.txt", "standalone/SKILL.md"]) {
+    const guide = await read(folder + file)
+    assert.deepEqual(guide, await read("public/" + file), file)
+    for (const [, url] of guide.toString().matchAll(/\]\((\/[^)]+)\)/g)) {
+      links.add(url.split("#")[0])
+    }
+  }
+  assert.deepEqual(
+    await read(folder + "llms-full.txt"),
+    await read(folder + "standalone/llms-full.txt")
+  )
+  for (const link of links) {
+    const target = new URL(folder + link.slice(1), project)
+    if ((await stat(target)).isDirectory()) target.pathname += "/index.html"
+    assert.ok((await stat(target)).isFile(), link)
+  }
+  console.log("PASS agent guide links", links.size)
   for (const filename of files) {
     const name = filename.replaceAll("\\", "/")
     const file = folder + name

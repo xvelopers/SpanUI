@@ -19,7 +19,10 @@ export async function readHtml(name: string) {
     read("-css.txt"),
     read("-manifest.json"),
   ])
-  const { javascript } = JSON.parse(manifest) as { javascript: boolean }
+  const { javascript, examples } = JSON.parse(manifest) as {
+    javascript: boolean
+    examples: { title: string; suffix: string }[]
+  }
   const sources = [
     { label: "HTML", file: name + ".html", suffix: "-modular", code: modular },
     { label: "CSS", file: name + ".css", suffix: "-css", code: css },
@@ -38,7 +41,7 @@ export async function readHtml(name: string) {
     "\n\nPaste this snippet into the body of an HTML page.\n\n```html\n" +
     code +
     "```"
-  return { name, path, code, sources, raw, javascript }
+  return { name, path, code, sources, raw, javascript, examples }
 }
 
 export function HtmlSource({
@@ -55,17 +58,19 @@ export function HtmlSource({
     <>
       {picker && (
         <SegmentedControl aria-label="Picker style" size="sm">
-          {["Default", "Circle", "Swatch", "Inline"].map((title) => (
-            <label key={title}>
-              <input
-                type="radio"
-                name={group + "-variant"}
-                checked={variant === title.toLowerCase()}
-                onChange={() => setVariant(title.toLowerCase())}
-              />
-              {title}
-            </label>
-          ))}
+          {[{ title: "Default", suffix: "default" }, ...data.examples].map(
+            ({ title, suffix }) => (
+              <label key={title}>
+                <input
+                  type="radio"
+                  name={group + "-variant"}
+                  checked={variant === suffix}
+                  onChange={() => setVariant(suffix)}
+                />
+                {title}
+              </label>
+            )
+          )}
         </SegmentedControl>
       )}
       <StandalonePreview

@@ -80,7 +80,7 @@ Launch `node tools/mcp.mjs` as a stdio server from the repository root. The serv
 ```json
 {
   "mcpServers": {
-    "standalone-ui": {
+    "spanui": {
       "command": "node",
       "args": ["/absolute/path/to/SpanUI/tools/mcp.mjs"]
     }
@@ -92,16 +92,17 @@ The server is read-only and works offline without a running website. Use these t
 
 | Tool | Example arguments | Result |
 | --- | --- | --- |
-| `list_components` | `{}` | Component IDs for both frameworks |
-| `search_components` | `{"query":"searchable dropdown","kind":"component","limit":3}` | Ranked matches by name, keywords, docs and variants. Omit kind to include blocks and pages. Limit defaults to 5 and accepts 1–20. |
+| `get_guide` | `{"name":"index"}` | Generated library index. Choose `skill` for the agent instructions or `full` for the entire API guide. |
+| `list_components` | `{}` | Component IDs shared by React, Vue and HTML |
+| `search_components` | `{"query":"searchable dropdown","kind":"component","framework":"vue","limit":3}` | Ranked matches by name, keywords, docs and variants. Use the target framework to match examples. HTML excludes blocks and pages. Limit defaults to 5 and accepts 1–20. |
 | `describe_component` | `{"framework":"vue","name":"select"}` | Filename, import, API, usage and variant suffixes |
-| `list_examples` | `{"name":"select"}` | Example titles and suffixes |
+| `list_examples` | `{"framework":"html","name":"color-picker"}` | Example titles and suffixes including `circle`, `swatch` and `inline` |
 | `get_component` | `{"framework":"vue","name":"select"}` | Complete component with embedded CSS. Add `"example":true` for the demo or `"variant":"groups"` for a specific example. |
 | `get_icons` | `{"framework":"vue","names":"PanelLeftIcon,XIcon"}` | Generate a local icons.ts module. Omit names to list icons or filter with query. |
 | `get_form_module` | `{"framework":"vue","name":"use-form"}` | One form helper. Set `format` to `standalone` for one self-contained file. Use `form-validation` for the core and `javascript` for browser modules. |
 | `get_page` | `{"framework":"react","name":"dashboard-01","mode":"manifest"}` | Entry filename and component filenames. Use `"mode":"standalone"` for one complete file, `"mode":"entry"` for just the modular entry or omit mode to get all modular files. |
 
-For `get_component`, `format` accepts `standalone` (default for components), `modular` (default for examples), `manifest` (entry and required filenames) and `files` (a filename to source map). For example, use `{"framework":"vue","name":"data-table","example":true,"format":"files"}` to get the complete modular demo. MCP replaces embedded sample photos in examples with lightweight SVG placeholders. Add `"includeAssets":true` for the original images.
+For `get_component`, `format` accepts `standalone` (default for components), `modular` (default for React and Vue examples), `manifest` (entry and required filenames) and `files` (a filename to source map). For example, use `{"framework":"vue","name":"data-table","example":true,"format":"files"}` to get the complete modular demo. MCP replaces embedded sample photos in examples with lightweight SVG placeholders. Add `"includeAssets":true` for the original images.
 
 ## Icons
 

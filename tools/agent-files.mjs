@@ -74,7 +74,30 @@ export async function publishGuides(index, folder) {
   const heading = [
     "# SpanUI",
     "",
-    "> Native controls for HTML, React 19 and Vue 3.5+. No additional runtime packages or Tailwind. Paths are relative to the SpanUI site root.",
+    "> " +
+      Object.keys(index).length +
+      " components for " +
+      frameworkIds
+        .map((fw) =>
+          [frameworks[fw].label, frameworks[fw].version]
+            .filter(Boolean)
+            .join(" ")
+        )
+        .join(", ") +
+      ". Copy the source with its CSS. No Tailwind setup is required. Resolve paths from the SpanUI site root.",
+    "",
+    "## Choose a framework",
+    ...frameworkIds.map(
+      (fw) =>
+        "- [" +
+        frameworks[fw].label +
+        " components](/standalone/" +
+        fw +
+        ") · Use framework " +
+        fw
+    ),
+    "- [SpanUI Create](/create) previews themes. Pick a framework, customize colors, fonts and corners, then share a preset link or export theme CSS and a ZIP from Get Code.",
+    "- [Color Picker](/docs/components/html/color-picker) supports HEX, RGB, opacity, presets and a native option. HTML uses data-variant for circle, swatch and inline. React and Vue use the variant prop.",
     "",
     "## Guides",
     "- [Installation](/docs/installation)",
@@ -85,12 +108,25 @@ export async function publishGuides(index, folder) {
     "- [React useForm](/standalone/react-forms.zip) and [Vue useForm](/standalone/vue-forms.zip) share [createForm for browser JavaScript](/standalone/forms/form-validation.js). Attach form.ref to the form and use named inputs. See [validation](/docs/forms/react/validation#validator).",
     "- [React Hooks](/docs/hooks/use-form) and [Vue Composables](/docs/composables/use-form) cover useForm and useFieldArray. [Utilities](/docs/utilities/react/create-form) include createForm, validators, schema adapters and draft persistence. Request get_form_module with format standalone for one file.",
     "- [MCP](/docs/mcp) and [agent skill](/standalone/SKILL.md)",
-    "- [Complete API guide](/llms-full.txt)",
+    "- [Library index](/llms.txt) and [full API guide](/llms-full.txt)",
     "",
-    "For plain HTML, copy /standalone/html-{id}.txt or download /standalone/html-{id}.zip with separate HTML, CSS and optional JavaScript files.",
-    "For a React or Vue example use /standalone/{framework}-{id}-demo-standalone.txt. For editable shared modules use /standalone/{framework}-{id}-demo.zip. Use the same module once per project. API metadata is at /standalone/{framework}-{id}-api.json.",
+    "## SpanUI CLI",
+    "With the SpanUI executable installed, run spanui search <query>, then spanui view <id> --framework vue. Use spanui add <id> --framework vue --dry-run before writing. Replace vue with react or html as needed. Run spanui diff <id> to compare existing files. Never overwrite local edits automatically.",
+    "Run spanui mcp for the packaged read-only stdio server. The source checkout also supports the setup below.",
     "",
-    "## Composition",
+    "## Read-only MCP",
+    "In the SpanUI checkout, run npm ci and npm run generate with Node.js 24. Configure a stdio client to launch node with the absolute path to tools/mcp.mjs. No website process is required.",
+    "Use get_guide with name index, skill or full. Pass framework to search_components, describe_component and list_examples. Use the exact returned ID and variant suffix with get_component. For one file request format standalone. For local imports inspect manifest, then request files.",
+    "HTML search covers components. Blocks, pages, icons and layouts use React or Vue. Browser form helpers use framework javascript with get_form_module.",
+    "",
+    "## Source files",
+    "Read /standalone/index.json for component IDs. Replace {framework} and {id} below with a framework ID and component ID.",
+    "Copy /standalone/{framework}-{id}.txt for standalone source or download /standalone/{framework}-{id}.zip for modular files. Inspect /standalone/{framework}-{id}-api.json for available examples and metadata.",
+    "",
+    "For HTML, paste the snippet into the body. Keep any script immediately after the markup. The ZIP contains HTML, CSS and optional JavaScript. For listed styles use /standalone/html-{id}--{suffix}.txt.",
+    "For a React or Vue example use /standalone/{framework}-{id}-demo-standalone.txt. For editable shared modules use /standalone/{framework}-{id}-demo.zip. For a named variant use /standalone/{framework}-{id}--{suffix}-standalone.txt. Reuse shared modules across components.",
+    "",
+    "## React and Vue composition",
     ...Object.values(families).map((rule) => "- " + rule),
     "",
     "## Components",
@@ -104,12 +140,37 @@ export async function publishGuides(index, folder) {
       return "[" + label + "](/docs/components/" + fw + "/" + id + ")"
     })
     short.push("- " + links.join(" · ") + " — " + entry.description)
-    full.push("", "### " + symbolName(id), "", entry.usage)
+    full.push(
+      "",
+      "### " + symbolName(id),
+      "",
+      entry.description,
+      "",
+      entry.usage
+    )
     for (const fw of frameworkIds) {
       const api = entry[fw]
       full.push(
         "",
-        "[" + fw + "](/docs/components/" + fw + "/" + id + ")",
+        "[" +
+          fw +
+          "](/docs/components/" +
+          fw +
+          "/" +
+          id +
+          ") · [Source](/standalone/" +
+          fw +
+          "-" +
+          id +
+          ".txt) · [API](/standalone/" +
+          fw +
+          "-" +
+          id +
+          "-api.json) · [ZIP](/standalone/" +
+          fw +
+          "-" +
+          id +
+          ".zip)",
         fw === "html"
           ? "Copy /standalone/html-" +
               id +
@@ -129,13 +190,20 @@ export async function publishGuides(index, folder) {
       )
     )
     for (const lines of [short, full]) {
-      lines.push("", kind === "blocks" ? "## Blocks" : "## Pages")
+      lines.push(
+        "",
+        kind === "blocks" ? "## Blocks" : "## Pages",
+        "",
+        "Use get_page with framework react or vue and the ID in parentheses."
+      )
       for (const item of list) {
         const file = kind.slice(0, -1) + "-" + item.name
         lines.push(
           "- " +
             item.title +
-            " · " +
+            " (" +
+            item.name +
+            ") · " +
             adapterIds
               .map(
                 (fw) =>

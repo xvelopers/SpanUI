@@ -26,7 +26,11 @@
     "test:pages": "cd tools && node pages-test.mjs",
     "test:forms": "cd tools && node form-core-test.mjs && node forms-test.mjs && node forms-test.mjs --standalone && node form-docs-test.mjs && node form-docs-test.mjs --standalone",
     "test:layouts": "cd tools && node layouts-test.mjs && node layouts-test.mjs --standalone",
-    "test:blocks": "cd tools && node blocks-test.mjs"
+    "test:blocks": "cd tools && node blocks-test.mjs",
+    "build:cli": "node packages/cli/build.mjs",
+    "cli": "node packages/cli/dist/cli.mjs",
+    "test:cli": "node packages/cli/test.mjs",
+    "pack:cli": "npm run build:cli && npm pack ./packages/cli"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.2.6",

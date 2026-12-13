@@ -56,6 +56,11 @@ async function inspectBatch({
     await loaded
     await nextFrame()
     const doc = frame.contentDocument
+    // React may commit after the iframe load event on busy runners.
+    const deadline = performance.now() + 2000
+    while (!doc.querySelector(".ui-" + id) && performance.now() < deadline) {
+      await nextFrame()
+    }
     await doc.fonts.ready
     const el = doc.querySelector(".ui-" + id)
     const failures = []

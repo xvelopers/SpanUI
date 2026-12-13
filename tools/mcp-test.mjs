@@ -7,9 +7,12 @@ import { readFile } from "node:fs/promises"
 import { createInterface } from "node:readline"
 import { fileURLToPath } from "node:url"
 
-const proc = spawn(process.execPath, [
-  fileURLToPath(new URL("./mcp.mjs", import.meta.url)),
-])
+const proc = spawn(
+  process.execPath,
+  process.argv[2]
+    ? [process.argv[2], "mcp"]
+    : [fileURLToPath(new URL("./mcp.mjs", import.meta.url))]
+)
 const responses = createInterface({ input: proc.stdout })[
   Symbol.asyncIterator
 ]()
@@ -96,6 +99,7 @@ try {
     clientInfo: { name: "test", version: "1" },
   })
   assert.ok(hello.capabilities.tools)
+  assert.equal(hello.serverInfo.name, "spanui")
   await send("notifications/initialized", {}, true)
   const { tools } = await send("tools/list", {})
   for (const tool of tools) {
@@ -113,6 +117,7 @@ try {
     "describe_component",
     "get_component",
     "get_form_module",
+    "get_guide",
     "get_icons",
     "get_layout",
     "get_page",
@@ -205,7 +210,67 @@ try {
       await query("search_components", { query: "select groups" })
     )[0].variants.includes("groups")
   )
+  for (const [name, path] of Object.entries({
+    index: "llms.txt",
+    full: "llms-full.txt",
+    skill: "standalone/SKILL.md",
+  })) {
+    const guide = await call("get_guide", { name })
+    assert.equal(
+      guide,
+      await readFile(new URL("../public/" + path, import.meta.url), "utf8")
+    )
+    assert.match(guide, /\/create/)
+    assert.match(guide, /get_guide/)
+    assert.match(guide, /spanui mcp/)
+    if (name === "skill") continue
+    assert.ok(guide.includes(componentIds.length + " components"))
+    for (const id of componentIds)
+      for (const fw of frameworkIds) {
+        assert.ok(
+          guide.includes("/docs/components/" + fw + "/" + id + ")"),
+          fw + " " + id
+        )
+      }
+  }
+  const picker = { name: "color-picker", framework: "html" }
+  const [first] = await query("search_components", {
+    framework: "html",
+    query: "color picker circle",
+  })
+  assert.equal(first.name, picker.name)
+  assert.deepEqual(first.variants, ["circle"])
+  assert.deepEqual(
+    await query("search_components", {
+      framework: "html",
+      kind: "block",
+      query: "login",
+    }),
+    []
+  )
+  const styles = await query("list_examples", picker)
+  assert.deepEqual(
+    styles.map((s) => s.suffix),
+    ["circle", "swatch", "inline"]
+  )
+  for (const { suffix: variant } of styles) {
+    const files = await query("get_component", {
+      ...picker,
+      variant,
+      format: "files",
+    })
+    assert.ok(
+      files["color-picker.html"].includes('data-variant="' + variant + '"')
+    )
+    assert.ok(
+      (await call("get_component", { ...picker, variant })).includes(
+        'data-variant="' + variant + '"'
+      )
+    )
+  }
+  console.log("PASS MCP guides, framework search and HTML variants")
   for (const [name, args] of [
+    ["get_guide", { name: "../README.md" }],
     ["get_component", { name: "../catalog", framework: "vue" }],
     [
       "get_component",

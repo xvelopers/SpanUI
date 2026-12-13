@@ -104,8 +104,22 @@ export async function publishHtml(destination, index) {
       file: entry,
       files: Object.keys(files),
       javascript: Boolean(js),
+      usage:
+        "Paste the complete snippet in the page body or keep the files together and open " +
+        entry +
+        "." +
+        (js ? " Keep the script immediately after the markup." : "") +
+        (id === "color-picker"
+          ? " Use data-variant for circle, swatch or inline. Change the hidden input to type=color for native mode."
+          : ""),
       dependencies,
-      examples: [],
+      examples:
+        id === "color-picker"
+          ? ["Circle", "Swatch", "Inline"].map((title) => ({
+              title,
+              suffix: title.toLowerCase(),
+            }))
+          : [],
     }
     index[id].html = api
     const outputs = {
@@ -122,14 +136,18 @@ export async function publishHtml(destination, index) {
         )
       ),
     }
-    if (id === "color-picker") {
-      for (const variant of ["circle", "swatch", "inline"]) {
-        const example = markup.replace(
-          'data-variant="default"',
-          'data-variant="' + variant + '"'
-        )
-        outputs["--" + variant + ".html"] = preview(id, example, css, script)
-      }
+    for (const { suffix: variant } of api.examples) {
+      const example = markup.replace(
+        'data-variant="default"',
+        'data-variant="' + variant + '"'
+      )
+      assert.notEqual(example, markup)
+      outputs["--" + variant + ".html"] = preview(id, example, css, script)
+      outputs["--" + variant + ".txt"] = code.replace(markup, () => example)
+      outputs["--" + variant + "-modular.txt"] = modular.replace(
+        markup,
+        () => example
+      )
     }
     await Promise.all(
       Object.entries(outputs).map(([suffix, data]) =>

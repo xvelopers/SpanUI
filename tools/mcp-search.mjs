@@ -11,7 +11,8 @@ const aliases = {
   bubble: "chat message",
   carousel: "slideshow image gallery",
   chart: "graph analytics visualization",
-  "color-picker": "colorpicker colour picker hex rgb color input swatch native opacity eyedropper circle",
+  "color-picker":
+    "colorpicker colour picker hex rgb color input swatch native opacity eyedropper circle",
   combobox:
     "search searchable dropdown select autocomplete typeahead filter options",
   command: "command palette spotlight shortcut search cmd ctrl k",
@@ -77,7 +78,7 @@ function normalize(text) {
 }
 
 const ignored = new Set(
-  "a an and are as at by can component for from i in is it me my need of on or please react show that the to use vue want with you".split(
+  "a an and are as at by can component for from html i in is it me my need of on or please react show that the to use vue want with you".split(
     " "
   )
 )
@@ -92,13 +93,17 @@ function terms(text) {
   )
 }
 
-export function search(index, { query, kind, limit = 5 }) {
+export function search(
+  index,
+  { query, kind, framework = defaultFramework, limit = 5 }
+) {
   const phrase = normalize(query)
   if (!phrase) return []
   const words = terms(query)
   const matches = []
   function rank(name, type, description, details, examples = []) {
     if (kind && kind !== type) return
+    if (framework === "html" && type !== "component") return
     const label = normalize(name)
     const keywords = aliases[name.replace(/-\d+$/, "")] ?? ""
     const fields = [
@@ -144,7 +149,7 @@ export function search(index, { query, kind, limit = 5 }) {
       "component",
       entry.description,
       entry.usage,
-      entry[defaultFramework].examples
+      entry[framework].examples
     )
   }
   for (const [type, group] of [

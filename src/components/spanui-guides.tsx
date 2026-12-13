@@ -209,7 +209,9 @@ export function Guide({ name }: { name: string }) {
         <p>
           Agents can browse the <a href="/llms.txt">library index</a> or the{" "}
           <a href="/llms-full.txt">full API guide</a>. Each component has a JSON
-          file with its props, events, examples and related parts. See the{" "}
+          file. React and Vue describe props, events, examples and related
+          parts. HTML lists the files, script requirements and available styles.
+          See the{" "}
           <a href="/standalone/react-card-api.json">React Card metadata</a>.
         </p>
         <p>
@@ -221,11 +223,19 @@ export function Guide({ name }: { name: string }) {
           into <code>.agents/skills/spanui/</code>. Invoke it with{" "}
           <code>$spanui</code>.
         </p>
+        <p>
+          Call <code>get_guide</code> with <code>name</code> set to{" "}
+          <code>index</code>, <code>skill</code> or <code>full</code> to read
+          these guides offline. For a single component, use{" "}
+          <code>describe_component</code> to keep the response small. For a
+          custom theme, open <Link href="/create">SpanUI Create</Link> and
+          choose <strong>Get Code</strong>.
+        </p>
         <h2>Prepare the files</h2>
         <p>
           From the SpanUI repository root, build the examples and API index with
-          Node.js and npm. Repeat the build after changing components, examples
-          or catalog descriptions.
+          Node.js 24 and npm. Repeat the build after changing components,
+          examples or catalog descriptions.
         </p>
         <Sample code={"npm ci\nnpm run generate"} />
         <h2>Connect a client</h2>
@@ -255,7 +265,12 @@ export function Guide({ name }: { name: string }) {
         </p>
         <Sample
           code={JSON.stringify(
-            { query: "searchable dropdown", kind: "component", limit: 3 },
+            {
+              query: "searchable dropdown",
+              framework: "vue",
+              kind: "component",
+              limit: 3,
+            },
             null,
             2
           )}
@@ -277,11 +292,16 @@ export function Guide({ name }: { name: string }) {
         <p>
           For a plain HTML snippet, call <code>get_component</code> with the
           following arguments. Add <code>format</code> set to <code>files</code>{" "}
-          for separate HTML, CSS and JavaScript files. Each HTML component has
-          one working example.
+          for separate HTML, CSS and optional JavaScript files. Pass the same
+          framework to search, list examples and fetch source so the variant
+          names match. HTML search excludes blocks and pages.
         </p>
         <Sample
-          code={JSON.stringify({ name: "tabs", framework: "html" }, null, 2)}
+          code={JSON.stringify(
+            { name: "color-picker", framework: "html", variant: "circle" },
+            null,
+            2
+          )}
         />
         <ul>
           <li>
@@ -297,7 +317,8 @@ export function Guide({ name }: { name: string }) {
           </li>
           <li>
             <code>list_examples</code> returns example titles and variant names
-            for React and Vue components.
+            for the selected framework. Omit <code>variant</code> to get the
+            default component.
           </li>
           <li>
             <code>get_component</code> reads the component file. Add{" "}
