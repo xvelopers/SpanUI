@@ -1,0 +1,220 @@
+<script setup lang="ts">
+import Button from "./button.vue"
+import { ref, onMounted, onUnmounted, useId } from "vue"
+function place(
+  button: HTMLElement,
+  popup: HTMLElement,
+  point?: { x: number; y: number }
+) {
+  const rect = button.getBoundingClientRect()
+  const width = popup.offsetWidth
+  const height = popup.offsetHeight
+  const host = button.closest<HTMLElement>("[data-placement],[data-align]")
+  const preferred = host?.dataset.placement
+  const align = host?.dataset.align
+  let side = preferred ?? "top"
+  const x0 = point && !preferred ? point.x : rect.left
+  const x1 = point && !preferred ? point.x : rect.right
+  const y0 = point && !preferred ? point.y : rect.top
+  const y1 = point && !preferred ? point.y : rect.bottom
+  const gap = point && !preferred ? 0 : 6
+  const avail = {
+    top: y0,
+    bottom: innerHeight - y1,
+    left: x0,
+    right: innerWidth - x1,
+  }
+  if (
+    side === "top" &&
+    avail.top < height + gap + 6 &&
+    avail.bottom > avail.top
+  )
+    side = "bottom"
+  else if (
+    side === "bottom" &&
+    avail.bottom < height + gap + 6 &&
+    avail.top > avail.bottom
+  )
+    side = "top"
+  else if (
+    side === "left" &&
+    avail.left < width + gap + 6 &&
+    avail.right > avail.left
+  )
+    side = "right"
+  else if (
+    side === "right" &&
+    avail.right < width + gap + 6 &&
+    avail.left > avail.right
+  )
+    side = "left"
+  let x =
+    point && !preferred
+      ? x0 + width > innerWidth - 6
+        ? x0 - width
+        : x0
+      : align === "start"
+        ? x0
+        : align === "end"
+          ? x1 - width
+          : (x0 + x1 - width) / 2
+  let y = side === "top" ? y0 - height - gap : y1 + gap
+  if (side === "left" || side === "right") {
+    x = side === "left" ? x0 - width - gap : x1 + gap
+    y = (y0 + y1 - height) / 2
+  }
+  popup.dataset.side = side
+  popup.style.left = Math.max(6, Math.min(innerWidth - width - 6, x)) + "px"
+  popup.style.top = Math.max(6, Math.min(innerHeight - height - 6, y)) + "px"
+}
+
+function connect(button: HTMLButtonElement, popup: HTMLElement) {
+  const ctrl = new AbortController()
+  const { signal } = ctrl
+  let point: { x: number; y: number } | undefined
+  function position() {
+    place(button, popup, point)
+  }
+  function open() {
+    if (!popup.matches(":popover-open")) popup.showPopover()
+    position()
+    button.setAttribute("aria-expanded", "true")
+  }
+  popup.addEventListener(
+    "beforetoggle",
+    (e) => {
+      if ((e as ToggleEvent).newState === "closed") {
+        button.setAttribute("aria-expanded", "false")
+      }
+    },
+    { signal }
+  )
+  window.addEventListener("resize", position, { signal })
+  document.addEventListener(
+    "scroll",
+    () => {
+      if (popup.matches(":popover-open")) position()
+    },
+    { signal, capture: true }
+  )
+  let timer = 0
+  function schedule(visible: boolean) {
+    clearTimeout(timer)
+    timer = window.setTimeout(
+      () => (visible ? open() : popup.hidePopover()),
+      visible ? 180 : 120
+    )
+  }
+  for (const el of [button, popup]) {
+    el.addEventListener("pointerenter", () => schedule(true), { signal })
+    el.addEventListener("pointerleave", () => schedule(false), { signal })
+    el.addEventListener("focusin", () => schedule(true), { signal })
+    el.addEventListener("focusout", () => schedule(false), { signal })
+  }
+  signal.addEventListener("abort", () => clearTimeout(timer))
+
+  return () => ctrl.abort()
+}
+defineProps<{ trigger: string; disabled?: boolean }>()
+const id = useId()
+const button = ref<InstanceType<typeof Button>>()
+const popup = ref<HTMLElement>()
+let disconnect: (() => void) | undefined
+onMounted(() => (disconnect = connect(button.value!.$el, popup.value!)))
+onUnmounted(() => disconnect?.())
+</script>
+<template>
+  <Button
+    variant="outline"
+    class="ui-tooltip"
+    ref="button"
+    :disabled="disabled"
+    aria-expanded="false"
+    :aria-describedby="id"
+  >
+    {{ trigger }}
+  </Button>
+  <div
+    :id="id"
+    role="tooltip"
+    ref="popup"
+    popover="auto"
+    class="ui-tooltip-panel"
+  >
+    <slot />
+  </div>
+</template>
+<style>
+.ui-tooltip-panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  max-height: calc(100dvh - 12px);
+  max-width: calc(100vw - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius, 0.625rem);
+  padding: 6px 12px;
+  border-radius: calc(var(--radius, 0.625rem) * 0.8);
+  background: var(--primary, light-dark(black, #e5e5e5));
+  color: var(--primary-foreground, light-dark(#fafafa, #171717));
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  width: fit-content;
+  box-shadow: none;
+}
+.ui-tooltip-panel strong {
+  font-weight: 500;
+}
+.ui-tooltip-panel p {
+  margin: 4px 0;
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-tooltip-panel {
+    opacity: 0;
+    transform: translate(var(--shift-x, 0px), var(--shift-y, -6px)) scale(0.95);
+    transform-origin: center top;
+    transition:
+      opacity 130ms ease-out,
+      transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+  .ui-tooltip-panel[data-side="top"] {
+    --shift-y: 6px;
+    transform-origin: center bottom;
+  }
+  .ui-tooltip-panel[data-side="left"] {
+    --shift-x: 6px;
+    --shift-y: 0px;
+    transform-origin: right center;
+  }
+  .ui-tooltip-panel[data-side="right"] {
+    --shift-x: -6px;
+    --shift-y: 0px;
+    transform-origin: left center;
+  }
+  .ui-tooltip-panel[data-side="center"] {
+    --shift-y: 0px;
+  }
+  .ui-tooltip-panel:not(:popover-open) {
+    pointer-events: none;
+  }
+  .ui-tooltip-panel:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .ui-tooltip-panel:popover-open {
+      opacity: 0;
+      transform: translate(var(--shift-x, 0px), var(--shift-y, -6px))
+        scale(0.95);
+    }
+  }
+}
+</style>

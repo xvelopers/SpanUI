@@ -1,0 +1,18 @@
+.pl-sidebar-menu-item {
+  &[data-nav] {
+    width: 100%;
+    text-align: start;
+    font-weight: 400;
+    gap: 10px;
+    justify-content: flex-start;
+    line-height: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  & svg {
+    flex: none;
+  }
+  .ui-sidebar &[aria-current="page"] {
+    background: color-mix(in srgb, currentColor 6%, transparent);
+  }
+}

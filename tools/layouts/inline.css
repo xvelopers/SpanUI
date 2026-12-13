@@ -1,0 +1,25 @@
+.pl-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+  &[data-justify="between"] {
+    justify-content: space-between;
+  }
+  &[data-justify="end"] {
+    justify-content: flex-end;
+  }
+  &[data-align="start"] {
+    align-items: flex-start;
+  }
+  &[data-gap="sm"] {
+    gap: 8px;
+  }
+  &[data-gap="md"] {
+    gap: 16px;
+  }
+  &[data-gap="lg"] {
+    gap: 24px;
+  }
+}

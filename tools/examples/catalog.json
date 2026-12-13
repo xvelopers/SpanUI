@@ -1,0 +1,2770 @@
+{
+  "accordion": [
+    {
+      "name": "accordion-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "accordion-multiple",
+      "title": "Multiple",
+      "suffix": "multiple"
+    },
+    {
+      "name": "accordion-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "accordion-borders",
+      "title": "Borders",
+      "suffix": "borders"
+    },
+    {
+      "name": "accordion-card",
+      "title": "Card",
+      "suffix": "card"
+    },
+    {
+      "name": "accordion-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "alert-dialog": [
+    {
+      "name": "alert-dialog-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "alert-dialog-small",
+      "title": "Small",
+      "suffix": "small"
+    },
+    {
+      "name": "alert-dialog-media",
+      "title": "Media",
+      "suffix": "media"
+    },
+    {
+      "name": "alert-dialog-small-media",
+      "title": "Small with Media",
+      "suffix": "small-media"
+    },
+    {
+      "name": "alert-dialog-destructive",
+      "title": "Destructive",
+      "suffix": "destructive"
+    },
+    {
+      "name": "alert-dialog-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "alert": [
+    {
+      "name": "alert-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "alert-destructive",
+      "title": "Destructive",
+      "suffix": "destructive"
+    },
+    {
+      "name": "alert-action",
+      "title": "Action",
+      "suffix": "action"
+    },
+    {
+      "name": "alert-colors",
+      "title": "Custom Colors",
+      "suffix": "colors"
+    },
+    {
+      "name": "alert-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "aspect-ratio": [
+    {
+      "name": "aspect-ratio-square",
+      "title": "Square",
+      "suffix": "square"
+    },
+    {
+      "name": "aspect-ratio-portrait",
+      "title": "Portrait",
+      "suffix": "portrait"
+    },
+    {
+      "name": "aspect-ratio-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "attachment": [
+    {
+      "name": "attachment-image",
+      "title": "Image",
+      "suffix": "image"
+    },
+    {
+      "name": "attachment-states",
+      "title": "States",
+      "suffix": "states"
+    },
+    {
+      "name": "attachment-sizes",
+      "title": "Sizes",
+      "suffix": "sizes"
+    },
+    {
+      "name": "attachment-group",
+      "title": "Group",
+      "suffix": "group"
+    },
+    {
+      "name": "attachment-trigger",
+      "title": "Trigger",
+      "suffix": "trigger"
+    }
+  ],
+  "avatar": [
+    {
+      "name": "avatar-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "avatar-badge",
+      "title": "Badge",
+      "suffix": "badge"
+    },
+    {
+      "name": "avatar-badge-icon",
+      "title": "Badge with Icon",
+      "suffix": "badge-icon"
+    },
+    {
+      "name": "avatar-group",
+      "title": "Avatar Group",
+      "suffix": "group"
+    },
+    {
+      "name": "avatar-group-count",
+      "title": "Avatar Group Count",
+      "suffix": "group-count"
+    },
+    {
+      "name": "avatar-group-count-icon",
+      "title": "Avatar Group with Icon",
+      "suffix": "group-count-icon"
+    },
+    {
+      "name": "avatar-size",
+      "title": "Sizes",
+      "suffix": "size"
+    },
+    {
+      "name": "avatar-dropdown",
+      "title": "Dropdown",
+      "suffix": "dropdown"
+    },
+    {
+      "name": "avatar-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "badge": [
+    {
+      "name": "badge-variants",
+      "title": "Variants",
+      "suffix": "variants"
+    },
+    {
+      "name": "badge-icon",
+      "title": "With Icon",
+      "suffix": "icon"
+    },
+    {
+      "name": "badge-spinner",
+      "title": "With Spinner",
+      "suffix": "spinner"
+    },
+    {
+      "name": "badge-link",
+      "title": "Link",
+      "suffix": "link"
+    },
+    {
+      "name": "badge-colors",
+      "title": "Custom Colors",
+      "suffix": "colors"
+    },
+    {
+      "name": "badge-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "breadcrumb": [
+    {
+      "name": "breadcrumb-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "breadcrumb-separator",
+      "title": "Custom separator",
+      "suffix": "separator"
+    },
+    {
+      "name": "breadcrumb-dropdown",
+      "title": "Dropdown",
+      "suffix": "dropdown"
+    },
+    {
+      "name": "breadcrumb-ellipsis",
+      "title": "Collapsed",
+      "suffix": "ellipsis"
+    },
+    {
+      "name": "breadcrumb-link",
+      "title": "Link component",
+      "suffix": "link"
+    },
+    {
+      "name": "breadcrumb-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "bubble": [
+    {
+      "name": "bubble-variants",
+      "title": "Variants",
+      "suffix": "variants"
+    },
+    {
+      "name": "bubble-alignment",
+      "title": "Alignment",
+      "suffix": "alignment"
+    },
+    {
+      "name": "bubble-group-demo",
+      "title": "Bubble Group",
+      "suffix": "group-demo"
+    },
+    {
+      "name": "bubble-link-button",
+      "title": "Links and Buttons",
+      "suffix": "link-button"
+    },
+    {
+      "name": "bubble-reactions",
+      "title": "Reactions",
+      "suffix": "reactions"
+    },
+    {
+      "name": "bubble-collapsible",
+      "title": "Show More / Collapsible",
+      "suffix": "collapsible"
+    },
+    {
+      "name": "bubble-tooltip",
+      "title": "Tooltip",
+      "suffix": "tooltip"
+    },
+    {
+      "name": "bubble-popover",
+      "title": "Popover",
+      "suffix": "popover"
+    },
+    {
+      "suffix": "markdown",
+      "name": "bubble-markdown",
+      "title": "Markdown"
+    }
+  ],
+  "button-group": [
+    {
+      "name": "button-group-orientation",
+      "title": "Orientation",
+      "suffix": "orientation"
+    },
+    {
+      "name": "button-group-size",
+      "title": "Size",
+      "suffix": "size"
+    },
+    {
+      "name": "button-group-nested",
+      "title": "Nested",
+      "suffix": "nested"
+    },
+    {
+      "name": "button-group-separator",
+      "title": "Separator",
+      "suffix": "separator"
+    },
+    {
+      "name": "button-group-split",
+      "title": "Split",
+      "suffix": "split"
+    },
+    {
+      "name": "button-group-input",
+      "title": "Input",
+      "suffix": "input"
+    },
+    {
+      "name": "button-group-input-group",
+      "title": "Input Group",
+      "suffix": "input-group"
+    },
+    {
+      "name": "button-group-dropdown",
+      "title": "Dropdown Menu",
+      "suffix": "dropdown"
+    },
+    {
+      "name": "button-group-select",
+      "title": "Select",
+      "suffix": "select"
+    },
+    {
+      "name": "button-group-popover",
+      "title": "Popover",
+      "suffix": "popover"
+    },
+    {
+      "name": "button-group-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "button": [
+    {
+      "name": "button-size",
+      "title": "Size",
+      "suffix": "size"
+    },
+    {
+      "name": "button-default",
+      "title": "Default",
+      "suffix": "default"
+    },
+    {
+      "name": "button-outline",
+      "title": "Outline",
+      "suffix": "outline"
+    },
+    {
+      "name": "button-secondary",
+      "title": "Secondary",
+      "suffix": "secondary"
+    },
+    {
+      "name": "button-ghost",
+      "title": "Ghost",
+      "suffix": "ghost"
+    },
+    {
+      "name": "button-destructive",
+      "title": "Destructive",
+      "suffix": "destructive"
+    },
+    {
+      "name": "button-link",
+      "title": "Link",
+      "suffix": "link"
+    },
+    {
+      "name": "button-icon",
+      "title": "Icon",
+      "suffix": "icon"
+    },
+    {
+      "name": "button-with-icon",
+      "title": "With Icon",
+      "suffix": "with-icon"
+    },
+    {
+      "name": "button-rounded",
+      "title": "Rounded",
+      "suffix": "rounded"
+    },
+    {
+      "name": "button-spinner",
+      "title": "Spinner",
+      "suffix": "spinner"
+    },
+    {
+      "name": "button-group-demo",
+      "title": "Button Group",
+      "suffix": "group-demo"
+    },
+    {
+      "name": "button-render",
+      "title": "As Link",
+      "suffix": "render"
+    },
+    {
+      "name": "button-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "aschild",
+      "name": "button-aschild",
+      "title": "As Child"
+    }
+  ],
+  "calendar": [
+    {
+      "name": "calendar-hijri",
+      "title": "Persian / Hijri / Jalali Calendar",
+      "suffix": "hijri"
+    },
+    {
+      "name": "calendar-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "calendar-range",
+      "title": "Range Calendar",
+      "suffix": "range"
+    },
+    {
+      "name": "calendar-caption",
+      "title": "Month and Year Selector",
+      "suffix": "caption"
+    },
+    {
+      "name": "calendar-presets",
+      "title": "Presets",
+      "suffix": "presets"
+    },
+    {
+      "name": "calendar-time",
+      "title": "Date and Time Picker",
+      "suffix": "time"
+    },
+    {
+      "name": "calendar-booked-dates",
+      "title": "Booked dates",
+      "suffix": "booked-dates"
+    },
+    {
+      "name": "calendar-custom-days",
+      "title": "Custom Cell Size",
+      "suffix": "custom-days"
+    },
+    {
+      "name": "calendar-week-numbers",
+      "title": "Week Numbers",
+      "suffix": "week-numbers"
+    },
+    {
+      "name": "calendar-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "multiple",
+      "name": "calendar-multiple",
+      "title": "Multiple"
+    }
+  ],
+  "card": [
+    {
+      "name": "card-small",
+      "title": "Size",
+      "suffix": "small"
+    },
+    {
+      "name": "card-spacing",
+      "title": "Spacing",
+      "suffix": "spacing"
+    },
+    {
+      "name": "card-edge-to-edge",
+      "title": "Edge To Edge",
+      "suffix": "edge-to-edge"
+    },
+    {
+      "name": "card-image",
+      "title": "Image",
+      "suffix": "image"
+    },
+    {
+      "name": "card-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "carousel": [
+    {
+      "name": "carousel-size",
+      "title": "Sizes",
+      "suffix": "size"
+    },
+    {
+      "name": "carousel-spacing",
+      "title": "Spacing",
+      "suffix": "spacing"
+    },
+    {
+      "name": "carousel-orientation",
+      "title": "Orientation",
+      "suffix": "orientation"
+    },
+    {
+      "name": "carousel-api",
+      "title": "API",
+      "suffix": "api"
+    },
+    {
+      "name": "carousel-plugin",
+      "title": "Plugins",
+      "suffix": "plugin"
+    },
+    {
+      "name": "carousel-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "multiple",
+      "name": "carousel-multiple",
+      "title": "Multiple"
+    }
+  ],
+  "chart": [
+    {
+      "name": "chart-example",
+      "title": "Your First Chart",
+      "suffix": "example"
+    },
+    {
+      "name": "chart-example-grid",
+      "title": "Add a Grid",
+      "suffix": "example-grid"
+    },
+    {
+      "name": "chart-example-axis",
+      "title": "Add an Axis",
+      "suffix": "example-axis"
+    },
+    {
+      "name": "chart-example-tooltip",
+      "title": "Add Tooltip",
+      "suffix": "example-tooltip"
+    },
+    {
+      "name": "chart-example-legend",
+      "title": "Add Legend",
+      "suffix": "example-legend"
+    },
+    {
+      "name": "chart-tooltip",
+      "title": "Tooltip",
+      "suffix": "tooltip"
+    },
+    {
+      "name": "chart-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "checkbox": [
+    {
+      "name": "checkbox-invalid",
+      "title": "Invalid State",
+      "suffix": "invalid"
+    },
+    {
+      "name": "checkbox-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "checkbox-description",
+      "title": "Description",
+      "suffix": "description"
+    },
+    {
+      "name": "checkbox-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "checkbox-group",
+      "title": "Group",
+      "suffix": "group"
+    },
+    {
+      "name": "checkbox-table",
+      "title": "Table",
+      "suffix": "table"
+    },
+    {
+      "name": "checkbox-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "code-block": [
+    {
+      "name": "code-block-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "code-block-header",
+      "title": "Header",
+      "suffix": "header"
+    },
+    {
+      "name": "code-block-actions",
+      "title": "Actions",
+      "suffix": "actions"
+    },
+    {
+      "name": "code-block-floating-actions",
+      "title": "Floating Actions",
+      "suffix": "floating-actions"
+    },
+    {
+      "name": "code-block-line-numbers",
+      "title": "Line Numbers",
+      "suffix": "line-numbers"
+    },
+    {
+      "name": "code-block-start-line",
+      "title": "Start Line",
+      "suffix": "start-line"
+    },
+    {
+      "name": "code-block-wrap",
+      "title": "Wrap",
+      "suffix": "wrap"
+    },
+    {
+      "name": "code-block-highlighted-lines",
+      "title": "Highlighted Lines",
+      "suffix": "highlighted-lines"
+    },
+    {
+      "name": "code-block-diff",
+      "title": "Diff",
+      "suffix": "diff"
+    },
+    {
+      "name": "code-block-height",
+      "title": "Height",
+      "suffix": "height"
+    },
+    {
+      "name": "code-block-show-more",
+      "title": "Show More",
+      "suffix": "show-more"
+    },
+    {
+      "name": "code-block-show-more-scroll",
+      "title": "Max Height",
+      "suffix": "show-more-scroll"
+    },
+    {
+      "name": "code-block-size",
+      "title": "Size",
+      "suffix": "size"
+    },
+    {
+      "name": "code-block-destructive",
+      "title": "Destructive",
+      "suffix": "destructive"
+    },
+    {
+      "name": "code-block-trace",
+      "title": "Trace",
+      "suffix": "trace"
+    },
+    {
+      "name": "code-block-tabs",
+      "title": "Tabs",
+      "suffix": "tabs"
+    },
+    {
+      "name": "code-block-chat",
+      "title": "Message",
+      "suffix": "chat"
+    },
+    {
+      "name": "code-block-typeset",
+      "title": "Typeset",
+      "suffix": "typeset"
+    },
+    {
+      "name": "code-block-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "name": "code-block-highlighting",
+      "title": "Syntax Highlighting",
+      "suffix": "highlighting"
+    },
+    {
+      "name": "code-block-languages",
+      "title": "Languages",
+      "suffix": "languages"
+    },
+    {
+      "name": "code-block-ansi",
+      "title": "Terminal Output",
+      "suffix": "ansi"
+    },
+    {
+      "name": "code-block-streaming",
+      "title": "Streaming",
+      "suffix": "streaming"
+    },
+    {
+      "name": "code-block-markdown",
+      "title": "Markdown",
+      "suffix": "markdown"
+    }
+  ],
+  "collapsible": [
+    {
+      "name": "collapsible-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "collapsible-settings",
+      "title": "Settings Panel",
+      "suffix": "settings"
+    },
+    {
+      "name": "collapsible-file-tree",
+      "title": "File Tree",
+      "suffix": "file-tree"
+    },
+    {
+      "name": "collapsible-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "multi-select": [
+    {
+      "name": "multi-select-custom-options",
+      "title": "Custom Options",
+      "suffix": "custom-options"
+    },
+    {
+      "name": "multi-select-compact",
+      "title": "Compact",
+      "suffix": "compact"
+    },
+    {
+      "name": "multi-select-grouped",
+      "title": "Grouped",
+      "suffix": "grouped"
+    },
+    {
+      "name": "multi-select-limit",
+      "title": "Limit",
+      "suffix": "limit"
+    },
+    {
+      "name": "multi-select-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "multi-select-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "combobox": [
+    {
+      "name": "combobox-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "combobox-multiple",
+      "title": "Multiple",
+      "suffix": "multiple"
+    },
+    {
+      "name": "combobox-clear",
+      "title": "Clear Button",
+      "suffix": "clear"
+    },
+    {
+      "name": "combobox-groups",
+      "title": "Groups",
+      "suffix": "groups"
+    },
+    {
+      "name": "combobox-custom",
+      "title": "Custom Items",
+      "suffix": "custom"
+    },
+    {
+      "name": "combobox-invalid",
+      "title": "Invalid",
+      "suffix": "invalid"
+    },
+    {
+      "name": "combobox-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "combobox-auto-highlight",
+      "title": "Auto Highlight",
+      "suffix": "auto-highlight"
+    },
+    {
+      "name": "combobox-popup",
+      "title": "Popup",
+      "suffix": "popup"
+    },
+    {
+      "name": "combobox-input-group",
+      "title": "Input Group",
+      "suffix": "input-group"
+    },
+    {
+      "name": "combobox-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "command": [
+    {
+      "name": "command-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "command-shortcuts",
+      "title": "Shortcuts",
+      "suffix": "shortcuts"
+    },
+    {
+      "name": "command-groups",
+      "title": "Groups",
+      "suffix": "groups"
+    },
+    {
+      "name": "command-scrollable",
+      "title": "Scrollable",
+      "suffix": "scrollable"
+    },
+    {
+      "name": "command-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "dialog",
+      "name": "command-dialog",
+      "title": "Dialog"
+    }
+  ],
+  "context-menu": [
+    {
+      "name": "context-menu-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "context-menu-submenu",
+      "title": "Submenu",
+      "suffix": "submenu"
+    },
+    {
+      "name": "context-menu-shortcuts",
+      "title": "Shortcuts",
+      "suffix": "shortcuts"
+    },
+    {
+      "name": "context-menu-groups",
+      "title": "Groups",
+      "suffix": "groups"
+    },
+    {
+      "name": "context-menu-icons",
+      "title": "Icons",
+      "suffix": "icons"
+    },
+    {
+      "name": "context-menu-checkboxes",
+      "title": "Checkboxes",
+      "suffix": "checkboxes"
+    },
+    {
+      "name": "context-menu-radio",
+      "title": "Radio",
+      "suffix": "radio"
+    },
+    {
+      "name": "context-menu-destructive",
+      "title": "Destructive",
+      "suffix": "destructive"
+    },
+    {
+      "name": "context-menu-sides",
+      "title": "Sides",
+      "suffix": "sides"
+    },
+    {
+      "name": "context-menu-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "data-table": [
+    {
+      "name": "data-table-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "date-picker": [
+    {
+      "name": "date-picker-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "date-picker-range",
+      "title": "Range Picker",
+      "suffix": "range"
+    },
+    {
+      "name": "date-picker-dob",
+      "title": "Date of Birth",
+      "suffix": "dob"
+    },
+    {
+      "name": "date-picker-input",
+      "title": "Input",
+      "suffix": "input"
+    },
+    {
+      "name": "date-picker-time",
+      "title": "Time Picker",
+      "suffix": "time"
+    },
+    {
+      "name": "date-picker-natural-language",
+      "title": "Natural Language Picker",
+      "suffix": "natural-language"
+    },
+    {
+      "name": "date-picker-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "dialog": [
+    {
+      "name": "dialog-close-button",
+      "title": "Custom Close Button",
+      "suffix": "close-button"
+    },
+    {
+      "name": "dialog-no-close-button",
+      "title": "No Close Button",
+      "suffix": "no-close-button"
+    },
+    {
+      "name": "dialog-sticky-footer",
+      "title": "Sticky Footer",
+      "suffix": "sticky-footer"
+    },
+    {
+      "name": "dialog-scrollable-content",
+      "title": "Scrollable Content",
+      "suffix": "scrollable-content"
+    },
+    {
+      "name": "dialog-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "direction": [
+    {
+      "suffix": "rtl",
+      "name": "direction-rtl",
+      "title": "RTL"
+    },
+    {
+      "suffix": "toggle",
+      "name": "direction-toggle",
+      "title": "Toggle"
+    }
+  ],
+  "drawer": [
+    {
+      "name": "drawer-sides",
+      "title": "Position",
+      "suffix": "sides"
+    },
+    {
+      "name": "drawer-swipe-handle",
+      "title": "Swipe Handle",
+      "suffix": "swipe-handle"
+    },
+    {
+      "name": "drawer-nested",
+      "title": "Nested",
+      "suffix": "nested"
+    },
+    {
+      "name": "drawer-non-modal",
+      "title": "Non Modal",
+      "suffix": "non-modal"
+    },
+    {
+      "name": "drawer-snap-points",
+      "title": "Snap Points",
+      "suffix": "snap-points"
+    },
+    {
+      "name": "drawer-dialog",
+      "title": "Responsive",
+      "suffix": "dialog"
+    },
+    {
+      "suffix": "rtl",
+      "name": "drawer-rtl",
+      "title": "RTL"
+    },
+    {
+      "suffix": "scrollable-content",
+      "name": "drawer-scrollable-content",
+      "title": "Scrollable Content"
+    }
+  ],
+  "dropdown-menu": [
+    {
+      "name": "dropdown-menu-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "dropdown-menu-submenu",
+      "title": "Submenu",
+      "suffix": "submenu"
+    },
+    {
+      "name": "dropdown-menu-shortcuts",
+      "title": "Shortcuts",
+      "suffix": "shortcuts"
+    },
+    {
+      "name": "dropdown-menu-icons",
+      "title": "Icons",
+      "suffix": "icons"
+    },
+    {
+      "name": "dropdown-menu-checkboxes",
+      "title": "Checkboxes",
+      "suffix": "checkboxes"
+    },
+    {
+      "name": "dropdown-menu-checkboxes-icons",
+      "title": "Checkboxes Icons",
+      "suffix": "checkboxes-icons"
+    },
+    {
+      "name": "dropdown-menu-radio-group",
+      "title": "Radio Group",
+      "suffix": "radio-group"
+    },
+    {
+      "name": "dropdown-menu-radio-icons",
+      "title": "Radio Icons",
+      "suffix": "radio-icons"
+    },
+    {
+      "name": "dropdown-menu-destructive",
+      "title": "Destructive",
+      "suffix": "destructive"
+    },
+    {
+      "name": "dropdown-menu-avatar",
+      "title": "Avatar",
+      "suffix": "avatar"
+    },
+    {
+      "name": "dropdown-menu-complex",
+      "title": "Complex",
+      "suffix": "complex"
+    },
+    {
+      "name": "dropdown-menu-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "groups",
+      "name": "dropdown-menu-groups",
+      "title": "Groups"
+    }
+  ],
+  "empty": [
+    {
+      "name": "empty-outline",
+      "title": "Outline",
+      "suffix": "outline"
+    },
+    {
+      "name": "empty-background",
+      "title": "Background",
+      "suffix": "background"
+    },
+    {
+      "name": "empty-avatar",
+      "title": "Avatar",
+      "suffix": "avatar"
+    },
+    {
+      "name": "empty-avatar-group",
+      "title": "Avatar Group",
+      "suffix": "avatar-group"
+    },
+    {
+      "name": "empty-input-group",
+      "title": "InputGroup",
+      "suffix": "input-group"
+    },
+    {
+      "name": "empty-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "card",
+      "name": "empty-card",
+      "title": "Card"
+    }
+  ],
+  "field": [
+    {
+      "name": "field-input",
+      "title": "Input",
+      "suffix": "input"
+    },
+    {
+      "name": "field-textarea",
+      "title": "Textarea",
+      "suffix": "textarea"
+    },
+    {
+      "name": "field-select",
+      "title": "Select",
+      "suffix": "select"
+    },
+    {
+      "name": "field-slider",
+      "title": "Slider",
+      "suffix": "slider"
+    },
+    {
+      "name": "field-fieldset",
+      "title": "Fieldset",
+      "suffix": "fieldset"
+    },
+    {
+      "name": "field-checkbox",
+      "title": "Checkbox",
+      "suffix": "checkbox"
+    },
+    {
+      "name": "field-radio",
+      "title": "Radio",
+      "suffix": "radio"
+    },
+    {
+      "name": "field-switch",
+      "title": "Switch",
+      "suffix": "switch"
+    },
+    {
+      "name": "field-choice-card",
+      "title": "Choice Card",
+      "suffix": "choice-card"
+    },
+    {
+      "name": "field-group",
+      "title": "Field Group",
+      "suffix": "group"
+    },
+    {
+      "name": "field-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "name": "field-responsive",
+      "title": "Responsive Layout",
+      "suffix": "responsive"
+    },
+    {
+      "suffix": "validation",
+      "name": "field-validation",
+      "title": "Validation"
+    }
+  ],
+  "hover-card": [
+    {
+      "name": "hover-card-sides",
+      "title": "Sides",
+      "suffix": "sides"
+    },
+    {
+      "name": "hover-card-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "input-group": [
+    {
+      "name": "input-group-inline-start",
+      "title": "inline-start",
+      "suffix": "inline-start"
+    },
+    {
+      "name": "input-group-inline-end",
+      "title": "inline-end",
+      "suffix": "inline-end"
+    },
+    {
+      "name": "input-group-block-start",
+      "title": "block-start",
+      "suffix": "block-start"
+    },
+    {
+      "name": "input-group-block-end",
+      "title": "block-end",
+      "suffix": "block-end"
+    },
+    {
+      "name": "input-group-icon",
+      "title": "Icon",
+      "suffix": "icon"
+    },
+    {
+      "name": "input-group-text",
+      "title": "Text",
+      "suffix": "text"
+    },
+    {
+      "name": "input-group-button",
+      "title": "Button",
+      "suffix": "button"
+    },
+    {
+      "name": "input-group-kbd",
+      "title": "Kbd",
+      "suffix": "kbd"
+    },
+    {
+      "name": "input-group-dropdown",
+      "title": "Dropdown",
+      "suffix": "dropdown"
+    },
+    {
+      "name": "input-group-spinner",
+      "title": "Spinner",
+      "suffix": "spinner"
+    },
+    {
+      "name": "input-group-textarea",
+      "title": "Textarea",
+      "suffix": "textarea"
+    },
+    {
+      "name": "input-group-custom",
+      "title": "Custom Input",
+      "suffix": "custom"
+    },
+    {
+      "name": "input-group-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "basic",
+      "name": "input-group-basic",
+      "title": "Basic"
+    },
+    {
+      "suffix": "button-group",
+      "name": "input-group-button-group",
+      "title": "Button Group"
+    },
+    {
+      "suffix": "in-card",
+      "name": "input-group-in-card",
+      "title": "In Card"
+    },
+    {
+      "suffix": "label",
+      "name": "input-group-label",
+      "title": "Label"
+    },
+    {
+      "suffix": "textarea-examples",
+      "name": "input-group-textarea-examples",
+      "title": "Textarea Examples"
+    },
+    {
+      "suffix": "tooltip",
+      "name": "input-group-tooltip",
+      "title": "Tooltip"
+    },
+    {
+      "suffix": "with-addons",
+      "name": "input-group-with-addons",
+      "title": "With Addons"
+    },
+    {
+      "suffix": "with-buttons",
+      "name": "input-group-with-buttons",
+      "title": "With Buttons"
+    },
+    {
+      "suffix": "with-kbd",
+      "name": "input-group-with-kbd",
+      "title": "With Kbd"
+    },
+    {
+      "suffix": "with-tooltip",
+      "name": "input-group-with-tooltip",
+      "title": "With Tooltip"
+    }
+  ],
+  "input-otp": [
+    {
+      "name": "input-otp-pattern",
+      "title": "Pattern",
+      "suffix": "pattern"
+    },
+    {
+      "name": "input-otp-separator",
+      "title": "Separator",
+      "suffix": "separator"
+    },
+    {
+      "name": "input-otp-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "input-otp-controlled",
+      "title": "Controlled",
+      "suffix": "controlled"
+    },
+    {
+      "name": "input-otp-invalid",
+      "title": "Invalid",
+      "suffix": "invalid"
+    },
+    {
+      "name": "input-otp-four-digits",
+      "title": "Four Digits",
+      "suffix": "four-digits"
+    },
+    {
+      "name": "input-otp-alphanumeric",
+      "title": "Alphanumeric",
+      "suffix": "alphanumeric"
+    },
+    {
+      "name": "input-otp-form",
+      "title": "Form",
+      "suffix": "form"
+    },
+    {
+      "name": "input-otp-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "input": [
+    {
+      "name": "input-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "input-field",
+      "title": "Field",
+      "suffix": "field"
+    },
+    {
+      "name": "input-fieldgroup",
+      "title": "Field Group",
+      "suffix": "fieldgroup"
+    },
+    {
+      "name": "input-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "input-invalid",
+      "title": "Invalid",
+      "suffix": "invalid"
+    },
+    {
+      "name": "input-file",
+      "title": "File",
+      "suffix": "file"
+    },
+    {
+      "name": "input-inline",
+      "title": "Inline",
+      "suffix": "inline"
+    },
+    {
+      "name": "input-grid",
+      "title": "Grid",
+      "suffix": "grid"
+    },
+    {
+      "name": "input-required",
+      "title": "Required",
+      "suffix": "required"
+    },
+    {
+      "name": "input-badge",
+      "title": "Badge",
+      "suffix": "badge"
+    },
+    {
+      "name": "input-input-group",
+      "title": "Input Group",
+      "suffix": "input-group"
+    },
+    {
+      "name": "input-button-group",
+      "title": "Button Group",
+      "suffix": "button-group"
+    },
+    {
+      "name": "input-form",
+      "title": "Form",
+      "suffix": "form"
+    },
+    {
+      "name": "input-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "item": [
+    {
+      "name": "item-variant",
+      "title": "Variant",
+      "suffix": "variant"
+    },
+    {
+      "name": "item-size",
+      "title": "Size",
+      "suffix": "size"
+    },
+    {
+      "name": "item-icon",
+      "title": "Icon",
+      "suffix": "icon"
+    },
+    {
+      "name": "item-avatar",
+      "title": "Avatar",
+      "suffix": "avatar"
+    },
+    {
+      "name": "item-image",
+      "title": "Image",
+      "suffix": "image"
+    },
+    {
+      "name": "item-group",
+      "title": "Group",
+      "suffix": "group"
+    },
+    {
+      "name": "item-header",
+      "title": "Header",
+      "suffix": "header"
+    },
+    {
+      "name": "item-link",
+      "title": "Link",
+      "suffix": "link"
+    },
+    {
+      "name": "item-dropdown",
+      "title": "Dropdown",
+      "suffix": "dropdown"
+    },
+    {
+      "name": "item-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "muted-group",
+      "name": "item-muted-group",
+      "title": "Muted Group"
+    },
+    {
+      "suffix": "outline-group",
+      "name": "item-outline-group",
+      "title": "Outline Group"
+    }
+  ],
+  "kbd": [
+    {
+      "name": "kbd-group",
+      "title": "Group",
+      "suffix": "group"
+    },
+    {
+      "name": "kbd-button",
+      "title": "Button",
+      "suffix": "button"
+    },
+    {
+      "name": "kbd-tooltip",
+      "title": "Tooltip",
+      "suffix": "tooltip"
+    },
+    {
+      "name": "kbd-input-group",
+      "title": "Input Group",
+      "suffix": "input-group"
+    },
+    {
+      "name": "kbd-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "label": [
+    {
+      "name": "field-demo",
+      "title": "Label in Field",
+      "suffix": "field-demo"
+    },
+    {
+      "name": "label-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "marker": [
+    {
+      "name": "marker-variants",
+      "title": "Variants",
+      "suffix": "variants"
+    },
+    {
+      "name": "marker-status",
+      "title": "Status",
+      "suffix": "status"
+    },
+    {
+      "name": "marker-shimmer",
+      "title": "Shimmer",
+      "suffix": "shimmer"
+    },
+    {
+      "name": "marker-separator",
+      "title": "Separator",
+      "suffix": "separator"
+    },
+    {
+      "name": "marker-border",
+      "title": "Border",
+      "suffix": "border"
+    },
+    {
+      "name": "marker-icon",
+      "title": "With Icon",
+      "suffix": "icon"
+    },
+    {
+      "name": "marker-link-button",
+      "title": "Links and Buttons",
+      "suffix": "link-button"
+    }
+  ],
+  "menubar": [
+    {
+      "name": "menubar-checkbox",
+      "title": "Checkbox",
+      "suffix": "checkbox"
+    },
+    {
+      "name": "menubar-radio",
+      "title": "Radio",
+      "suffix": "radio"
+    },
+    {
+      "name": "menubar-submenu",
+      "title": "Submenu",
+      "suffix": "submenu"
+    },
+    {
+      "name": "menubar-icons",
+      "title": "With Icons",
+      "suffix": "icons"
+    },
+    {
+      "name": "menubar-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "message-scroller": [
+    {
+      "name": "message-scroller-anchoring",
+      "title": "Anchoring Turns",
+      "suffix": "anchoring"
+    },
+    {
+      "name": "message-scroller-group-chat",
+      "title": "Group Chat",
+      "suffix": "group-chat"
+    },
+    {
+      "name": "message-scroller-previous-context",
+      "title": "Keeping Context Visible",
+      "suffix": "previous-context"
+    },
+    {
+      "name": "message-scroller-streaming",
+      "title": "Following the Live Edge",
+      "suffix": "streaming"
+    },
+    {
+      "name": "message-scroller-opening-position",
+      "title": "Opening Saved Threads",
+      "suffix": "opening-position"
+    },
+    {
+      "name": "message-scroller-load-history",
+      "title": "Loading Earlier Messages",
+      "suffix": "load-history"
+    },
+    {
+      "name": "message-scroller-animation",
+      "title": "Animating New Messages",
+      "suffix": "animation"
+    },
+    {
+      "name": "message-scroller-commands",
+      "title": "Jumping to Messages",
+      "suffix": "commands"
+    },
+    {
+      "name": "message-scroller-visibility",
+      "title": "Tracking the Reader's Position",
+      "suffix": "visibility"
+    },
+    {
+      "name": "message-scroller-scrollable",
+      "title": "Reading Scroll State",
+      "suffix": "scrollable"
+    },
+    {
+      "suffix": "state",
+      "name": "message-scroller-state",
+      "title": "State"
+    }
+  ],
+  "message": [
+    {
+      "name": "message-avatar",
+      "title": "Avatar",
+      "suffix": "avatar"
+    },
+    {
+      "name": "message-group",
+      "title": "Group",
+      "suffix": "group"
+    },
+    {
+      "name": "message-header-footer",
+      "title": "Header and Footer",
+      "suffix": "header-footer"
+    },
+    {
+      "name": "message-actions",
+      "title": "Actions",
+      "suffix": "actions"
+    },
+    {
+      "name": "message-attachment",
+      "title": "Attachment",
+      "suffix": "attachment"
+    },
+    {
+      "suffix": "markdown",
+      "name": "message-markdown",
+      "title": "Markdown"
+    },
+    {
+      "suffix": "pattern",
+      "name": "message-pattern",
+      "title": "Pattern"
+    }
+  ],
+  "native-select": [
+    {
+      "name": "native-select-groups",
+      "title": "Groups",
+      "suffix": "groups"
+    },
+    {
+      "name": "native-select-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "native-select-invalid",
+      "title": "Invalid",
+      "suffix": "invalid"
+    },
+    {
+      "name": "native-select-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "navigation-menu": [
+    {
+      "name": "navigation-menu-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "pagination": [
+    {
+      "name": "pagination-simple",
+      "title": "Simple",
+      "suffix": "simple"
+    },
+    {
+      "name": "pagination-icons-only",
+      "title": "Icons Only",
+      "suffix": "icons-only"
+    },
+    {
+      "name": "pagination-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "popover": [
+    {
+      "name": "popover-basic",
+      "title": "Basic",
+      "suffix": "basic"
+    },
+    {
+      "name": "popover-alignments",
+      "title": "Align",
+      "suffix": "alignments"
+    },
+    {
+      "name": "popover-form",
+      "title": "With Form",
+      "suffix": "form"
+    },
+    {
+      "name": "popover-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "progress": [
+    {
+      "name": "progress-label",
+      "title": "Label",
+      "suffix": "label"
+    },
+    {
+      "name": "progress-controlled",
+      "title": "Controlled",
+      "suffix": "controlled"
+    },
+    {
+      "name": "progress-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "questionnaire": [
+    {
+      "name": "questionnaire-multiple",
+      "title": "Multiple Selection",
+      "suffix": "multiple"
+    },
+    {
+      "name": "questionnaire-freeform",
+      "title": "Freeform Answer",
+      "suffix": "freeform"
+    },
+    {
+      "name": "questionnaire-skip",
+      "title": "Explicit Skip",
+      "suffix": "skip"
+    },
+    {
+      "name": "questionnaire-shortcuts",
+      "title": "Shortcuts",
+      "suffix": "shortcuts"
+    },
+    {
+      "name": "questionnaire-validation",
+      "title": "Custom Validation",
+      "suffix": "validation"
+    },
+    {
+      "name": "questionnaire-controlled",
+      "title": "Controlled",
+      "suffix": "controlled"
+    },
+    {
+      "name": "questionnaire-resume",
+      "title": "Resume",
+      "suffix": "resume"
+    },
+    {
+      "name": "questionnaire-conditional",
+      "title": "Conditional Items",
+      "suffix": "conditional"
+    },
+    {
+      "name": "questionnaire-navigation-state",
+      "title": "Navigation State",
+      "suffix": "navigation-state"
+    },
+    {
+      "name": "questionnaire-progress",
+      "title": "Custom Progress",
+      "suffix": "progress"
+    },
+    {
+      "name": "questionnaire-animated",
+      "title": "Animated Items",
+      "suffix": "animated"
+    },
+    {
+      "name": "questionnaire-card",
+      "title": "Card",
+      "suffix": "card"
+    },
+    {
+      "name": "questionnaire-dialog",
+      "title": "Dialog",
+      "suffix": "dialog"
+    }
+  ],
+  "radio-group": [
+    {
+      "name": "radio-group-description",
+      "title": "Description",
+      "suffix": "description"
+    },
+    {
+      "name": "radio-group-choice-card",
+      "title": "Choice Card",
+      "suffix": "choice-card"
+    },
+    {
+      "name": "radio-group-fieldset",
+      "title": "Fieldset",
+      "suffix": "fieldset"
+    },
+    {
+      "name": "radio-group-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "radio-group-invalid",
+      "title": "Invalid",
+      "suffix": "invalid"
+    },
+    {
+      "name": "radio-group-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "fields",
+      "name": "radio-group-fields",
+      "title": "Fields"
+    }
+  ],
+  "resizable": [
+    {
+      "name": "resizable-vertical",
+      "title": "Vertical",
+      "suffix": "vertical"
+    },
+    {
+      "name": "resizable-handle",
+      "title": "Handle",
+      "suffix": "handle"
+    },
+    {
+      "name": "resizable-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "scroll-area": [
+    {
+      "name": "scroll-area-horizontal-demo",
+      "title": "Horizontal",
+      "suffix": "horizontal-demo"
+    },
+    {
+      "name": "scroll-area-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "select": [
+    {
+      "name": "select-align-item",
+      "title": "Align Item With Trigger",
+      "suffix": "align-item"
+    },
+    {
+      "name": "select-groups",
+      "title": "Groups",
+      "suffix": "groups"
+    },
+    {
+      "name": "select-scrollable",
+      "title": "Scrollable",
+      "suffix": "scrollable"
+    },
+    {
+      "name": "select-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "select-invalid",
+      "title": "Invalid",
+      "suffix": "invalid"
+    },
+    {
+      "name": "select-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    },
+    {
+      "suffix": "autocomplete",
+      "name": "select-autocomplete",
+      "title": "Autocomplete"
+    }
+  ],
+  "separator": [
+    {
+      "name": "separator-vertical",
+      "title": "Vertical",
+      "suffix": "vertical"
+    },
+    {
+      "name": "separator-menu",
+      "title": "Menu",
+      "suffix": "menu"
+    },
+    {
+      "name": "separator-list",
+      "title": "List",
+      "suffix": "list"
+    },
+    {
+      "name": "separator-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "sheet": [
+    {
+      "name": "sheet-side",
+      "title": "Side",
+      "suffix": "side"
+    },
+    {
+      "name": "sheet-no-close-button",
+      "title": "No Close Button",
+      "suffix": "no-close-button"
+    },
+    {
+      "name": "sheet-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "sidebar": [
+    {
+      "suffix": "collapse-to-icons",
+      "name": "sidebar-collapse-to-icons",
+      "title": "Collapse To Icons"
+    },
+    {
+      "suffix": "offcanvas",
+      "name": "sidebar-offcanvas",
+      "title": "Offcanvas"
+    },
+    {
+      "suffix": "fixed-sidebar",
+      "name": "sidebar-fixed-sidebar",
+      "title": "Fixed Sidebar"
+    },
+    {
+      "suffix": "controlled",
+      "name": "sidebar-controlled",
+      "title": "Controlled"
+    },
+    {
+      "suffix": "header",
+      "name": "sidebar-header",
+      "title": "Header"
+    },
+    {
+      "suffix": "footer",
+      "name": "sidebar-footer",
+      "title": "Footer"
+    },
+    {
+      "suffix": "group",
+      "name": "sidebar-group",
+      "title": "Group"
+    },
+    {
+      "suffix": "group-action",
+      "name": "sidebar-group-action",
+      "title": "Group Action"
+    },
+    {
+      "suffix": "group-collapsible",
+      "name": "sidebar-group-collapsible",
+      "title": "Group Collapsible"
+    },
+    {
+      "suffix": "menu",
+      "name": "sidebar-menu",
+      "title": "Menu"
+    },
+    {
+      "suffix": "menu-action",
+      "name": "sidebar-menu-action",
+      "title": "Menu Action"
+    },
+    {
+      "suffix": "menu-badge",
+      "name": "sidebar-menu-badge",
+      "title": "Menu Badge"
+    },
+    {
+      "suffix": "menu-sub",
+      "name": "sidebar-menu-sub",
+      "title": "Menu Sub"
+    },
+    {
+      "suffix": "menu-collapsible",
+      "name": "sidebar-menu-collapsible",
+      "title": "Menu Collapsible"
+    },
+    {
+      "suffix": "rsc",
+      "name": "sidebar-rsc",
+      "title": "Data from a list"
+    },
+    {
+      "suffix": "rtl",
+      "name": "sidebar-rtl",
+      "title": "RTL"
+    }
+  ],
+  "skeleton": [
+    {
+      "name": "skeleton-avatar",
+      "title": "Avatar",
+      "suffix": "avatar"
+    },
+    {
+      "name": "skeleton-card",
+      "title": "Card",
+      "suffix": "card"
+    },
+    {
+      "name": "skeleton-text",
+      "title": "Text",
+      "suffix": "text"
+    },
+    {
+      "name": "skeleton-form",
+      "title": "Form",
+      "suffix": "form"
+    },
+    {
+      "name": "skeleton-table",
+      "title": "Table",
+      "suffix": "table"
+    },
+    {
+      "name": "skeleton-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "slider": [
+    {
+      "name": "slider-range",
+      "title": "Range",
+      "suffix": "range"
+    },
+    {
+      "name": "slider-multiple",
+      "title": "Multiple Thumbs",
+      "suffix": "multiple"
+    },
+    {
+      "name": "slider-vertical",
+      "title": "Vertical",
+      "suffix": "vertical"
+    },
+    {
+      "name": "slider-controlled",
+      "title": "Controlled",
+      "suffix": "controlled"
+    },
+    {
+      "name": "slider-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "slider-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "spinner": [
+    {
+      "name": "spinner-custom",
+      "title": "Customization",
+      "suffix": "custom"
+    },
+    {
+      "name": "spinner-size",
+      "title": "Size",
+      "suffix": "size"
+    },
+    {
+      "name": "spinner-button",
+      "title": "Button",
+      "suffix": "button"
+    },
+    {
+      "name": "spinner-badge",
+      "title": "Badge",
+      "suffix": "badge"
+    },
+    {
+      "name": "spinner-input-group",
+      "title": "Input Group",
+      "suffix": "input-group"
+    },
+    {
+      "name": "spinner-empty",
+      "title": "Empty",
+      "suffix": "empty"
+    },
+    {
+      "name": "spinner-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "switch": [
+    {
+      "name": "switch-description",
+      "title": "Description",
+      "suffix": "description"
+    },
+    {
+      "name": "switch-choice-card",
+      "title": "Choice Card",
+      "suffix": "choice-card"
+    },
+    {
+      "name": "switch-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "switch-invalid",
+      "title": "Invalid",
+      "suffix": "invalid"
+    },
+    {
+      "name": "switch-sizes",
+      "title": "Size",
+      "suffix": "sizes"
+    },
+    {
+      "name": "switch-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "table": [
+    {
+      "name": "table-footer",
+      "title": "Footer",
+      "suffix": "footer"
+    },
+    {
+      "name": "table-actions",
+      "title": "Actions",
+      "suffix": "actions"
+    },
+    {
+      "name": "table-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "tabs": [
+    {
+      "name": "tabs-line",
+      "title": "Line",
+      "suffix": "line"
+    },
+    {
+      "name": "tabs-vertical",
+      "title": "Vertical",
+      "suffix": "vertical"
+    },
+    {
+      "name": "tabs-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "tabs-icons",
+      "title": "Icons",
+      "suffix": "icons"
+    },
+    {
+      "name": "tabs-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "textarea": [
+    {
+      "name": "textarea-field",
+      "title": "Field",
+      "suffix": "field"
+    },
+    {
+      "name": "textarea-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "textarea-invalid",
+      "title": "Invalid",
+      "suffix": "invalid"
+    },
+    {
+      "name": "textarea-button",
+      "title": "Button",
+      "suffix": "button"
+    },
+    {
+      "name": "textarea-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "toast": [
+    {
+      "name": "toast-types",
+      "title": "Types",
+      "suffix": "types"
+    },
+    {
+      "name": "toast-promise",
+      "title": "Promise",
+      "suffix": "promise"
+    },
+    {
+      "suffix": "description",
+      "name": "toast-description",
+      "title": "Description"
+    },
+    {
+      "suffix": "position",
+      "name": "toast-position",
+      "title": "Position"
+    }
+  ],
+  "toggle-group": [
+    {
+      "name": "toggle-group-outline",
+      "title": "Outline",
+      "suffix": "outline"
+    },
+    {
+      "name": "toggle-group-sizes",
+      "title": "Size",
+      "suffix": "sizes"
+    },
+    {
+      "name": "toggle-group-spacing",
+      "title": "Spacing",
+      "suffix": "spacing"
+    },
+    {
+      "name": "toggle-group-vertical",
+      "title": "Vertical",
+      "suffix": "vertical"
+    },
+    {
+      "name": "toggle-group-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "toggle-group-font-weight-selector",
+      "title": "Custom",
+      "suffix": "font-weight-selector"
+    },
+    {
+      "name": "toggle-group-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "toggle": [
+    {
+      "name": "toggle-outline",
+      "title": "Outline",
+      "suffix": "outline"
+    },
+    {
+      "name": "toggle-text",
+      "title": "With Text",
+      "suffix": "text"
+    },
+    {
+      "name": "toggle-sizes",
+      "title": "Size",
+      "suffix": "sizes"
+    },
+    {
+      "name": "toggle-disabled",
+      "title": "Disabled",
+      "suffix": "disabled"
+    },
+    {
+      "name": "toggle-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "tooltip": [
+    {
+      "name": "tooltip-sides",
+      "title": "Side",
+      "suffix": "sides"
+    },
+    {
+      "name": "tooltip-keyboard",
+      "title": "With Keyboard Shortcut",
+      "suffix": "keyboard"
+    },
+    {
+      "name": "tooltip-disabled",
+      "title": "Disabled Button",
+      "suffix": "disabled"
+    },
+    {
+      "name": "tooltip-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "trace": [
+    {
+      "name": "trace-static",
+      "title": "Trace Line",
+      "suffix": "static"
+    },
+    {
+      "name": "trace-status",
+      "title": "Status",
+      "suffix": "status"
+    },
+    {
+      "name": "trace-description",
+      "title": "Description",
+      "suffix": "description"
+    },
+    {
+      "name": "trace-collapsible",
+      "title": "Collapsible",
+      "suffix": "collapsible"
+    },
+    {
+      "name": "trace-open",
+      "title": "Open State",
+      "suffix": "open"
+    },
+    {
+      "name": "trace-link",
+      "title": "Link",
+      "suffix": "link"
+    },
+    {
+      "name": "trace-dialog",
+      "title": "Dialog",
+      "suffix": "dialog"
+    },
+    {
+      "name": "trace-sheet",
+      "title": "Sheet",
+      "suffix": "sheet"
+    },
+    {
+      "name": "trace-group",
+      "title": "Group",
+      "suffix": "group"
+    },
+    {
+      "name": "trace-sources",
+      "title": "Sources",
+      "suffix": "sources"
+    },
+    {
+      "name": "trace-steps",
+      "title": "Chain of Thought",
+      "suffix": "steps"
+    },
+    {
+      "name": "trace-commit",
+      "title": "Commit",
+      "suffix": "commit"
+    },
+    {
+      "name": "trace-turn",
+      "title": "Whole Turn",
+      "suffix": "turn"
+    },
+    {
+      "name": "trace-thinking",
+      "title": "Reasoning",
+      "suffix": "thinking"
+    },
+    {
+      "name": "trace-tool-calls",
+      "title": "Tool",
+      "suffix": "tool-calls"
+    }
+  ],
+  "typography": [
+    {
+      "name": "typography-h1",
+      "title": "h1",
+      "suffix": "h1"
+    },
+    {
+      "name": "typography-h2",
+      "title": "h2",
+      "suffix": "h2"
+    },
+    {
+      "name": "typography-h3",
+      "title": "h3",
+      "suffix": "h3"
+    },
+    {
+      "name": "typography-h4",
+      "title": "h4",
+      "suffix": "h4"
+    },
+    {
+      "name": "typography-p",
+      "title": "p",
+      "suffix": "p"
+    },
+    {
+      "name": "typography-blockquote",
+      "title": "blockquote",
+      "suffix": "blockquote"
+    },
+    {
+      "name": "typography-table",
+      "title": "table",
+      "suffix": "table"
+    },
+    {
+      "name": "typography-list",
+      "title": "list",
+      "suffix": "list"
+    },
+    {
+      "name": "typography-inline-code",
+      "title": "Inline code",
+      "suffix": "inline-code"
+    },
+    {
+      "name": "typography-lead",
+      "title": "Lead",
+      "suffix": "lead"
+    },
+    {
+      "name": "typography-large",
+      "title": "Large",
+      "suffix": "large"
+    },
+    {
+      "name": "typography-small",
+      "title": "Small",
+      "suffix": "small"
+    },
+    {
+      "name": "typography-muted",
+      "title": "Muted",
+      "suffix": "muted"
+    },
+    {
+      "name": "typography-rtl",
+      "title": "RTL",
+      "suffix": "rtl"
+    }
+  ],
+  "number-field": [
+    {
+      "suffix": "disabled",
+      "name": "number-field-disabled",
+      "title": "Disabled"
+    },
+    {
+      "suffix": "decimal",
+      "name": "number-field-decimal",
+      "title": "Decimal"
+    },
+    {
+      "suffix": "percentage",
+      "name": "number-field-percentage",
+      "title": "Percentage"
+    },
+    {
+      "suffix": "currency",
+      "name": "number-field-currency",
+      "title": "Currency"
+    },
+    {
+      "suffix": "form",
+      "name": "number-field-form",
+      "title": "Form"
+    },
+    {
+      "suffix": "rtl",
+      "name": "number-field-rtl",
+      "title": "RTL"
+    }
+  ],
+  "tags-input": [
+    {
+      "suffix": "tags-with-listbox",
+      "name": "tags-input-tags-with-listbox",
+      "title": "Tags With Listbox"
+    },
+    {
+      "suffix": "limit",
+      "name": "tags-input-limit",
+      "title": "Limit"
+    },
+    {
+      "suffix": "disabled",
+      "name": "tags-input-disabled",
+      "title": "Disabled"
+    },
+    {
+      "suffix": "rtl",
+      "name": "tags-input-rtl",
+      "title": "RTL"
+    }
+  ],
+  "stepper": [
+    {
+      "suffix": "horizontal",
+      "name": "stepper-horizontal",
+      "title": "Horizontal"
+    },
+    {
+      "suffix": "vertical",
+      "name": "stepper-vertical",
+      "title": "Vertical"
+    },
+    {
+      "suffix": "form",
+      "name": "stepper-form",
+      "title": "Form"
+    },
+    {
+      "suffix": "rtl",
+      "name": "stepper-rtl",
+      "title": "RTL"
+    }
+  ],
+  "range-calendar": [
+    {
+      "suffix": "single-month",
+      "name": "range-calendar-single-month",
+      "title": "Single Month"
+    },
+    {
+      "suffix": "date-limits",
+      "name": "range-calendar-date-limits",
+      "title": "Date Limits"
+    },
+    {
+      "suffix": "localized",
+      "name": "range-calendar-localized",
+      "title": "Localized"
+    },
+    {
+      "suffix": "rtl",
+      "name": "range-calendar-rtl",
+      "title": "RTL"
+    }
+  ],
+  "sonner": [
+    {
+      "suffix": "types",
+      "name": "sonner-types",
+      "title": "Types"
+    },
+    {
+      "suffix": "description",
+      "name": "sonner-description",
+      "title": "Description"
+    },
+    {
+      "suffix": "position",
+      "name": "sonner-position",
+      "title": "Position"
+    },
+    {
+      "suffix": "with-dialog",
+      "name": "sonner-with-dialog",
+      "title": "With Dialog"
+    },
+    {
+      "suffix": "bottom-position",
+      "name": "sonner-bottom-position",
+      "title": "Bottom Position"
+    },
+    {
+      "suffix": "rtl",
+      "name": "sonner-rtl",
+      "title": "RTL"
+    }
+  ],
+  "field-error": [
+    {
+      "suffix": "custom",
+      "name": "field-error-custom",
+      "title": "Custom"
+    }
+  ],
+  "field-group": [
+    {
+      "suffix": "nested",
+      "name": "field-group-nested",
+      "title": "Nested"
+    }
+  ],
+  "field-label": [
+    {
+      "suffix": "required",
+      "name": "field-label-required",
+      "title": "Required"
+    }
+  ],
+  "field-description": [
+    {
+      "suffix": "hint",
+      "name": "field-description-hint",
+      "title": "Hint"
+    }
+  ],
+  "field-legend": [
+    {
+      "suffix": "compact",
+      "name": "field-legend-compact",
+      "title": "Compact"
+    }
+  ],
+  "field-set": [
+    {
+      "suffix": "disabled",
+      "name": "field-set-disabled",
+      "title": "Disabled"
+    }
+  ],
+  "card-header": [],
+  "card-content": [],
+  "card-footer": [],
+  "dropdown-menu-trigger": [
+    {
+      "suffix": "icon",
+      "name": "dropdown-menu-trigger-icon",
+      "title": "Icon"
+    }
+  ],
+  "dropdown-menu-item": [
+    {
+      "suffix": "disabled",
+      "name": "dropdown-menu-item-disabled",
+      "title": "Disabled"
+    }
+  ]
+}

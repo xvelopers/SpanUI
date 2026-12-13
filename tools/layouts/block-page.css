@@ -1,0 +1,355 @@
+.pl-page {
+  width: 100%;
+  min-width: 0;
+}
+.pl-page [data-registry],
+.pl-page [data-announce] {
+  display: none;
+}
+.pl-page [data-announce][aria-live] {
+  display: block;
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pl-page [data-main] {
+  display: flex;
+  align-items: flex-start;
+}
+.pl-page [data-zone] {
+  min-width: 0;
+}
+.pl-page [data-zone="main"] {
+  flex: 1;
+}
+.pl-page [data-zone="side"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.pl-page > .pl-panels > [data-panel] {
+  background: color-mix(in oklab, var(--pl-tint) 30%, var(--pl-paper));
+}
+.pl-page [data-link-detail] {
+  height: 100%;
+  overflow: auto;
+  border: 1px solid var(--pl-border);
+  border-radius: var(--block-radius, 14px);
+  background: var(--card, var(--pl-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pl-page [data-link-detail] > * {
+  grid-area: 1/1;
+}
+.pl-page [data-link-detail] > button[data-act="back"] {
+  position: sticky;
+  z-index: 3;
+  top: 8px;
+  align-self: start;
+  justify-self: start;
+  margin: 8px;
+}
+.pl-page [data-section-nav] {
+  position: sticky;
+  top: var(--shell-header, 0);
+  align-self: flex-start;
+  flex: none;
+  width: 48px;
+  border-inline-end: 1px solid var(--pl-border);
+  padding: 12px 0;
+  height: calc(100dvh - var(--shell-header, 0px));
+  overflow: auto;
+  scrollbar-width: none;
+}
+.pl-page [data-rail] {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pl-page
+  :is([data-section-nav], [data-panel-list], [data-link-detail])
+  button:is([data-reveal], [data-act="rail"], [data-act="back"]) {
+  display: flex;
+  align-items: center;
+  text-align: start;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--pl-muted);
+  font: inherit;
+  font-weight: 500;
+  line-height: 20px;
+  border: 0;
+  background: none;
+  padding: 8px;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+}
+.pl-page [data-link-detail] > button[data-act="back"] {
+  color: inherit;
+}
+.pl-page [data-section-nav] button:is([data-reveal], [data-act="rail"]) {
+  margin-inline: auto;
+}
+.pl-page [data-section-nav] [data-act="rail"] {
+  margin-bottom: 8px;
+}
+.pl-page [data-section-nav]:not([data-expanded]) button span + span,
+.pl-page
+  [data-section-nav]:not([data-expanded])
+  [data-act="rail"]
+  svg:last-child,
+.pl-page [data-section-nav][data-expanded] [data-act="rail"] svg:first-child {
+  display: none;
+}
+.pl-page [data-section-nav][data-expanded] {
+  width: min(40%, 224px);
+  padding-inline: 8px;
+}
+.pl-page [data-section-nav][data-expanded] button[data-reveal] {
+  width: 100%;
+}
+.pl-page [data-section-nav][data-expanded] button[data-act="rail"] {
+  margin-inline-end: 0;
+}
+.pl-page [data-reveal] span:first-child {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pl-page [data-reveal] span + span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pl-page :is([data-reveal], [data-act="rail"], [data-act="back"]) svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.pl-page [data-section-nav] button:hover,
+.pl-page [data-panel] button:is([data-reveal], [data-act="back"]):hover {
+  background: var(--accent, var(--pl-tint));
+  color: var(--accent-foreground, inherit);
+}
+.pl-page [data-section-nav] button[aria-current="true"] {
+  color: var(--primary, inherit);
+  background: color-mix(
+    in oklab,
+    var(--primary, currentColor) 10%,
+    transparent
+  );
+}
+.pl-page [data-section-nav] [data-invalid],
+.pl-page [data-link-list] [data-invalid] {
+  color: var(--destructive, #dc2626) !important;
+}
+.pl-page [data-links-card] {
+  border-radius: var(--block-radius, 14px);
+  border: 1px solid var(--pl-border);
+  background: var(--card, var(--pl-paper));
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.pl-page [data-link-row]:not(:last-child) {
+  border-bottom: 1px solid var(--pl-border);
+}
+.pl-page [data-link-list] [data-link-row] > button[data-reveal] {
+  width: 100%;
+  height: 44px;
+  min-width: 0;
+  padding: 8px 16px;
+  gap: 12px;
+  border-radius: 0;
+  color: inherit;
+}
+.pl-page [data-link-list] [data-link-row] > button[data-reveal]:hover {
+  background: color-mix(in oklab, var(--pl-tint) 50%, transparent);
+}
+.pl-page [data-link-list] span:first-child {
+  width: 28px;
+  height: 28px;
+  background: var(--pl-tint);
+  border-radius: 8px;
+  color: var(--pl-muted);
+}
+.pl-page [data-link-row] button[data-invalid] span:first-child {
+  color: var(--destructive, #dc2626);
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+.pl-page [data-link-row] button:not([data-invalid]) > svg:first-of-type {
+  display: none;
+}
+.pl-page [data-link-row] button[data-invalid] > svg:first-of-type {
+  color: var(--destructive, #dc2626);
+}
+.pl-page [data-link-row] button > svg {
+  color: var(--pl-muted);
+}
+:where(.pl-page) [data-unit] > header,
+.pl-page [data-link-row] {
+  position: relative;
+}
+.pl-page :is([data-reveal], [data-act]):focus-visible {
+  outline: 2px solid
+    color-mix(in srgb, var(--ring, var(--pl-muted)) 55%, transparent);
+  outline-offset: -2px;
+}
+.pl-page [data-act="handle"] {
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 32px;
+  border-radius: 5px;
+  color: color-mix(in srgb, var(--pl-muted) 65%, transparent);
+  cursor: grab;
+  user-select: none;
+  outline: none;
+}
+@media (min-width: 48rem) {
+  .pl-page [data-placement="main"] > header > [data-act="handle"] {
+    inset-inline-start: 6px;
+  }
+}
+/* Give the grip priority where the two hit targets meet. */
+.pl-page [data-placement="side"] > header > [data-act="handle"] {
+  z-index: 3;
+  inset-inline-start: -15px;
+  /* Center against the full 56px header including its bottom rule. */
+  top: 28px;
+}
+/* Bridge the gap so moving from the card to its grip keeps it revealed. */
+.pl-page [data-act="handle"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 -2px;
+}
+.pl-page [data-act="handle"] svg {
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .pl-page [data-act="handle"] {
+    opacity: 0;
+  }
+  .pl-page:not([data-moving]) [data-unit]:hover > header > [data-act="handle"],
+  .pl-page:not([data-moving]) [data-link-row]:hover > [data-act="handle"],
+  .pl-page [data-dragging] [data-act="handle"],
+  .pl-page [data-act="handle"]:focus-visible {
+    opacity: 1;
+  }
+}
+.pl-page [data-act="handle"]:is(:hover, :focus-visible) {
+  color: var(--foreground, light-dark(#262626, #eee));
+  background: var(--pl-tint);
+}
+.pl-page [data-act="handle"]:focus-visible {
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--ring, var(--pl-muted)) 50%, transparent);
+}
+.pl-page [data-act="handle"]:active {
+  cursor: grabbing;
+}
+.pl-page [data-link-row] {
+  display: flex;
+  align-items: center;
+}
+.pl-page [data-link-row] > [data-act="handle"] {
+  height: 24px;
+}
+
+.pl-page[data-moving] {
+  --pl-drop: var(--block-drop, light-dark(#6586b3, #92b8eb));
+}
+.pl-page[data-moving] [data-dragging] {
+  opacity: 0.45;
+}
+.pl-page[data-moving] [data-main] {
+  align-self: stretch;
+}
+.pl-page[data-moving] [data-zone="main"] {
+  align-self: stretch;
+}
+.pl-page[data-moving] [data-zone]:empty {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 12px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--pl-drop) 6%, transparent);
+  color: var(--pl-muted);
+  font-size: 13px;
+}
+.pl-page[data-moving] [data-zone="main"]:empty::after {
+  content: "Drop in main column";
+}
+.pl-page[data-moving] [data-zone="side"]:empty::after {
+  content: "Drop in side panel";
+}
+.pl-page[data-moving] [data-zone="links"]:empty::after {
+  content: "Drop here to make a link";
+}
+.pl-page[data-moving] [data-insert="empty"] {
+  background: color-mix(in srgb, var(--pl-drop) 15%, transparent);
+  color: var(--foreground, light-dark(#262626, #eee));
+}
+.pl-page [data-insert]:not([data-insert="empty"]) {
+  position: relative;
+}
+.pl-page [data-insert]:not([data-insert="empty"])::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  inset-inline: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--pl-drop);
+}
+.pl-page [data-insert="before"]::before {
+  top: 0;
+}
+.pl-page [data-insert="after"]::before {
+  bottom: 0;
+}
+.pl-page [data-placement="side"][data-insert="before"]::before {
+  top: -9px;
+}
+.pl-page [data-placement="side"][data-insert="after"]::before {
+  bottom: -9px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pl-page [data-act="handle"],
+  .pl-page [data-unit],
+  .pl-page [data-link-row] {
+    transition:
+      opacity 0.14s ease,
+      background-color 0.14s ease;
+  }
+}
+
+.pl-page[data-full] {
+  overflow: hidden;
+}
+body:has(.pl-page[data-full]) {
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  .pl-page [data-section-nav] {
+    display: none;
+  }
+}

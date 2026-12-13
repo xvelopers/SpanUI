@@ -1,0 +1,11 @@
+.pl-sidebar-group {
+  display: grid;
+  gap: 3px;
+  & > .group-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+    margin: 14px 8px 4px;
+    line-height: 24px;
+  }
+}

@@ -1,0 +1,105 @@
+.catalog {
+  margin: 1.75rem 0;
+  font-size: 14px;
+  color: var(--foreground);
+}
+.controls,
+.filters,
+.detail,
+.actions,
+.identity,
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.controls,
+.detail,
+.caption {
+  justify-content: space-between;
+}
+.search {
+  flex: 1;
+  position: relative;
+  min-width: 190px;
+}
+.search svg {
+  position: absolute;
+  inset: 50% auto auto 12px;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+}
+.search input {
+  padding-left: 36px;
+  width: 100%;
+}
+.filters {
+  gap: 2px;
+}
+.detail {
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  gap: 14px;
+}
+.identity {
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.preview {
+  border-radius: 8px;
+  background: var(--muted);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.preview svg {
+  width: 24px;
+  height: 24px;
+}
+.caption,
+.meta {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(93px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 386px;
+  overflow: auto;
+  padding: 3px;
+}
+.grid button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 9px;
+  min-width: 0;
+  height: 84px;
+  border-radius: 9px;
+  cursor: pointer;
+  background: var(--muted);
+  border: 1px solid transparent;
+  padding: 4px;
+}
+.grid button[aria-pressed="true"],
+.grid button:hover {
+  border-color: var(--foreground);
+  background: var(--background);
+}
+.grid button:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.grid span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}

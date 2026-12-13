@@ -1,0 +1,4 @@
+interface:
+  display_name: "PureUI"
+  short_description: "Compose native PureUI components in React or Vue"
+  default_prompt: "Use $pureui to find, integrate and test PureUI components in this project."

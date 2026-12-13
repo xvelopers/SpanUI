@@ -1,0 +1,326 @@
+import Link from "@/components/site-link"
+import { standalone } from "@pureui/catalog"
+
+import { CodeBody } from "./pureui-code"
+import { readFileFromRoot } from "@/lib/read-file"
+
+import { CopyButton } from "./copy-button"
+import {
+  ExportActions,
+  StandaloneExample,
+  StandalonePreview,
+} from "./standalone-preview"
+
+type Example = {
+  title: string
+  suffix: string
+  height: number
+  code: string
+  parts: string[]
+  helpers?: string[]
+}
+
+export async function readPageExamples(
+  framework: string
+): Promise<Array<Omit<Example, "suffix"> & { parts: string[]; name: string }>> {
+  return JSON.parse(
+    await readFileFromRoot("public/standalone/" + framework + "-pages.json")
+  )
+}
+
+export async function readExamples(
+  framework: string,
+  name: string
+): Promise<Example[]> {
+  return JSON.parse(
+    await readFileFromRoot(
+      "public/standalone/" + framework + "-" + name + ".json"
+    )
+  )
+}
+
+export const standaloneToc = (examples: Example[]) => [
+  { title: "Installation", url: "#installation", depth: 2 },
+  { title: "Usage", url: "#usage", depth: 2 },
+  ...(examples.length
+    ? [{ title: "Examples", url: "#examples", depth: 2 }]
+    : []),
+  ...examples.map(({ title, suffix }) => ({
+    title,
+    url: "#example-" + suffix,
+    depth: 3,
+  })),
+  { title: "API Reference", url: "#api-reference", depth: 2 },
+]
+
+export async function readStandalone(
+  {
+    name,
+    framework,
+  }: {
+    name: string
+    framework: string
+  },
+  withExamples = false
+) {
+  const ext = framework === "vue" ? "vue" : "tsx"
+  const file = name + "." + ext
+  const demo = name + ".demo." + ext
+  const path = "/standalone/" + framework + "-" + name
+  const [code, example, manifest, modular, metadata, iconManifest] =
+    await Promise.all([
+      readFileFromRoot("public" + path + ".txt"),
+      readFileFromRoot("public" + path + "-demo.txt"),
+      readFileFromRoot("public" + path + "-manifest.json"),
+      readFileFromRoot("public" + path + "-modular.txt"),
+      readFileFromRoot("public" + path + "-api.json"),
+      readFileFromRoot("public/standalone/" + framework + "-icon-index.json"),
+    ])
+  const { dependencies, parts }: { dependencies: string[]; parts: string[] } =
+    JSON.parse(manifest)
+  const {
+    family,
+  }: {
+    family?: {
+      name: string
+      rule: string
+      archive: string
+      members: string[]
+      import: string
+    }
+  } = JSON.parse(metadata)
+  const iconIndex = JSON.parse(iconManifest)
+  const key = framework + "-" + name
+  const localFiles = (parts: string[], id: string) => [
+    ...parts.map((part) => part + "." + ext),
+    ...(iconIndex[id] ? ["icons.ts"] : []),
+  ]
+  const api = standalone[name]
+  const examples = withExamples ? await readExamples(framework, name) : []
+  const installation =
+    "Save " +
+    file +
+    " in your " +
+    (framework === "vue" ? "Vue 3.5+" : "React 19") +
+    " app. The file includes its own CSS and uses only the framework and browser APIs."
+  const raw = [
+    "# " + name,
+    installation,
+    "```" + ext,
+    code,
+    "```",
+    "## Usage",
+    "Local files: " + localFiles(parts, key + "-demo").join(", "),
+    "```" + ext,
+    example,
+    "```",
+    ...(examples.length ? ["## Examples"] : []),
+    ...examples.flatMap(({ title, code, parts, suffix }) => [
+      "### " + title,
+      "Local files: " + localFiles(parts, key + "--" + suffix).join(", "),
+      "```" + ext,
+      code,
+      "```",
+    ]),
+    "## API Reference",
+    api,
+  ].join("\n")
+  return {
+    file,
+    demo,
+    code,
+    example,
+    examples,
+    api,
+    installation,
+    raw,
+    ext,
+    name,
+    framework,
+    path,
+    dependencies: localFiles(dependencies, key),
+    demoIcons: Boolean(iconIndex[key + "-demo"]),
+    family,
+    parts,
+    modular,
+  }
+}
+
+function Code({
+  file,
+  path,
+  code,
+}: {
+  file: string
+  path: string
+  code: string
+}) {
+  return (
+    <figure
+      data-rehype-pretty-code-figure=""
+      className="relative overflow-hidden rounded-xl border bg-code"
+    >
+      <figcaption
+        data-rehype-pretty-code-title=""
+        className="flex items-center border-b px-4 py-3 font-mono text-sm"
+      >
+        {file}
+      </figcaption>
+      <CopyButton
+        value={code}
+        aria-label={"Copy " + file}
+        className="top-2 right-3"
+      />
+      <CodeBody key={path} path={path} code={code} />
+    </figure>
+  )
+}
+
+export function StandaloneSource({
+  data,
+}: {
+  data: Awaited<ReturnType<typeof readStandalone>>
+}) {
+  return (
+    <>
+      <StandalonePreview
+        name={data.name}
+        framework={data.framework}
+        file={data.file}
+        code={data.code}
+      />
+      <h2 id="installation">Installation</h2>
+      <p>{data.installation}</p>
+      <Code file={data.file} path={data.path} code={data.code} />
+      {data.dependencies.length > 0 && (
+        <>
+          <p>
+            To reuse {data.dependencies.join(", ")} across components, use the
+            arrow next to Copy standalone and choose Copy modular. The ZIP
+            includes all its imports.
+          </p>
+          <ExportActions code={data.modular} path={data.path} />
+          <details>
+            <summary className="cursor-pointer text-sm font-medium">
+              View modular component
+            </summary>
+            <Code
+              file={data.file}
+              path={data.path + "-modular"}
+              code={data.modular}
+            />
+          </details>
+        </>
+      )}
+      {data.family && (
+        <details className="my-4 rounded-lg border px-4 py-3">
+          <summary className="cursor-pointer text-sm font-medium">
+            Grouped imports · {data.family.members.length} components
+          </summary>
+          <p>{data.family.rule}</p>
+          <p>
+            <a download href={data.family.archive}>
+              Download grouped ZIP
+            </a>{" "}
+            and extract the <code>{data.family.name}/</code> and{" "}
+            <code>pureui-parts/</code> folders next to your example. Keep the
+            imports you use. Other families share the same parts folder.
+          </p>
+          <div className="relative">
+            <CopyButton
+              value={data.family.import}
+              aria-label="Copy grouped import"
+              className="top-2 right-3"
+            />
+            <pre className="whitespace-pre-wrap break-words rounded-lg bg-code py-4 pr-12 pl-4 text-sm">
+              <code>{data.family.import}</code>
+            </pre>
+          </div>
+          <div className="flex flex-wrap gap-3 text-xs">
+            {data.family.members
+              .filter((id) => id !== data.name)
+              .map((id) => (
+                <Link
+                  key={id}
+                  href={"/docs/components/" + data.framework + "/" + id}
+                >
+                  {id}
+                </Link>
+              ))}
+          </div>
+        </details>
+      )}
+      <h2 id="usage">Usage</h2>
+      <p>
+        Choose <strong>Copy standalone</strong> for one complete file. Open the
+        arrow menu for <strong>Copy modular</strong> to keep local imports, or
+        download the ZIP for all files.
+      </p>
+      {(data.parts.length > 1 || data.demoIcons) && (
+        <div
+          data-not-typeset
+          className="my-4 flex flex-wrap items-center gap-2 text-xs"
+        >
+          <span className="text-muted-foreground">Local imports</span>
+          {data.demoIcons && (
+            <Link
+              className="rounded-md bg-muted px-2 py-1 font-mono hover:underline"
+              href="/docs/icons"
+            >
+              icons.ts
+            </Link>
+          )}
+          {data.parts.map((part) => (
+            <Link
+              className="rounded-md bg-muted px-2 py-1 font-mono hover:underline"
+              key={part}
+              href={
+                "/docs/components/" +
+                data.framework +
+                "/" +
+                part +
+                "#installation"
+              }
+            >
+              {part}.{data.ext}
+            </Link>
+          ))}
+        </div>
+      )}
+      <ExportActions code={data.example} path={data.path + "-demo"} />
+      <Code file={data.demo} path={data.path + "-demo"} code={data.example} />
+      {data.examples.length > 0 && (
+        <>
+          <h2 id="examples">Examples</h2>
+          <p>
+            Save examples beside the components they import. If you already have
+            a local component, you can reuse it across examples.
+          </p>
+          {data.examples.map(({ title, suffix, code, height }) => (
+            <div key={suffix}>
+              <h3 id={"example-" + suffix} className="scroll-mt-24">
+                {title}
+              </h3>
+              <StandaloneExample
+                title={title}
+                code={code}
+                height={height}
+                src={
+                  "/standalone/" +
+                  data.framework +
+                  "-" +
+                  data.name +
+                  "--" +
+                  suffix +
+                  ".html"
+                }
+              />
+            </div>
+          ))}
+        </>
+      )}
+      <h2 id="api-reference">API Reference</h2>
+      <p>{data.api}</p>
+    </>
+  )
+}

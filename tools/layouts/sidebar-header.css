@@ -1,0 +1,52 @@
+.pl-sidebar-header {
+  padding: 4px 8px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  & .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  & .brand svg {
+    width: 20px;
+    height: 20px;
+  }
+  & .close {
+    margin-left: auto;
+    width: auto;
+    display: none;
+  }
+  [data-compact] & .close {
+    display: flex;
+  }
+  [data-collapsed="true"] & {
+    padding-inline: 0;
+    justify-content: center;
+  }
+  [data-collapsed="true"] & .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  & .docbrand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+  & .docbrand i {
+    background: var(--primary, light-dark(black, white));
+    color: var(--primary-foreground, light-dark(white, black));
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+  }
+}

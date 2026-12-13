@@ -1,0 +1,11 @@
+.pl-sidebar-content {
+  .ui-sidebar & {
+    display: grid;
+    gap: 3px;
+  }
+  & .empty-results {
+    padding: 4px 8px;
+    font-size: 13px;
+    color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+  }
+}

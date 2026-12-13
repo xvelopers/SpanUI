@@ -1,0 +1,308 @@
+import { componentSource } from "./component-source.mjs"
+import { iconNames, iconModule } from "./icons.mjs"
+import { layoutIds } from "./layouts/index.mjs"
+import { formModules, formFile } from "./form-files.mjs"
+import assert from "node:assert/strict"
+import { build } from "esbuild"
+import { posix } from "node:path"
+import { readFile } from "node:fs/promises"
+import { strFromU8, unzipSync } from "fflate"
+import { vueModule } from "./exports.mjs"
+
+const app = new URL("../", import.meta.url)
+const root = new URL("public/standalone/", app)
+const read = (file) => readFile(new URL(file, root), "utf8")
+const { converted } = JSON.parse(await read("index.json"))
+const iconsFor = async (framework) =>
+  Object.fromEntries(
+    Object.entries(JSON.parse(await read(framework + "-icon-index.json"))).map(
+      ([key, names]) => [key.slice(framework.length + 1), names]
+    )
+  )
+assert.deepEqual(
+  await iconsFor("react"),
+  await iconsFor("vue"),
+  "React and Vue should use the same icon sets"
+)
+for (const framework of ["react", "vue"]) {
+  const ext = framework === "vue" ? ".vue" : ".tsx"
+  const modules = new Map()
+  for (const name of converted) {
+    const file = name + ext
+    const code = await componentSource(framework, file)
+    assert.doesNotMatch(code, /\.\.\/core\//)
+    assert.equal(await read(framework + "-" + name + "-modular.txt"), code)
+    modules.set(file, code)
+  }
+  for (const id of layoutIds)
+    modules.set(id + ext, await read(framework + "-" + id + "-modular.txt"))
+  for (const id of formModules)
+    modules.set(id + ".ts", await read(formFile(framework, id)))
+  for (const id of ["card", "field", "dropdown-menu", "input-otp"]) {
+    const api = JSON.parse(await read(framework + "-" + id + "-api.json"))
+    assert.ok(api.family.members.includes(id))
+    const files = unzipSync(
+      await readFile(new URL(api.family.archive.split("/").pop(), root))
+    )
+    // Resolve only files inside the downloaded archive. Reference every
+    // exported symbol so a missing named export fails the build.
+    await build({
+      bundle: true,
+      write: false,
+      external: [framework],
+      format: "esm",
+      stdin: {
+        contents:
+          api.family.import +
+          "\nexport " +
+          api.family.import.slice(7).split(" from ")[0],
+        loader: "ts",
+      },
+      plugins: [
+        {
+          name: "family",
+          setup(builder) {
+            builder.onResolve({ filter: /^\./ }, (args) => {
+              const base = posix.join(posix.dirname(args.importer), args.path)
+              const path = [base, base + ext, base + "/index.ts"].find(
+                (path) => files[path]
+              )
+              assert.ok(path, "Missing " + base)
+              return { path, namespace: "family" }
+            })
+            builder.onLoad(
+              { filter: /.*/, namespace: "family" },
+              ({ path }) => {
+                const raw = strFromU8(files[path])
+                return {
+                  contents: path.endsWith(".vue")
+                    ? vueModule(raw, path).script
+                    : raw,
+                  loader: path.endsWith(".tsx") ? "tsx" : "ts",
+                }
+              }
+            )
+          },
+        },
+      ],
+    })
+    const barrel = strFromU8(files[api.family.entry])
+    for (const part of api.family.members) {
+      assert.ok(barrel.includes("../pureui-parts/" + part))
+      assert.equal(
+        strFromU8(files["pureui-parts/" + part + ext]),
+        modules.get(part + ext)
+      )
+    }
+    for (const [path, bytes] of Object.entries(files)) {
+      if (!path.startsWith("pureui-parts/")) continue
+      for (const [, dependency] of strFromU8(bytes).matchAll(
+        /from "\.\/([^"]+)"/g
+      ))
+        assert.ok(
+          files[
+            "pureui-parts/" + dependency + (framework === "vue" ? "" : ext)
+          ],
+          path + " imports " + dependency
+        )
+    }
+  }
+  const iconIndex = JSON.parse(await read(framework + "-icon-index.json"))
+  let archives = 0
+  let composed = 0
+  async function check(key, file, parts, source, helpers = []) {
+    const files = unzipSync(await readFile(new URL(key + ".zip", root)))
+    const icons = iconNames(
+      [source, ...parts.map((id) => modules.get(id + ext))].join("\n")
+    )
+    assert.deepEqual(iconIndex[key] ?? [], icons, key)
+    if (icons.length) {
+      helpers = [...new Set([...helpers, "icons.ts"])]
+      modules.set("icons.ts", iconModule(framework, icons))
+      assert.equal(await read(key + "-icons.txt"), modules.get("icons.ts"))
+    }
+    const names = [file, ...parts.map((id) => id + ext), ...helpers]
+    assert.deepEqual(Object.keys(files), names, key)
+    for (const entry of names) {
+      const code = strFromU8(files[entry])
+      assert.equal(
+        code,
+        entry === file ? source : modules.get(entry),
+        key + " " + entry
+      )
+      for (const [, part] of code.matchAll(/^import .* from "\.\/([^"]+)"/gm)) {
+        assert.ok(
+          Object.hasOwn(files, framework === "vue" ? part : part + ext) ||
+            helpers.includes(part + ".ts"),
+          key + " missing " + part
+        )
+      }
+    }
+    const standalone = await read(key + "-standalone.txt")
+    assert.deepEqual(iconNames(standalone), [], key)
+    if (icons.length) assert.match(standalone, /Copyright/, key)
+    assert.doesNotMatch(standalone, /^import .* from ["']\.\//m, key)
+    if (modules.has(file)) {
+      assert.equal(standalone, await read(key + ".txt"))
+      if (framework === "vue") vueModule(standalone, file)
+    } else {
+      if (framework === "vue" && parts.length) {
+        assert.ok(standalone.includes("<template>"), key + " editable template")
+        assert.ok(standalone.includes("<script setup"), key + " editable setup")
+      }
+      // All example checkboxes must use the library implementation.
+      assert.doesNotMatch(source, /<input\b[^>]*type="checkbox"/, key)
+      if (parts.length > 1) composed++
+    }
+    archives++
+  }
+  for (const id of converted) {
+    const key = framework + "-" + id
+    const { parts, dependencies } = JSON.parse(
+      await read(key + "-manifest.json")
+    )
+    const expected = {
+      card: ["card-header", "card-content", "card-footer"],
+      "field-set": ["field-legend"],
+      "dropdown-menu": ["dropdown-menu-trigger", "dropdown-menu-item"],
+    }
+    for (const part of expected[id] ?? [])
+      assert.ok(parts.includes(part), key + " " + part)
+    if (id === "input-otp") {
+      assert.match(await read(key + "-demo.txt"), /<InputOTP\b/)
+      if (framework === "react")
+        assert.match(modules.get(id + ext), /export const InputOtp = InputOTP/)
+    }
+    await check(key, id + ext, dependencies, modules.get(id + ext))
+    await check(
+      key + "-demo",
+      id + ".demo" + ext,
+      parts,
+      await read(key + "-demo.txt")
+    )
+    for (const variant of JSON.parse(await read(key + ".json"))) {
+      await check(
+        key + "--" + variant.suffix,
+        id + "." + variant.suffix + ext,
+        variant.parts,
+        variant.code
+      )
+    }
+  }
+  for (const id of layoutIds)
+    await check(
+      framework + "-" + id,
+      id + ext,
+      id === "block-page"
+        ? ["side-panel-layout"]
+        : ["metric-card", "chart-panel"].includes(id)
+          ? ["card"]
+          : [],
+      modules.get(id + ext)
+    )
+  const previews = JSON.parse(await read(framework + "-layout-examples.json"))
+  assert.equal(
+    new Set(Object.values(previews).map((p) => p.name)).size,
+    layoutIds.length
+  )
+  for (const id of layoutIds) {
+    const preview = previews[id]
+    assert.ok(preview.parts.includes(id), id)
+    if (id === "grid") assert.deepEqual(preview.parts, ["grid"])
+    if (preview.kind !== "layout-example") continue
+    const file = "layout-example-" + id
+    const key = framework + "-" + file
+    await check(key, file + ext, preview.parts, await read(key + ".txt"))
+  }
+  for (const kind of ["block", "page"]) {
+    for (const { name, parts, code, helpers } of JSON.parse(
+      await read(framework + "-" + kind + "s.json")
+    )) {
+      const file = kind + "-" + name
+      const key = framework + "-" + file
+      const source = await read(key + ".txt")
+      if (code !== undefined) assert.equal(source, code)
+      if (kind === "block") {
+        const css =
+          (framework === "react"
+            ? source.match(/const blockStyles = [^\x60]*\x60([^\x60]*)\x60/)
+            : source.match(/<style>([\s\S]*?)<\/style>/))?.[1]?.trim() ?? ""
+        assert.ok(
+          css.split("\n").length < 50,
+          key + " should reuse shared styles"
+        )
+        if (name.startsWith("sidebar-")) {
+          assert.ok(parts.includes("sidebar-layout"))
+          if (name !== "sidebar-12") assert.ok(!css.includes(".ui-calendar"))
+          if (name !== "sidebar-13") assert.ok(!css.includes(".settings"))
+        }
+        if (/^(login|signup)-/.test(name)) {
+          for (const id of ["auth-layout", "container"])
+            assert.ok(parts.includes(id), key + " " + id)
+        }
+        if (name === "layout-01" || name === "dashboard-01") {
+          for (const id of [
+            "app-shell",
+            "dashboard-layout",
+            "page-content",
+            "page-header",
+            "grid",
+            "stack",
+            "inline",
+            "sidebar-content",
+            "sidebar-menu-item",
+            "sidebar-group",
+            "metric-card",
+            "chart-panel",
+            "badge",
+            "button-group",
+            "dialog",
+          ])
+            assert.ok(parts.includes(id), key + " " + id)
+          const single = await read(key + "-standalone.txt")
+          assert.doesNotMatch(
+            single,
+            /\.ui-button\[data-variant=["']?destructive/
+          )
+          assert.match(single, /\.ui-button\[data-variant=["']?outline/)
+        }
+      }
+      if (name.startsWith("form-")) {
+        assert.ok(
+          helpers.includes("form-validation.ts") &&
+            helpers.includes("use-form.ts")
+        )
+        assert.equal(new Set(helpers).size, helpers.length)
+        assert.ok(source.includes("useForm("))
+        for (const id of [
+          "field",
+          "field-group",
+          "field-error",
+          "card",
+          "card-header",
+          "card-content",
+          "card-footer",
+          "label",
+          "field-label",
+        ])
+          assert.ok(parts.includes(id), key + " " + id)
+        assert.doesNotMatch(
+          source,
+          /function bindForm|<p role="alert"|\.ui-(card|label|input|checkbox|field)\s*[{,]/,
+          key
+        )
+        if (name !== "form-invites")
+          assert.doesNotMatch(source, /<style[ >]/, key)
+      }
+      await check(key, file + ext, parts, source, helpers)
+    }
+  }
+  console.log(
+    "PASS",
+    framework,
+    archives,
+    "ZIPs and standalone files,",
+    composed,
+    "examples using multiple components"
+  )
+}

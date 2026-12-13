@@ -1,0 +1,44 @@
+.switcher {
+  display: flex;
+  align-items: center;
+}
+.switcher .trigger {
+  --btn-icon: 16px;
+  height: 44px;
+  flex: 1 0 auto;
+  gap: 6px;
+  padding-inline: 4px 8px;
+  cursor: pointer;
+}
+.logo {
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.logo[data-framework="react"] {
+  background-image: url("./framework-logos/react.svg");
+  color: #087ea4;
+}
+:global(.dark) .logo[data-framework="react"] {
+  background-image: url("./framework-logos/react-dark.svg");
+  color: #58c4dc;
+}
+.logo[data-framework="vue"] {
+  background-image: url("./framework-logos/vue.svg");
+  color: #42b883;
+}
+.switcher [role="menu"] {
+  width: var(--sidebar-width);
+}
+.switcher [role="menu"] [role="menuitem"] {
+  padding: 7px 6px;
+  gap: 8px;
+  cursor: pointer;
+}
+.switcher [role="menuitem"] .logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-size: 21px auto;
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}

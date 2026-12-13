@@ -1,0 +1,118 @@
+.pl-panels {
+  --pl-border: var(--border, light-dark(#e5e5e5, #ffffff20));
+  --pl-paper: var(--background, light-dark(white, #0a0a0a));
+  --pl-tint: var(--muted, light-dark(#f5f5f5, #202020));
+  --pl-muted: var(--muted-foreground, light-dark(#737373, #a3a3a3));
+  display: grid;
+  grid-template-columns: var(--list-width, 0px) minmax(0, 1fr) var(
+      --panel-width,
+      0px
+    );
+  position: relative;
+  align-items: start;
+  min-width: 0;
+  width: 100%;
+  min-height: calc(100dvh - var(--shell-header, 0px));
+  color: var(--foreground, light-dark(#171717, #fafafa));
+  background: var(--pl-paper);
+  font-size: 14px;
+}
+.pl-panels,
+.pl-panels * {
+  box-sizing: border-box;
+}
+.pl-panels [hidden] {
+  display: none !important;
+}
+.pl-panels > [data-main] {
+  grid-area: 1/2;
+  min-width: 0;
+}
+.pl-panels > :is([data-list], [data-panel]) {
+  position: sticky;
+  inset-block-start: var(--shell-header, 0px);
+  height: calc(100dvh - var(--shell-header, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+  padding: 16px;
+}
+.pl-panels > [data-list] {
+  grid-area: 1/1;
+  border-inline-end: 1px solid var(--pl-border);
+}
+.pl-panels > [data-panel] {
+  grid-area: 1/3;
+  background: color-mix(in srgb, var(--pl-tint) 48%, var(--pl-paper));
+  border-inline-start: 1px solid var(--pl-border);
+}
+.pl-panels[data-stacked] > [data-panel] {
+  grid-area: 2/2;
+  position: static;
+  height: auto;
+  overflow: visible;
+  border-inline: 0;
+  border-top: 1px solid var(--pl-border);
+}
+.pl-panels[data-stacked] {
+  align-content: start;
+}
+.pl-panels > [data-list][popover] {
+  position: fixed;
+  inset: 0;
+  inset-inline-end: auto;
+  margin: 0;
+  width: min(20rem, 90vw);
+  border: 0;
+  height: 100dvh;
+  background: var(--pl-paper);
+  color: inherit;
+}
+.pl-panels > [data-list][popover]::backdrop {
+  background: #0007;
+}
+.pl-panels > [data-list][popover]:not(:popover-open),
+.pl-panels[data-list-inline] [data-list-close] {
+  display: none;
+}
+.pl-panels > [data-resize] {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 12px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+}
+.pl-panels > [data-resize="list"] {
+  inset-inline-start: calc(var(--list-width) - 6px);
+}
+.pl-panels > [data-resize="panel"] {
+  inset-inline-end: calc(var(--panel-width) - 6px);
+}
+.pl-panels > [data-resize]::before {
+  content: "";
+  position: sticky;
+  top: 50%;
+  display: block;
+  width: 12px;
+  height: 32px;
+  box-sizing: border-box;
+  border: 1px solid var(--pl-border);
+  border-radius: 8px;
+  padding: 10.5px 2px;
+  background:
+    radial-gradient(var(--pl-muted) 0.8px, transparent 1px) left top/3px 3px
+      repeat content-box,
+    var(--pl-paper);
+  box-shadow: 0 1px 3px #0001;
+}
+.pl-panels > [data-resize]:is(:focus-visible, :hover)::before {
+  border-color: currentColor;
+}
+.pl-panels[data-resizing] {
+  user-select: none;
+  cursor: col-resize;
+}

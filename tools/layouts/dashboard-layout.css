@@ -1,0 +1,61 @@
+.pl-dashboard-layout {
+  --paper: var(--background, light-dark(white, #0a0a0a));
+  --soft: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+  background: var(--paper);
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
+  min-width: 0;
+  font: inherit;
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+  & [hidden] {
+    display: none !important;
+  }
+  & h1,
+  & h2,
+  & p {
+    margin: 0;
+  }
+  & button,
+  & summary {
+    cursor: pointer;
+  }
+  & [data-shell-toggle][aria-expanded="true"]:not(:hover) {
+    background-color: transparent;
+  }
+  & h2 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+  & .ui-data-table {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    overflow: auto;
+  }
+  & .ui-data-table header {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  & .ui-data-table input {
+    max-width: 230px;
+  }
+  & p,
+  & small {
+    color: var(--soft);
+  }
+  & .ui-card {
+    min-width: 0;
+    max-width: none;
+  }
+  @media (max-width: 640px) {
+    & .ui-card[data-size] {
+      --space: 16px;
+    }
+  }
+}

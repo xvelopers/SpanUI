@@ -1,0 +1,82 @@
+.pl-chart-panel {
+  --line: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  --paper: var(--background, light-dark(white, #0a0a0a));
+  --tint: var(--muted, light-dark(#f5f5f5, #262626));
+  --soft: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+  & p {
+    margin-top: 5px;
+  }
+  & .range {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  & .range .ui-button {
+    height: auto;
+    font: inherit;
+    color: inherit;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 9px;
+  }
+  & .range .ui-button[aria-pressed="true"] {
+    background: var(--tint);
+  }
+  & .plot .ui-chart {
+    width: 100%;
+    max-width: none;
+  }
+  & .ui-chart figcaption {
+    font-size: 0;
+    height: 20px;
+  }
+  & .ui-chart output {
+    font-size: 13px;
+  }
+  & .ui-chart circle {
+    opacity: 0;
+  }
+  & .ui-chart g:is(:hover, :focus) circle {
+    opacity: 1;
+  }
+  & .ui-chart svg {
+    height: 230px;
+  }
+  & .ui-chart polyline,
+  & .ui-chart line {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  & .ui-chart polygon {
+    opacity: 0.42;
+    mask-image: linear-gradient(black, transparent 94%);
+  }
+  & .plot:has(.axis) .ui-chart text {
+    display: none;
+  }
+  & .axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--soft);
+  }
+  @media (max-width: 620px) {
+    & .axis span:nth-child(even) {
+      display: none;
+    }
+  }
+  &.ui-card > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media (max-width: 640px) {
+    & .range .ui-button {
+      padding: 6px;
+      font-size: 12px;
+    }
+  }
+}

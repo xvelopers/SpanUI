@@ -1,0 +1,174 @@
+.pl-shell {
+  --shell-header: 3.5rem;
+  --shell-width: 15rem;
+  display: grid;
+  grid-template-columns: var(--shell-width) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--background, light-dark(#fff, #0a0a0a));
+  color: var(--foreground, light-dark(#171717, #fafafa));
+  font-size: 14px;
+}
+.pl-shell,
+.pl-shell * {
+  box-sizing: border-box;
+}
+.pl-shell > [data-shell-nav] {
+  grid-row: 1/5;
+  grid-column: 1;
+  position: sticky;
+  inset-block-start: 0;
+  align-self: start;
+  height: 100dvh;
+  width: 100%;
+  overflow: auto;
+  border-radius: 0;
+}
+.pl-shell > [data-shell-nav] svg {
+  flex: none;
+}
+.pl-shell > :is(header, main, footer) {
+  grid-column: 2;
+  min-width: 0;
+}
+.pl-shell > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  position: sticky;
+  top: 0;
+  min-height: var(--shell-header);
+  border-bottom: 1px solid var(--border, light-dark(#e5e5e5, #ffffff20));
+  background: inherit;
+  z-index: 5;
+}
+.pl-shell[data-icons] {
+  --shell-width: 3rem;
+}
+.pl-shell[data-offcanvas] {
+  --shell-width: 0px;
+}
+.pl-shell[data-offcanvas] > [data-shell-nav] {
+  visibility: hidden;
+  overflow: clip;
+}
+.pl-shell [data-shell-toggle][hidden] {
+  display: none;
+}
+.pl-shell[data-compact] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pl-shell[data-compact] > :is(header, main, footer) {
+  grid-column: 1;
+}
+.pl-shell[data-compact] > header {
+  padding-inline: 10px;
+  gap: 6px;
+}
+.pl-shell[data-compact] > [data-shell-nav] {
+  position: fixed;
+  inset: 0;
+  inset-inline-end: auto;
+  margin: 0;
+  width: min(18rem, 88vw);
+  height: 100dvh;
+  border: 0;
+}
+.pl-shell > [data-shell-nav][popover]:not(:popover-open) {
+  display: none;
+}
+.pl-shell > [data-shell-nav]::backdrop {
+  background: #0007;
+}
+.pl-shell [data-shell-toggle].ui-button svg,
+.pl-shell [data-shell-nav] [aria-label="Close sidebar"] svg {
+  width: 16px;
+  height: 16px;
+}
+.pl-shell [data-shell-toggle] {
+  flex-shrink: 0;
+}
+
+.pl-shell:has(> [data-shell-inset]) {
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
+  --shell-line: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  background: var(--sidebar, light-dark(#fafafa, #171717));
+  grid-template-rows: 1fr;
+  min-width: 0;
+}
+.pl-shell:has(> [data-shell-inset]):not([data-icons], [data-offcanvas]) {
+  --shell-width: 280px;
+}
+.pl-shell:has(> [data-shell-inset]) > [data-shell-nav] {
+  grid-row: 1;
+  width: var(--shell-width);
+  padding: 14px 16px;
+  gap: 18px;
+  border: 0;
+  scrollbar-width: thin;
+  background: inherit;
+}
+.pl-shell:has(> [data-shell-inset])[data-icons] > [data-shell-nav] {
+  padding-inline: 8px;
+  overflow-x: hidden;
+  box-shadow: none;
+}
+.pl-shell:has(> [data-shell-inset])[data-offcanvas] > [data-shell-nav] {
+  padding-inline: 0;
+}
+.pl-shell:has(> [data-shell-inset])[data-compact] > [data-shell-nav] {
+  width: min(var(--shell-width), 88vw);
+}
+.pl-shell > [data-shell-inset] {
+  min-width: 0;
+  background: var(--background, light-dark(white, #0a0a0a));
+  border: 1px solid var(--shell-line);
+  border-radius: 16px;
+  margin: 8px;
+  box-shadow: 0 1px 3px #00000008;
+}
+.pl-shell > [data-shell-inset] > header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--shell-line);
+  padding: 8px 16px;
+}
+.pl-shell > [data-shell-inset] > header h1 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 18px;
+  font-weight: 500;
+  margin: 0;
+  border-inline-start: 1px solid var(--shell-line);
+  padding-inline-start: 16px;
+}
+.pl-shell > [data-shell-inset] > header small {
+  margin-inline-start: auto;
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+  font-size: 12px;
+}
+.pl-shell[data-compact] > [data-shell-inset] {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.pl-shell[data-compact] > [data-shell-inset] > header {
+  padding: 8px;
+  gap: 6px;
+}
+.pl-shell[data-compact] > [data-shell-inset] > header h1 {
+  padding-inline-start: 8px;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pl-shell:has(> [data-shell-inset]):not([data-compact]) {
+    transition: grid-template-columns 0.18s ease;
+  }
+  .pl-shell:has(> [data-shell-inset]):not([data-compact]) > [data-shell-nav] {
+    transition: width 0.18s ease;
+  }
+}

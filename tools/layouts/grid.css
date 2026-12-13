@@ -1,0 +1,36 @@
+.pl-grid {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  --grid-columns: 2;
+  &[data-columns="1"] {
+    --grid-columns: 1;
+  }
+  &[data-columns="3"] {
+    --grid-columns: 3;
+  }
+  &[data-columns="4"] {
+    --grid-columns: 4;
+  }
+  &[data-gap="sm"] {
+    gap: 8px;
+  }
+  &[data-gap="md"] {
+    gap: 16px;
+  }
+  &[data-gap="lg"] {
+    gap: 24px;
+  }
+  @media (max-width: 1180px) {
+    &[data-responsive="true"]:where([data-columns="3"], [data-columns="4"]) {
+      --grid-columns: 2;
+      gap: 16px;
+    }
+  }
+  @media (max-width: 640px) {
+    &[data-responsive="true"] {
+      --grid-columns: 1;
+    }
+  }
+}

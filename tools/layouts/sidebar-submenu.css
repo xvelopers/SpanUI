@@ -1,0 +1,44 @@
+.pl-sidebar-submenu {
+  min-width: 0;
+  & summary {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 6px 8px;
+    border-radius: 8px;
+    text-align: start;
+    font-weight: 400;
+    gap: 10px;
+    justify-content: flex-start;
+    line-height: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  & summary > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & summary svg {
+    flex: none;
+  }
+  & summary:hover {
+    background: color-mix(in srgb, currentColor 6%, transparent);
+  }
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+  & summary svg:last-child {
+    margin-inline-start: auto;
+  }
+  &[open] > summary svg:last-child {
+    transform: rotate(90deg);
+  }
+  & > .branch {
+    border-inline-start: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+    margin: 2px 0 6px 16px;
+    padding-inline-start: 10px;
+  }
+}

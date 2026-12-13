@@ -1,0 +1,6 @@
+# Framework logos
+
+These SVGs identify the framework selected in the PureUI documentation. The files are unmodified.
+
+- React [light](https://react.dev/images/brand/logo_light.svg) and [dark](https://react.dev/images/brand/logo_dark.svg) logos from [React](https://github.com/reactjs/react.dev/tree/main/public/images/brand).
+- [Vue logo](https://github.com/vuejs/art/blob/master/logo.svg) by Evan You and the Vue team. See [Vue artwork credits and terms](https://github.com/vuejs/art#readme).

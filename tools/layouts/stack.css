@@ -1,0 +1,15 @@
+.pl-stack {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  &[data-gap="sm"] {
+    gap: 8px;
+  }
+  &[data-gap="md"] {
+    gap: 16px;
+  }
+  &[data-gap="lg"] {
+    gap: 24px;
+  }
+}

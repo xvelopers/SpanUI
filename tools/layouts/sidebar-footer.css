@@ -1,0 +1,31 @@
+.pl-sidebar-footer {
+  padding: 4px 8px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  .ui-sidebar & {
+    gap: 10px;
+  }
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 500;
+  [data-collapsed="true"] & {
+    padding-inline: 0;
+    justify-content: center;
+  }
+  & .initials {
+    font-style: normal;
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    height: 32px;
+    background: var(--muted, light-dark(#f5f5f5, #262626));
+    border-radius: 10px;
+  }
+  & small {
+    display: block;
+    color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+    font-size: 12px;
+    font-weight: 400;
+  }
+}

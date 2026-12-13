@@ -1,0 +1,7 @@
+.pl-page-content {
+  padding: 24px;
+  min-width: 0;
+  @media (max-width: 640px) {
+    padding: 16px;
+  }
+}

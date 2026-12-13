@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": [
+    "fixtures/**/*.tsx",
+    "fixtures/single-*/module-*.ts",
+    "fixtures/**/*.vue",
+    "form-persistence.ts",
+    "schema-adapter.ts"
+  ]
+}

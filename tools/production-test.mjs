@@ -1,0 +1,109 @@
+import assert from "node:assert/strict"
+import { spawn } from "node:child_process"
+import { once } from "node:events"
+import { createServer } from "node:net"
+import { setTimeout as delay } from "node:timers/promises"
+import { fileURLToPath } from "node:url"
+import { strFromU8, unzipSync } from "fflate"
+import { loadEnv } from "vite"
+import { chromium } from "playwright-core"
+
+const app = fileURLToPath(new URL("../", import.meta.url))
+const host = "127.0.0.1"
+const probe = createServer()
+probe.listen(0, host)
+await once(probe, "listening")
+const { port } = probe.address()
+await new Promise((resolve) => probe.close(resolve))
+const base = "http://" + host + ":" + port
+const server = spawn(process.execPath, ["scripts/serve.mjs", String(port)], {
+  cwd: app,
+  stdio: "inherit",
+  windowsHide: true,
+})
+const exit = once(server, "exit")
+let browser
+async function get(path) {
+  const response = await fetch(base + path, {
+    redirect: "error",
+    signal: AbortSignal.timeout(30000),
+  })
+  assert.equal(response.status, 200, path)
+  return response
+}
+try {
+  for (let i = 0; i < 60; i++) {
+    assert.equal(
+      server.exitCode,
+      null,
+      "Production server exited during startup"
+    )
+    if (await fetch(base + "/pureui.svg").catch(() => null)) break
+    await delay(500)
+  }
+  browser = await chromium.launch({
+    channel: process.env.CHROME_CHANNEL || "chrome",
+  })
+  const page = await browser.newPage()
+  const errors = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  for (const fw of ["react", "vue"]) {
+    const route = base + "/docs/components/" + fw + "/select"
+    const res = await page.goto(route, { waitUntil: "domcontentloaded" })
+    assert.equal(res.status(), 200)
+    assert.equal(page.url(), route)
+    await page
+      .getByRole("heading", { level: 1, name: "Select", exact: true })
+      .waitFor()
+    const asset = "/standalone/" + fw + "-select"
+    await page.goto(base + asset + ".html")
+    await page.locator(".ui-select").first().click()
+    await page.getByRole("option").first().waitFor()
+    const zip = unzipSync(
+      new Uint8Array(await (await get(asset + ".zip")).arrayBuffer())
+    )
+    const api = await (await get(asset + "-api.json")).json()
+    assert.equal(api.file, fw === "react" ? "select.tsx" : "select.vue")
+    assert.match(strFromU8(zip[api.file]), /ui-select/)
+    assert.ok(zip["icons.ts"])
+    console.log("PASS production", fw, "docs, interactive preview, ZIP and API")
+  }
+  const guide = await (await get("/llms-full.txt")).text()
+  assert.match(guide, /^# PureUI/)
+  assert.match(guide, /Select/)
+  assert.deepEqual(errors, [])
+  console.log("PASS production /llms-full.txt")
+  if (process.argv.includes("--full")) {
+    await browser.close()
+    browser = null
+    const suites = ["pages", "forms", "form-docs", "layouts", "blocks"]
+    const checks = [
+      ["static-site"],
+      ["gallery"],
+      ["gallery-integration"],
+      ["site-urls", "--all"],
+      ...suites.flatMap((name) => [[name], [name, "--standalone"]]),
+    ]
+    for (const [name, ...args] of checks) {
+      console.log("Running", name, ...args)
+      const child = spawn(process.execPath, [name + "-test.mjs", ...args], {
+        cwd: fileURLToPath(new URL(".", import.meta.url)),
+        env: {
+          ...process.env,
+          PREVIEW_URL: base,
+          VITE_SITE_URL:
+            loadEnv("production", app, "VITE_").VITE_SITE_URL ||
+            "http://127.0.0.1:4000",
+        },
+        stdio: "inherit",
+        windowsHide: true,
+      })
+      const [code] = await once(child, "exit")
+      assert.equal(code, 0, [name, ...args].join(" "))
+    }
+  }
+} finally {
+  await browser?.close()
+  if (server.exitCode === null) server.kill()
+  await exit
+}
