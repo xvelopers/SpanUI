@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#171717"/><path d="M22 8H14a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8h-8" stroke="white" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>SpanUI</title>
+  <rect width="32" height="32" rx="7" fill="#111"/>
+  <g transform="translate(4 4) scale(.75)" fill="#fff">
+    <path id="aperture" d="M.031 17A16 16 0 0 1 30.832 10H14v7ZM31.969 15A16 16 0 0 1 1.168 22H18v-7Z"/>
+  </g>
+</svg>

@@ -11,6 +11,20 @@ export async function checkHomepage(page, base) {
     })
     .waitFor()
   await page.evaluate(() => document.fonts.ready)
+  const brand = page.getByRole("link", { name: "SpanUI home", exact: true })
+  await brand.locator("svg").waitFor()
+  await page.waitForFunction(() => {
+    const mark = document.querySelector(".brand-link use")
+    return mark && mark.getBBox().width > 0
+  })
+  const favicon = await page
+    .locator('link[rel="icon"]')
+    .first()
+    .getAttribute("href")
+  assert.equal(
+    await brand.locator("use").getAttribute("href"),
+    favicon + "#aperture"
+  )
   for (const [width, columns] of [
     [320, 2],
     [390, 2],

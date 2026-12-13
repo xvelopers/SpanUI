@@ -3,6 +3,7 @@ import { Container } from "@/generated/layouts/container"
 import { useLocation } from "@tanstack/react-router"
 import { FrameworkProvider } from "./framework-provider"
 import { HomeFooter } from "./home/footer"
+import { SpanUILogo } from "./spanui-logo"
 import Link from "@/components/site-link"
 
 import { SpanUIHeader } from "@/components/spanui-nav"
@@ -21,7 +22,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <footer className="site-footer">
           <Container size="full" className="footer-links">
             <Link href="/" className="footer-brand">
-              SpanUI
+              <SpanUILogo />
             </Link>
             <Link href="/docs/installation">Installation</Link>
             {frameworkIds.map((id) => (

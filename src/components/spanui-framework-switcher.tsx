@@ -4,6 +4,7 @@ import { DropdownMenu } from "@spanui/react/dropdown-menu"
 import { DropdownMenuItem } from "@spanui/react/dropdown-menu-item"
 import { DropdownMenuTrigger } from "@spanui/react/dropdown-menu-trigger"
 import { useFramework } from "./framework-provider"
+import { SpanUILogo } from "./spanui-logo"
 import Link from "./site-link"
 import styles from "./spanui-framework-switcher.module.css"
 
@@ -12,7 +13,7 @@ export function FrameworkSwitcher() {
   return (
     <div role="group" aria-label="SpanUI" className={styles.switcher}>
       <Link href="/" aria-label="SpanUI home" className="brand-link">
-        SpanUI
+        <SpanUILogo />
       </Link>
       <DropdownMenu>
         <DropdownMenuTrigger

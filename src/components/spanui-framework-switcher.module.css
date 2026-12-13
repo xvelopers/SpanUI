@@ -9,9 +9,9 @@
   font-size: 13px;
   font-weight: 400;
   gap: 4px;
-  width: 84px;
+  width: 80px;
   height: 30px;
-  padding-inline: 5px;
+  padding-inline: 3px;
   border-radius: 8px;
   cursor: pointer;
 }

@@ -1,4 +1,4 @@
-# [SpanUI](https://spanui.com)
+# [<img src="./public/spanui.svg" width="32" height="32" align="center" alt=""> SpanUI](https://spanui.com)
 
 SpanUI is an [MIT-licensed](LICENSE.md) collection of components for plain HTML, React 19 and Vue 3.5+. React and Vue also include forms and layouts. Copy the source into your project and customize it there. Each component includes its own CSS and uses native browser APIs. No Tailwind setup is required.
 

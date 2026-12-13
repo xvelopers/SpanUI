@@ -21,7 +21,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#ffffff" },
     ],
     links: [
-      { rel: "icon", href: "/spanui.svg" },
+      { rel: "icon", type: "image/svg+xml", href: "/spanui.svg?v=2" },
       { rel: "stylesheet", href: globalStyles },
       { rel: "stylesheet", href: typography },
     ],
