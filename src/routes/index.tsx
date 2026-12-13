@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { IconArrowRight } from "@tabler/icons-react"
 import { pageHead } from "@/lib/head"
 import Link from "@/components/site-link"
-import { useFramework } from "@/components/spanui-nav"
+import { useFramework } from "@/components/framework-provider"
 import { Showcase } from "@/components/home/showcase"
 import "@/components/home/showcase.css"
 
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
 })
 
 function Home() {
-  const framework = useFramework("/")
+  const { framework } = useFramework()
   return (
     <div className="flex flex-1 flex-col">
       <section className="container-wrapper">

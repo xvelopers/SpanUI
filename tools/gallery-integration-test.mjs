@@ -21,56 +21,49 @@ async function checkFrameworkSwitcher() {
   const topic = "/docs/layouts/react/sidebar-header?color=violet#usage"
   await page.goto(base + topic)
   async function checkBrand(name) {
-    const mark = trigger.locator(
-      '[data-framework="' + name.toLowerCase() + '"]'
+    assert.equal(await home.innerText(), "SpanUI")
+    assert.equal(await trigger.innerText(), name)
+    const control = await brand.boundingBox()
+    const link = await home.boundingBox()
+    const select = await trigger.boundingBox()
+    assert.ok(control.width <= 155 && control.height <= 36)
+    assert.ok(
+      Math.abs(link.y + link.height / 2 - (select.y + select.height / 2)) < 2
     )
-    const logo = await mark.boundingBox()
-    const chevrons = await trigger.locator(":scope > svg").boundingBox()
+    const logo = trigger.locator("[data-framework]")
+    assert.equal(await logo.getAttribute("data-framework"), name.toLowerCase())
+    const icon = await logo.boundingBox()
+    assert.ok(icon && icon.width > 0 && icon.width <= 16)
+    assert.ok(
+      icon.x >= select.x && icon.x + icon.width < select.x + select.width
+    )
+    return select.width
+  }
+  const reactWidth = await checkBrand("React")
+  await trigger.click()
+  await menu.waitFor()
+  assert.equal(await menu.getByRole("menuitem").count(), 2)
+  assert.ok((await menu.boundingBox()).width <= 140)
+  for (const id of ["react", "vue"]) {
+    const mark = menu.locator('[data-framework="' + id + '"]')
     await mark.evaluate(async (el) => {
       const url = getComputedStyle(el).backgroundImage.slice(5, -2)
-      // Vite may inline the smaller logo instead of emitting a separate asset.
-      if (!/^(data:image\/svg\+xml|.*\.svg(?:[?#]|$))/.test(url))
-        throw new Error("Missing framework SVG")
       const image = new Image()
       image.src = url
       await image.decode()
     })
-    const title = await trigger
-      .getByText("SpanUI", { exact: true })
-      .boundingBox()
-    const subtitle = await trigger
-      .getByText(name, { exact: true })
-      .boundingBox()
-    assert.ok(title && subtitle && subtitle.y >= title.y + title.height)
-    assert.ok(logo && chevrons && logo.x + logo.width < chevrons.x)
-    assert.ok(
-      logo.x > Math.max(title.x + title.width, subtitle.x + subtitle.width)
-    )
-    return (await trigger.boundingBox()).width
+    assert.ok((await mark.boundingBox()).width <= 16)
   }
-  const reactWidth = await checkBrand("React")
-  const rail = await page
-    .locator("aside")
-    .filter({ has: sidebar })
-    .boundingBox()
-  const control = await brand.boundingBox()
-  assert.equal(control.x, rail.x)
-  assert.equal(control.width, rail.width)
-  assert.equal(
-    await brand.evaluate((el) => getComputedStyle(el).borderTopWidth),
-    "0px"
-  )
-  await trigger.click()
   const active = menu.locator('[role="menuitem"][aria-current="true"]')
-  assert.match(await active.innerText(), /SpanUI React/)
-  await menu.getByRole("menuitem", { name: /SpanUI Vue/ }).click()
+  assert.match(await active.innerText(), /^React$/)
+  await menu.getByRole("menuitem", { name: /^Vue$/ }).click()
   await page.waitForURL(base + topic.replace("/react/", "/vue/"))
   await page
     .getByRole("button", { name: /Switch framework, currently Vue/ })
     .waitFor()
   assert.equal(await checkBrand("Vue"), reactWidth)
   await trigger.press("ArrowDown")
-  assert.match(await active.innerText(), /SpanUI Vue/)
+  assert.match(await active.innerText(), /^Vue$/)
   await page.keyboard.press("Home")
   await page.keyboard.press("Enter")
   await page.waitForURL(base + topic)

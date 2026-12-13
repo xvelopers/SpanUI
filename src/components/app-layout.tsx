@@ -1,5 +1,6 @@
 import { useLocation } from "@tanstack/react-router"
-import { HomeFooter } from "./home/header"
+import { FrameworkProvider } from "./framework-provider"
+import { HomeFooter } from "./home/footer"
 import Link from "@/components/site-link"
 
 import { SpanUIHeader } from "@/components/spanui-nav"
@@ -11,8 +12,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       data-slot="layout"
       className="relative flex min-h-svh flex-col bg-background [--sidebar-width:16rem]"
     >
-      <SpanUIHeader />
-      <main className="flex min-h-0 flex-1 flex-col">{children}</main>
+      <FrameworkProvider>
+        <SpanUIHeader />
+        <main className="flex min-h-0 flex-1 flex-col">{children}</main>
+      </FrameworkProvider>
       {home ? (
         <HomeFooter />
       ) : (

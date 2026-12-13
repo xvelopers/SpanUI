@@ -132,10 +132,6 @@
     padding: 24px 24px 0;
     zoom: tan(atan2(100vw, 914px));
   }
-  .home-search > button[aria-haspopup] {
-    font-size: 18px;
-    background: transparent;
-  }
   .showcase[data-expanded="true"] {
     --columns: 1;
     padding: 0 12px 12px;

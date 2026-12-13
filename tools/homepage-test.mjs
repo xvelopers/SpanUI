@@ -53,11 +53,11 @@ export async function checkHomepage(page, base) {
   await page.setViewportSize({ width: 820, height: 920 })
   await button("Menu").click()
   await page
-    .locator("#home-menu")
+    .locator("#site-menu")
     .getByRole("link", { name: "Components" })
     .waitFor()
   await page.keyboard.press("Escape")
-  await page.locator("#home-menu").waitFor({ state: "hidden" })
+  await page.locator("#site-menu").waitFor({ state: "hidden" })
   await page.setViewportSize({ width: 1440, height: 900 })
   await button("Alert Dialog").click()
   await page.getByRole("alertdialog").waitFor()
@@ -81,6 +81,46 @@ export async function checkHomepage(page, base) {
   await button("Reset chat").click()
   await page.getByText("Morning, SpanUI!").waitFor()
   await page.setViewportSize({ width: 390, height: 844 })
+  const switchFramework = async (name) => {
+    await page
+      .getByRole("button", { name: /Switch framework, currently/ })
+      .click()
+    await page.getByRole("menuitem", { name, exact: true }).click()
+    await page
+      .getByRole("button", {
+        name: new RegExp("Switch framework, currently " + name),
+      })
+      .waitFor()
+  }
+  const search = button("Search documentation")
+  assert.equal(await search.locator("svg").isVisible(), true)
+  await switchFramework("Vue")
+  assert.ok(
+    await page
+      .locator('header button[aria-haspopup="menu"] [data-framework="vue"]')
+      .isVisible()
+  )
+  assert.equal(page.url(), base + "/")
+  const browse = page.getByRole("link", {
+    name: "View Components",
+    exact: true,
+  })
+  assert.equal(await browse.getAttribute("href"), "/standalone/vue")
+  await page.reload()
+  await page
+    .getByRole("button", { name: /Switch framework, currently Vue/ })
+    .waitFor()
+  await button("Menu").click()
+  assert.equal(
+    await page
+      .locator("#site-menu")
+      .getByRole("link", { name: "Charts" })
+      .getAttribute("href"),
+    "/docs/components/vue/chart"
+  )
+  await page.keyboard.press("Escape")
+  await switchFramework("React")
+  assert.equal(await browse.getAttribute("href"), "/standalone/react")
   await button("Expand component examples").click()
   await page.locator(".showcase[data-expanded=true]").waitFor()
   await page
@@ -91,6 +131,27 @@ export async function checkHomepage(page, base) {
   await page.setViewportSize({ width: 1280, height: 720 })
   await page.getByRole("link", { name: "View Components", exact: true }).click()
   await page.waitForURL(base + "/standalone/react")
+  const nav = page.getByRole("navigation", { name: "Main", exact: true })
+  const links = await nav.getByRole("link").allTextContents()
+  assert.deepEqual(links, [
+    "Docs",
+    "Components",
+    "Blocks",
+    "Charts",
+    "Forms",
+    "Theming",
+    "MCP",
+  ])
+  await nav.getByRole("link", { name: "Theming" }).click()
+  await page.waitForURL(base + "/docs/theming")
+  await switchFramework("Vue")
+  assert.equal(page.url(), base + "/docs/theming")
+  await nav.getByRole("link", { name: "Charts" }).click()
+  await page.waitForURL(base + "/docs/components/vue/chart")
+  await switchFramework("React")
+  await page.waitForURL(base + "/docs/components/react/chart")
+  assert.deepEqual(await nav.getByRole("link").allTextContents(), links)
+  console.log("PASS shared header, framework logos, switching and persistence")
   console.log(
     "PASS homepage breakpoints, SpanUI controls, chat and mobile expansion"
   )

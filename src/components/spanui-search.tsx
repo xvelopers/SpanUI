@@ -8,12 +8,7 @@ import {
   layoutLinks,
 } from "@spanui/navigation"
 import { Command } from "@spanui/react/command"
-import {
-  IconArrowBack,
-  IconArrowRight,
-  IconMenu2,
-  IconSearch,
-} from "@tabler/icons-react"
+import { IconArrowBack, IconArrowRight, IconSearch } from "@tabler/icons-react"
 
 import { copyToClipboard } from "./copy-button"
 import styles from "./spanui-search.module.css"
@@ -132,8 +127,7 @@ export function DocsSearch({
         aria-haspopup="dialog"
         aria-label="Search documentation"
       >
-        <IconMenu2 aria-hidden="true" size={16} />
-        <span>Menu</span>
+        <IconSearch aria-hidden="true" size={17} />
         <span>Search...</span>
         <span>Search documentation...</span>
       </button>

@@ -6,11 +6,11 @@ import {
   components,
   formLinks,
   formsPath,
-  frameworkOf,
   guides,
 } from "@spanui/navigation"
 
-import { HomeHeader } from "./home/header"
+import { IconBrandGithub, IconMenu2, IconPlus } from "@tabler/icons-react"
+import { useFramework } from "./framework-provider"
 import { ModeSwitcher } from "./mode-switcher"
 import {
   GroupedNavigation,
@@ -19,35 +19,15 @@ import {
 import { DocsSearch } from "./spanui-search"
 import { FrameworkSwitcher } from "./spanui-framework-switcher"
 
-export function useFramework(path: string) {
-  const [saved, setSaved] = React.useState<"react" | "vue">("react")
-  // Shared guides have no framework in the URL. The unprefixed block
-  // categories and hooks, however, are explicit React destinations.
-  const shared =
-    path === "/" ||
-    guides.some(({ name }) => path === (name ? "/docs/" + name : "/docs"))
-  const current = shared ? null : frameworkOf(path)
-  React.useEffect(() => {
-    try {
-      if (current) localStorage.setItem("spanui:framework", current)
-      else
-        setSaved(
-          localStorage.getItem("spanui:framework") === "vue" ? "vue" : "react"
-        )
-    } catch {
-      // Storage may be disabled.
-    }
-  }, [current])
-  return current ?? saved
-}
-
-function useNavigation() {
+export function SpanUIHeader() {
   const path = useLocation({ select: (location) => location.pathname })
-  const framework = useFramework(path)
+  const { framework } = useFramework()
+  const examples = "/standalone/" + framework + "/examples"
   const pages = [
     { href: "/docs", title: "Docs" },
     { href: "/standalone/" + framework, title: "Components" },
     { href: framework === "vue" ? "/blocks/vue" : "/blocks", title: "Blocks" },
+    { title: "Charts", href: "/docs/components/" + framework + "/chart" },
     { href: formsPath(framework), title: "Forms" },
     { href: "/docs/theming", title: "Theming" },
     { href: "/docs/mcp", title: "MCP" },
@@ -57,79 +37,110 @@ function useNavigation() {
     title,
     href: "/docs/components/" + framework + "/" + name,
   }))
-  return {
-    path,
-    framework,
-    pages,
-    items,
-    examples: "/standalone/" + framework + "/examples",
-  }
-}
 
-export function SpanUIHeader() {
-  const { path, pages, items, examples, framework } = useNavigation()
-  if (path === "/")
+  const menuLinks = pages.map(({ href, title }) => {
+    const active =
+      path === href ||
+      (title === "Docs" &&
+        /^\/docs\/(hooks|composables|utilities|layouts)\//.test(path)) ||
+      (title === "Forms" && path.startsWith("/docs/forms/")) ||
+      (title === "Blocks" &&
+        (path.startsWith("/blocks/") || path.startsWith(examples + "/"))) ||
+      (title === "Components" &&
+        ((path.startsWith("/docs/components") && !path.endsWith("/chart")) ||
+          path === examples))
+
     return (
-      <HomeHeader
-        key={framework}
-        path={path}
-        framework={framework}
-        pages={pages}
-        items={items}
-      />
+      <Link
+        key={href}
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className="block rounded-lg px-2.5 py-1.5 hover:bg-muted aria-[current=page]:bg-muted"
+      >
+        {title}
+      </Link>
     )
+  })
   return (
-    <header className="sticky top-0 z-50 border-b bg-background">
-      <div className="container-wrapper px-3 sm:px-5 lg:ps-2">
-        <div className="flex h-(--header-height) items-center gap-3 lg:gap-4">
-          <FrameworkSwitcher path={path} framework={framework} />
-          <nav
-            aria-label="Main"
-            className="hidden items-center gap-3 md:flex lg:gap-5"
+    <header className="sticky top-0 z-50 bg-background">
+      <div className="flex h-(--header-height) items-center gap-1 px-3 sm:px-6 lg:gap-2">
+        <FrameworkSwitcher />
+        <nav
+          aria-label="Main"
+          className="hidden items-center text-sm font-medium lg:flex"
+        >
+          {menuLinks}
+        </nav>
+        <div className="ml-auto flex items-center gap-1 sm:gap-2 xl:gap-3">
+          <button
+            popoverTarget="site-menu"
+            aria-label="Menu"
+            className="flex h-8 items-center justify-center gap-2 rounded-lg px-2 text-sm font-medium hover:bg-muted lg:hidden"
           >
-            {pages.map(({ href, title }) => {
-              const active =
-                path === href ||
-                (title === "Docs" &&
-                  /^\/docs\/(hooks|composables|utilities|layouts)\//.test(
-                    path
-                  )) ||
-                (title === "Forms" && path.startsWith("/docs/forms/")) ||
-                (title === "Blocks" &&
-                  (path.startsWith("/blocks/") ||
-                    path.startsWith(examples + "/"))) ||
-                (title === "Components" &&
-                  (path.startsWith("/docs/components") || path === examples))
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={active ? "page" : undefined}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
-                >
-                  {title}
-                </Link>
-              )
-            })}
-          </nav>
-          <div className="ml-auto flex items-center gap-2">
-            <DocsSearch
-              key={path + framework}
-              path={path}
-              framework={framework}
-              pages={pages}
-              items={items}
-            />
-            <ModeSwitcher />
+            <IconMenu2 size={17} />
+            <span className="hidden sm:inline">Menu</span>
+          </button>
+          <div
+            key={path}
+            popover="auto"
+            id="site-menu"
+            className="fixed top-14 right-3 left-auto m-0 min-w-52 rounded-2xl border bg-popover p-2 text-sm font-medium text-popover-foreground shadow-lg lg:hidden"
+            onClick={(event) => {
+              if ((event.target as Element).closest("a"))
+                event.currentTarget.hidePopover()
+            }}
+          >
+            {menuLinks}
+            <Link
+              className="block rounded-lg px-2.5 py-1.5 hover:bg-muted sm:hidden"
+              href="/docs/installation"
+            >
+              New project
+            </Link>
+            <a
+              className="block rounded-lg px-2.5 py-1.5 hover:bg-muted sm:hidden"
+              href="https://github.com/xvelopers/SpanUI"
+            >
+              GitHub
+            </a>
           </div>
+          <DocsSearch
+            key={path + framework}
+            path={path}
+            framework={framework}
+            pages={pages}
+            items={items}
+          />
+          <div className="hidden h-4 w-px bg-border sm:block" />
+          <a
+            className="hidden items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted-foreground hover:text-foreground sm:inline-flex"
+            href="https://github.com/xvelopers/SpanUI"
+            aria-label="SpanUI on GitHub"
+          >
+            <IconBrandGithub
+              size={17}
+              className="text-foreground"
+              strokeWidth={2.2}
+            />
+            <span className="hidden xl:inline">GitHub</span>
+          </a>
+          <div className="hidden h-4 w-px bg-border sm:block" />
+          <ModeSwitcher />
+          <div className="hidden h-4 w-px bg-border sm:block" />
+          <Link
+            href="/docs/installation"
+            className="hidden h-8 items-center gap-1 rounded-lg bg-primary px-2.5 text-[13px] font-medium text-primary-foreground hover:bg-primary/85 sm:inline-flex"
+          >
+            <IconPlus size={14} /> New
+          </Link>
         </div>
       </div>
     </header>
   )
 }
-
 export function SpanUISidebar() {
-  const { path, framework } = useNavigation()
+  const path = useLocation({ select: (location) => location.pathname })
+  const { framework } = useFramework()
   const components = useNavigationPreferences("components")
   const layouts = useNavigationPreferences("layouts")
   const api = apiLinks(framework)
