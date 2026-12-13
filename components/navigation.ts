@@ -20,6 +20,18 @@ export const guides = [
   { name: "mcp", title: "MCP" },
 ]
 
+export const comparisons = {
+  react: {
+    href: "/docs/shadcn-without-tailwind",
+    title: "React without Tailwind",
+  },
+  vue: {
+    href: "/docs/shadcn-vue-without-tailwind",
+    title: "Vue without Tailwind",
+  },
+  overview: { href: "/compare/shadcn", title: "SpanUI vs shadcn/ui" },
+}
+
 export const formTopics = [
   { slug: "", title: "Overview", block: "form-bug-report" },
   { slug: "native", title: "Native forms", block: "form-contact" },
@@ -265,6 +277,7 @@ export function blocksPath(framework: string, category = "featured") {
 }
 
 export function frameworkOf(path: string): "react" | "vue" {
+  if (path === comparisons.vue.href) return "vue"
   if (path.startsWith("/docs/composables/")) return "vue"
   return /^\/(standalone|blocks|docs\/components|docs\/layouts|docs\/utilities|docs\/forms)\/vue(\/|$)/.test(
     path
@@ -274,6 +287,8 @@ export function frameworkOf(path: string): "react" | "vue" {
 }
 
 export function frameworkPath(path: string, target: "react" | "vue") {
+  if (path === comparisons.react.href || path === comparisons.vue.href)
+    return comparisons[target].href
   const topic = apiLinks(frameworkOf(path)).find((item) => item.href === path)
   if (topic) return apiPath(target, topic.slug)
   if (path === "/blocks" || path.startsWith("/blocks/")) {

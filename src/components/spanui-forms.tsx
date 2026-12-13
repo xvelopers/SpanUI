@@ -1,10 +1,5 @@
 import Link from "@/components/site-link"
-import {
-  apiPath,
-  formLinks,
-  formTopics,
-  blocksPath,
-} from "@spanui/navigation"
+import { apiPath, formLinks, formTopics, blocksPath } from "@spanui/navigation"
 import { readFileFromRoot } from "@/lib/read-file"
 import { DocsBaseSwitcher } from "./docs-base-switcher"
 import { FormApi, FormFiles } from "./spanui-form-api"
@@ -26,7 +21,7 @@ const lessons: Record<string, [string, string, string, string]> = {
   ],
   validation: [
     "Validation",
-    "Combine HTML constraints with password rules and cross-field checks.",
+    "Validate a registration form without installing a form library. The browser checks required fields and a local TypeScript helper compares the passwords.",
     "Leave a field empty and tab out. Enter different passwords, then correct either one. Submit without accepting the terms to see the checkbox error.",
     "The rules option combines reusable validators with custom checks. Use matchesField to compare two values. Each edit also checks previously visited fields, so changing the password updates the confirmation.",
   ],
@@ -137,6 +132,15 @@ export function FormGuide({
         />
         <h2>How it works</h2>
         <p>{details}</p>
+        {slug === "native" && (
+          <p>
+            For checks that depend on another field, try{" "}
+            <Link href={"/docs/forms/" + framework + "/validation"}>
+              password confirmation and cross-field validation
+            </Link>
+            .
+          </p>
+        )}
         <p>
           See the {vue ? "composable" : "hook"} reference for{" "}
           <Link href={apiPath(framework, "use-form")}>useForm</Link> and{" "}

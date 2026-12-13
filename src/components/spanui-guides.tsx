@@ -3,7 +3,7 @@ import Link from "@/components/site-link"
 import { CopyButton } from "./copy-button"
 import { IconBrowser } from "./spanui-icons"
 
-function Sample({ code }: { code: string }) {
+export function Sample({ code }: { code: string }) {
   return (
     <div
       data-not-typeset
@@ -211,11 +211,7 @@ export function Guide({ name }: { name: string }) {
           Node.js and npm. Repeat the build after changing components, examples
           or catalog descriptions.
         </p>
-        <Sample
-          code={
-            "npm ci\nnpm run generate"
-          }
-        />
+        <Sample code={"npm ci\nnpm run generate"} />
         <h2>Connect a client</h2>
         <p>
           Replace the sample path with the absolute path to the script on your

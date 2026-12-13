@@ -2,6 +2,7 @@ import {
   blockCategories,
   blocksPath,
   components,
+  comparisons,
   guides,
   formLinks,
   formTopics,
@@ -13,6 +14,7 @@ import {
 export function sitePaths() {
   const paths = [
     "/",
+    ...Object.values(comparisons).map(({ href }) => href),
     ...guides.map(({ name }) => (name ? "/docs/" + name : "/docs")),
   ]
   for (const framework of ["react", "vue"]) {

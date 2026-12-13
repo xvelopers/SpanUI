@@ -2,6 +2,7 @@ import * as React from "react"
 import Link from "@/components/site-link"
 import { useRouterState, useNavigate } from "@tanstack/react-router"
 import { Input } from "@spanui/react/input"
+import { comparisons } from "@spanui/navigation"
 import { IconCheck } from "@tabler/icons-react"
 
 import { StandalonePreview } from "./standalone-preview"
@@ -42,7 +43,7 @@ export function StandaloneGallery({
   framework,
 }: {
   entries: Entry[]
-  framework: string
+  framework: "react" | "vue"
 }) {
   const searchStr = useRouterState({
     select: (state) => (state.resolvedLocation ?? state.location).searchStr,
@@ -84,16 +85,24 @@ export function StandaloneGallery({
       <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
         <div className="space-y-2">
           <h1 className="text-3xl font-semibold tracking-tight">
-            Standalone components
+            {framework === "vue" ? "Vue" : "React"} components without Tailwind
           </h1>
           <p className="text-muted-foreground">
-            Try all {entries.length} components. Each file includes its own
-            styles and behavior.{" "}
+            Copy any of {entries.length} components into your{" "}
+            {framework === "vue" ? "Vue 3.5+" : "React 19"} app. Each file
+            includes its own CSS.{" "}
             <Link
               href={"/standalone/" + framework + "/examples"}
               className="text-foreground underline underline-offset-4"
             >
               Browse examples
+            </Link>
+            {" · "}
+            <Link
+              href={comparisons[framework].href}
+              className="text-foreground underline underline-offset-4"
+            >
+              Setup guide
             </Link>
           </p>
         </div>

@@ -4,7 +4,12 @@ export async function checkHomepage(page, base) {
   const button = (name) => page.getByRole("button", { name, exact: true })
   const home = await page.goto(base + "/")
   assert.equal(home.status(), 200)
-  await page.getByRole("heading", { level: 1, name: /Foundation/ }).waitFor()
+  await page
+    .getByRole("heading", {
+      level: 1,
+      name: /No Tailwind\. No extra dependencies\./,
+    })
+    .waitFor()
   await page.evaluate(() => document.fonts.ready)
   for (const [width, columns] of [
     [320, 2],

@@ -11,11 +11,15 @@ export const Route = createFileRoute("/standalone/$framework/")({
     q: search.q == null ? undefined : String(search.q),
   }),
   loader: ({ params }) => frameworkOfParam(params.framework),
-  head: ({ params }) =>
-    pageHead(
+  head: ({ params }) => {
+    const vue = params.framework === "vue"
+    const name = vue ? "Vue" : "React"
+    return pageHead(
       "/standalone/" + params.framework,
-      (params.framework === "vue" ? "Vue" : "React") + " components"
-    ),
+      `Copy-Paste ${name} Components Without Tailwind`,
+      `Preview ${components.length} ${vue ? "Vue 3.5+" : "React 19"} components and copy each as a single .${vue ? "vue" : "tsx"} file with embedded CSS. No Tailwind or additional UI packages required.`
+    )
+  },
   component: Gallery,
 })
 function Gallery() {

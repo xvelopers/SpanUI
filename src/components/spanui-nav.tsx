@@ -4,6 +4,7 @@ import { useLocation } from "@tanstack/react-router"
 import {
   apiLinks,
   components,
+  comparisons,
   formLinks,
   formsPath,
   guides,
@@ -182,6 +183,10 @@ export function SpanUISidebar() {
         {guides.map(({ name, title }) =>
           link({ href: "/docs" + (name ? "/" + name : ""), title })
         )}
+        <h2 className="mt-6 mb-2 px-2 text-xs font-medium text-muted-foreground">
+          Comparisons
+        </h2>
+        {Object.values(comparisons).map(link)}
         <GroupedNavigation
           key={"layouts-" + path}
           path={path}

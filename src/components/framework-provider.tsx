@@ -6,7 +6,12 @@ import {
   type ReactNode,
 } from "react"
 import { useLocation, useNavigate } from "@tanstack/react-router"
-import { frameworkOf, frameworkPath, guides } from "@spanui/navigation"
+import {
+  comparisons,
+  frameworkOf,
+  frameworkPath,
+  guides,
+} from "@spanui/navigation"
 
 type Framework = "react" | "vue"
 const FrameworkContext = createContext<{
@@ -21,6 +26,7 @@ export function FrameworkProvider({ children }: { children: ReactNode }) {
   // The homepage and shared guides have no framework segment in their URL.
   const shared =
     path === "/" ||
+    path === comparisons.overview.href ||
     guides.some(({ name }) => path === (name ? "/docs/" + name : "/docs"))
   const current = shared ? null : frameworkOf(path)
   function remember(target: Framework) {

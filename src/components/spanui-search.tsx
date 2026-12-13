@@ -3,6 +3,7 @@ import Link from "@/components/site-link"
 import { standaloneDescriptions } from "@spanui/catalog"
 import {
   apiLinks,
+  comparisons,
   formLinks,
   frameworkPath,
   layoutLinks,
@@ -49,11 +50,15 @@ export function DocsSearch({
       href,
     })),
     { title: "Installation", href: "/docs/installation" },
-    {
-      title: alternate === "vue" ? "Vue docs" : "React docs",
-      href: frameworkPath(path, alternate),
-    },
+    ...Object.values(comparisons),
   ]
+  const alternateHref = frameworkPath(path, alternate)
+  if (!links.some((item) => item.href === alternateHref)) {
+    links.push({
+      title: alternate === "vue" ? "Vue docs" : "React docs",
+      href: alternateHref,
+    })
+  }
 
   const open = React.useCallback(() => {
     const input = field.current

@@ -81,15 +81,20 @@ export async function loadDocs(slug: string[] = []) {
   const section = resolve(slug)
   const { route, guide, title, index, form, api, layout } = section
   const path = "/docs" + (slug.length ? "/" + slug.join("/") : "")
-  const head = pageHead(
-    path,
-    route
-      ? title + " · " + (route.framework === "vue" ? "Vue" : "React")
-      : title,
-    route
-      ? standaloneDescriptions[route.name]
-      : title + " for the SpanUI component library."
-  )
+  const framework = (route ?? form)?.framework === "vue" ? "Vue" : "React"
+  let pageTitle = route ? title + " · " + framework : title
+  let description = route
+    ? standaloneDescriptions[route.name]
+    : title + " for the SpanUI component library."
+  if (route?.name === "carousel") {
+    pageTitle = framework + " Carousel Without a Library"
+    description = `Build a ${framework} carousel with CSS scroll snap, touch gestures and keyboard controls. Try the examples and copy the source without installing a slider package.`
+  }
+  if (form?.topic.slug === "validation") {
+    pageTitle = framework + " Form Validation Without a Library"
+    description = `Validate a ${framework} registration form with HTML constraints and local TypeScript rules. Try password confirmation, inline errors and required checkboxes.`
+  }
+  const head = pageHead(path, pageTitle, description)
   if (layout)
     return { head, kind: "layout" as const, data: await loadLayout(layout) }
   if (api) return { head, kind: "api" as const, data: await loadModule(api) }
@@ -149,7 +154,9 @@ function Article({ data }: { data: DocsData }) {
         <div className="space-y-2">
           <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
           <p className="text-base text-muted-foreground">
-            {standaloneDescriptions[route.name]}
+            {route.name === "carousel"
+              ? "Build a carousel without a slider library. CSS scroll snap aligns each slide after a swipe. Focus the carousel and use the left and right arrow keys to move between slides."
+              : standaloneDescriptions[route.name]}
           </p>
         </div>
         <DocsBaseSwitcher base={route.framework} component={route.name} />
