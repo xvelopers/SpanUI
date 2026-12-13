@@ -1,7 +1,7 @@
+import { CliCommand, initCommand } from "@/components/cli-command"
 import { Inline } from "@/generated/layouts/inline"
 import "@/components/home/hero.css"
 import { createFileRoute } from "@tanstack/react-router"
-import { IconArrowRight } from "@tabler/icons-react"
 import { pageHead } from "@/lib/head"
 import { comparisons, components } from "@spanui/navigation"
 import Link from "@/components/site-link"
@@ -25,12 +25,7 @@ function Home() {
     <div className="home-page">
       <section className="home-intro">
         <div className="hero">
-          <Link
-            href={"/docs/components/" + framework + "/trace"}
-            className="hero-news"
-          >
-            Trace, Code Block and Chat <IconArrowRight size={12} />
-          </Link>
+          <CliCommand command={initCommand} />
           <h1 className="hero-title">
             <span className="hero-line">Beautiful components.</span> No
             Tailwind.{" "}

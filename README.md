@@ -1,45 +1,130 @@
-# [<img src="./public/spanui.svg" width="32" height="32" align="center" alt=""> SpanUI](https://spanui.com)
+<p align="center">
+  <a href="https://spanui.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./.github/spanui-dark.svg">
+      <img src="./.github/spanui-light.svg" alt="SpanUI" width="72" height="72">
+    </picture>
+  </a>
+</p>
 
-SpanUI is an [MIT-licensed](LICENSE.md) collection of components for plain HTML, React 19 and Vue 3.5+. React and Vue also include forms and layouts. Copy the source into your project and customize it there. Each component includes its own CSS and uses native browser APIs. No Tailwind setup is required.
+<h1 align="center">SpanUI</h1>
 
-[Documentation](https://spanui.com/docs) · [React components](https://spanui.com/standalone/react) · [Vue components](https://spanui.com/standalone/vue) · [HTML components](https://spanui.com/standalone/html) · [Blocks](https://spanui.com/blocks)
+<p align="center">
+  <a href="https://spanui.com/standalone/html"><img src="./src/components/framework-logos/html.svg" width="30" height="30" alt="HTML components"></a>
+  &emsp;
+  <a href="https://spanui.com/standalone/vue"><img src="./src/components/framework-logos/vue.svg" width="32" height="28" alt="Vue components"></a>
+  &emsp;
+  <a href="https://spanui.com/standalone/react"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./src/components/framework-logos/react-dark.svg">
+    <img src="./src/components/framework-logos/react.svg" width="33" height="30" alt="React components">
+  </picture></a>
+</p>
+
+<p align="center">
+  Copy components into your React, Vue or HTML project.<br>
+  Each file includes its own CSS. Edit it directly, with no Tailwind setup.
+</p>
+
+<p align="center">
+  <a href="https://spanui.com/docs">Documentation</a> ·
+  <a href="https://spanui.com/blocks">Blocks</a> ·
+  <a href="https://spanui.com/create">Theme editor</a> ·
+  <a href="https://www.npmjs.com/package/spanui">npm</a> ·
+  <a href="./LICENSE.md">MIT license</a>
+</p>
+
+## Installation
+
+Open a terminal in your project folder. You’ll need **Node.js 22.12 or later** and **npm**. You can also [copy components without the CLI](#install-without-the-cli).
+
+### 1. Set up SpanUI
+
+```bash
+npx spanui@latest init
+```
+
+SpanUI detects your framework and saves the settings in `spanui.json`. If detection fails, add `--framework` followed by `react`, `vue` or `html`.
+
+### 2. Add a button
+
+```bash
+npx spanui@latest add button
+```
+
+This creates an editable file in your project. To preview the destination first, add `--dry-run`.
+
+### 3. Use the button
+
+Expand your framework to see how to use the generated file.
+
+<details>
+<summary><strong>React 19</strong> · <code>src/components/ui/button.tsx</code></summary>
+
+In `src/App.tsx`, import the named `Button` export.
+
+```tsx
+import { Button } from "./components/ui/button"
+
+export default function App() {
+  return <Button>Save</Button>
+}
+```
+
+[Button examples](https://spanui.com/docs/components/react/button) · [Browse React components](https://spanui.com/standalone/react)
+
+</details>
+
+<details>
+<summary><strong>Vue 3.5+</strong> · <code>src/components/ui/button.vue</code></summary>
+
+In `src/App.vue`, import the component and use it in your template.
+
+```vue
+<script setup lang="ts">
+import Button from "./components/ui/button.vue"
+</script>
+
+<template>
+  <Button>Save</Button>
+</template>
+```
+
+[Button examples](https://spanui.com/docs/components/vue/button) · [Browse Vue components](https://spanui.com/standalone/vue)
+
+</details>
+
+<details>
+<summary><strong>Plain HTML</strong> · <code>ui/button.html</code></summary>
+
+Paste the contents of `ui/button.html` inside the `<body>` of your page. The snippet includes its own CSS. For interactive components, keep the included script immediately after the markup.
+
+[Button examples](https://spanui.com/docs/components/html/button) · [Browse HTML components](https://spanui.com/standalone/html)
+
+</details>
+
+[Installation guide](https://spanui.com/docs/installation) · [All CLI commands](packages/cli/README.md)
+
+## Install without the CLI
+
+1. Browse [React](https://spanui.com/standalone/react), [Vue](https://spanui.com/standalone/vue) or [HTML](https://spanui.com/standalone/html) components.
+2. Open a component and choose **Copy component**.
+3. For React or Vue, save the file with the name shown in the preview and import it into your app. For HTML, paste the snippet into your page body.
+
+For a complete example, choose **Copy standalone** for a single file, **Copy modular** to reuse local imports, or **Download ZIP** for separate files and dependencies.
 
 ## Create a theme
 
-Open [SpanUI Create](https://spanui.com/create) or choose **New** in the header. Try the overview or select an individual component. Customize colors, typography and corners, then share a preset link or choose **Get Code**. Copy the CSS into an app that already loads your font, or download a ZIP with components, theme CSS, the selected font and the overview icons. The HTML download opens offline with `index.html`.
-
-## Use a component
-
-For plain HTML, open a component such as [Tabs](https://spanui.com/docs/components/html/tabs) and choose **Copy component**. Paste the snippet into your page body. It includes the styles and any JavaScript needed. Keep the script directly after the markup. To edit the files separately, choose **Download ZIP**, extract the archive and open the HTML file in a browser. No npm installation or build step is needed.
-
-For React or Vue, open a component in the gallery. Choose **Copy component**, save the file with the name shown below the preview, and import it into your app.
-
-For a complete example, choose the format that fits your project.
-
-- **Copy standalone** bundles the example and its local dependencies into one file.
-- **Copy modular** keeps local imports so you can reuse components you already have.
-- **Download ZIP** includes the example and its dependencies as separate files.
-
-See the [standalone guide](tools/README.md) for forms, grouped imports, layouts, icons, and the local MCP server. Example forms simulate submission locally.
-
-## Command line
-
-The [SpanUI CLI](packages/cli/README.md) includes the component catalog and an offline MCP server. To build it from this checkout, use Node.js 24 and run the following commands at the repository root.
-
-```sh
-npm ci
-npm run generate
-npm run build:cli
-npm run cli -- search "searchable dropdown"
-npm run cli -- add button color-picker --framework vue --dry-run
-npm run test:cli
-```
-
-To use this build in another project, run `npm pack ./packages/cli`, then install the resulting tarball as a dev dependency there. Run `npx spanui --help` after installing it. See [CLI releases](packages/cli/RELEASING.md) for publishing.
+Use [SpanUI Create](https://spanui.com/create) to preview colors, typography and corner radius. Choose **Get Code** to copy the CSS or download a ZIP with the components, theme and font. Open `index.html` to try the HTML download offline.
 
 ## Coding assistants
 
-Read the [component index](https://spanui.com/llms.txt), [full API guide](https://spanui.com/llms-full.txt) or [SpanUI skill](skills/spanui/SKILL.md). The [local MCP server](https://spanui.com/docs/mcp) runs over stdio after generation. It can search by framework and return source files without editing your project.
+Start the [read-only MCP server](https://spanui.com/docs/mcp) to let your editor search components and read their source.
+
+```bash
+npx spanui@latest mcp
+```
+
+[Component index](https://spanui.com/llms.txt) · [Full API guide](https://spanui.com/llms-full.txt) · [SpanUI skill](skills/spanui/SKILL.md)
 
 ## Run the site locally
 
@@ -52,6 +137,10 @@ npm run dev
 ```
 
 Open [SpanUI](http://127.0.0.1:4000). The root lockfile covers the site, generator, CLI build and tests. The generator builds the ZIPs, previews, component source and MCP index under `public/standalone`. Run `npm run generate` after changing those sources.
+
+## Work on the CLI
+
+After running `npm run generate`, build and test the [CLI](packages/cli/README.md) with `npm run build:cli` and `npm run test:cli`. Run `npm run cli -- --help` to try the local build. See [CLI releases](packages/cli/RELEASING.md) for publishing.
 
 ## Contributing
 
@@ -79,18 +168,12 @@ npm run test:production
 
 The first command installs locked dependencies, generates exports and prerenders every page with TanStack Start and Vite. For later builds with dependencies installed, use `npm run build`. The production suite checks the built files and launches a temporary loopback server. Use `npm start` to serve the production build on port 4000.
 
-### Self-host the documentation
-
-The documentation site uses TanStack Start and Vite. Set `VITE_SITE_URL` to your public origin before building, then publish `dist/client/` at the site root. The generated site runs on a static host without a Node.js server.
-
-Serve directory indexes, preserve query strings on redirects in `_redirects`, and return `404.html` with HTTP status 404 for missing pages. If your host ignores `_redirects`, configure equivalent 307 redirects.
-
-To check the published site, set `PREVIEW_URL` to its URL and run `node tools/site-urls-test.mjs --all` with the same `VITE_SITE_URL`.
-
 ## Contributors
 
 - [Nauman (@naumanahmed19)](https://github.com/naumanahmed19)
 
-## Credits
+## License and credits
 
-The homepage layout, example cards, original component designs and documentation typography derive from [shadcn/ui](https://github.com/shadcn-ui/ui) under the [MIT license](LICENSE.md). Icon exports include notices for [Lucide](tools/icons/lucide-LICENSE) and [Tabler](tools/icons/tabler-LICENSE). The site loads Geist and Geist Mono locally via Fontsource. Standalone previews include the Geist license. The [attachment example](https://ui.shadcn.com/docs/components/base/attachment) provided the original photo selection. See [asset credits](tools/assets/attachment/README.md) for the example photos. Keep the relevant notices with redistributed files.
+SpanUI is released under the [MIT license](LICENSE.md). We adapted component designs, the homepage layout, example cards and documentation typography from [shadcn/ui](https://github.com/shadcn-ui/ui). The license retains shadcn’s original copyright notice.
+
+Icon exports include notices for [Lucide](tools/icons/lucide-LICENSE) and [Tabler](tools/icons/tabler-LICENSE). The site loads Geist and Geist Mono locally via Fontsource. Standalone previews include the Geist license. The [attachment example](https://ui.shadcn.com/docs/components/base/attachment) provided the original photo selection. See [asset credits](tools/assets/attachment/README.md) for the example photos. Keep the relevant notices with redistributed files.

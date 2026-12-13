@@ -1,3 +1,4 @@
+import { checkCliDocs } from "./cli-docs-test.mjs"
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
 import { once } from "node:events"
@@ -49,6 +50,7 @@ try {
   const page = await browser.newPage()
   const errors = []
   page.on("pageerror", (error) => errors.push(error.message))
+  await checkCliDocs(browser, base)
   await checkHomepage(page, base)
   await checkComparisons(page, base)
   for (const fw of ["react", "vue"]) {

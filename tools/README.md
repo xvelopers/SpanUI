@@ -73,6 +73,10 @@ The build generates /llms.txt, /llms-full.txt, and /standalone/{framework}-{id}-
 
 ## Local MCP server
 
+Run `npx spanui@latest mcp` to start the published server with Node.js 22.12 or later.
+
+### Work from a source checkout
+
 Run `npm ci` once. Run `npm run generate` to generate the previews and API index. Rebuild after changing source files or the catalog. Run `node tools/mcp-test.mjs` to check the server over stdio.
 
 Launch `node tools/mcp.mjs` as a stdio server from the repository root. The server requires only Node. Configure your MCP client with an absolute path to the script, replacing the example path below.

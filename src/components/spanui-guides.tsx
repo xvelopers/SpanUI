@@ -1,3 +1,6 @@
+import { useFramework } from "./framework-provider"
+import { frameworks } from "@spanui/frameworks"
+import { CliCommand, initCommand, addCommand } from "./cli-command"
 import Link from "@/components/site-link"
 
 import { CopyButton } from "./copy-button"
@@ -14,89 +17,114 @@ export function Sample({ code }: { code: string }) {
   )
 }
 
-export function Guide({ name }: { name: string }) {
-  if (name === "installation")
-    return (
-      <>
+function InstallationGuide() {
+  const { framework } = useFramework()
+  const { label, version, extension } = frameworks[framework]
+  const html = framework === "html"
+  const file = html ? "ui/button.html" : "src/components/ui/button." + extension
+
+  return (
+    <>
+      <p id="cli">
+        Add a button to your {label} project. Run these commands in the project
+        folder with Node.js 22.12 or later.
+      </p>
+      <h2>1. Set up SpanUI</h2>
+      <CliCommand command={initCommand} />
+      <p>
+        This saves your settings in <code>spanui.json</code>. If the CLI can't
+        detect {label}, add <code>--framework {framework}</code> to the command.
+      </p>
+
+      <h2>2. Add a button</h2>
+      <CliCommand command={addCommand("button", framework)} />
+      <p>
+        This creates <code>{file}</code> with the styles included.
+      </p>
+
+      <h2>3. Use it in {label}</h2>
+      {html ? (
         <p>
-          Use plain HTML or start with a TypeScript project using React 19 or
-          Vue 3.5 and later. Each component is a local file with embedded CSS.
-          It inherits the font from your page.
+          Copy the contents of <code>{file}</code> into the{" "}
+          <code>&lt;body&gt;</code> of your page. Keep any script directly after
+          the markup.
         </p>
-        <h2>React</h2>
+      ) : (
+        <>
+          <p>
+            Import the button in <code>src/App.{extension}</code> ({label}{" "}
+            {version}).
+          </p>
+          <Sample
+            code={
+              framework === "react"
+                ? 'import { Button } from "./components/ui/button"\n\nexport default function App() {\n  return <Button>Save</Button>\n}'
+                : '<script setup lang="ts">\nimport Button from "./components/ui/button.vue"\n</script>\n\n<template>\n  <Button>Save</Button>\n</template>'
+            }
+          />
+        </>
+      )}
+      <p>
+        <Link href={"/docs/components/" + framework + "/button"}>
+          See Button examples
+        </Link>
+        {" · "}
+        <Link href={"/standalone/" + framework}>Browse {label} components</Link>
+      </p>
+      <details className="setup-option">
+        <summary>Install without the CLI</summary>
         <p>
           Open{" "}
-          <Link href="/docs/components/react/button">Button for React</Link> and
-          choose <strong>Copy component</strong>. Save it as{" "}
-          <code>button.tsx</code>. In a separate file in the same folder, import
-          the named export.
+          <Link href={"/docs/components/" + framework + "/button"}>Button</Link>{" "}
+          and choose <strong>Copy component</strong>.{" "}
+          {html ? (
+            <>
+              Paste it into your page body. Choose <strong>Download ZIP</strong>{" "}
+              for separate HTML, CSS and JavaScript files.
+            </>
+          ) : (
+            <>
+              Save it as <code>{file}</code>, then follow step 3. Use{" "}
+              <strong>Copy standalone</strong> for a complete example or{" "}
+              <strong>Download ZIP</strong> for separate files with local
+              imports.
+            </>
+          )}
         </p>
-        <Sample
-          code={
-            'import { Button } from "./button"\n\nexport default function App() {\n  return <Button variant="outline">Save</Button>\n}'
-          }
+      </details>
+      <details className="setup-option">
+        <summary>More CLI commands</summary>
+        <p>List available components.</p>
+        <CliCommand command="npx spanui@latest list" />
+        <p>Find a component and inspect its usage.</p>
+        <CliCommand
+          command={'npx spanui@latest search "searchable dropdown"'}
         />
-        <h2>Vue</h2>
+        <CliCommand command="npx spanui@latest view combobox" />
+        <p>Preview files before adding them.</p>
+        <CliCommand command="npx spanui@latest add color-picker --dry-run" />
+        <p>Compare a local component with the latest version using Git.</p>
+        <CliCommand command="npx spanui@latest diff button" />
+        <Link href="/docs/mcp">Connect an AI assistant</Link>
+      </details>
+      <details className="setup-option">
+        <summary>Browser support</summary>
         <p>
-          Copy <Link href="/docs/components/vue/button">Button for Vue</Link>{" "}
-          into <code>button.vue</code>. Import it from a sibling{" "}
-          <code>App.vue</code> file.
-        </p>
-        <Sample
-          code={
-            '<script setup lang="ts">\nimport Button from "./button.vue"\n</script>\n\n<template>\n  <Button variant="outline">Save</Button>\n</template>'
-          }
-        />
-        <h2 id="html">HTML</h2>
-        <p>
-          Open <Link href="/docs/components/html/button">Button for HTML</Link>,
-          choose <strong>Copy component</strong> and paste it into your page.
-          The CSS is included. Interactive components like{" "}
-          <Link href="/docs/components/html/tabs">Tabs</Link> also include plain
-          JavaScript. Keep the script immediately after the component.
-        </p>
-        <p>
-          For separate files, choose <strong>Download ZIP</strong>, extract it
-          and open the HTML file directly in your browser. You don't need npm or
-          a build step.
-        </p>
-        <h2>Browser support</h2>
-        <p>
-          Use a browser with native dialog and popover support and CSS
-          <code> light-dark()</code>. We tested dialogs, nested menus, Select,
+          Use a browser with native dialog and popover support and CSS{" "}
+          <code>light-dark()</code>. We tested dialogs, nested menus, Select,
           form validation and gallery colors in Chrome 158, Firefox 162 and
           Playwright WebKit 27.2 on Windows. The touch checks use mobile
           emulation. Safari, iOS Safari and Android Chrome still need device
           testing.
         </p>
-        <h2>React and Vue example formats</h2>
-        <p>
-          <strong>Copy standalone</strong> gives you the complete example in one
-          file, including styles and behavior. Save it as{" "}
-          <code>Example.tsx</code> or <code>Example.vue</code>. Vue examples in
-          this format include precompiled render functions.
-        </p>
-        <p>
-          Open the arrow next to <strong>Copy standalone</strong> and choose{" "}
-          <strong>Copy modular</strong> to keep local imports so components can
-          share one implementation. For example,{" "}
-          <Link href="/docs/components/react/data-table#usage">Data Table</Link>{" "}
-          uses the same Checkbox as Field and Label. Choose{" "}
-          <strong>Download ZIP</strong> for the example and all its imports.
-          Keep your existing versions of any components you have already
-          customized.
-        </p>
-        <h2>Try a complete page</h2>
-        <p>
-          Choose a block for <Link href="/blocks">React</Link> or{" "}
-          <Link href="/blocks/vue">Vue</Link>. Choose{" "}
-          <strong>Copy standalone</strong> for a complete block or page in one
-          file. Use <strong>Copy modular</strong> for the entry file if you
-          already have the components listed under Code.{" "}
-          <strong>Download ZIP</strong> includes every local import.
-        </p>
-      </>
-    )
+      </details>
+    </>
+  )
+}
+
+export function Guide({ name }: { name: string }) {
+  const { framework } = useFramework()
+  if (name === "installation") return <InstallationGuide />
   if (name === "icons")
     return (
       <>
@@ -205,51 +233,19 @@ export function Guide({ name }: { name: string }) {
           SpanUI components, examples and pages. It runs over standard input and
           output and does not edit your project.
         </p>
-        <h2>Agent guides</h2>
+        <h2>Start the MCP server</h2>
+        <CliCommand command="npx spanui@latest mcp" />
         <p>
-          Agents can browse the <a href="/llms.txt">library index</a> or the{" "}
-          <a href="/llms-full.txt">full API guide</a>. Each component has a JSON
-          file. React and Vue describe props, events, examples and related
-          parts. HTML lists the files, script requirements and available styles.
-          See the{" "}
-          <a href="/standalone/react-card-api.json">React Card metadata</a>.
-        </p>
-        <p>
-          For Codex, copy the repository folder <code>skills/spanui</code> into
-          your project under <code>.agents/skills/</code> or download{" "}
-          <a href="/standalone/SKILL.md" download>
-            SKILL.md
-          </a>{" "}
-          into <code>.agents/skills/spanui/</code>. Invoke it with{" "}
-          <code>$spanui</code>.
-        </p>
-        <p>
-          Call <code>get_guide</code> with <code>name</code> set to{" "}
-          <code>index</code>, <code>skill</code> or <code>full</code> to read
-          these guides offline. For a single component, use{" "}
-          <code>describe_component</code> to keep the response small. For a
-          custom theme, open <Link href="/create">SpanUI Create</Link> and
-          choose <strong>Get Code</strong>.
-        </p>
-        <h2>Prepare the files</h2>
-        <p>
-          From the SpanUI repository root, build the examples and API index with
-          Node.js 24 and npm. Repeat the build after changing components,
-          examples or catalog descriptions.
-        </p>
-        <Sample code={"npm ci\nnpm run generate"} />
-        <h2>Connect a client</h2>
-        <p>
-          Replace the sample path with the absolute path to the script on your
-          computer. Use forward slashes in Windows paths.
+          Use Node.js 22.12 or later. The server waits for messages over stdio.
+          To let your client start it automatically, use this configuration.
         </p>
         <Sample
           code={JSON.stringify(
             {
               mcpServers: {
                 spanui: {
-                  command: "node",
-                  args: ["/absolute/path/to/SpanUI/tools/mcp.mjs"],
+                  command: "npx",
+                  args: ["-y", "spanui@latest", "mcp"],
                 },
               },
             },
@@ -257,168 +253,165 @@ export function Guide({ name }: { name: string }) {
             2
           )}
         />
-        <h2>Find a component</h2>
-        <p>
-          Ask your assistant to find a searchable dropdown for Vue and check how
-          to handle a selection. It can start with{" "}
-          <code>search_components</code> and send this query.
-        </p>
+        <h2>Try it with {frameworks[framework].label}</h2>
+        <p>Ask your assistant to find a component and show how to use it.</p>
         <Sample
-          code={JSON.stringify(
-            {
-              query: "searchable dropdown",
-              framework: "vue",
-              kind: "component",
-              limit: 3,
-            },
-            null,
-            2
+          code={`Find a searchable dropdown for ${frameworks[framework].label} in SpanUI.\nShow me how to use it in my project.`}
+        />
+        <details className="setup-option">
+          <summary>Search and read source</summary>
+          <p>
+            Use <code>search_components</code> to find the component ID.
+          </p>
+          <Sample
+            code={JSON.stringify(
+              {
+                query: "searchable dropdown",
+                framework,
+                kind: "component",
+                limit: 3,
+              },
+              null,
+              2
+            )}
+          />
+          <p>
+            Call <code>describe_component</code> for usage and{" "}
+            <code>list_examples</code> for variants. Then call{" "}
+            <code>get_component</code> with the same ID and framework.
+          </p>
+          <Sample
+            code={JSON.stringify({ name: "combobox", framework }, null, 2)}
+          />
+          <p>
+            For a specific example, pass the variant name returned by{" "}
+            <code>list_examples</code>.
+          </p>
+          <Sample
+            code={JSON.stringify(
+              framework === "html"
+                ? { framework, name: "color-picker", variant: "circle" }
+                : { framework, name: "select", variant: "groups" },
+              null,
+              2
+            )}
+          />
+          <p>
+            Use <code>format</code> to choose the output.{" "}
+            <code>standalone</code> returns one file,
+            <code> manifest</code> lists dependencies, <code>modular</code>{" "}
+            returns the entry file and <code>files</code> returns all sources.
+          </p>
+          {framework !== "html" && (
+            <p>
+              Examples use small image placeholders. Set{" "}
+              <code>includeAssets</code> to true to include original images.
+            </p>
           )}
-        />
-        <p>
-          The first match is Combobox. Call <code>describe_component</code> with
-          its name and framework to inspect the import, props, events, usage
-          notes and example names before fetching source.
-        </p>
-        <Sample
-          code={JSON.stringify({ name: "combobox", framework: "vue" }, null, 2)}
-        />
-        <p>
-          Combobox dispatches an <code>item-select</code> event. For a styled
-          dropdown with <code>v-model</code>, look up{" "}
-          <Link href="/docs/components/vue/select">Select</Link>.
-        </p>
-        <h2>Read the source</h2>
-        <p>
-          For a plain HTML snippet, call <code>get_component</code> with the
-          following arguments. Add <code>format</code> set to <code>files</code>{" "}
-          for separate HTML, CSS and optional JavaScript files. Pass the same
-          framework to search, list examples and fetch source so the variant
-          names match. HTML search excludes blocks and pages.
-        </p>
-        <Sample
-          code={JSON.stringify(
-            { name: "color-picker", framework: "html", variant: "circle" },
-            null,
-            2
+        </details>
+        <details className="setup-option">
+          <summary>
+            {framework === "html"
+              ? "Form validation"
+              : "Forms, layouts and blocks"}
+          </summary>
+          <p>
+            Call <code>get_form_module</code> to fetch a form helper.
+          </p>
+          <Sample
+            code={JSON.stringify(
+              framework === "html"
+                ? { framework: "javascript", name: "form-validation" }
+                : { framework, name: "use-form" },
+              null,
+              2
+            )}
+          />
+          {framework !== "html" && (
+            <>
+              <p>
+                Use <code>get_layout</code> for layout files or{" "}
+                <code>get_page</code> for a block or complete page.
+              </p>
+              <Sample
+                code={JSON.stringify(
+                  { framework, name: "dashboard-01", mode: "manifest" },
+                  null,
+                  2
+                )}
+              />
+              <p>
+                Choose <code>standalone</code> for one complete file or{" "}
+                <code>full</code> for all local imports. For validation
+                examples, see the{" "}
+                <Link href={"/docs/forms/" + framework + "/validation"}>
+                  validation guide
+                </Link>
+                .
+              </p>
+              <p>
+                Use <code>get_icons</code> with comma-separated names to
+                generate a shared <code>icons.ts</code> file.
+              </p>
+            </>
           )}
-        />
-        <ul>
-          <li>
-            <code>list_components</code> returns component names.
-          </li>
-          <li>
-            <code>get_icons</code> lists{" "}
-            <Link href="/docs/icons">local icons</Link>. Pass <code>query</code>{" "}
-            to filter the list, or supply <code>framework</code> and
-            comma-separated <code>names</code> such as{" "}
-            <code>PanelLeftIcon,XIcon</code> to generate one shared{" "}
-            <code>icons.ts</code> file.
-          </li>
-          <li>
-            <code>list_examples</code> returns example titles and variant names
-            for the selected framework. Omit <code>variant</code> to get the
-            default component.
-          </li>
-          <li>
-            <code>get_component</code> reads the component file. Add{" "}
-            <code>example</code> set to true for usage or a <code>variant</code>{" "}
-            for a particular example.
-          </li>
-        </ul>
-        <p>
-          For example, pass these arguments to <code>get_component</code> for a
-          grouped Select.
-        </p>
-        <Sample
-          code={JSON.stringify(
-            { framework: "vue", name: "select", variant: "groups" },
-            null,
-            2
-          )}
-        />
-        <p>
-          Components default to a standalone file. Examples default to modular
-          source. Set <code>format</code> to <code>manifest</code> to list the
-          files, <code>files</code> to get all sources together,{" "}
-          <code>modular</code> for just the entry with imports, or{" "}
-          <code>standalone</code> for a single file with everything included.
-        </p>
-        <Sample
-          code={JSON.stringify(
-            {
-              framework: "react",
-              name: "data-table",
-              example: true,
-              format: "files",
-            },
-            null,
-            2
-          )}
-        />
-        <p>
-          Examples use small SVG placeholders for photos to save context. Set{" "}
-          <code>includeAssets</code> to <code>true</code> for the original
-          embedded photos. Component source always includes its styles.
-        </p>
-        <h2>Get a form with validation</h2>
-        <p>
-          Search for <code>password confirmation validation</code> with kind{" "}
-          <code>block</code>. Use <code>get_page</code> with name{" "}
-          <code>form-registration</code> and mode <code>standalone</code> to get
-          a complete working form. See the{" "}
-          <Link href="/docs/forms/react/validation">validation guide</Link> for
-          rules and timing.
-        </p>
-        <p>
-          Use <code>get_form_module</code> to fetch one helper. Start with{" "}
-          <code>form-validation</code> for the shared engine. Add{" "}
-          <code>use-form</code> for React or Vue. For browser modules, set the
-          framework to <code>javascript</code>.
-        </p>
-        <Sample
-          code={JSON.stringify({ framework: "vue", name: "use-form" }, null, 2)}
-        />
-        <h2>Get a reusable layout</h2>
-        <p>
-          Request <code>get_layout</code> with <code>app-shell</code>,{" "}
-          <code>side-panel-layout</code>, <code>block-page</code> or{" "}
-          <code>block</code>. Choose <code>standalone</code> for a single
-          module, <code>modular</code> for the entry or <code>files</code> for
-          its dependencies too.
-        </p>
-        <Sample
-          code={JSON.stringify(
-            { framework: "vue", name: "block-page", format: "files" },
-            null,
-            2
-          )}
-        />
-        <p>
-          For a working example, request <code>get_page</code> with{" "}
-          <code>layout-03</code> or{" "}
-          <Link href="/blocks/layouts">browse the layouts</Link>.
-        </p>
-        <h2>Inspect pages and blocks</h2>
-        <p>
-          Set <code>kind</code> to <code>page</code> or <code>block</code> in{" "}
-          <code>search_components</code> to narrow the results. Pass a result
-          name to <code>get_page</code> to check which files a{" "}
-          <Link href="/blocks">block</Link> needs.
-        </p>
-        <Sample
-          code={JSON.stringify(
-            { name: "dashboard-01", framework: "react", mode: "manifest" },
-            null,
-            2
-          )}
-        />
-        <p>
-          Use <code>standalone</code> mode for a complete block or page in one
-          file. Use <code>entry</code> for the modular entry file if you already
-          have the components. Use <code>full</code> or omit <code>mode</code>{" "}
-          to get all modular files together.
-        </p>
+        </details>
+        <details className="setup-option">
+          <summary>Agent guides</summary>
+          <p>
+            Agents can browse the <a href="/llms.txt">library index</a> or the{" "}
+            <a href="/llms-full.txt">full API guide</a>. Each component has a
+            JSON file. See the{" "}
+            <a href={"/standalone/" + framework + "-card-api.json"}>
+              {frameworks[framework].label} Card metadata
+            </a>
+            .
+          </p>
+          <p>
+            For Codex, copy the repository folder <code>skills/spanui</code>{" "}
+            into your project under <code>.agents/skills/</code> or download{" "}
+            <a href="/standalone/SKILL.md" download>
+              SKILL.md
+            </a>{" "}
+            into <code>.agents/skills/spanui/</code>. Invoke it with{" "}
+            <code>$spanui</code>.
+          </p>
+          <p>
+            Call <code>get_guide</code> with <code>name</code> set to{" "}
+            <code>index</code>, <code>skill</code> or <code>full</code> to read
+            these guides offline. For a single component, use{" "}
+            <code>describe_component</code> to keep the response small. For a
+            custom theme, open <Link href="/create">SpanUI Create</Link> and
+            choose <strong>Get Code</strong>.
+          </p>
+        </details>
+        <details className="setup-option">
+          <summary>Run from a source checkout</summary>
+          <p>
+            From the SpanUI repository root, build the examples and API index
+            with Node.js 24 and npm. Repeat the build after changing components,
+            examples or catalog descriptions.
+          </p>
+          <Sample code={"npm ci\nnpm run generate"} />
+          <p>
+            Replace the sample path with the absolute path to the script on your
+            computer. Use forward slashes in Windows paths.
+          </p>
+          <Sample
+            code={JSON.stringify(
+              {
+                mcpServers: {
+                  spanui: {
+                    command: "node",
+                    args: ["/absolute/path/to/SpanUI/tools/mcp.mjs"],
+                  },
+                },
+              },
+              null,
+              2
+            )}
+          />
+        </details>
       </>
     )
   return (
@@ -434,47 +427,39 @@ export function Guide({ name }: { name: string }) {
         example cards and documentation typography under the{" "}
         <a href="/license.txt">MIT license</a>.
       </p>
-      <h2>Choose your framework</h2>
+      <h2>Quick start</h2>
       <p>
-        Browse <Link href="/standalone/react">React components</Link>,{" "}
-        <Link href="/standalone/vue">Vue components</Link> or{" "}
-        <Link href="/standalone/html">HTML components</Link>. Every component
-        page lets you switch frameworks, try examples and inspect the source.
+        Run these commands in your {frameworks[framework].label} project with
+        Node.js 22.12 or later.
       </p>
-      <h2>Copy your first component</h2>
-      <ol>
-        <li>
-          Choose <strong>Copy component</strong> to get the complete component
-          file.
-        </li>
-        <li>Save it with the filename shown below the preview.</li>
-        <li>
-          For HTML, choose <strong>Download ZIP</strong> for separate files. In
-          React and Vue, use <strong>Copy modular</strong> under Usage to reuse
-          local components. Choose <strong>Download ZIP</strong> if you need the
-          other imports too.
-        </li>
-      </ol>
+      <CliCommand command={initCommand} />
+      <CliCommand command={addCommand("button", framework)} />
       <p>
-        The <Link href="/docs/installation">installation guide</Link> walks
-        through a button in React, Vue and HTML. Use a modern browser for
-        features such as native dialogs, popovers and CSS color functions.
-      </p>
-      <h2>Build a form</h2>
-      <p>
-        Try <Link href="/docs/forms/react">React forms</Link> or{" "}
-        <Link href="/docs/forms/vue">Vue forms</Link> with native validation,
-        dynamic fields and server feedback.
+        <Link href="/docs/installation">
+          Use the button in {frameworks[framework].label}
+        </Link>{" "}
+        or <Link href={"/standalone/" + framework}>browse components</Link>. You
+        can also choose <strong>Copy component</strong> on any component page.
       </p>
       <h2>Explore the library</h2>
       <p>
-        Try a{" "}
-        <Link href="/docs/components/react/select#example-groups">
-          grouped Select
-        </Link>
-        , download a{" "}
-        <Link href="/blocks/vue/dashboards#dashboard">dashboard</Link>, choose{" "}
-        <Link href="/docs/theming">theme colors</Link> or connect a coding
+        {framework === "html" ? (
+          <>
+            Try the{" "}
+            <Link href="/docs/components/html/color-picker">color picker</Link>
+            ,{" "}
+          </>
+        ) : (
+          <>
+            Build a <Link href={"/docs/forms/" + framework}>form</Link> or
+            explore{" "}
+            <Link href={framework === "react" ? "/blocks" : "/blocks/vue"}>
+              blocks
+            </Link>
+            ,{" "}
+          </>
+        )}
+        customize your <Link href="/docs/theming">theme</Link> or connect an
         assistant through <Link href="/docs/mcp">MCP</Link>.
       </p>
     </>

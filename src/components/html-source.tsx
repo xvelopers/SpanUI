@@ -1,3 +1,4 @@
+import { CliCommand, addCommand } from "./cli-command"
 import { useId, useState } from "react"
 import { SegmentedControl } from "@spanui/react/segmented-control"
 import { Inline } from "@/generated/layouts/inline"
@@ -38,7 +39,9 @@ export async function readHtml(name: string) {
   const raw =
     "# " +
     name +
-    "\n\nPaste this snippet into the body of an HTML page.\n\n```html\n" +
+    "\n\n```sh\n" +
+    addCommand(name, "html") +
+    "\n```\n\nPaste this snippet into the body of an HTML page.\n\n```html\n" +
     code +
     "```"
   return { name, path, code, sources, raw, javascript, examples }
@@ -92,9 +95,11 @@ export function HtmlSource({
         }
       />
       <h2 id="installation">Installation</h2>
+      <CliCommand command={addCommand(data.name, "html")} />
       <p>
-        Choose <strong>Copy component</strong> and paste the snippet into the
-        body of your page.{" "}
+        Paste the snippet from <code>ui/{data.name}.html</code> into the body of
+        your page. Or choose <strong>Copy component</strong> to copy it
+        directly.{" "}
         {data.javascript
           ? "It includes the styles and plain JavaScript. Keep the script immediately after the markup so it can find the component."
           : "It uses HTML and CSS only. No JavaScript is required."}

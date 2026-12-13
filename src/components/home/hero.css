@@ -8,7 +8,6 @@
   gap: 0.5rem;
   text-align: center;
 }
-.hero-news,
 .hero-primary,
 .hero-secondary {
   display: inline-flex;
@@ -16,12 +15,6 @@
   gap: 0.25rem;
   border-radius: 999px;
   font-weight: 500;
-}
-.hero-news {
-  background: var(--muted);
-  padding: 3px 0.625rem;
-  font-size: 0.75rem;
-  line-height: 1rem;
 }
 .hero-title {
   max-width: 56rem;
@@ -59,7 +52,6 @@
   background: var(--primary);
   color: var(--primary-foreground);
 }
-.hero-news:hover,
 .hero-secondary:hover {
   background: color-mix(in oklab, var(--muted) 70%, transparent);
 }

@@ -50,6 +50,7 @@ export function DocsSearch({
       href,
     })),
     { title: "Installation", href: "/docs/installation" },
+    { title: "CLI commands", href: "/docs/installation#cli" },
     ...Object.values(comparisons),
   ]
   for (const alternate of frameworkIds) {

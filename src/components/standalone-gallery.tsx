@@ -95,7 +95,7 @@ export function StandaloneGallery({
               <>
                 Copy any of {entries.length} components into a plain HTML page.
                 Each snippet includes its CSS and any JavaScript it needs.{" "}
-                <Link href="/docs/installation#html" className="catalog-link">
+                <Link href="/docs/installation" className="catalog-link">
                   Setup guide
                 </Link>
               </>

@@ -222,7 +222,8 @@ try {
     )
     assert.match(guide, /\/create/)
     assert.match(guide, /get_guide/)
-    assert.match(guide, /spanui mcp/)
+    assert.match(guide, /npx spanui@latest init/)
+    assert.match(guide, /npx spanui@latest mcp/)
     if (name === "skill") continue
     assert.ok(guide.includes(componentIds.length + " components"))
     for (const id of componentIds)

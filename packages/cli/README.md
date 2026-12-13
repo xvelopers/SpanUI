@@ -6,41 +6,44 @@ Copy editable components into React 19, Vue 3.5+ or plain HTML projects. Each fi
 
 ## Quick start
 
-Use Node.js 22.12 or later. Run these commands from your application folder once the SpanUI CLI is installed.
+Open a terminal in your project folder. Use Node.js 22.12 or later and npm.
 
-```sh
-npx spanui search "searchable dropdown"
-npx spanui view combobox --framework vue
-npx spanui add button combobox --framework vue --dry-run
-npx spanui add button combobox --framework vue
+```bash
+npx spanui@latest init
+npx spanui@latest add button
 ```
 
-SpanUI reads React or Vue from your local package.json. An index.html without either dependency selects HTML. For mixed projects or an empty directory, specify the framework explicitly. Run `npx spanui init --framework vue` to save defaults in `spanui.json`. Initialization is optional.
+The first command saves your framework and destination folder in `spanui.json`. The second adds an editable button with its own CSS.
 
-## Add a button
+To skip setup, choose the command for your project.
 
-Choose one command for your app.
-
-| Project | Command | Result |
+| Project | Command | Default file |
 | --- | --- | --- |
-| React | `npx spanui add button -f react` | `src/components/ui/button.tsx` |
-| Vue | `npx spanui add button -f vue` | `src/components/ui/button.vue` |
-| HTML | `npx spanui add button -f html` | `ui/button.html` |
+| React | `npx spanui@latest add button --framework react` | `src/components/ui/button.tsx` |
+| Vue | `npx spanui@latest add button --framework vue` | `src/components/ui/button.vue` |
+| HTML | `npx spanui@latest add button --framework html` | `ui/button.html` |
+
+See the [installation guide](https://spanui.com/docs/installation) for the next step. Add `--dry-run` to preview files before writing.
 
 Import `{ Button }` from `./components/ui/button` in `src/App.tsx` or import `Button` from `./components/ui/button.vue` in `src/App.vue`. For HTML, paste the generated snippet into the body and keep any script immediately after the markup.
 
 ## Inspect and customize
 
-- `spanui list` lists all component IDs.
-- `spanui view button --source -f react` prints the exact file.
-- `spanui add color-picker -f html --dir widgets` chooses a folder within this project.
-- `spanui diff button` compares the local file with this release using Git.
+```bash
+npx spanui@latest search "searchable dropdown"
+npx spanui@latest view combobox
+```
+
+- `npx spanui@latest list` lists all component IDs.
+- `npx spanui@latest view button --source -f react` prints the exact file.
+- `npx spanui@latest add color-picker -f html --dir widgets` chooses a folder within this project.
+- `npx spanui@latest diff button` compares the local file with this release using Git.
 
 Use `--dry-run` with init or add to preview destinations. Identical files are skipped. A conflicting file stops the whole batch before writing. To merge changes, copy into another directory and compare the files. SpanUI never installs runtime dependencies or replaces existing files.
 
 ## Coding assistants
 
-Configure a local stdio client to launch the installed executable with `spanui mcp`. For a project-local installation you can set the command to `npx` with arguments `["--offline", "spanui", "mcp"]`. The server shares the packaged components, examples and guides. It does not write files.
+Start the read-only server with `npx spanui@latest mcp`. For a project-local installation you can set the command to `npx` with arguments `["--offline", "spanui", "mcp"]`. The server shares the packaged components, examples and guides. It does not write files.
 
 See [MCP tools](https://spanui.com/docs/mcp) and [the library index](https://spanui.com/llms.txt).
 

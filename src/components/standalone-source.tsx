@@ -1,3 +1,4 @@
+import { CliCommand, addCommand } from "./cli-command"
 import { frameworks, type Framework } from "@spanui/frameworks"
 import Link from "@/components/site-link"
 import { standalone } from "@spanui/catalog"
@@ -99,15 +100,18 @@ export async function readStandalone(
   const api = standalone[name]
   const examples = withExamples ? await readExamples(framework, name) : []
   const installation =
-    "Save " +
+    "Or save the source below as " +
     file +
     " in your " +
     label +
     " " +
     version +
-    " app. The file includes its own CSS and uses only the framework and browser APIs."
+    " project. The styles are included."
   const raw = [
     "# " + name,
+    "```sh",
+    addCommand(name, framework),
+    "```",
     installation,
     "```" + ext,
     code,
@@ -187,6 +191,7 @@ export function StandaloneSource({
         code={data.code}
       />
       <h2 id="installation">Installation</h2>
+      <CliCommand command={addCommand(data.name, data.framework)} />
       <p>{data.installation}</p>
       <Code file={data.file} path={data.path} code={data.code} />
       {data.dependencies.length > 0 && (
