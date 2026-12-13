@@ -1,3 +1,5 @@
+import { standalone } from "../components/catalog.ts"
+import { frameworkIds } from "../components/frameworks.ts"
 import assert from "node:assert/strict"
 import { readFile, readdir, stat } from "node:fs/promises"
 import { unzipSync } from "fflate"
@@ -56,6 +58,40 @@ for (const folder of ["dist/client/"]) {
     assert.ok((await stat(target)).isFile(), link)
   }
   console.log("PASS agent guide links", links.size)
+  let installs = 0
+  for (const framework of frameworkIds) {
+    for (const id of Object.keys(standalone)) {
+      const file =
+        folder + "docs/components/" + framework + "/" + id + "/index.html"
+      const html = (await read(file)).toString()
+      const installation = html.slice(
+        html.indexOf('id="installation"'),
+        html.indexOf('id="usage"')
+      )
+      assert.match(installation, /role="tab"[^>]*>Command<\/button>/, file)
+      assert.match(installation, /role="tab"[^>]*>Manual<\/button>/, file)
+      const command = "npx spanui@latest add " + id
+      assert.ok(installation.includes("<code>" + command + "</code>"), file)
+      assert.ok(
+        installation.includes(
+          "<code>" + command + " -f " + framework + "</code>"
+        ),
+        file
+      )
+      assert.ok(
+        installation.includes(
+          framework === "html" ? "Copy HTML snippet" : "src/components/ui/"
+        ),
+        file
+      )
+      installs++
+    }
+  }
+  console.log(
+    "PASS command and manual installation on",
+    installs,
+    "component pages"
+  )
   for (const filename of files) {
     const name = filename.replaceAll("\\", "/")
     const file = folder + name

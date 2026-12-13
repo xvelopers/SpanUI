@@ -43,7 +43,7 @@ Open a terminal in your project folder. You’ll need **Node.js 22.12 or later**
 npx spanui@latest init
 ```
 
-SpanUI detects your framework and saves the settings in `spanui.json`. If detection fails, add `--framework` followed by `react`, `vue` or `html`.
+SpanUI detects your framework and saves the settings in `spanui.json`. This step is optional. If detection fails, add `-f react`, `-f vue` or `-f html`.
 
 ### 2. Add a button
 

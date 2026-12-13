@@ -38,11 +38,14 @@ try {
   await page
     .getByRole("heading", { level: 1, name: "Toggle", exact: true })
     .waitFor()
-  const source = page
-    .locator("figure pre[style*='--shiki-dark'] span[style]")
+  await page.getByRole("tab", { name: "Manual", exact: true }).click()
+  const manual = page.getByRole("tabpanel", { name: "Manual" })
+  const figure = manual.locator("figure").first()
+  await figure.scrollIntoViewIfNeeded()
+  await figure
+    .locator("pre[style*='--shiki-dark'] span[style]")
     .first()
-  await page.locator("figure").first().scrollIntoViewIfNeeded()
-  await source.waitFor()
+    .waitFor()
   assert.ok(
     await page.evaluate(() =>
       performance

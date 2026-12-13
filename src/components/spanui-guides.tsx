@@ -1,6 +1,6 @@
 import { useFramework } from "./framework-provider"
 import { frameworks } from "@spanui/frameworks"
-import { CliCommand, initCommand, addCommand } from "./cli-command"
+import { CliCommand, initCommand, AddCommands } from "./cli-command"
 import Link from "@/components/site-link"
 
 import { CopyButton } from "./copy-button"
@@ -29,15 +29,16 @@ function InstallationGuide() {
         Add a button to your {label} project. Run these commands in the project
         folder with Node.js 22.12 or later.
       </p>
-      <h2>1. Set up SpanUI</h2>
+      <h2>1. Save your settings (optional)</h2>
       <CliCommand command={initCommand} />
       <p>
-        This saves your settings in <code>spanui.json</code>. If the CLI can't
-        detect {label}, add <code>--framework {framework}</code> to the command.
+        SpanUI detects your framework automatically. Run this once to save your
+        defaults in <code>spanui.json</code>. If detection fails, add{" "}
+        <code>-f {framework}</code>.
       </p>
 
       <h2>2. Add a button</h2>
-      <CliCommand command={addCommand("button", framework)} />
+      <AddCommands name="button" framework={framework} />
       <p>
         This creates <code>{file}</code> with the styles included.
       </p>
@@ -433,7 +434,7 @@ export function Guide({ name }: { name: string }) {
         Node.js 22.12 or later.
       </p>
       <CliCommand command={initCommand} />
-      <CliCommand command={addCommand("button", framework)} />
+      <AddCommands name="button" framework={framework} />
       <p>
         <Link href="/docs/installation">
           Use the button in {frameworks[framework].label}

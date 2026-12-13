@@ -112,7 +112,7 @@ export async function publishGuides(index, folder) {
     "",
     "## SpanUI CLI",
     "From the project directory with Node.js 22.12 or later, run npx spanui@latest init and then npx spanui@latest add button. Initialization saves settings in spanui.json.",
-    "For one component without setup, use npx spanui@latest add <id> --framework <framework>. Preview with --dry-run. Preserve local edits and compare with npx spanui@latest diff <id>.",
+    "For one component without setup, use npx spanui@latest add <id>. Add -f <framework> to override auto-detection. Preview with --dry-run. Preserve local edits and compare with npx spanui@latest diff <id>.",
     "Run npx spanui@latest mcp for the packaged read-only stdio server.",
     "",
     "## Read-only MCP",

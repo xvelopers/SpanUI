@@ -1,4 +1,5 @@
-import { CliCommand, addCommand } from "./cli-command"
+import { addCommand } from "./cli-command"
+import { ComponentInstallation } from "./component-installation"
 import { frameworks, type Framework } from "@spanui/frameworks"
 import Link from "@/components/site-link"
 import { standalone } from "@spanui/catalog"
@@ -100,7 +101,7 @@ export async function readStandalone(
   const api = standalone[name]
   const examples = withExamples ? await readExamples(framework, name) : []
   const installation =
-    "Or save the source below as " +
+    "Save the source below as src/components/ui/" +
     file +
     " in your " +
     label +
@@ -109,9 +110,16 @@ export async function readStandalone(
     " project. The styles are included."
   const raw = [
     "# " + name,
+    "## Installation",
+    "### Command",
+    "```sh",
+    addCommand(name),
+    "```",
+    "To override auto-detection, run this instead.",
     "```sh",
     addCommand(name, framework),
     "```",
+    "### Manual",
     installation,
     "```" + ext,
     code,
@@ -139,7 +147,6 @@ export async function readStandalone(
     example,
     examples,
     api,
-    installation,
     raw,
     ext,
     name,
@@ -190,66 +197,71 @@ export function StandaloneSource({
         file={data.file}
         code={data.code}
       />
-      <h2 id="installation">Installation</h2>
-      <CliCommand command={addCommand(data.name, data.framework)} />
-      <p>{data.installation}</p>
-      <Code file={data.file} path={data.path} code={data.code} />
-      {data.dependencies.length > 0 && (
-        <>
-          <p>
-            To reuse {data.dependencies.join(", ")} across components, use the
-            arrow next to Copy standalone and choose Copy modular. The ZIP
-            includes all its imports.
-          </p>
-          <ExportActions code={data.modular} path={data.path} />
-          <details>
-            <summary className="mobile-summary">View modular component</summary>
-            <Code
-              file={data.file}
-              path={data.path + "-modular"}
-              code={data.modular}
-            />
+      <ComponentInstallation name={data.name} framework={data.framework}>
+        <p>
+          Copy the code below into <code>src/components/ui/{data.file}</code>.
+          The styles are included.
+        </p>
+        <Code file={data.file} path={data.path} code={data.code} />
+        {data.dependencies.length > 0 && (
+          <>
+            <p>
+              To reuse {data.dependencies.join(", ")} across components, use the
+              arrow next to Copy standalone and choose Copy modular. The ZIP
+              includes all its imports.
+            </p>
+            <ExportActions code={data.modular} path={data.path} />
+            <details>
+              <summary className="mobile-summary">
+                View modular component
+              </summary>
+              <Code
+                file={data.file}
+                path={data.path + "-modular"}
+                code={data.modular}
+              />
+            </details>
+          </>
+        )}
+        {data.family && (
+          <details className="source-details">
+            <summary className="mobile-summary">
+              Grouped imports · {data.family.members.length} components
+            </summary>
+            <p>{data.family.rule}</p>
+            <p>
+              <a download href={data.family.archive}>
+                Download grouped ZIP
+              </a>{" "}
+              and extract the <code>{data.family.name}/</code> and{" "}
+              <code>spanui-parts/</code> folders next to your example. Keep the
+              imports you use. Other families share the same parts folder.
+            </p>
+            <div className="anchored">
+              <CopyButton
+                value={data.family.import}
+                aria-label="Copy grouped import"
+                className="copy-header"
+              />
+              <pre className="source-command">
+                <code>{data.family.import}</code>
+              </pre>
+            </div>
+            <div className="source-links">
+              {data.family.members
+                .filter((id) => id !== data.name)
+                .map((id) => (
+                  <Link
+                    key={id}
+                    href={"/docs/components/" + data.framework + "/" + id}
+                  >
+                    {id}
+                  </Link>
+                ))}
+            </div>
           </details>
-        </>
-      )}
-      {data.family && (
-        <details className="source-details">
-          <summary className="mobile-summary">
-            Grouped imports · {data.family.members.length} components
-          </summary>
-          <p>{data.family.rule}</p>
-          <p>
-            <a download href={data.family.archive}>
-              Download grouped ZIP
-            </a>{" "}
-            and extract the <code>{data.family.name}/</code> and{" "}
-            <code>spanui-parts/</code> folders next to your example. Keep the
-            imports you use. Other families share the same parts folder.
-          </p>
-          <div className="anchored">
-            <CopyButton
-              value={data.family.import}
-              aria-label="Copy grouped import"
-              className="copy-header"
-            />
-            <pre className="source-command">
-              <code>{data.family.import}</code>
-            </pre>
-          </div>
-          <div className="source-links">
-            {data.family.members
-              .filter((id) => id !== data.name)
-              .map((id) => (
-                <Link
-                  key={id}
-                  href={"/docs/components/" + data.framework + "/" + id}
-                >
-                  {id}
-                </Link>
-              ))}
-          </div>
-        </details>
-      )}
+        )}
+      </ComponentInstallation>
       <h2 id="usage">Usage</h2>
       <p>
         Choose <strong>Copy standalone</strong> for one complete file. Open the

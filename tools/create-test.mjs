@@ -34,6 +34,30 @@ async function choose(label, name) {
     .click()
   await page.getByRole("menuitem", { name, exact: true }).click()
 }
+async function openPreviewMenu() {
+  const trigger = page.getByRole("combobox", { name: "Preview", exact: true })
+  await trigger.click()
+  const menu = page.getByRole("listbox", { name: "Preview", exact: true })
+  await menu.waitFor()
+  const anchor = await trigger.boundingBox()
+  const panel = await menu.boundingBox()
+  assert.ok(Math.abs(panel.x - anchor.x) < 1)
+  assert.ok(Math.abs(panel.width - anchor.width) < 1)
+  assert.ok(panel.y >= anchor.y + anchor.height)
+  assert.ok(panel.y + panel.height <= page.viewportSize().height)
+  const options = menu.getByRole("option")
+  assert.equal(await options.count(), componentIds.length + 1)
+  assert.deepEqual(
+    await options.evaluateAll((items) =>
+      items
+        .filter((item) => item.scrollWidth > item.clientWidth)
+        .map((item) => item.textContent)
+    ),
+    [],
+    "Long preview names should wrap inside the menu"
+  )
+  return menu
+}
 async function checkZip(framework) {
   const ready = page.waitForEvent("download")
   await button("Download ZIP", modal).click()
@@ -138,8 +162,8 @@ try {
     await checkZip(id)
   }
   await button("Close", modal).click()
-  await page.getByRole("combobox", { name: "Preview", exact: true }).click()
-  await page.getByRole("option", { name: "Tabs", exact: true }).click()
+  const menu = await openPreviewMenu()
+  await menu.getByRole("option", { name: "Tabs", exact: true }).click()
   for (const id of frameworkIds) {
     const label = frameworks[id].label
     await page
@@ -164,6 +188,16 @@ try {
   await page.reload({ waitUntil: "networkidle" })
   await page.locator('iframe[title="HTML tabs preview"]').waitFor()
   await page.setViewportSize({ width: 360, height: 800 })
+  await openPreviewMenu()
+  const selected = menu.getByRole("option", {
+    name: "Tabs",
+    selected: true,
+    exact: true,
+  })
+  assert.ok(await selected.evaluate((el) => document.activeElement === el))
+  await selected.press("Home")
+  await page.keyboard.press("Enter")
+  await preview.getByRole("heading", { name: "Payout settings" }).waitFor()
   await button("Customize").click()
   await choose("Appearance", "Light")
   await button("Done").click()

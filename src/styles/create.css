@@ -40,16 +40,42 @@
   font-weight: 500;
   background: transparent;
 }
-.cr-top .cr-preview-select:hover {
+.cr-top .cr-preview-select:is(:hover, [aria-expanded="true"]) {
   background: var(--muted);
+}
+.cr-top .cr-preview-select[aria-expanded="true"] svg {
+  transform: rotate(180deg);
 }
 .cr-top .cr-mobile,
 .cr-appearance {
   display: none;
 }
 .cr-top .ui-select-menu {
-  width: 15rem !important;
   max-width: calc(100vw - 1rem);
+  max-height: min(20.5rem, 100dvh - var(--header-height) - 4rem);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 55%, transparent)
+    transparent;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 6px 16px -4px #0002;
+}
+.cr-top .ui-select-menu [role="option"] {
+  padding: 6px 26px 6px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.cr-top .ui-select-menu [role="option"]:focus {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.cr-top .ui-select-menu [aria-selected="true"] {
+  font-weight: 500;
+}
+.cr-top .ui-select-menu [aria-selected="true"]::after {
+  top: 50%;
+  transform: translateY(-60%) rotate(45deg);
 }
 .cr-scroll {
   flex: 1;

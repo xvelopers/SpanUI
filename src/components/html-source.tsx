@@ -1,9 +1,10 @@
-import { CliCommand, addCommand } from "./cli-command"
+import { addCommand } from "./cli-command"
+import { ComponentInstallation } from "./component-installation"
 import { useId, useState } from "react"
 import { SegmentedControl } from "@spanui/react/segmented-control"
 import { Inline } from "@/generated/layouts/inline"
 import { readFileFromRoot } from "@/lib/read-file"
-import { StandalonePreview } from "./standalone-preview"
+import { CopySource, StandalonePreview } from "./standalone-preview"
 import { Code } from "./standalone-source"
 
 export const htmlToc = [
@@ -39,9 +40,11 @@ export async function readHtml(name: string) {
   const raw =
     "# " +
     name +
-    "\n\n```sh\n" +
+    "\n\n## Installation\n\n### Command\n\n```sh\n" +
+    addCommand(name) +
+    "\n```\n\nTo override auto-detection, run this instead.\n\n```sh\n" +
     addCommand(name, "html") +
-    "\n```\n\nPaste this snippet into the body of an HTML page.\n\n```html\n" +
+    "\n```\n\n### Manual\n\nPaste this snippet into the body of an HTML page.\n\n```html\n" +
     code +
     "```"
   return { name, path, code, sources, raw, javascript, examples }
@@ -57,6 +60,12 @@ export function HtmlSource({
   const [variant, setVariant] = useState("default")
   const picker = data.name === "color-picker"
   const current = data.sources[index]
+  const snippet = picker
+    ? data.code.replace(
+        'data-variant="default"',
+        'data-variant="' + variant + '"'
+      )
+    : data.code
   return (
     <>
       {picker && (
@@ -85,25 +94,18 @@ export function HtmlSource({
             : data.name
         }
         file={data.name + ".html"}
-        code={
-          picker
-            ? data.code.replace(
-                'data-variant="default"',
-                'data-variant="' + variant + '"'
-              )
-            : data.code
-        }
+        code={snippet}
       />
-      <h2 id="installation">Installation</h2>
-      <CliCommand command={addCommand(data.name, "html")} />
-      <p>
-        Paste the snippet from <code>ui/{data.name}.html</code> into the body of
-        your page. Or choose <strong>Copy component</strong> to copy it
-        directly.{" "}
-        {data.javascript
-          ? "It includes the styles and plain JavaScript. Keep the script immediately after the markup so it can find the component."
-          : "It uses HTML and CSS only. No JavaScript is required."}
-      </p>
+      <ComponentInstallation name={data.name} framework="html">
+        <p>
+          Copy the snippet and paste it into the <code>&lt;body&gt;</code> of
+          your page.{" "}
+          {data.javascript
+            ? "Keep the included script immediately after the markup."
+            : "It includes all the CSS and needs no JavaScript."}
+        </p>
+        <CopySource key={variant} source={snippet} label="Copy HTML snippet" />
+      </ComponentInstallation>
       {picker && (
         <p>
           Set <code>data-variant</code> to <code>circle</code>,{" "}

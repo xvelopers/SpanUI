@@ -15,13 +15,13 @@ npx spanui@latest add button
 
 The first command saves your framework and destination folder in `spanui.json`. The second adds an editable button with its own CSS.
 
-To skip setup, choose the command for your project.
+You can skip `init` and run `add` directly. SpanUI detects the framework from your project. To choose it explicitly, use `-f`.
 
 | Project | Command | Default file |
 | --- | --- | --- |
-| React | `npx spanui@latest add button --framework react` | `src/components/ui/button.tsx` |
-| Vue | `npx spanui@latest add button --framework vue` | `src/components/ui/button.vue` |
-| HTML | `npx spanui@latest add button --framework html` | `ui/button.html` |
+| React | `npx spanui@latest add button -f react` | `src/components/ui/button.tsx` |
+| Vue | `npx spanui@latest add button -f vue` | `src/components/ui/button.vue` |
+| HTML | `npx spanui@latest add button -f html` | `ui/button.html` |
 
 See the [installation guide](https://spanui.com/docs/installation) for the next step. Add `--dry-run` to preview files before writing.
 

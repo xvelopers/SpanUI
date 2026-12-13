@@ -423,6 +423,72 @@
   background: var(--accent);
 }
 
+.component-install.ui-tabs {
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.component-install.ui-tabs [role="tablist"] {
+  align-self: stretch;
+  gap: 1rem;
+  padding: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
+}
+.component-install.ui-tabs [role="tab"] {
+  flex: none;
+  padding-inline: 0.125rem;
+  height: 2rem;
+  border-radius: 0;
+  cursor: pointer;
+}
+.component-install.ui-tabs [role="tab"]:not(:disabled):hover {
+  background: transparent;
+  color: var(--foreground);
+}
+.component-install [role="tabpanel"] > p {
+  margin-block: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.component-install [role="tabpanel"] > p:first-child {
+  margin-top: 0;
+}
+.install-command {
+  background: var(--code);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.5rem;
+}
+.install-command .cli-command {
+  border: 0;
+  margin: 0;
+  padding: 0.625rem 0.125rem 0.25rem 0.5rem;
+}
+.install-command .ui-segmented-control {
+  background: transparent;
+  padding: 0;
+}
+.install-command .ui-segmented-control[data-size="sm"] {
+  --segment-padding: 0.5rem;
+}
+
+.framework-override {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.framework-override > summary {
+  cursor: pointer;
+  color: var(--muted-foreground);
+}
+.framework-override > summary:hover {
+  color: var(--foreground);
+}
+.install-command .framework-override {
+  margin: 0.25rem 0.5rem;
+}
+.install-command .framework-override .cli-command {
+  padding-inline: 0;
+}
+
 .setup-option {
   border-top: 1px solid var(--border);
   padding-block: 0.875rem;
