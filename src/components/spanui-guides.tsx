@@ -386,6 +386,12 @@ export function Guide({ name }: { name: string }) {
         your project. Each file contains its markup, styles and behavior. You
         can edit it just like any other source file in your app.
       </p>
+      <p id="credits">
+        Thanks to the <a href="https://ui.shadcn.com/">shadcn/ui</a>{" "}
+        contributors. We adapted their component designs, homepage layout,
+        example cards and documentation typography under the{" "}
+        <a href="/license.txt">MIT license</a>.
+      </p>
       <h2>Choose your framework</h2>
       <p>
         Browse <Link href="/standalone/react">React components</Link> or{" "}

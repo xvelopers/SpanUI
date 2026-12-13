@@ -14,6 +14,7 @@ for (const [from, to] of redirects) {
   if (!pages.includes(to) || pages.includes(from))
     throw Error("Invalid redirect " + from + " to " + to)
 }
+await copyFile("LICENSE.md", "public/license.txt")
 const output = (name: string, body: string) => writeFile("public/" + name, body)
 await output(
   "robots.txt",

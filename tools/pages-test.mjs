@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { upstreamName } from "./branding.mjs"
+import { checkBranding } from "./branding.mjs"
 import { readFile } from "node:fs/promises"
 import { strFromU8, unzipSync } from "fflate"
 import { chromium } from "playwright-core"
@@ -23,7 +23,7 @@ async function load(path) {
   assert.ok(html.includes("<h1"), path + " needs prerendered content")
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, "")
   assert.ok(visible.includes("SpanUI"), path + " missing SpanUI branding")
-  assert.ok(!upstreamName.test(visible), path + " contains upstream branding")
+  checkBranding(visible, path)
   const legacy = visible.match(
     /Base UI|React Aria|Radix UI|v0\.dev|vercel\.com|\/docs\/components\/(base|aria|radix)\//i
   )

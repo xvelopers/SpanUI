@@ -6,6 +6,7 @@ dist/
 public/standalone/
 public/llms*.txt
 public/highlight/
+public/license.txt
 public/robots.txt
 public/sitemap.xml
 public/_redirects
