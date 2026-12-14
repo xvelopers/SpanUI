@@ -41,6 +41,27 @@ const directoryBadges = [
     width: 200,
     height: 54,
   },
+  {
+    name: "DodoDirectory",
+    href: "https://dododirectory.com",
+    src: "https://dododirectory.com/badge-light.png",
+    width: 200,
+    height: 54,
+  },
+  {
+    name: "SumoDir",
+    href: "https://sumodir.com",
+    src: "https://sumodir.com/badge.png",
+    width: 200,
+    height: 54,
+  },
+  {
+    name: "DevPages",
+    href: "https://devpages.io",
+    src: "https://devpages.io/badges/listed-on-devpages-dark.svg",
+    width: 200,
+    height: 54,
+  },
 ]
 
 export function HomeFooter({ children }: { children?: React.ReactNode }) {
@@ -55,10 +76,10 @@ export function HomeFooter({ children }: { children?: React.ReactNode }) {
         <ul>
           {directoryBadges.map(({ name, href, src, width, height }) => (
             <li key={href}>
-              <a href={href} target="_blank" rel="noopener">
+              <a href={href} target="_blank" rel="noopener noreferrer">
                 <img
                   src={src}
-                  alt={name}
+                  alt={`Featured on ${name}`}
                   width={width}
                   height={height}
                   loading="lazy"
