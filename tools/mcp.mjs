@@ -1,6 +1,6 @@
 import { createInterface } from "node:readline"
 import { createMcpHandler } from "./mcp-core.mjs"
-import { layoutIds } from "./layouts/index.mjs"
+import { layoutIds } from "../components/layouts.ts"
 import { loadIndex, preview } from "./catalog-files.mjs"
 import { registry, iconModule } from "./icons.mjs"
 import { blocks } from "./blocks.mjs"

@@ -1,3 +1,4 @@
+import { publishBloomStudio } from "./templates.mjs"
 import { publishCreate } from "./create.mjs"
 import { previewHead } from "./preview.mjs"
 import { publishHtml } from "./html.mjs"
@@ -5,6 +6,7 @@ import { componentSource } from "./component-source.mjs"
 import { iconModule, registry, licenses } from "./icons.mjs"
 import { layoutExamples } from "./layouts/examples.mjs"
 import { layoutIds, layoutSource } from "./layouts/index.mjs"
+import { projectFile } from "../components/layouts.ts"
 import { formModules, formFile } from "./form-files.mjs"
 import { strToU8, zipSync } from "fflate"
 import { publishFamilies, publishGuides } from "./agent-files.mjs"
@@ -14,7 +16,7 @@ import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import { compileStyle } from "@vue/compiler-sfc"
 import { build } from "esbuild"
-import { createExports, vueModule } from "./exports.mjs"
+import { createExports, projectSource, vueModule } from "./exports.mjs"
 
 import { formDemos } from "./forms.mjs"
 import { blocks } from "./blocks.mjs"
@@ -148,10 +150,10 @@ for (const filename of ["geist-latin-wght-normal.woff2", "LICENSE"]) {
 for (const framework of adapterIds) {
   const { extension } = frameworks[framework]
   const directory = "fixtures/" + framework
-  await mkdir(directory, { recursive: true })
+  await mkdir(directory + "/ui/layouts", { recursive: true })
   const catalog = iconModule(framework)
   await Promise.all(
-    [directory, source + "/" + framework].map((folder) =>
+    [directory, directory + "/ui", source + "/" + framework].map((folder) =>
       writeFile(folder + "/icons.ts", catalog)
     )
   )
@@ -167,11 +169,15 @@ for (const framework of adapterIds) {
     assert.match(code, /<style[\s>]/, file + " requires embedded CSS")
     assert.doesNotMatch(code, /@apply|@import|tailwindcss|\bcn\(/)
     sources.set(id, code)
+    const path = projectFile(file)
+    const modular = projectSource(path, code)
     await writeFile(
       destination + "/" + framework + "-" + id + "-modular.txt",
-      code
+      modular
     )
-    await writeFile(directory + "/" + file, code)
+    await writeFile(directory + "/" + path, modular)
+    // Component-only demos still use their flat, colocated component files.
+    if (!layoutIds.includes(id)) await writeFile(directory + "/" + file, code)
   }
   const helpers = new Map()
   for (const id of formModules) {
@@ -347,13 +353,14 @@ for (const framework of adapterIds) {
       definition
     )
     const filename = key + "." + extension
-    const { parts, single, helperFiles } = await distribution.emit(
+    const { parts, single, modular, helperFiles } = await distribution.emit(
       preview,
       filename,
       variant.code,
       true
     )
     variant.parts = parts
+    variant.code = modular
     if (helperFiles.length) variant.helpers = helperFiles
     await writeFile(isolated + "/" + filename, single)
     await writeFile(directory + "/" + filename, variant.code)
@@ -372,7 +379,6 @@ for (const framework of adapterIds) {
   }
   for (const [id, block] of Object.entries({
     "app-shell": "layout-01",
-    "side-panel-layout": "layout-02",
     "block-page": "layout-03",
   })) {
     layoutPreviews[id] = blockList.find((b) => b.name === block)
@@ -496,6 +502,7 @@ await build({
 const remaining = docs.filter((id) => !componentIds.includes(id))
 await publishHtml(destination, mcpIndex)
 await publishCreate(destination)
+await publishBloomStudio()
 await publishGuides(mcpIndex, destination)
 await writeFile("fixtures/mcp-index.json", JSON.stringify(mcpIndex))
 // The Worker needs search metadata, not the Node-based example generators.

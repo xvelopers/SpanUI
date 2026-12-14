@@ -1,3 +1,7 @@
+.pl-shell:has(> .pl-dashboard-layout[data-scroll="content"]) {
+  height: 100dvh;
+  grid-template-rows: minmax(0, 1fr);
+}
 .pl-dashboard-layout {
   --paper: var(--background, light-dark(white, #0a0a0a));
   --soft: var(--muted-foreground, light-dark(#737373, #a1a1a1));
@@ -5,6 +9,19 @@
   color: var(--foreground, light-dark(#0a0a0a, #fafafa));
   min-width: 0;
   font: inherit;
+  &[data-scroll="content"] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    & > header {
+      flex: none;
+    }
+    & > main {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+    }
+  }
   &,
   & * {
     box-sizing: border-box;

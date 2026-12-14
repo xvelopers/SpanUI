@@ -168,6 +168,7 @@ export async function checkHomepage(page, base) {
     "Docs",
     "Components",
     "Blocks",
+    "Templates",
     "Charts",
     "Forms",
     "Theming",

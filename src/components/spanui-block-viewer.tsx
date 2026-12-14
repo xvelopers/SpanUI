@@ -12,6 +12,7 @@ import {
 import Link from "@/components/site-link"
 import { Input } from "@spanui/react/input"
 import { helperPath } from "@spanui/form-files"
+import { projectFile } from "@spanui/layouts"
 import {
   formTopics,
   formsPath,
@@ -60,7 +61,8 @@ function Files({
   const ext = "." + frameworks[framework].extension
   const [file, select] = React.useState(main)
   const helpers = block.helpers ?? []
-  const filename = (id: string) => (helpers.includes(id) ? id : id + ext)
+  const filename = (id: string) =>
+    id === main ? id + ext : projectFile(helpers.includes(id) ? id : id + ext)
   const url = helpers.includes(file)
     ? helperPath(framework, file, main)
     : "/standalone/" +

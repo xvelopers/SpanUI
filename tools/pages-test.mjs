@@ -1,3 +1,4 @@
+import { projectFile } from "../components/layouts.ts"
 import assert from "node:assert/strict"
 import { checkBranding } from "./branding.mjs"
 import { readFile } from "node:fs/promises"
@@ -114,9 +115,9 @@ try {
       assert.deepEqual(
         Object.keys(files).sort(),
         [
-          ...parts.map((part) => part + ext),
+          ...parts.map((part) => projectFile(part + ext)),
           "page-" + name + ext,
-          ...helpers,
+          ...helpers.map(projectFile),
         ].sort()
       )
       assert.equal(strFromU8(files["page-" + name + ext]), code)
@@ -126,13 +127,13 @@ try {
             ? key + "-icons.txt"
             : formFile(framework, helper)
         assert.equal(
-          strFromU8(files[helper]),
+          strFromU8(files[projectFile(helper)]),
           await readFile(new URL(path, folder), "utf8")
         )
       }
       for (const part of parts)
         assert.equal(
-          strFromU8(files[part + ext]),
+          strFromU8(files[projectFile(part + ext)]),
           await readFile(
             new URL(framework + "-" + part + "-modular.txt", folder),
             "utf8"

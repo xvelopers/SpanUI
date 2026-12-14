@@ -388,7 +388,75 @@ const block = example(
   tileStyle + ".pl-page .ui-textarea{width:100%;box-sizing:border-box}"
 )
 
+function splitPreview(vue) {
+  const toggle = (label, state, setter) =>
+    `<Button variant="outline"${
+      vue
+        ? ` :aria-pressed="${state}" @click="${state} = !${state}"`
+        : ` aria-pressed={${state}} onClick={()=>${setter}(!${state})}`
+    }>${label}</Button>`
+  const filters = `<div className="split-filters"><strong>Stage</strong>
+    ${toggle("In review only", "inReview", "setInReview")}</div>`
+  const summary = `<div className="split-summary"><strong>Project summary</strong>
+    <dl><div><dt>Projects</dt><dd>${vue ? "{{ inReview ? 2 : 3 }}" : "{inReview ? 2 : 3}"}</dd></div>
+    <div><dt>In review</dt><dd>2</dd></div></dl></div>`
+  const draft =
+    '<li>Summer lookbook <Badge variant="outline">Draft</Badge></li>'
+  const results = `<strong>Projects</strong><ul>
+    <li>Fjord Coffee rebrand <Badge variant="secondary">Review</Badge></li>
+    ${vue ? draft.replace("<li>", '<li v-if="!inReview">') : `{!inReview && ${draft}}`}
+    <li>Studio website <Badge variant="secondary">Review</Badge></li>
+  </ul>`
+  return `<div className="split-demo">
+    <div className="split-toolbar">
+      ${toggle("Filters", "left", "setLeft")}
+      ${toggle("Summary", "right", "setRight")}
+    </div>
+    ${
+      vue
+        ? `<SplitLayout resizable :left-width="240" :right-width="300">
+          <template #left v-if="left">${filters}</template>
+          ${results}
+          <template #right v-if="right">${summary}</template>
+        </SplitLayout>`
+        : `<SplitLayout resizable leftWidth={240} rightWidth={300}
+          left={left && ${filters}} right={right && ${summary}}>
+          ${results}
+        </SplitLayout>`
+    }
+  </div>`
+}
+
+const split = {
+  ...example(
+    "Project filters and summary",
+    370,
+    splitPreview(false),
+    `.split-demo{width:100%;border:1px solid var(--border,light-dark(#e5e5e5,#ffffff20));border-radius:12px;overflow:hidden;box-sizing:border-box}
+    .split-toolbar{display:flex;justify-content:space-between;gap:8px;padding:12px 20px;border-bottom:1px solid var(--border,light-dark(#e5e5e5,#ffffff20))}
+    .split-demo [aria-pressed=true]{background:var(--muted,light-dark(#f5f5f5,#262626));box-shadow:none}
+    .split-demo strong{font-size:16px;font-weight:600;letter-spacing:-.02em}
+    .split-filters{display:grid;gap:20px;padding:0 24px 20px}
+    .split-summary{padding:8px}
+    .split-demo :is(ul,dl){margin:8px 0 0;padding:0}
+    .split-demo :is(li,dl>div){display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:14px}
+    .split-demo :is(li,dl>div)+*{border-top:1px solid var(--pl-border)}
+    .split-demo dt{color:var(--pl-muted)}
+    .split-demo dd{margin:0;font-weight:600}
+    .split-demo [data-stacked] .split-filters{display:flex;align-items:center;justify-content:space-between;padding:0 16px 16px}
+    .split-demo [data-stacked] .split-summary{padding:0}`
+  ),
+  client: true,
+  vue: splitPreview(true),
+  vueSetup: `import {ref} from "vue"
+    const left=ref(true), right=ref(true), inReview=ref(false)`,
+  reactSetup: `const [left,setLeft]=React.useState(true)
+    const [right,setRight]=React.useState(true)
+    const [inReview,setInReview]=React.useState(false)`,
+}
+
 export const layoutExamples = {
+  "split-layout": split,
   stack,
   inline,
   grid,

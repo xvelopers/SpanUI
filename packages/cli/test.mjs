@@ -12,6 +12,7 @@ import {
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { componentIds } from "../../components/catalog.ts"
+import { layoutIds } from "../../components/layouts.ts"
 import { frameworkIds, frameworks } from "../../components/frameworks.ts"
 
 const cwd = mkdtempSync(join(tmpdir(), "spanui-cli-"))
@@ -82,7 +83,16 @@ try {
   )
   console.log("PASS installed", packed.filename, packed.size, "bytes")
   assert.match(invoke("search", "searchable dropdown"), /^combobox /)
-  assert.equal(invoke("list").trim().split(/\r?\n/).length, componentIds.length)
+  assert.equal(
+    invoke("list").trim().split(/\r?\n/).length,
+    componentIds.length + layoutIds.length
+  )
+  assert.equal(
+    invoke("list", "-f", "html").trim().split(/\r?\n/).length,
+    componentIds.length
+  )
+  assert.match(reject("add", "split-layout", "-f", "html"), /Unknown component/)
+  assert.match(invoke("search", "split layout"), /^split-layout /)
   assert.match(
     invoke("view", "color-picker", "-f", "html"),
     /circle, swatch, inline/
@@ -101,6 +111,33 @@ try {
       )
     }
     assert.match(invoke(...args), /^unchanged /)
+    if (fw === "html") continue
+    const layouts = ["add", ...layoutIds, "-f", fw, "-d", dir]
+    invoke(...layouts, "--dry-run")
+    assert.ok(!existsSync(local(dir + "/layouts")))
+    invoke(...layouts)
+    for (const id of layoutIds) {
+      const file = id + "." + frameworks[fw].extension
+      const widget = ["metric-card", "chart-panel"].includes(id)
+      assert.equal(
+        read(dir + (widget ? "/" : "/layouts/") + file),
+        readFileSync(
+          "public/standalone/" + fw + "-" + id + "-standalone.txt",
+          "utf8"
+        )
+      )
+      assert.ok(!existsSync(local(dir + (widget ? "/layouts/" : "/") + file)))
+      if (widget) {
+        const view = invoke("view", id, "-f", fw)
+        assert.ok(
+          view.includes('from "./' + id + (fw === "vue" ? '.vue"' : '"'))
+        )
+        assert.ok(view.includes("dashboard widget"))
+      }
+    }
+    assert.match(invoke("view", "block-page", "-f", fw), /Block Page/)
+    assert.match(invoke(...layouts), /^unchanged /)
+    assert.match(invoke("view", "split-layout", "-f", fw), /docs\/layouts\//)
   }
   console.log("PASS all component copies and idempotent installs")
   write("index.html", "")
@@ -118,6 +155,13 @@ try {
   invoke("add", "button")
   const button = "src/components/ui/button.vue"
   assert.equal(read(button), invoke("view", "button", "--source"))
+  invoke("add", "split-layout", "button")
+  const split = "src/components/ui/layouts/split-layout.vue"
+  assert.equal(read(split), invoke("view", "split-layout", "--source"))
+  write(split, "custom layout\n")
+  assert.match(invoke("diff", "split-layout"), /-custom layout/)
+  assert.match(reject("add", "grid", "split-layout"), /conflict/)
+  assert.ok(!existsSync(local("src/components/ui/layouts/grid.vue")))
   write(button, "local edit\n")
   assert.match(reject("add", "tabs", "button"), /conflict/)
   assert.match(invoke("diff", "button"), /-local edit/)
@@ -135,6 +179,10 @@ try {
   mkdirSync(local("elsewhere"))
   symlinkSync(local("elsewhere"), local("linked"), "junction")
   reject("add", "tabs", "--dir", "linked")
+  mkdirSync(local("safe"))
+  symlinkSync(local("elsewhere"), local("safe/layouts"), "junction")
+  reject("add", "grid", "--dir", "safe")
+  assert.ok(!existsSync(local("elsewhere/grid.vue")))
   assert.ok(!existsSync(local("elsewhere/tabs.vue")))
   console.log("PASS detection, init, diff, conflicts, path checks and symlinks")
   console.log(run([resolve("tools/mcp-test.mjs"), cli]).trim())

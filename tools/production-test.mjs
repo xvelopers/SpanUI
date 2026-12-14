@@ -55,6 +55,27 @@ try {
   await checkCliDocs(browser, base)
   await checkHomepage(page, base)
   await checkComparisons(page, base)
+  await page.setViewportSize({ width: 1600, height: 900 })
+  await page.goto(base + "/templates")
+  const screens = page.getByRole("navigation", { name: "Template screens" })
+  const template = page.frameLocator('iframe[title="Bloom Studio preview"]')
+  await template.locator(".metrics").waitFor()
+  await screens.getByRole("button", { name: "Teams" }).click()
+  await template.locator(".team-list").waitFor()
+  await screens.getByRole("button", { name: "Teams", pressed: true }).waitFor()
+  await template.getByRole("button", { name: "Projects", exact: true }).click()
+  await screens
+    .getByRole("button", { name: "Projects", pressed: true })
+    .waitFor()
+  const archive = await page.locator("a[download]").getAttribute("href")
+  assert.equal(archive, "/standalone/bloom-studio.zip")
+  const templateFiles = unzipSync(
+    new Uint8Array(await (await get(archive)).arrayBuffer())
+  )
+  assert.ok(
+    templateFiles["preview.html"] && templateFiles["ui/layouts/app-shell.vue"]
+  )
+  console.log("PASS template gallery, navigation and ZIP")
   for (const fw of ["react", "vue"]) {
     const route = base + "/docs/components/" + fw + "/select"
     const res = await page.goto(route, { waitUntil: "domcontentloaded" })

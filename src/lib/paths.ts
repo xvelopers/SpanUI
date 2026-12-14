@@ -20,6 +20,7 @@ export function sitePaths() {
   const paths = [
     "/",
     "/create",
+    "/templates",
     ...Object.values(comparisons).map(({ href }) => href),
     ...guides.map(({ name }) => (name ? "/docs/" + name : "/docs")),
   ]
@@ -64,8 +65,13 @@ export function aliases() {
   ])
   for (const fw of frameworkIds) {
     redirects.set("/docs/components/" + fw, "/standalone/" + fw)
-    if (isAdapter(fw))
+    if (isAdapter(fw)) {
       redirects.set("/docs/layouts/" + fw, layoutLinks(fw)[0].href)
+      redirects.set(
+        "/docs/layouts/" + fw + "/side-panel-layout",
+        "/docs/layouts/" + fw + "/split-layout"
+      )
+    }
   }
   for (const { name } of components) {
     const target = "/docs/components/" + defaultFramework + "/" + name

@@ -2,6 +2,7 @@ import { adapterIds, frameworks } from "../components/frameworks.ts"
 import { componentSource } from "./component-source.mjs"
 import { iconNames, iconModule } from "./icons.mjs"
 import { layoutIds } from "./layouts/index.mjs"
+import { projectFile } from "../components/layouts.ts"
 import { formModules, formFile } from "./form-files.mjs"
 import assert from "node:assert/strict"
 import { build } from "esbuild"
@@ -130,20 +131,28 @@ for (const framework of adapterIds) {
       modules.set("icons.ts", iconModule(framework, icons))
       assert.equal(await read(key + "-icons.txt"), modules.get("icons.ts"))
     }
-    const names = [file, ...parts.map((id) => id + ext), ...helpers]
+    const layout = layoutIds.includes(file.slice(0, -ext.length))
+    const project = layout || /^(block-|page-|layout-example-)/.test(file)
+    const names = [
+      layout ? projectFile(file) : file,
+      ...[...parts.map((id) => id + ext), ...helpers].map((path) =>
+        project ? projectFile(path) : path
+      ),
+    ]
     assert.deepEqual(Object.keys(files), names, key)
     for (const entry of names) {
       const code = strFromU8(files[entry])
       assert.equal(
         code,
-        entry === file ? source : modules.get(entry),
+        entry === names[0] ? source : modules.get(posix.basename(entry)),
         key + " " + entry
       )
-      for (const [, part] of code.matchAll(/^import .* from "\.\/([^"]+)"/gm)) {
+      for (const [, part] of code.matchAll(/\bfrom ["'](\.\.?\/[^"']+)["']/g)) {
+        const path = posix.join(posix.dirname(entry), part)
         assert.ok(
-          Object.hasOwn(files, framework === "vue" ? part : part + ext) ||
-            helpers.includes(part + ".ts"),
-          key + " missing " + part
+          Object.hasOwn(files, framework === "vue" ? path : path + ext) ||
+            Object.hasOwn(files, path + ".ts"),
+          key + " missing " + path + " from " + entry
         )
       }
     }
@@ -203,7 +212,7 @@ for (const framework of adapterIds) {
       framework + "-" + id,
       id + ext,
       id === "block-page"
-        ? ["side-panel-layout"]
+        ? ["split-layout"]
         : ["metric-card", "chart-panel"].includes(id)
           ? ["card"]
           : [],

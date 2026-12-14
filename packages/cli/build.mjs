@@ -3,8 +3,12 @@ import { chmod, copyFile, mkdir, readdir, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import assert from "node:assert/strict"
 import { componentIds } from "../../components/catalog.ts"
-import { frameworks, frameworkIds } from "../../components/frameworks.ts"
-import { layoutIds } from "../../tools/layouts/index.mjs"
+import {
+  frameworks,
+  frameworkIds,
+  adapterIds,
+} from "../../components/frameworks.ts"
+import { layoutIds } from "../../components/layouts.ts"
 import { loadIndex, preview } from "../../tools/catalog-files.mjs"
 
 const local = (file) => fileURLToPath(new URL(file, import.meta.url))
@@ -17,6 +21,14 @@ for (const id of componentIds) {
   for (const fw of frameworkIds) {
     const key = fw + "-" + id + ".txt"
     assert.equal(index[id][fw].file, id + "." + frameworks[fw].extension)
+    sources[key] = await preview(key)
+    assert.ok(sources[key].trim(), key)
+  }
+}
+
+for (const id of layoutIds) {
+  for (const fw of adapterIds) {
+    const key = fw + "-" + id + ".txt"
     sources[key] = await preview(key)
     assert.ok(sources[key].trim(), key)
   }
@@ -49,7 +61,6 @@ for (const name of ["registry.json", "lucide-LICENSE", "tabler-LICENSE"]) {
 await copyFile(local("../../LICENSE.md"), local("LICENSE.md"))
 
 // Bundle the repository's MCP implementation with an offline file provider.
-// Only layout IDs are needed at runtime, never the Prettier-based generators.
 await build({
   entryPoints: { cli: local("cli.mjs"), mcp: local("../../tools/mcp.mjs") },
   platform: "node",
@@ -66,12 +77,6 @@ await build({
         builder.onResolve({ filter: /^\.\/catalog-files\.mjs$/ }, () => ({
           path: local("registry.mjs"),
         }))
-        builder.onLoad(
-          { filter: /[\\/]tools[\\/]layouts[\\/]index\.mjs$/ },
-          () => ({
-            contents: "export const layoutIds = " + JSON.stringify(layoutIds),
-          })
-        )
       },
     },
   ],

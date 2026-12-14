@@ -1,6 +1,7 @@
 import { componentIds } from "../components/catalog.ts"
 import { adapterIds, frameworkIds } from "../components/frameworks.ts"
 import { layoutIds } from "./layouts/index.mjs"
+import { projectFile } from "../components/layouts.ts"
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
 import { readFile } from "node:fs/promises"
@@ -188,6 +189,7 @@ try {
     ["global notifications", "sonner"],
     ["movable sections", "layout-03"],
     ["resizable record list", "layout-02"],
+    ["split layout with three columns", "layout-02"],
     ["app shell", "layout-01"],
     ["sign in with split layout", "login-02"],
     ["sign up with social providers", "signup-05"],
@@ -342,10 +344,15 @@ try {
         name,
         format: "files",
       })
-      assert.ok(modules[name + ext])
-      if (["metric-card", "chart-panel"].includes(name))
-        assert.ok(modules["card" + ext])
-      if (name === "block-page") assert.ok(modules["side-panel-layout" + ext])
+      if (["metric-card", "chart-panel"].includes(name)) {
+        assert.ok(modules["ui/" + name + ext])
+        assert.ok(modules["ui/card" + ext])
+        assert.ok(!modules["ui/layouts/" + name + ext])
+      } else assert.ok(modules["ui/layouts/" + name + ext])
+      if (name === "block-page") {
+        assert.ok(modules["ui/layouts/split-layout" + ext])
+        assert.ok(modules["ui/icons.ts"])
+      }
     }
     const blocks = JSON.parse(
       await readFile(new URL(framework + "-blocks.json", root), "utf8")
@@ -368,7 +375,11 @@ try {
         files[key + ext],
         await readFile(new URL(framework + "-" + key + ".txt", root), "utf8")
       )
-      assert.ok(parts.every((part) => files[part + ext]?.includes("<style")))
+      assert.ok(
+        parts.every((part) =>
+          files[projectFile(part + ext)]?.includes("<style")
+        )
+      )
     }
     console.log("PASS MCP", framework, blocks.length, "blocks")
     const pages = JSON.parse(
@@ -388,7 +399,11 @@ try {
       const ext = framework === "vue" ? ".vue" : ".tsx"
       assert.equal(files["page-" + name + ext], code)
       await checkPage(framework, name, files, "page-" + name + ext)
-      assert.ok(parts.every((part) => files[part + ext]?.includes("<style")))
+      assert.ok(
+        parts.every((part) =>
+          files[projectFile(part + ext)]?.includes("<style")
+        )
+      )
     }
   }
   const names = (

@@ -2,6 +2,27 @@
   width: 100%;
   min-width: 0;
 }
+.pl-dashboard-layout[data-scroll="content"] > main > .pl-page {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  &:has(> .pl-panels[data-stacked]) {
+    flex: none;
+    height: auto;
+  }
+  & > .pl-panels {
+    min-height: 0;
+  }
+  & > .pl-panels:not([data-stacked]) {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr);
+    & > :is([data-main], [data-panel], [data-pane="left"]) {
+      position: static;
+      height: 100%;
+      overflow: auto;
+    }
+  }
+}
 .pl-page [data-registry],
 .pl-page [data-announce] {
   display: none;

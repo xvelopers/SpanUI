@@ -1,13 +1,7 @@
 import { primitives, primitiveSource } from "./primitives.mjs"
 import { readFile } from "node:fs/promises"
 import { format } from "prettier"
-export const layoutIds = [
-  "app-shell",
-  "side-panel-layout",
-  "block-page",
-  "block",
-  ...Object.keys(primitives),
-]
+export { layoutIds } from "../../components/layouts.ts"
 const sectionMenu = [
   ["main", "Move to main", "PanelLeft"],
   ["side", "Move to side panel", "PanelRight"],
@@ -30,8 +24,9 @@ const sectionMenu = [
       "</span></button>"
   )
   .join("")
-const blockType = `id:string;title:string;iconPath?:string;placement?:"main"|"side"|"links";rank?:number;count?:number;movable?:boolean;collapsible?:boolean;lazy?:boolean;flush?:boolean`
-const panelType = "storageKey?:string;wide?:boolean"
+const blockType = `id:string;title:string;iconPath?:string;placement?:"main"|"side"|"links";rank?:number;count?:number;movable?:boolean;collapsible?:boolean;defaultCollapsed?:boolean;lazy?:boolean;flush?:boolean`
+const panelType =
+  "storageKey?:string;wide?:boolean;leftWidth?:number;rightWidth?:number"
 const definitions = {
   "app-shell": {
     name: "AppShell",
@@ -40,13 +35,14 @@ const definitions = {
     attrs: "",
     html: "CHILDREN",
   },
-  "side-panel-layout": {
-    name: "SidePanelLayout",
-    props: panelType,
+  "split-layout": {
+    name: "SplitLayout",
+    props: panelType + ";resizable?:boolean",
     fn: "mountPanels",
-    attrs: "data-wide={wide || undefined}",
+    attrs:
+      "data-wide={wide || undefined} data-left-width={leftWidth} data-right-width={rightWidth} data-resizable={resizable || undefined}",
     html:
-      "CHILDREN" +
+      "PANES" +
       ["list", "panel"]
         .map(
           (s) =>
@@ -65,7 +61,7 @@ const definitions = {
     attrs: "data-nav={String(nav !== false)}",
     html: `
  <div hidden data-registry="">CHILDREN</div>
- <SidePanelLayout STORAGE>
+ <SplitLayout STORAGE>
   LIST
   <div data-main="">
    <nav data-section-nav="" aria-label="Page sections"><button type="button" data-act="rail" aria-label="Toggle section labels"><PanelLeftOpenIcon/><PanelLeftCloseIcon/></button><div data-rail=""></div></nav>
@@ -75,22 +71,23 @@ const definitions = {
    <div data-panel-list=""><span hidden data-link-icons=""><CircleAlertIcon/><ChevronRightIcon/></span><div data-links-card=""><div data-zone="links" data-link-list=""></div></div><div data-zone="side"></div></div>
    <div hidden data-link-detail=""><button type="button" data-act="back" aria-label="Back"><ArrowLeftIcon/></button><div data-link-body=""></div></div>
   </aside>
- </SidePanelLayout>
+ </SplitLayout>
  <span data-announce="" aria-live="polite"></span>`,
   },
   block: {
     name: "Block",
     props: blockType,
     attrs:
-      "data-section={id} data-icon={iconPath} data-label={title} data-count={count} data-placement={placement} data-rank={rank} data-movable={String(movable!==false)} data-collapsible={String(collapsible!==false)}",
+      "data-section={id} data-icon={iconPath} data-label={title} data-count={count} data-placement={placement} data-rank={rank} data-movable={String(movable!==false)} data-collapsible={String(collapsible!==false)} data-default-collapsed={defaultCollapsed || undefined}",
     html: `
   <section class="pl-unit" data-unit="" aria-label={title}>
    <header>
    <div role="button" tabindex="0" draggable="true" data-act="handle" aria-label={"Move "+title} aria-description="Drag or use the arrow keys to move" title="Drag or use the arrow keys to move"><GripVerticalIcon/></div>
    <button type="button" data-act="collapse"><span data-title-icon="" hidden={!iconPath}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d={iconPath || ""}/></svg></span><span data-block-title="">TEXT_TITLE</span><small data-block-count="" hidden={!count}>TEXT_COUNT</small><span data-pin-icon=""><PinIcon/></span></button>
+   BLOCK_ACTIONS
    <button data-act="full" type="button" aria-label="Fullscreen"><Maximize2Icon/><Minimize2Icon/></button>
    <button type="button" data-act="options" aria-label={"Options for "+title}><EllipsisIcon/></button>
-   <div popover="auto" data-section-menu="">${sectionMenu}</div>
+   <div popover="auto" data-section-menu="">BLOCK_MENU${sectionMenu}</div>
    </header>
    <div data-body="" data-flush={flush || undefined}>CHILDREN</div>
   </section>`,
@@ -98,7 +95,7 @@ const definitions = {
 }
 const classes = {
   "app-shell": "pl-shell",
-  "side-panel-layout": "pl-panels",
+  "split-layout": "pl-panels",
   "block-page": "pl-page",
   block: "pl-entry",
 }
@@ -106,7 +103,8 @@ export async function layoutSource(id, framework) {
   if (primitives[id]) return primitiveSource(id, framework)
   const { name, props, fn, attrs, html } = definitions[id]
   const vue = framework === "vue",
-    page = id === "block-page"
+    page = id === "block-page",
+    panels = id === "split-layout"
   const css = await readFile(
     new URL("./" + id + ".css", import.meta.url),
     "utf8"
@@ -140,18 +138,41 @@ export async function layoutSource(id, framework) {
         (_, k, v) => " :" + k + '="' + v.replaceAll('"', "'") + '"'
       )
       .replace("CHILDREN", fn ? "<slot/>" : '<slot v-if="shown"/>')
-      .replace("STORAGE", ':storage-key="storageKey" :wide="wide"')
+      .replace(
+        "PANES",
+        '<Panes :main="$slots.default" :left="$slots.left" :right="$slots.right"/>'
+      )
+      .replace("BLOCK_ACTIONS", '<slot name="actions"/>')
+      .replace("BLOCK_MENU", '<slot name="menu"/>')
+      .replace(
+        "STORAGE",
+        ':storage-key="storageKey" :wide="wide" :left-width="leftWidth" :right-width="rightWidth" resizable'
+      )
       .replace(
         "LIST",
-        '<aside v-if="$slots.list" data-list=""><slot name="list"/></aside>'
+        '<aside v-if="$slots.list" data-list=""><slot name="list"/></aside><aside v-else data-list="" data-pane="left"><slot name="left"/></aside>'
       )
       .replace("TEXT_TITLE", "{{ title }}")
       .replace("TEXT_COUNT", "{{ count }}")
     code = `<script setup lang="ts">
  import * as Vue from "vue"
  ${iconImport}
- ${page ? 'import SidePanelLayout from "./side-panel-layout.vue"' : ""}
+ ${page ? 'import SplitLayout from "./split-layout.vue"' : ""}
  ${logic}
+ ${
+   panels
+     ? `// Pass slot functions as props so conditional slots trigger a render.
+ function Panes({main,left,right}:{main?:Vue.Slot;left?:Vue.Slot;right?:Vue.Slot}){
+   const content=main?.()??[]
+   if(content.some(node=>node.props?.["data-main"]!=null))return content
+   return [
+     Vue.h("aside",{"data-list":"","data-pane":"left"},left?.()),
+     Vue.h("section",{"data-main":"","data-pane":"main"},content),
+     Vue.h("aside",{"data-panel":"","data-pane":"right"},right?.())
+   ]
+ }`
+     : ""
+ }
  const props=${page || !fn ? `withDefaults(defineProps<{${props}}>(),${page ? "{nav:true}" : "{movable:true,collapsible:true}"})` : `defineProps<{${props}}>()`}
  const host=Vue.ref<HTMLElement>()
  ${
@@ -166,6 +187,13 @@ export async function layoutSource(id, framework) {
  <template>${template}</template>
  <style>${css}</style>`
   } else {
+    const slots = page
+      ? ["list", "left"]
+      : panels
+        ? ["left", "right"]
+        : id === "block"
+          ? ["actions", "menu"]
+          : []
     const jsx = root
       .replace('ref="host"', "ref={host}")
       .replaceAll("class=", "className=")
@@ -174,18 +202,35 @@ export async function layoutSource(id, framework) {
       .replaceAll("strokeLinecap", "strokeLinecap")
       .replaceAll("stroke-width", "strokeWidth")
       .replace("CHILDREN", fn ? "{children}" : "{shown&&children}")
-      .replace("STORAGE", "storageKey={storageKey} wide={wide}")
-      .replace("LIST", '{list&&<aside data-list="">{list}</aside>}')
+      .replace(
+        "PANES",
+        `{explicit ? children : <>
+        <aside data-list="" data-pane="left">{left}</aside>
+        <section data-main="" data-pane="main">{children}</section>
+        <aside data-panel="" data-pane="right">{right}</aside>
+      </>}`
+      )
+      .replace("BLOCK_ACTIONS", "{actions}")
+      .replace("BLOCK_MENU", "{menu}")
+      .replace(
+        "STORAGE",
+        "storageKey={storageKey} wide={wide} leftWidth={leftWidth} rightWidth={rightWidth} resizable"
+      )
+      .replace(
+        "LIST",
+        '{list?<aside data-list="">{list}</aside>:<aside data-list="" data-pane="left">{left}</aside>}'
+      )
       .replace("TEXT_TITLE", "{title}")
       .replace("TEXT_COUNT", "{count}")
     code = `"use client"
  import * as React from "react"
  ${iconImport}
- ${page ? 'import { SidePanelLayout } from "./side-panel-layout"' : ""}
+ ${page ? 'import { SplitLayout } from "./split-layout"' : ""}
  ${logic}
  const css=\`${css}\`
- export function ${name}({children,${page ? "list," : ""}${names}}:{children?:React.ReactNode;${page ? "list?:React.ReactNode;" : ""}${props}}){
+ export function ${name}({children,${slots.map((s) => s + ",").join("")}${names}}:{children?:React.ReactNode;${slots.map((s) => s + "?:React.ReactNode;").join("")}${props}}){
  const host=React.useRef<HTMLDivElement>(null)
+ ${panels ? `const explicit=React.Children.toArray(children).some(node=>React.isValidElement<{"data-main"?:unknown}>(node)&&node.props["data-main"]!=null)` : ""}
  ${
    fn
      ? `React.useLayoutEffect(()=>${fn}(host.current!,storageKey),[storageKey])`

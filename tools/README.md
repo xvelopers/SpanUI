@@ -120,9 +120,13 @@ Use Stack, Inline, Grid and Container for spacing and sizing. Compose PageHeader
 
 Block standalone exports inline only the modules in the import graph. The build compacts their CSS and drops unused static variants of supported controls. Dynamic bindings keep the full variant set. Choose modular files for the complete variant styles when changing the example. PostCSS and esbuild run only during generation.
 
-The React and Vue versions of AppShell, SidePanelLayout, BlockPage and Block share TypeScript behaviors and CSS under `tools/layouts/`. The generator creates independent modules, standalone copies and examples. Edit the source in that folder and run the standalone build. Use `npm run test:layouts` against the local docs server. Open [React layouts](/docs/layouts/react/app-shell), [Vue layouts](/docs/layouts/vue/app-shell) or [layout examples](/blocks/layouts).
+The React and Vue versions of AppShell, SplitLayout, BlockPage and Block share TypeScript behaviors and CSS under `tools/layouts/`. The generator creates independent modules, standalone copies and examples. Edit the source in that folder and run the standalone build. Use `npm run test:layouts` against the local docs server. Open [React layouts](/docs/layouts/react/app-shell), [Vue layouts](/docs/layouts/vue/app-shell) or [layout examples](/blocks/layouts).
 
-MCP exposes `get_layout` with a framework, module name and optional format (standalone, modular or files). Request the complete examples using `get_page` with layout-01, layout-02 or layout-03. Layout preferences are only stored when a storage key is supplied.
+[React Split Layout](/docs/layouts/react/split-layout) and [Vue Split Layout](/docs/layouts/vue/split-layout) show how to place filters, a summary or both beside a main view. The center fills any unused space. Add `resizable` for adjustable widths. The record browser in layout-02 also supports a toggleable project list and nested details.
+
+MCP exposes `get_layout` with a framework, module name and optional format (standalone, modular, files or example). Request the complete blocks using `get_page` with layout-01, layout-02 or layout-03. Layout preferences are only stored when a storage key is supplied.
+
+Modular layout, page and block ZIPs use `ui/layouts/` for layouts and `ui/` for shared controls, icons and dashboard widgets. MetricCard and ChartPanel keep their existing layout guide URLs and MCP IDs. Keep form helpers beside the entry file. The CLI uses the same layout subfolder relative to its configured UI directory. Single-file copies still embed all local dependencies.
 
 ## Forms
 

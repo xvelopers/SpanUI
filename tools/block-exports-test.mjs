@@ -16,6 +16,22 @@ export async function useStandaloneScripts(page) {
   })
 }
 
+export async function checkPageHeader(header) {
+  assert.equal((await header.boundingBox()).height, 56)
+  const title = header.locator(":scope > :is(h1, [data-page-title]):visible")
+  assert.deepEqual(
+    await title.evaluate((el) => {
+      const divider = getComputedStyle(el, "::before")
+      return [
+        divider.width,
+        divider.height,
+        getComputedStyle(el).borderInlineStartWidth,
+      ]
+    }),
+    ["1px", "16px", "0px"]
+  )
+}
+
 export async function mockClipboard(page) {
   await page.addInitScript(() =>
     Object.defineProperty(navigator, "clipboard", {

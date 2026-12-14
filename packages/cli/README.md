@@ -23,6 +23,10 @@ You can skip `init` and run `add` directly. SpanUI detects the framework from yo
 | Vue | `npx spanui@latest add button -f vue` | `src/components/ui/button.vue` |
 | HTML | `npx spanui@latest add button -f html` | `ui/button.html` |
 
+For React and Vue, `spanui add split-layout` writes to the `layouts/` subfolder of your configured UI directory. For example, `spanui add button split-layout -f vue --dir ui` creates `ui/button.vue` and `ui/layouts/split-layout.vue`. Each CLI file is standalone.
+
+The dashboard widgets `metric-card` and `chart-panel` install directly in the UI directory alongside `card`.
+
 See the [installation guide](https://spanui.com/docs/installation) for the next step. Add `--dry-run` to preview files before writing.
 
 Import `{ Button }` from `./components/ui/button` in `src/App.tsx` or import `Button` from `./components/ui/button.vue` in `src/App.vue`. For HTML, paste the generated snippet into the body and keep any script immediately after the markup.
@@ -34,7 +38,7 @@ npx spanui@latest search "searchable dropdown"
 npx spanui@latest view combobox
 ```
 
-- `npx spanui@latest list` lists all component IDs.
+- `npx spanui@latest list` lists component and layout IDs for your framework.
 - `npx spanui@latest view button --source -f react` prints the exact file.
 - `npx spanui@latest add color-picker -f html --dir widgets` chooses a folder within this project.
 - `npx spanui@latest diff button` compares the local file with this release using Git.

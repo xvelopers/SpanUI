@@ -32,6 +32,11 @@
     display: inline;
   }
 }
+@media (1024px <= width < 1130px) {
+  .trigger {
+    width: 96px;
+  }
+}
 @media (max-width: 1023px) {
   .trigger {
     width: clamp(128px, calc(100vw - 640px), 192px);

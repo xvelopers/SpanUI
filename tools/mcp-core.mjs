@@ -1,4 +1,5 @@
 import { componentIds as names } from "../components/catalog.ts"
+import { projectFile } from "../components/layouts.ts"
 import {
   defaultFramework,
   adapterIds,
@@ -235,7 +236,7 @@ export function createMcpHandler({
     const ext = "." + frameworks[framework].extension
     const key = (block ? "block-" : "page-") + name
     const entry = key + ext
-    const components = parts.map((part) => part + ext)
+    const components = parts.map((part) => projectFile(part + ext))
     if (mode === "manifest")
       return json({
         name,
@@ -243,7 +244,7 @@ export function createMcpHandler({
         framework,
         entry,
         components,
-        ...(helpers.length ? { helpers } : {}),
+        ...(helpers.length ? { helpers: helpers.map(projectFile) } : {}),
       })
     if (mode === "standalone")
       return json({
@@ -255,10 +256,10 @@ export function createMcpHandler({
     if (!code) return invalid("Rebuild the standalone previews first.")
     const files = { [entry]: code }
     if (mode === "full") {
-      for (const file of components)
-        files[file] = await componentFile(framework, file)
+      for (const id of parts)
+        files[projectFile(id + ext)] = await componentFile(framework, id + ext)
       for (const file of helpers)
-        files[file] = await preview(
+        files[projectFile(file)] = await preview(
           file === "icons.ts"
             ? framework + "-" + key + "-icons.txt"
             : formFile(framework, file)
@@ -321,13 +322,14 @@ export function createMcpHandler({
         })
       }
       const files = {
-        [id + ext]: await preview(
-          framework +
-            "-" +
-            id +
-            (format === "standalone" ? "-standalone" : "-modular") +
-            ".txt"
-        ),
+        [format === "standalone" ? id + ext : projectFile(id + ext)]:
+          await preview(
+            framework +
+              "-" +
+              id +
+              (format === "standalone" ? "-standalone" : "-modular") +
+              ".txt"
+          ),
       }
       if (format === "files") {
         const key = framework + "-" + id
@@ -337,12 +339,12 @@ export function createMcpHandler({
             key
           )
         )
-          files["icons.ts"] = await preview(key + "-icons.txt")
+          files["ui/icons.ts"] = await preview(key + "-icons.txt")
         const layouts = JSON.parse(await preview(framework + "-layouts.json"))
         for (const part of layouts[id]) {
           if (!layoutIds.includes(part) && !names.includes(part))
             return invalid("Unknown dependency in layout.")
-          files[part + ext] = await preview(
+          files[projectFile(part + ext)] = await preview(
             framework + "-" + part + "-modular.txt"
           )
         }

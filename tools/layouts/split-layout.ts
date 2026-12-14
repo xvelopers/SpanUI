@@ -24,28 +24,55 @@ function mountPanels(root: HTMLElement, storageKey?: string) {
       } catch {}
   }
   const stack: { detail: HTMLElement; from: HTMLElement }[] = []
+  const named = !!one("[data-pane=main]")
+  const autoList = list?.dataset.pane === "left"
+  const hasContent = (host: HTMLElement) =>
+    Array.from(host.childNodes).some((node) =>
+      node instanceof Element
+        ? !node.matches("style,script,template,[hidden]") &&
+          !(node instanceof HTMLElement && node.style.display === "none")
+        : node.nodeType === Node.TEXT_NODE && !!node.textContent?.trim()
+    )
   function update() {
+    const hasLeft = !!list && (!autoList || hasContent(list))
+    const hasRight =
+      !!panel && (named ? hasContent(panel) : !panel.hasAttribute("data-empty"))
     const width = root.clientWidth,
-      stacked = width < 800,
+      stacked = width < (autoList && hasLeft && hasRight ? 920 : 800),
       wide = stack.length > 0 || root.hasAttribute("data-wide")
-    const room = width >= 1060 || (!panel && width >= 680)
-    const show = !!list && open && room
-    const sideMin = panel && !stacked ? 300 : 0,
+    const room = autoList
+      ? !stacked
+      : width >= 1060 || (!hasRight && width >= 680)
+    const show = hasLeft && (autoList || open) && room
+    const sideMin = hasRight && !stacked ? 300 : 0,
       mainMin = 400
+    const resize = !named || root.hasAttribute("data-resizable")
     const bound = (x: number, min: number, max: number) =>
       Math.max(min, Math.min(x, max))
     const listMax = width - mainMin - sideMin
-    const lw = show ? bound(sizes.list || 280, 220, listMax) : 0
+    const defaultLeft = autoList ? (width <= 925 ? 260 : 320) : 280
+    const lw = show
+      ? bound(
+          (resize && sizes.list) ||
+            Number(root.dataset.leftWidth) ||
+            defaultLeft,
+          220,
+          listMax
+        )
+      : 0
     const sideMax = width - mainMin - lw
     const blockPage = root.parentElement?.classList.contains("pl-page")
+    const customRight =
+      (resize && sizes.panel) || Number(root.dataset.rightWidth)
+    const fraction = (wide || blockPage) && !(autoList && show) ? 0.5 : 0.38
     const sw = sideMin
       ? bound(
-          sizes.panel ||
-            Math.round((width - lw) * (wide || blockPage ? 0.5 : 0.38)),
+          customRight ||
+            (named && !wide ? 320 : Math.round((width - lw) * fraction)),
           300,
           Math.min(
             sideMax,
-            sizes.panel ? sideMax : wide ? 760 : blockPage ? 512 : 510
+            customRight ? sideMax : wide ? 760 : blockPage ? 512 : 510
           )
         )
       : 0
@@ -53,7 +80,11 @@ function mountPanels(root: HTMLElement, storageKey?: string) {
     root.style.setProperty("--panel-width", sw + "px")
     root.toggleAttribute("data-stacked", stacked)
     root.toggleAttribute("data-list-inline", room)
-    if (list) {
+    if (panel && (named || blockPage) && panel.hidden === hasRight)
+      panel.hidden = !hasRight
+    if (list && autoList) {
+      if (list.hidden === hasLeft) list.hidden = !hasLeft
+    } else if (list) {
       if (!room && !list.hasAttribute("popover")) list.popover = "auto"
       if (room) list.removeAttribute("popover")
       list.hidden = room && !show
@@ -68,7 +99,7 @@ function mountPanels(root: HTMLElement, storageKey?: string) {
       [left, lw, 220, listMax],
       [right, sw, 300, sideMax],
     ] as const) {
-      handle.hidden = !value
+      handle.hidden = !resize || !value
       handle.setAttribute("aria-valuenow", String(value))
       handle.setAttribute("aria-valuemin", String(min))
       handle.setAttribute("aria-valuemax", String(max))
@@ -77,6 +108,44 @@ function mountPanels(root: HTMLElement, storageKey?: string) {
   }
   const observer = new ResizeObserver(update)
   observer.observe(root)
+  const changes = new MutationObserver((records) => {
+    if (
+      records.some(
+        ({ target }) =>
+          target === root ||
+          target === list ||
+          target === panel ||
+          target.parentNode === list ||
+          target.parentNode === panel
+      )
+    )
+      update()
+  })
+  changes.observe(root, {
+    attributes: true,
+    attributeFilter: [
+      "data-left-width",
+      "data-right-width",
+      "data-resizable",
+      "data-wide",
+    ],
+  })
+  for (const pane of [list, panel]) {
+    if (!pane) continue
+    if (pane.hasAttribute("data-pane"))
+      changes.observe(pane, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["hidden", "style"],
+      })
+    else if (pane === panel)
+      changes.observe(pane, {
+        attributes: true,
+        attributeFilter: ["data-empty"],
+      })
+  }
   update()
   list?.addEventListener("toggle", update, { signal })
   for (const handle of [left, right]) {
@@ -144,7 +213,7 @@ function mountPanels(root: HTMLElement, storageKey?: string) {
     )
   }
   function display() {
-    if (!panel) return
+    if (!panel || named) return update()
     const active = stack.at(-1)?.detail
     for (const child of panel.children)
       if (child instanceof HTMLElement && child.tagName !== "STYLE")
@@ -167,7 +236,11 @@ function mountPanels(root: HTMLElement, storageKey?: string) {
         "[data-list-toggle],[data-open-detail],[data-back],[data-list-close]"
       )
       if (!button || button.closest(".pl-panels") !== root) return
-      if (button.matches("[data-list-toggle],[data-list-close]") && list) {
+      if (
+        button.matches("[data-list-toggle],[data-list-close]") &&
+        list &&
+        !autoList
+      ) {
         if (list.hasAttribute("popover")) list.togglePopover()
         else {
           open = !open
@@ -219,6 +292,7 @@ function mountPanels(root: HTMLElement, storageKey?: string) {
   return () => {
     controller.abort()
     observer.disconnect()
+    changes.disconnect()
     list?.removeAttribute("popover")
   }
 }

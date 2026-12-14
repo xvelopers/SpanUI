@@ -714,7 +714,7 @@ for (let i = 1; i <= 16; i++) {
   const toolbar = [3, 7].includes(i)
     ? '<PageHeader className="topline">' +
       toggle +
-      '<div className="breadcrumbs"><span>Build your app</span>' +
+      '<div className="breadcrumbs" data-page-title=""><span>Build your app</span>' +
       svg("next") +
       '<h1 data-heading="">Data fetching</h1></div></PageHeader>'
     : bar(title, "", action)

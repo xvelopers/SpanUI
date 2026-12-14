@@ -68,6 +68,7 @@ export const extraGuides = {
 </PageHeader>`,
     notes: [
       "The header renders a native header element. AppShell connects the toggle to the sidebar.",
+      "PageHeader stays 56px tall. A direct h1 gets a centered 16px divider. For breadcrumbs, add data-page-title to their wrapper to use the same divider.",
     ],
   },
   "page-content": {
@@ -79,6 +80,7 @@ export const extraGuides = {
 </PageContent>`,
     notes: [
       "PageContent renders a main landmark. Use it once per page. Its padding decreases from 24 to 16 px on small screens.",
+      "Use <PageContent flush> for split views and other content that supplies its own padding.",
     ],
   },
   "auth-layout": {
@@ -114,6 +116,7 @@ export const extraGuides = {
 </AppShell>`,
     notes: [
       "DashboardLayout marks its section as the inset panel. AppShell handles resizing and navigation.",
+      'The page scrolls by default. Use <DashboardLayout scroll="content"> inside AppShell to keep PageHeader visible while PageContent scrolls. Place both directly inside DashboardLayout.',
     ],
   },
   "sidebar-layout": {

@@ -237,7 +237,7 @@
 .files {
   width: 100%;
   display: grid;
-  grid-template-columns: 235px minmax(0, 1fr);
+  grid-template-columns: min(310px, 40%) minmax(0, 1fr);
   background: var(--background);
   font-size: 14px;
 }

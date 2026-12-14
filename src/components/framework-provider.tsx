@@ -38,6 +38,7 @@ export function FrameworkProvider({ children }: { children: ReactNode }) {
   // The homepage and shared guides have no framework segment in their URL.
   const shared =
     path === "/" ||
+    path === "/templates" ||
     path === comparisons.overview.href ||
     guides.some(({ name }) => path === (name ? "/docs/" + name : "/docs"))
   const current =

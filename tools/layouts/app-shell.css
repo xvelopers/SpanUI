@@ -129,15 +129,15 @@
   margin: 8px;
   box-shadow: 0 1px 3px #00000008;
 }
-.pl-shell > [data-shell-inset] > header {
+.pl-shell > [data-shell-inset] > header:not(.pl-page-header) {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 48px;
+  min-height: var(--shell-header);
   border-bottom: 1px solid var(--shell-line);
   padding: 8px 16px;
 }
-.pl-shell > [data-shell-inset] > header h1 {
+.pl-shell > [data-shell-inset] > header:not(.pl-page-header) h1 {
   font-size: 16px;
   letter-spacing: -0.02em;
   line-height: 18px;
@@ -156,11 +156,11 @@
   border: 0;
   border-radius: 0;
 }
-.pl-shell[data-compact] > [data-shell-inset] > header {
+.pl-shell[data-compact] > [data-shell-inset] > header:not(.pl-page-header) {
   padding: 8px;
   gap: 6px;
 }
-.pl-shell[data-compact] > [data-shell-inset] > header h1 {
+.pl-shell[data-compact] > [data-shell-inset] > header:not(.pl-page-header) h1 {
   padding-inline-start: 8px;
   font-size: 14px;
 }

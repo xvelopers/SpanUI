@@ -4,7 +4,13 @@ import { lstatSync, readFileSync, mkdirSync, writeFileSync } from "node:fs"
 import { join, dirname } from "node:path"
 import { spawnSync } from "node:child_process"
 import { search } from "../../tools/mcp-search.mjs"
-import { isFramework } from "../../components/frameworks.ts"
+import { frameworks, isFramework } from "../../components/frameworks.ts"
+import {
+  layouts,
+  layoutIds,
+  uiFile,
+  isDashboardWidget,
+} from "../../components/layouts.ts"
 import { loadIndex, preview, read } from "./registry.mjs"
 
 const version = read("../package.json").version
@@ -12,8 +18,8 @@ const help = [
   "SpanUI " + version + "  https://spanui.com",
   "",
   "  spanui init                   Save the framework and folder in spanui.json",
-  "  spanui list                   List component IDs",
-  "  spanui search <query>         Find components by name or intent",
+  "  spanui list                   List component and layout IDs",
+  "  spanui search <query>         Find components and layouts by name or intent",
   "  spanui view <id>              Inspect usage and examples, or print --source",
   "  spanui add <id> [id ...]      Copy standalone files and keep local edits",
   "  spanui diff <id> [id ...]     Compare local files with the release using Git",
@@ -184,7 +190,29 @@ async function main() {
       dry
     )
   }
-  const index = loadIndex()
+  const index = { ...loadIndex() }
+  if (framework !== "html") {
+    for (const { slug, title, name } of layouts) {
+      const file = uiFile(slug + "." + frameworks[framework].extension)
+      const path = "./" + uiFile(slug)
+      index[slug] = {
+        description:
+          title +
+          (isDashboardWidget(slug)
+            ? " · SpanUI dashboard widget"
+            : " · SpanUI layout"),
+        usage: "Save as " + dir + "/" + file,
+        [framework]: {
+          file,
+          import:
+            framework === "vue"
+              ? `import ${name} from "${path}.vue"`
+              : `import { ${name} } from "${path}"`,
+          examples: [],
+        },
+      }
+    }
+  }
   if (cmd === "list") {
     check(!args.length, "Usage: spanui list")
     return console.log(Object.keys(index).sort().join("\n"))
@@ -225,12 +253,17 @@ async function main() {
     if (api.import) console.log(api.import)
     if (api.examples.length)
       console.log("Examples", api.examples.map((ex) => ex.suffix).join(", "))
-    console.log("https://spanui.com/docs/components/" + framework + "/" + id)
+    const section = layoutIds.includes(id) ? "layouts" : "components"
+    console.log(
+      "https://spanui.com/docs/" + section + "/" + framework + "/" + id
+    )
     return
   }
-  const plan = entries.map(({ api, source }) =>
-    inspect(join(dir, api.file), source)
-  )
+  const plan = entries.map(({ api, source }) => {
+    const file = join(dir, api.file)
+    destination(dirname(file))
+    return inspect(file, source)
+  })
   if (cmd === "diff") return plan.forEach(diff)
   apply(plan, dry)
 }

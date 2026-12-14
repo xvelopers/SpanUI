@@ -1,10 +1,12 @@
 import { formFile } from "./form-files.mjs"
+import { projectFile } from "../components/layouts.ts"
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { strFromU8, unzipSync } from "fflate"
 import { chromium } from "playwright-core"
 import {
   checkExports,
+  checkPageHeader,
   mockClipboard,
   useStandaloneScripts,
 } from "./block-exports-test.mjs"
@@ -122,7 +124,7 @@ try {
       await section.getByText("Copy file", { exact: true }).click()
       assert.equal(await page.evaluate(() => window.lastCopy), code)
       await section
-        .getByRole("button", { name: parts[0] + ext, exact: true })
+        .getByRole("button", { name: projectFile(parts[0] + ext), exact: true })
         .click()
       await section
         .locator("pre code")
@@ -186,14 +188,27 @@ try {
       await readFile(new URL(key + ".txt", folder), "utf8")
     )
     await dashboard
-      .getByRole("button", { name: "icons.ts", exact: true })
+      .getByRole("button", { name: "ui/icons.ts", exact: true })
       .click()
     await dashboard.getByText("Copy file", { exact: true }).click()
     assert.equal(
       await page.evaluate(() => window.lastCopy),
       await readFile(new URL(key + "-icons.txt", folder), "utf8")
     )
-    await dashboard.getByRole("button", { name: "sidebar" + ext }).click()
+    await dashboard
+      .getByRole("button", { name: "ui/layouts/app-shell" + ext, exact: true })
+      .click()
+    await dashboard.getByText("Copy file", { exact: true }).click()
+    assert.equal(
+      await page.evaluate(() => window.lastCopy),
+      await readFile(
+        new URL(framework + "-app-shell-modular.txt", folder),
+        "utf8"
+      )
+    )
+    await dashboard
+      .getByRole("button", { name: "ui/sidebar" + ext, exact: true })
+      .click()
     await dashboard.getByText("Copy file", { exact: true }).click()
     assert.equal(
       await page.evaluate(() => window.lastCopy),
@@ -217,11 +232,13 @@ try {
       assert.deepEqual(
         Object.keys(archive).sort(),
         [
-          ...["block-" + name, ...parts].map((part) => part + ext),
-          ...helpers,
+          "block-" + name + ext,
+          ...parts.map((part) => projectFile(part + ext)),
+          ...helpers.map(projectFile),
         ].sort()
       )
-      for (const file of Object.keys(archive)) {
+      for (const path of Object.keys(archive)) {
+        const file = path.split("/").at(-1)
         const expected = await readFile(
           new URL(
             file === "icons.ts"
@@ -236,13 +253,20 @@ try {
           ),
           "utf8"
         )
-        assert.equal(strFromU8(archive[file]), expected)
+        assert.equal(strFromU8(archive[path]), expected)
       }
       await page.setViewportSize({ width: 360, height: 800 })
       await go("/standalone/" + key + ".html")
       await page.locator("#app>*").first().waitFor()
       await fit(key)
+      const checkHeader =
+        name.startsWith("sidebar") ||
+        name === "dashboard-01" ||
+        name === "layout-01"
+      const header = page.locator(".pl-page-header").first()
+      if (checkHeader) await checkPageHeader(header)
       await page.setViewportSize({ width: 1260, height: 840 })
+      if (checkHeader) await checkPageHeader(header)
       if (name.startsWith("sidebar")) {
         if (name === "sidebar-13") {
           await page.locator("dialog[open]").waitFor()

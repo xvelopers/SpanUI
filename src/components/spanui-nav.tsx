@@ -32,6 +32,7 @@ export function SpanUIHeader() {
     { href: "/docs", title: "Docs" },
     { href: "/standalone/" + framework, title: "Components" },
     { href: blocksPath(adapter), title: "Blocks" },
+    { title: "Templates", href: "/templates" },
     { title: "Charts", href: "/docs/components/" + framework + "/chart" },
     { href: formsPath(adapter), title: "Forms" },
     { href: "/docs/theming", title: "Theming" },

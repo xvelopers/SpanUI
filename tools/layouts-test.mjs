@@ -5,6 +5,7 @@ import {
   mockClipboard,
   useStandaloneScripts,
   checkExports,
+  checkPageHeader,
 } from "./block-exports-test.mjs"
 const base = process.env.PREVIEW_URL || "http://127.0.0.1:4000"
 const b = await chromium.launch({
@@ -57,10 +58,7 @@ try {
     await page.reload()
     await $("[data-shell-inset] > header").waitFor()
     assert.equal((await $("[data-shell-nav]").boundingBox()).width, 280)
-    assert.equal(
-      (await $("[data-shell-inset] > header").boundingBox()).height,
-      48
-    )
+    await checkPageHeader($("[data-shell-inset] > header"))
     assert.equal(await $(".metrics .ui-card").count(), 4)
     assert.equal(
       await $(".pl-sidebar-content").evaluate((el) => getComputedStyle(el).gap),
@@ -113,6 +111,39 @@ try {
     )
     await $("[data-shell-toggle]").press("Control+b")
     await $("[data-shell-nav]").waitFor()
+    // Apply the opt-in attributes to the same layout in both copy formats.
+    const inset = $("[data-shell-inset]")
+    const content = inset.locator("main")
+    assert.equal(
+      await content.evaluate((el) => getComputedStyle(el).padding),
+      "24px"
+    )
+    await inset.evaluate((el) => {
+      el.dataset.scroll = "content"
+      const main = el.querySelector("main")
+      main.dataset.flush = "true"
+      main.firstElementChild.style.minHeight = "200vh"
+    })
+    for (const viewport of [desktop, mobile]) {
+      await page.setViewportSize(viewport)
+      await page.waitForFunction(
+        () =>
+          document.querySelector(".pl-shell").hasAttribute("data-compact") ===
+          innerWidth <= 850
+      )
+      const header = inset.locator("header")
+      await checkPageHeader(header)
+      const top = (await header.boundingBox()).y
+      assert.deepEqual(
+        await content.evaluate((el) => {
+          el.scrollTop = 100
+          return [getComputedStyle(el).padding, el.scrollTop]
+        }),
+        ["0px", 100]
+      )
+      assert.equal((await header.boundingBox()).y, top)
+      await fit()
+    }
     console.log("PASS", framework, "shell")
     await page.setViewportSize(desktop)
     await go(prefix + "2.html")
@@ -271,12 +302,57 @@ try {
     await option("notes", "side")
     await placement("notes", "side")
     await $("[data-reset-layout]").click()
+    // Reset restores the initial collapsed state without hiding linked details.
+    await $("[data-section=tasks]").evaluate((el) => {
+      el.dataset.defaultCollapsed = "true"
+    })
+    await option("tasks", "reset")
+    assert.equal(await block("tasks").locator("[data-body]").isVisible(), false)
+    await step("tasks", "collapse")
+    assert.equal(await block("tasks").locator("[data-body]").isVisible(), true)
     console.log(
       "PASS",
       framework,
       "movement, state, fullscreen, nested controls, forms"
     )
     const examplePrefix = "/standalone/" + framework + "-layout-example-"
+    await page.setViewportSize(desktop)
+    await go(examplePrefix + "split-layout.html")
+    const pane = (side) => $("[data-pane=" + side + "]")
+    await pane("main").waitFor()
+    const layoutWidth = (await $(".pl-panels").boundingBox()).width
+    await page.getByRole("button", { name: "In review only" }).click()
+    assert.equal(await pane("main").locator("li").count(), 2)
+    await left.press("ArrowRight")
+    assert.equal(await width(left), 272)
+    await left.press("Home")
+    for (const [button, l, r] of [
+      ["Summary", 240, 0],
+      ["Filters", 0, 0],
+      ["Summary", 0, 300],
+      ["Filters", 240, 300],
+    ]) {
+      await page.getByRole("button", { name: button, exact: true }).click()
+      assert.equal(
+        (await pane("main").boundingBox()).width,
+        layoutWidth - l - r
+      )
+      assert.equal(await left.isVisible(), !!l)
+      assert.equal(await right.isVisible(), !!r)
+      assert.equal(await pane("main").locator("li").count(), 2)
+    }
+    await page.setViewportSize(mobile)
+    await $(".pl-panels[data-stacked]").waitFor()
+    assert.equal(await $("[data-resize]:visible").count(), 0)
+    assert.ok(
+      (await pane("left").boundingBox()).y <
+        (await pane("main").boundingBox()).y
+    )
+    assert.ok(
+      (await pane("main").boundingBox()).y <
+        (await pane("right").boundingBox()).y
+    )
+    await fit()
     await page.setViewportSize(desktop)
     await go(examplePrefix + "block.html")
     await placement("notes", "main")
@@ -467,6 +543,14 @@ try {
         await current.waitFor()
         assert.equal(await current.getAttribute("href"), prefix + id)
         const article = $("article")
+        if (id === "block-page") {
+          assert.equal(await current.innerText(), "Block Page")
+          assert.equal(await article.locator("h1").innerText(), "Block Page")
+        }
+        if (["metric-card", "chart-panel"].includes(id)) {
+          const file = id + (framework === "vue" ? ".vue" : ".tsx")
+          await article.getByText("ui/" + file, { exact: true }).waitFor()
+        }
         await checkExports(
           article.locator("[data-slot=layout-module]"),
           framework + "-" + id,
@@ -481,6 +565,19 @@ try {
         )
         assert.ok(!seen.has(src), "Repeated layout preview " + id)
         seen.add(src)
+        if (id === "split-layout") {
+          assert.equal(src, examplePrefix + "split-layout.html")
+          await article
+            .getByRole("heading", { name: "Three resizable columns" })
+            .waitFor()
+          assert.ok(
+            (await article.innerText()).includes(
+              framework === "vue" ? "#left" : "left={"
+            )
+          )
+          await page.goto(base + prefix + "side-panel-layout")
+          assert.equal(page.url(), base + prefix + "split-layout")
+        }
         if (id === "grid") {
           assert.equal(src, examplePrefix + "grid.html")
           await checkExports(
@@ -511,7 +608,9 @@ try {
             titles,
             [...titles].sort((a, b) => a.localeCompare(b, "en"))
           )
-          const components = sidebar.getByRole("region", { name: "Components" })
+          const components = sidebar.getByRole("region", {
+            name: "Components",
+          })
           assert.equal(
             await components
               .getByRole("button", { name: "Grouped" })

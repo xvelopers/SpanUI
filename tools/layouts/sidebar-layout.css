@@ -58,9 +58,6 @@
     overflow: auto;
     scrollbar-width: thin;
   }
-  &[data-variant="flat"] .topline {
-    min-height: 64px;
-  }
   & .ui-sidebar input[type="search"] {
     background: var(--paper);
   }

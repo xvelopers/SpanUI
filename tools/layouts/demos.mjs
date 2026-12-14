@@ -26,10 +26,11 @@ const recordStyles =
   base +
   `
 .studio :is(h1,h2,p){margin:0}
-.studio h1{font-size:24px;letter-spacing:-.7px;line-height:1.3}
-.studio h2{font-size:16px;letter-spacing:-.3px;font-weight:600}
-.studio .text{max-width:65ch;color:var(--subtle);line-height:1.7}
-.studio .pad{padding:clamp(16px,3vw,36px)}
+.studio h1{font-size:24px;letter-spacing:-.7px}
+.studio h2{font-size:16px;font-weight:600}
+.studio :is([data-project],[data-open-detail]){justify-content:flex-start}
+.studio [data-project][aria-current=true]{background:var(--pl-tint)}
+.studio [data-main] .ui-textarea{min-height:96px}
 `
 const projectStyles =
   base +
@@ -121,33 +122,37 @@ root.addEventListener("click",event=>{
  if(id){select(id);page?.dispatchEvent(new CustomEvent("reveal-block",{detail:id}))}
  if(el.closest("[data-reset-layout]")){page?.dispatchEvent(new Event("reset-layout"));select("overview")}
 },{signal})`
-const detail = `<SidePanelLayout storageKey="spanui.demo.records">
+const detail = `<SplitLayout storageKey="spanui.demo.records">
  <aside data-list=""><Stack><Inline><h2>Projects</h2><Button variant="ghost" size="sm" data-list-close="" className="end">Close</Button></Inline>
  ${["Website launch", "Brand refresh", "Product photos"].map((n, i) => '<Button variant="outline" data-project="' + i + '">' + n + "</Button>").join("")}</Stack></aside>
- <div data-main=""><Stack className="pad"><Inline><Button variant="outline" size="sm" data-list-toggle="">${svg("panel")} Projects</Button><Badge variant="secondary" className="end">In progress</Badge></Inline>
- <h1 data-project-title="">Website launch</h1><p className="text" data-summary="">Prepare the new studio website for launch.</p><Separator/>
+ <PageContent data-main=""><Stack><Inline><Button variant="outline" size="sm" data-list-toggle="">${svg("panel")} Projects</Button><Badge variant="secondary" className="end">In progress</Badge></Inline>
+ <h1 data-project-title="">Website launch</h1><p className="dim" data-summary="">Prepare the new studio website for launch.</p><Separator/>
  <h2>Milestones</h2><div data-checklist="">${tasks}</div>
  <h2>Notes</h2><Textarea aria-label="Project notes" placeholder="Add a note…"/>
- <Button data-open-detail="team" variant="outline">View team</Button></Stack></div>
+ <Inline><Button data-open-detail="team" variant="outline">View team</Button></Inline></Stack></PageContent>
  <aside data-panel="" aria-label="Details">
  <div><Card><CardHeader><CardTitle>Project details</CardTitle></CardHeader><CardContent><Stack>
  <Inline><span className="dim">Owner</span><strong className="end">Alex Morgan</strong></Inline>
  <Inline><span className="dim">Priority</span><Badge variant="outline" className="end">High</Badge></Inline><Separator/>
- <Button variant="ghost" data-open-detail="team">${svg("team")} Team ${svg("arrow")}</Button>
- <Button variant="ghost" data-open-detail="files">${svg("folder")} Files ${svg("arrow")}</Button></Stack></CardContent></Card></div>
+ <Button variant="ghost" data-open-detail="team">${svg("team")} Team <ChevronRightIcon className="end"/></Button>
+ <Button variant="ghost" data-open-detail="files">${svg("folder")} Files <ChevronRightIcon className="end"/></Button></Stack></CardContent></Card></div>
  <div data-detail="team" hidden><Stack><div><Button size="sm" variant="ghost" data-back="">← Back</Button></div><h2>Project team</h2>${team}<Button variant="outline" data-open-detail="files">View files</Button></Stack></div>
  <div data-detail="files" hidden><Stack><div><Button size="sm" variant="ghost" data-back="">← Back</Button></div><h2>Files</h2>${files}</Stack></div>
  </aside>
- </SidePanelLayout>`
+ </SplitLayout>`
 const recordLogic = `const notes=root.querySelector("textarea")!
 const checks=Array.from(root.querySelectorAll<HTMLInputElement>("[data-checklist] input"))
 const records=["Prepare the new studio website for launch.","Update the brand guidelines and visual identity.","Organize the next collection shoot."].map(summary=>({summary,note:"",tasks:checks.map(()=>false)}))
 let selected=0
-for(const button of root.querySelectorAll<HTMLButtonElement>("[data-project]")){
+const projects=root.querySelectorAll<HTMLButtonElement>("[data-project]")
+projects[selected].setAttribute("aria-current","true")
+for(const button of projects){
  button.addEventListener("click",()=>{
  records[selected].note=notes.value
  records[selected].tasks=checks.map(el=>el.checked)
+ projects[selected].removeAttribute("aria-current")
  selected=Number(button.dataset.project)
+ button.setAttribute("aria-current","true")
  const record=records[selected]
  root.querySelector("[data-project-title]")!.textContent=button.textContent
  root.querySelector("[data-summary]")!.textContent=record.summary
@@ -211,7 +216,7 @@ const example = (title, body, logic, extra = {}) => ({
 })
 export const layoutBlocks = {
   "layout-02": example(
-    "Resizable side panels with a record list and nested details",
+    "Split layout with a record list and nested details",
     detail,
     recordLogic
   ),

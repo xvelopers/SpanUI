@@ -1,0 +1,377 @@
+import assert from "node:assert/strict"
+import { readFile } from "node:fs/promises"
+import { posix } from "node:path"
+import { projectFile } from "../components/layouts.ts"
+import { unzipSync } from "fflate"
+import { chromium } from "playwright-core"
+import { checkPageHeader } from "./block-exports-test.mjs"
+
+const base = new URL("../public/standalone/", import.meta.url)
+const dev = process.argv.includes("--dev")
+const preview = dev
+  ? new URL(process.env.PREVIEW_URL || "http://127.0.0.1:4175/")
+  : new URL("bloom-studio.html", base)
+if (!dev) {
+  const files = unzipSync(await readFile(new URL("bloom-studio.zip", base)))
+  assert.deepEqual(Buffer.from(files["preview.html"]), await readFile(preview))
+  for (const file of [
+    "App.vue",
+    "Dashboard.vue",
+    "DashboardFeed.vue",
+    "DashboardMetrics.vue",
+    "StudioBadge.vue",
+    "StudioCard.vue",
+    "StudioDialog.vue",
+    "StudioSidebar.vue",
+    "ProjectCards.vue",
+    "SearchPage.vue",
+    "StudioGuide.vue",
+    "StudioCalendar.vue",
+    "WorkspacePage.vue",
+    "WorkspaceResults.vue",
+    "workspace.ts",
+    "ui/calendar.vue",
+    "Detail.vue",
+    "Teams.vue",
+    "Projects.vue",
+    "package.json",
+    "ui/layouts/app-shell.vue",
+    "ui/card.vue",
+    "ui/metric-card.vue",
+    "ui/table.vue",
+    "ui/layouts/block-page.vue",
+    "ui/layouts/block.vue",
+    "ui/layouts/split-layout.vue",
+  ])
+    assert.ok(files[file], file)
+  assert.ok(!files["ui/layouts/metric-card.vue"])
+  for (const name of [
+    "app-shell",
+    "dashboard-layout",
+    "block",
+    "block-page",
+    "split-layout",
+    "page-header",
+    "page-content",
+    "sidebar",
+    "sidebar-menu-item",
+    "card",
+    "metric-card",
+    "badge",
+    "dialog",
+  ]) {
+    assert.deepEqual(
+      Buffer.from(files[projectFile(name + ".vue")]),
+      await readFile(new URL("vue-" + name + "-modular.txt", base)),
+      name + " should match the SpanUI export"
+    )
+  }
+  for (const [file, code] of Object.entries(files)) {
+    if (!file.endsWith(".vue")) continue
+    for (const [, path] of Buffer.from(code)
+      .toString()
+      .matchAll(/from "(\.\.?\/.+?)"/g)) {
+      const target = posix.join(posix.dirname(file), path)
+      assert.ok(
+        files[target] || files[target + ".ts"],
+        file + " needs " + target
+      )
+    }
+  }
+}
+const browser = await chromium.launch({ channel: "chrome" })
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1488, height: 718 },
+    offline: !dev,
+  })
+  const errors = []
+  page.setDefaultTimeout(3500)
+  page.on("pageerror", (error) => errors.push(error.message))
+  page.on("request", (r) => {
+    if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== preview.origin)
+      errors.push(r.url())
+  })
+  const button = (name) => page.getByRole("button", { name, exact: true })
+  const count = () => page.locator("tbody tr").count()
+  await page.goto(preview.href)
+  await page.locator(".metrics").waitFor()
+  await page.locator(".feed .entry").first().waitFor()
+  assert.equal(await page.locator(".feed").count(), 2)
+  assert.equal(
+    await page
+      .locator(".pl-metric-card")
+      .nth(1)
+      .evaluate((el) => getComputedStyle(el).borderLeftWidth),
+    "1px"
+  )
+  const rail = page.locator("[data-shell-nav]")
+  const inset = page.locator("[data-shell-inset]")
+  const checkHeader = () => checkPageHeader(inset.locator("> header"))
+  await checkHeader()
+  const content = page.locator("main")
+  assert.equal((await rail.boundingBox()).width, 280)
+  assert.deepEqual(
+    await inset.evaluate((el) => {
+      const style = getComputedStyle(el)
+      return [style.margin, style.borderRadius, style.borderTopWidth]
+    }),
+    ["8px", "16px", "1px"]
+  )
+  assert.equal(
+    await content.evaluate((el) => getComputedStyle(el).padding),
+    "24px"
+  )
+  assert.equal(
+    await rail
+      .locator(".logo path")
+      .first()
+      .evaluate((el) => getComputedStyle(el).fill),
+    await rail
+      .locator(".create")
+      .evaluate((el) => getComputedStyle(el).backgroundColor),
+    "Flower petals should match the Create button"
+  )
+  await button("Toggle sidebar").click()
+  await page.waitForFunction(
+    () => document.querySelector("[data-shell-nav]").clientWidth === 48
+  )
+  assert.ok(await rail.locator(".logo").isVisible())
+  assert.ok(await rail.locator(".ui-avatar").isVisible())
+  assert.equal(await rail.locator("[data-nav] svg:visible").count(), 11)
+  assert.equal(
+    await rail
+      .locator(".create")
+      .evaluate((el) => getComputedStyle(el).paddingLeft),
+    "0px"
+  )
+  assert.equal(await rail.locator("[data-nav] span:visible").count(), 0)
+  await button("Create").click()
+  await page.getByRole("menuitem", { name: "New project" }).waitFor()
+  await page.keyboard.press("Escape")
+  await button("Projects").click()
+  await page.locator(".toolbar").waitFor()
+  await checkHeader()
+  assert.equal(await rail.getAttribute("data-collapsed"), "true")
+  await button("Toggle sidebar").click()
+  await page.waitForFunction(
+    () => document.querySelector("[data-shell-nav]").clientWidth === 280
+  )
+  await button("View").click()
+  await page.getByRole("menuitem", { name: "Client" }).click()
+  assert.equal(await page.getByRole("columnheader").count(), 5)
+  await button("Reset view").click()
+  await page.locator("footer .ui-select").click()
+  await page.getByRole("option", { name: "5", exact: true }).click()
+  assert.equal(await count(), 5)
+  await button("Last page").click()
+  assert.equal(await count(), 2)
+  await button("Reset view").click()
+  await button("Modified").click()
+  assert.match(
+    await page.locator("tbody tr").first().innerText(),
+    /Northbound city guide/
+  )
+  await button("Reset view").click()
+  await page.locator(".toolbar button.dashed").first().click()
+  await page.getByRole("menuitem", { name: "Production" }).click()
+  assert.equal(await count(), 4)
+  await button("Reset view").click()
+  await page.getByRole("searchbox").fill("Canopy")
+  assert.equal(await count(), 1)
+  await page.getByRole("searchbox").fill("")
+  await page.getByRole("link", { name: "Fjord Coffee rebrand" }).click()
+  const divider = page.getByRole("separator")
+  await divider.waitFor()
+  const projectPane = page.locator(".pl-panels > [data-main]")
+  const originalWidth = (await projectPane.boundingBox()).width
+  await button("Toggle project list").click()
+  await page.getByLabel("Filter projects").fill("Canopy")
+  assert.equal(await divider.count(), 2)
+  assert.ok((await projectPane.boundingBox()).width < originalWidth)
+  await page.locator(".project-list button").click()
+  await page.locator("#trail b").getByText("Canopy booking site").waitFor()
+  await page.getByLabel("Filter projects").fill("Fjord")
+  await page.locator(".project-list button").click()
+  await page.locator("#trail b").getByText("Fjord Coffee rebrand").waitFor()
+  await button("Toggle project list").click()
+  await page.locator("[data-resize=list]").waitFor({ state: "hidden" })
+  assert.equal((await projectPane.boundingBox()).width, originalWidth)
+  await checkHeader()
+  assert.equal(
+    await content.evaluate((el) => getComputedStyle(el).padding),
+    "0px"
+  )
+  const block = (id) => page.locator(`[data-block-id="${id}"]`)
+  const action = (id, name) => block(id).locator(`[data-act="${name}"]`)
+  const option = async (id, name) => {
+    await action(id, "options").click()
+    await action(id, name).click()
+  }
+  assert.equal(await page.locator("[data-block-id]").count(), 8)
+  assert.equal(
+    (await action("details", "options").boundingBox()).x,
+    (await action("deliverables", "options").boundingBox()).x
+  )
+  await action("details", "options").click()
+  await button("Mark as draft").click()
+  await button("Discard changes").click()
+  assert.equal(
+    await action("tasks", "collapse").getAttribute("aria-expanded"),
+    "false"
+  )
+  await button("Add task").click()
+  await page.locator("dialog input").fill("Review the launch brief")
+  await page.locator("dialog button[type=submit]").click()
+  await block("tasks").getByText("Review the launch brief").waitFor()
+  await action("tasks", "full").click()
+  await page.locator("[data-unit]:popover-open").waitFor()
+  await page.keyboard.press("Escape")
+  await action("tasks", "collapse").click()
+  const panelWidth = Number(await divider.getAttribute("aria-valuenow"))
+  await divider.press("ArrowRight")
+  assert.equal(
+    Number(await divider.getAttribute("aria-valuenow")),
+    panelWidth - 32
+  )
+  await page.getByLabel("Description").fill("Updated description")
+  await option("details", "side")
+  await page.locator("[data-zone=side] #description").waitFor()
+  await action("details", "handle").press("ArrowLeft")
+  await page.locator("[data-zone=main] #description").waitFor()
+  await option("details", "reset")
+  await page.locator("[data-link-row=feedback] button").click()
+  await page.getByLabel("Client comment").fill("Ready to approve")
+  await button("Add feedback").click()
+  await block("feedback").getByText("Ready to approve").waitFor()
+  await page.locator("[data-act=back]").click()
+  await button("Save changes").click()
+  assert.ok(await button("Save changes").isDisabled())
+  await page.getByRole("link", { name: "Projects" }).click()
+  await page.getByRole("link", { name: "Fjord Coffee rebrand" }).click()
+  assert.equal(
+    await page.getByLabel("Description").inputValue(),
+    "Updated description"
+  )
+  await page.getByRole("link", { name: "Projects" }).click()
+  await button("New project").click()
+  await page.getByLabel("Project title").fill("Orchard")
+  await page.locator("dialog button[type=submit]").click()
+  await page.locator("#trail b").getByText("Orchard").waitFor()
+  await page.locator("#stage").click()
+  await page.getByRole("option", { name: "Production" }).click()
+  await button("Save changes").click()
+  await page.locator(".summary").getByText("Production").waitFor()
+  await button("Teams").click()
+  await button("New team").waitFor()
+  await checkHeader()
+  await button("New team").click()
+  await page.getByLabel("Team name").fill("Support")
+  await page.locator("dialog button[type=submit]").click()
+  await button("Add members").click()
+  await page.locator("dialog #team-name").fill("Harper")
+  await button("Save").click()
+  await page.locator("tbody").getByText("Harper").waitFor()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator("[data-compact]").waitFor()
+  assert.equal(await inset.evaluate((el) => getComputedStyle(el).margin), "0px")
+  await button("Toggle sidebar").click()
+  await button("Dashboard").click()
+  await page.locator(".metrics").waitFor()
+  await checkHeader()
+  assert.equal(
+    await content.evaluate((el) => getComputedStyle(el).padding),
+    "16px"
+  )
+  assert.equal(
+    await page
+      .locator(".feed")
+      .first()
+      .evaluate((el) => getComputedStyle(el).gap),
+    "0px",
+    "The compact feed must retain its row spacing on mobile"
+  )
+  assert.equal(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+    390
+  )
+  await page.keyboard.press("Control+k")
+  await page.locator("dialog input").fill("Canopy")
+  await page.locator(".results button").click()
+  await page.locator("#trail b").getByText("Canopy booking site").waitFor()
+  await checkHeader()
+  await page.reload()
+  await page.locator("#trail b").getByText("Canopy booking site").waitFor()
+  await option("tasks", "main")
+  await page.locator("[data-zone=main] [data-block-id=tasks]").waitFor()
+  await button("Toggle sidebar").click()
+  await rail.getByRole("button", { name: "Search", exact: true }).click()
+  await button("Filters").click()
+  await page.locator("#query").fill("Fjord")
+  await page.locator("#kind").click()
+  await page.getByRole("option", { name: "Project", exact: true }).click()
+  await page.locator("form[role=search] button[type=submit]").click()
+  await page.waitForURL(/kind=Project/)
+  await button("Open Fjord Coffee rebrand").waitFor()
+  assert.equal(await count(), 1)
+  await page.setViewportSize({ width: 1341, height: 901 })
+  await page.locator(".pl-panels:not([data-stacked])").waitFor()
+  const filters = await page.getByRole("search").boundingBox()
+  assert.equal(
+    await page.locator(".pl-panels > [data-pane]:visible").count(),
+    2
+  )
+  assert.equal(await page.getByRole("separator").count(), 0)
+  const results = await page.getByRole("table").boundingBox()
+  assert.ok(filters.x + filters.width < results.x)
+  await button("Open Fjord Coffee rebrand").click()
+  await page.locator("#description").waitFor()
+  await page.goBack()
+  assert.equal(await page.locator("#query").inputValue(), "Fjord")
+  const navigate = (name) =>
+    rail.getByRole("button", { name, exact: true }).click()
+  await navigate("Clients")
+  await button("Open Fjord Coffee Co.").click()
+  await button("Open Fjord Coffee rebrand").waitFor()
+  assert.equal(await count(), 1)
+  await navigate("My tasks")
+  await button("New task").click()
+  await page.locator("#task").fill("Confirm paper stock")
+  await button("Add task").click()
+  await button("Open Confirm paper stock").click()
+  await block("tasks").getByText("Confirm paper stock").waitFor()
+  await navigate("My tasks")
+  await button("Complete Confirm paper stock").click()
+  assert.equal(await button("Open Confirm paper stock").count(), 0)
+  await navigate("Reviews")
+  await button("Open Fjord Coffee rebrand").click()
+  await block("feedback").waitFor()
+  await navigate("Reviews")
+  await button("Approve Fjord Coffee rebrand").click()
+  await button("Approve").click()
+  await page.locator("dialog").waitFor({ state: "hidden" })
+  assert.equal(await count(), 3)
+  await navigate("Directory")
+  await button("Open Ada Patel").click()
+  await page.locator(".intro h1").getByText("Copywriting").waitFor()
+  await navigate("Studio guide")
+  await button("Prepare a handoff").click()
+  await button("Browse assets").click()
+  await button("Open Booking prototype").click()
+  await block("deliverables").waitFor()
+  await navigate("Calendar")
+  await button("New event").click()
+  await page.locator("#event").fill("Print review")
+  await button("Save event").click()
+  await button("Edit Print review").click()
+  await button("Remove event").click()
+  assert.equal(await button("Edit Print review").count(), 0)
+  assert.deepEqual(errors, [])
+  console.log(
+    "PASS Bloom Studio",
+    dev ? "dev preview" : "offline ZIP",
+    "all sidebar pages, split search, project blocks, editing, resizing and mobile navigation"
+  )
+} finally {
+  await browser.close()
+}

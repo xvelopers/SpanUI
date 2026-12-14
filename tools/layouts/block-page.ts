@@ -28,7 +28,12 @@ function mountBlocks(root: HTMLElement, storageKey?: string) {
       main: [] as string[],
       side: [] as string[],
       links: [] as string[],
-      collapsed: [] as string[],
+      collapsed: Array.from(
+        registry.querySelectorAll<HTMLElement>(
+          ":scope > [data-default-collapsed]"
+        ),
+        (entry) => entry.dataset.section!
+      ),
       pinned: [] as string[],
       expanded: false,
     }
@@ -218,6 +223,10 @@ function mountBlocks(root: HTMLElement, storageKey?: string) {
     rail.replaceChildren(...center.map((r) => item(r, true)))
     links.replaceChildren(...linked.map((r) => item(r, false)))
     find("[data-links-card]").hidden = !linked.length
+    find("[data-panel]").toggleAttribute(
+      "data-empty",
+      !linked.length && !side.length
+    )
     find("[data-panel-list]").hidden = !!active
     detail.hidden = !active
     center.forEach((r, i) => placeNode(zones.main, r.unit, i))
@@ -380,6 +389,8 @@ function mountBlocks(root: HTMLElement, storageKey?: string) {
     "click",
     (event) => {
       const el = event.target as Element
+      const menu = el.closest<HTMLElement>("[data-section-menu]:popover-open")
+      if (menu && el.closest("button")) menu.hidePopover()
       const target = el.closest<HTMLElement>("[data-act],[data-reveal]")
       if (
         !target &&
@@ -426,8 +437,6 @@ function mountBlocks(root: HTMLElement, storageKey?: string) {
           Math.max(6, Math.min(innerHeight - 284, rect.bottom + 4)) + "px"
         return
       }
-      const menu = target.closest<HTMLElement>("[data-section-menu]")
-      if (menu?.matches(":popover-open")) menu.hidePopover()
       if (action === "full") {
         full(row)
         return
@@ -517,6 +526,10 @@ function mountBlocks(root: HTMLElement, storageKey?: string) {
     root.removeAttribute("data-moving")
     dragged = ""
     if (!active) find("[data-links-card]").hidden = !ordered("links").length
+    find("[data-panel]").toggleAttribute(
+      "data-empty",
+      !ordered("links").length && !ordered("side").length
+    )
   }
   // Use one calculation for the preview and the drop, including gaps between cards.
   function destination(
@@ -594,6 +607,7 @@ function mountBlocks(root: HTMLElement, storageKey?: string) {
         e.clientY - rect.top
       )
       root.setAttribute("data-moving", "")
+      find("[data-panel]").removeAttribute("data-empty")
       find("[data-links-card]").hidden = false
       requestAnimationFrame(() => {
         if (source === item) item.setAttribute("data-dragging", "")

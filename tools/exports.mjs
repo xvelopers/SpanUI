@@ -1,14 +1,31 @@
 import { frameworks } from "../components/frameworks.ts"
+import { layoutIds, projectFile } from "../components/layouts.ts"
+import { formModules } from "./form-files.mjs"
 import { iconNames, stripIcons, iconModule } from "./icons.mjs"
 import { blockStyles } from "./block-css.mjs"
 import { createHash } from "node:crypto"
 import assert from "node:assert/strict"
 import { writeFile } from "node:fs/promises"
-import { basename } from "node:path"
+import { basename, posix } from "node:path"
 import { compileScript, compileTemplate, parse } from "@vue/compiler-sfc"
 import { build, transform } from "esbuild"
 import { strToU8, zipSync } from "fflate"
 import ts from "typescript"
+
+// Bundling works on the flat source graph. Relocate imports only for editable files.
+export function projectSource(file, source) {
+  const dir = posix.dirname(file)
+  return source.replace(
+    /(\bfrom ["'])\.\/([\w-]+)(\.vue)?(["'])/g,
+    (_, prefix, id, ext, quote) => {
+      const target = formModules.includes(id)
+        ? id
+        : projectFile(id + (ext || ""))
+      const path = posix.relative(dir, target)
+      return prefix + (path.startsWith(".") ? path : "./" + path) + quote
+    }
+  )
+}
 
 export function vueModule(source, filename) {
   const { descriptor, errors } = parse(source, { filename })
@@ -307,16 +324,25 @@ export function createExports(
       )
     assert.equal(iconNames(single).length, 0, key)
     assert.equal(dependencies(single).length, 0, key)
-    const archive = { [file]: strToU8(source) }
-    for (const id of parts) archive[id + ext] = strToU8(sources.get(id))
-    for (const [name, code] of helperFiles) archive[name] = strToU8(code)
+    const layout = !example && layoutIds.includes(file.slice(0, -ext.length))
+    const project = layout || /^(block-|page-|layout-example-)/.test(file)
+    const entry = layout ? projectFile(file) : file
+    const modular = project ? projectSource(entry, source) : source
+    const archive = { [entry]: strToU8(modular) }
+    for (const id of parts) {
+      const name = project ? projectFile(id + ext) : id + ext
+      const code = sources.get(id)
+      archive[name] = strToU8(project ? projectSource(name, code) : code)
+    }
+    for (const [name, code] of helperFiles)
+      archive[project ? projectFile(name) : name] = strToU8(code)
     const path = destination + "/" + key
     await Promise.all([
-      writeFile(path + ".txt", example ? source : single),
+      writeFile(path + ".txt", example ? modular : single),
       writeFile(path + "-standalone.txt", single),
       writeFile(path + ".zip", zipSync(archive)),
     ])
-    return { parts, single, helperFiles: [...helperFiles.keys()] }
+    return { parts, single, modular, helperFiles: [...helperFiles.keys()] }
   }
   return { emit, iconIndex }
 }

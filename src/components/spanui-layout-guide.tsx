@@ -1,4 +1,5 @@
 import { frameworks, type Framework } from "@spanui/frameworks"
+import { projectFile, isDashboardWidget } from "@spanui/layouts"
 import { extraGuides } from "@spanui/layout-guides"
 import Link from "@/components/site-link"
 import { readFileFromRoot } from "@/lib/read-file"
@@ -41,12 +42,12 @@ const guides = {
       "Import Sidebar separately for styled navigation. For a flat workspace with a sticky header, place the header, main and optional footer directly inside AppShell. This version switches to icons below 1080 px by default and opens a drawer below 760 px.",
     ],
   },
-  "side-panel-layout": {
+  "split-layout": {
     intro:
-      "Give a record its own workspace with a resizable list, a main view and a detail panel with back navigation.",
+      "Start with a main view. Add filters on the left, a summary on the right, or both. The center fills the remaining space.",
     tryIt:
-      "Open Projects to switch records. Choose Team and then View files to try nested details. Drag a divider or focus it and use the arrow keys. Home or a double-click restores the default width.",
-    example: `<SidePanelLayout storageKey="projects">
+      "Toggle Filters and Summary to try all four arrangements. Select In review only to filter the projects. Drag a divider or focus it and use the arrow keys. Home or a double-click resets its width.",
+    example: `<SplitLayout storageKey="projects">
   <aside data-list="">Project list</aside>
   <div data-main="">
     <button type="button" data-list-toggle="">Projects</button>
@@ -59,9 +60,9 @@ const guides = {
       Team members
     </div>
   </aside>
-</SidePanelLayout>`,
+</SplitLayout>`,
     notes: [
-      "Place the optional list, main content and panel directly inside SidePanelLayout. Group default panel content in one div. Give each detail a unique name and open it with data-open-detail.",
+      "Use data-list, data-main and data-panel as direct children for a record browser. Wrap the initial details in one div. Give each detail a unique name and open it with data-open-detail.",
       "Back and Escape return to the previous view. Set wide for a wider panel. Saved widths take priority and are clamped to available space.",
       "The list opens as a popover when there is too little space for three columns. Below 800 px, the detail panel stacks under the main view.",
     ],
@@ -77,8 +78,9 @@ const guides = {
   <Block id="files" title="Files" placement="links" lazy>Files</Block>
 </BlockPage>`,
     notes: [
-      "Use Block as a direct child and keep its id stable. BlockPage includes SidePanelLayout. Use the list prop in React or the list slot in Vue for an optional record list. Set nav to false to hide the section rail.",
+      "Use Block as a direct child and keep its id stable. BlockPage includes SplitLayout. Use the list prop in React or the list slot in Vue for an optional record list. Set nav to false to hide the section rail.",
       "Focus a handle and press Up or Down to reorder. Left and Right move between columns and links. Keep open pins a section. Side cards also support fullscreen and Escape.",
+      "Use the left slot in Vue or left prop in React for a persistent left pane. The right pane appears when blocks are assigned to the side or links.",
       "Dispatch a reveal-block CustomEvent on .pl-page with the section id in detail to open it. Dispatch reset-layout to reset the arrangement. Listen for layout-change to read changes.",
       "Place a single form around the entire page so moving controls remain associated with it. Fields with aria-invalid mark their sections. The example uses SpanUI useForm and runs locally.",
     ],
@@ -102,11 +104,99 @@ const guides = {
     notes: [
       "Use the up and down arrows on a grip to reorder items. Left and right move between the main column, side panel and links. Press Escape to cancel a drag.",
       "Supply a unique string id and a title. Use iconPath for a 24 × 24 SVG path and count for a badge. Choose main, side or links for placement and a numeric rank for the default order.",
+      "Use defaultCollapsed to start a section closed. A saved layout takes precedence until the user resets it. Add header controls with actions and extra options with menu. Use named slots in Vue and React nodes in React.",
       "Set movable to false to lock position or collapsible to false to keep the body visible. Use flush for tables and lists that should reach the block edges. Lazy content in links mounts on first open and stays mounted.",
       "Use the component inside BlockPage to enable its controls. The module download contains Block itself. For the complete example with its parent and dependencies, use the ZIP above.",
     ],
   },
 }
+const splitExamples = [
+  {
+    title: "Filters on the left",
+    vue: `<SplitLayout>
+  <template #left><ProjectFilters /></template>
+  <ProjectResults />
+</SplitLayout>`,
+    react: `<SplitLayout left={<ProjectFilters />}>
+  <ProjectResults />
+</SplitLayout>`,
+  },
+  {
+    title: "Summary on the right",
+    vue: `<SplitLayout>
+  <ProjectResults />
+  <template #right><ProjectSummary /></template>
+</SplitLayout>`,
+    react: `<SplitLayout right={<ProjectSummary />}>
+  <ProjectResults />
+</SplitLayout>`,
+  },
+  {
+    title: "Three resizable columns",
+    vue: `<SplitLayout resizable :left-width="240" :right-width="300">
+  <template #left v-if="showFilters"><ProjectFilters /></template>
+  <ProjectResults />
+  <template #right v-if="showSummary"><ProjectSummary /></template>
+</SplitLayout>`,
+    react: `<SplitLayout
+  resizable
+  leftWidth={240}
+  rightWidth={300}
+  left={showFilters && <ProjectFilters />}
+  right={showSummary && <ProjectSummary />}
+>
+  <ProjectResults />
+</SplitLayout>`,
+  },
+]
+
+function SplitExamples({
+  framework,
+  related,
+}: {
+  framework: Framework
+  related: string
+}) {
+  const vue = framework === "vue"
+  return (
+    <>
+      <p>
+        {vue
+          ? "Put the main view in the default slot and use the left and right slots for side panels."
+          : "Pass the main view as children and use the left and right props for side panels."}{" "}
+        An empty side takes up no space. Omit both sides for a single column.
+        Substitute your own components for the project views below.
+      </p>
+      {splitExamples.map(({ title, ...examples }) => {
+        const code = vue ? examples.vue : examples.react
+        return (
+          <div key={title}>
+            <h3>{title}</h3>
+            <pre>
+              <code>{code}</code>
+            </pre>
+            <div data-not-typeset>
+              <CopySource source={code} label={"Copy " + title.toLowerCase()} />
+            </div>
+          </div>
+        )
+      })}
+      <p>
+        Set <code>{vue ? "left-width" : "leftWidth"}</code> and{" "}
+        <code>{vue ? "right-width" : "rightWidth"}</code> in pixels. Add{" "}
+        <code>resizable</code> to enable the dividers. Panels stack when the
+        layout is narrower than 800 px with one side or 920 px with both.
+      </p>
+      <h2>Record list and nested details</h2>
+      <p>
+        In the <Link href={related}>project browser example</Link>, open
+        Projects to switch records. Choose Team, then View files to explore
+        nested details.
+      </p>
+    </>
+  )
+}
+
 export async function loadLayout({
   framework,
   topic,
@@ -177,15 +267,31 @@ export function LayoutGuide({
         <h2>Install {topic.name}</h2>
         <p>
           Save the component as{" "}
-          <code>{topic.slug + "." + frameworks[framework].extension}</code>. Use
-          the modular ZIP to share components across pages and keep all their
-          style variants. The standalone example above bundles the styles used
-          in the example.
+          <code>
+            {projectFile(topic.slug + "." + frameworks[framework].extension)}
+          </code>
+          .{" "}
+          {isDashboardWidget(topic.slug) ? (
+            <>
+              The modular ZIP puts this dashboard widget and its Card dependency
+              together in <code>ui/</code>.
+            </>
+          ) : (
+            <>
+              The modular ZIP keeps layouts in <code>ui/layouts/</code> and
+              shared components and icons in <code>ui/</code>. Keep these
+              folders together when copying files.
+            </>
+          )}{" "}
+          The standalone copy includes its own dependencies.
         </p>
         <div data-slot="layout-module">
           <ExportActions path={path} code={source} />
         </div>
         <h2>Usage</h2>
+        {topic.slug === "split-layout" && (
+          <SplitExamples framework={framework} related={related} />
+        )}
         <pre>
           <code>{usage}</code>
         </pre>
@@ -199,7 +305,7 @@ export function LayoutGuide({
           <>
             <h2>Remember a layout</h2>
             <p>
-              Pass an optional <code>storageKey</code> to the shell, panel
+              Pass an optional <code>storageKey</code> to the shell, split
               layout or block page. Use a separate key per user and page. The
               layout stores preferences locally. Form values need their own save
               handler.

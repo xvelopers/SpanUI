@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light;
+  --primary: #005c54;
+  --foreground: #0a0a0a;
+  --muted-foreground: #737373;
+  --border: #e5e5e5;
+  --radius: 8px;
+  --ring: #68aaa1;
+  --soft: #737373;
+  --studio-divider: 1px solid var(--border);
+  --shadow: 0 1px 2px #0000000d;
+  font:
+    16px/20px "Figtree Variable",
+    sans-serif;
+  color: var(--foreground);
+}
+
+body {
+  margin: 0;
+  font-size: 14px;
+  background: #fafafa;
+  letter-spacing: 0.01em;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+small {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 16px;
+}
+b {
+  font-weight: 600;
+}
+u {
+  text-underline-offset: 3px;
+  text-decoration: dotted underline #bbb;
+}
+/* Shared layout utilities */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.end {
+  margin-inline-start: auto;
+}
+.truncate {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.intro {
+  margin-bottom: 24px;
+  align-items: flex-start;
+}
+.intro h1 {
+  font-size: 24px;
+  letter-spacing: -0.015em;
+  line-height: 32px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.intro p,
+.intro small {
+  margin-top: 4px;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 8px;
+  color: var(--primary);
+  background: #e7efee;
+}
+@container (max-width: 610px) {
+  .intro {
+    flex-wrap: wrap;
+  }
+  .intro > .grow {
+    flex-basis: 100%;
+  }
+  .intro h1 {
+    font-size: 22px;
+  }
+}
+/* Shared control theme */
+#app .ui-button {
+  font-weight: 400;
+  gap: 8px;
+  letter-spacing: 0.01em;
+}
+#app .ui-button[data-size="lg"] {
+  padding-inline: 12px;
+}
+#app
+  :is(
+    .ui-button[data-variant="outline"],
+    .ui-input,
+    .ui-input-group,
+    .ui-textarea,
+    .ui-select
+  ) {
+  box-shadow: var(--shadow);
+}
+#app :is(.ui-input, .ui-textarea, .ui-select) {
+  padding-inline: 12px;
+}
+#app :is(.ui-input, .ui-textarea, .ui-select, .ui-button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+#app .ui-select svg {
+  opacity: 0.5;
+  width: 16px;
+  height: 16px;
+}
+#app .ui-avatar {
+  box-shadow: none;
+  background: #e4edec;
+  border-radius: 10px;
+  color: var(--primary);
+}

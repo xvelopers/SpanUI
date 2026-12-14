@@ -53,6 +53,10 @@ npx spanui@latest add button
 
 This creates an editable file in your project. To preview the destination first, add `--dry-run`.
 
+For React or Vue, `spanui add split-layout` places the layout in the `layouts/` subfolder of your configured UI directory. In template and block ZIPs, keep `ui/layouts/` alongside the components in `ui/` so relative imports resolve.
+
+Dashboard widgets such as `metric-card` and `chart-panel` live in `ui/` alongside `card`.
+
 ### 3. Use the button
 
 Expand your framework to see how to use the generated file.
@@ -111,6 +115,12 @@ Paste the contents of `ui/button.html` inside the `<body>` of your page. The sni
 3. For React or Vue, save the file with the name shown in the preview and import it into your app. For HTML, paste the snippet into your page body.
 
 For a complete example, choose **Copy standalone** for a single file, **Copy modular** to reuse local imports, or **Download ZIP** for separate files and dependencies.
+
+## Download a template
+
+Open [Templates](https://spanui.com/templates) to try the Bloom Studio dashboard, projects, editor and teams. Download the Vue project and open `preview.html` offline. For development, run `npm install` and `npm run dev` in the extracted folder.
+
+Edit the template in [templates/bloom-studio](templates/bloom-studio). Run `npm run generate` to package the current modular SpanUI files and build both the preview and ZIP. Run `npm run test:templates` to check the download.
 
 ## Create a theme
 

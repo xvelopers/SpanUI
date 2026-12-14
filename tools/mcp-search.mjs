@@ -48,7 +48,7 @@ const aliases = {
   signup: "registration register create account",
   "layout-01": "application shell collapsible sidebar navigation header",
   "layout-02":
-    "side panel layout resizable master detail nested inspector record list",
+    "resizable split layout side panel left right three columns master detail nested inspector record list",
   "layout-03":
     "block page movable sections draggable blocks layout dashboard workspace project detail",
   "form-registration":
@@ -104,7 +104,7 @@ export function search(
     if (kind && kind !== type) return
     if (framework === "html" && type !== "component") return
     const label = normalize(name)
-    const keywords = aliases[name.replace(/-\d+$/, "")] ?? ""
+    const keywords = aliases[name] ?? aliases[name.replace(/-\d+$/, "")] ?? ""
     const fields = [
       terms(name),
       terms(keywords),

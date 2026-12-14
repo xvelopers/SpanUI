@@ -1,4 +1,5 @@
 import { components, layouts } from "./navigation"
+import { dashboardWidgetIds } from "./layouts"
 
 const componentCategories: Record<string, string[]> = {
   Actions: ["button", "button-group", "toggle", "toggle-group"],
@@ -90,7 +91,7 @@ const layoutCategories = {
     "app-shell",
     "auth-layout",
     "dashboard-layout",
-    "side-panel-layout",
+    "split-layout",
   ],
   "Layout Basics": ["container", "grid", "inline", "stack"],
   "Page Sections": ["block", "block-page", "page-content", "page-header"],
@@ -103,7 +104,7 @@ const layoutCategories = {
     "sidebar-menu-item",
     "sidebar-submenu",
   ],
-  "Dashboard Widgets": ["chart-panel", "metric-card"],
+  "Dashboard Widgets": [...dashboardWidgetIds],
 } satisfies Record<string, (typeof layouts)[number]["slug"][]>
 
 export type NavItem = { name: string; title: string }

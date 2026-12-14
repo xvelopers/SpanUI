@@ -25,6 +25,7 @@
     "test:gallery": "cd tools && node gallery-test.mjs",
     "test:pages": "cd tools && node pages-test.mjs",
     "test:forms": "cd tools && node form-core-test.mjs && node forms-test.mjs && node forms-test.mjs --standalone && node form-docs-test.mjs && node form-docs-test.mjs --standalone",
+    "test:templates": "node tools/templates-test.mjs",
     "test:layouts": "cd tools && node layouts-test.mjs && node layouts-test.mjs --standalone",
     "test:blocks": "cd tools && node blocks-test.mjs",
     "build:cli": "node packages/cli/build.mjs",
@@ -44,10 +45,13 @@
     "react-dom": "19.2.3"
   },
   "devDependencies": {
+    "@fontsource-variable/figtree": "5.3.1",
+    "@lucide/vue": "1.91.0",
     "@types/node": "20.19.10",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-vue": "6.1.1",
     "@vue/compiler-sfc": "3.5.47",
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
