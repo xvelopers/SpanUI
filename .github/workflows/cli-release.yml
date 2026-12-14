@@ -109,7 +109,7 @@ jobs:
       startsWith(github.ref, 'refs/tags/cli-v') && needs.package.result == 'success' &&
       (inputs.mode == 'github' || (inputs.mode == 'npm-and-github' && needs.publish.result == 'success'))
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -123,9 +123,18 @@ jobs:
         run: |
           sha256sum --check SHA256SUMS
           tarball="spanui-$VERSION.tgz"
-          for delay in 0 5 15 30; do
-            sleep "$delay"
-            published=$(npm view "spanui@$VERSION" dist.integrity --prefer-online) && break
+          # npm can accept a publish and return 404 during automated review.
+          deadline=$((SECONDS + 900))
+          until published=$(npm view "spanui@$VERSION" dist.integrity --prefer-online --fetch-retries=0 --fetch-timeout=15000 --loglevel=silent); do
+            if (( SECONDS >= deadline )); then
+              echo "::error::npm metadata unavailable for spanui@$VERSION after 15 minutes. Check npm version history and rerun only the release job once public."
+              exit 1
+            fi
+            echo "Waiting for spanui@$VERSION to become available on npm..."
+            sleep 30
           done
-          [[ "$published" == "sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)" ]]
+          [[ "$published" == "sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)" ]] || {
+            echo "::error::The tested tarball does not match the published npm package."
+            exit 1
+          }
           gh release upload "cli-v$VERSION" "$tarball" SHA256SUMS --repo "$GITHUB_REPOSITORY"
