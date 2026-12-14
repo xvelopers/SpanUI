@@ -1,3 +1,4 @@
+import { useSiteAnalytics } from "./site-analytics"
 import { frameworkIds, frameworks } from "@spanui/frameworks"
 import { Container } from "@/generated/layouts/container"
 import { useLocation } from "@tanstack/react-router"
@@ -10,14 +11,18 @@ import { SpanUIHeader } from "@/components/spanui-nav"
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const path = useLocation({ select: (location) => location.pathname })
+  const { settings, notice } = useSiteAnalytics()
   return (
     <div data-slot="layout" className="site-shell">
       <FrameworkProvider>
         <SpanUIHeader />
         <main className="site-main">{children}</main>
       </FrameworkProvider>
-      {path === "/create" ? null : path === "/" ? (
-        <HomeFooter />
+      {notice}
+      {path === "/create" ? (
+        settings
+      ) : path === "/" ? (
+        <HomeFooter>{settings}</HomeFooter>
       ) : (
         <footer className="site-footer">
           <Container size="full" className="footer-links">
@@ -31,6 +36,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
             <Link href="/docs/mcp">MCP</Link>
+            {settings}
           </Container>
         </footer>
       )}

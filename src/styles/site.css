@@ -151,3 +151,58 @@
   font-size: 1rem;
   line-height: 1.5;
 }
+
+.cookie-settings {
+  color: inherit;
+  font: inherit;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.cookie-settings:hover {
+  color: var(--foreground);
+}
+.home-footer .cookie-settings {
+  margin-inline-start: 0.75rem;
+}
+.site-shell > .cookie-settings {
+  position: absolute;
+  bottom: 0;
+  right: 1.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5rem;
+  color: var(--muted-foreground);
+}
+.analytics-notice {
+  position: fixed;
+  inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) auto;
+  z-index: 45;
+  width: min(23rem, calc(100vw - 2rem));
+  padding: 1rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 6px 24px #0001;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.analytics-notice a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.analytics-notice div {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+.analytics-notice .ui-button {
+  flex: 1;
+  min-height: 2rem;
+}
+@media (max-width: 740px) {
+  .site-shell:has(> .cookie-settings) .cr-shell {
+    padding-bottom: 1.5rem;
+  }
+}

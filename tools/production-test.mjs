@@ -1,3 +1,4 @@
+import { checkAnalytics } from "./analytics-test.mjs"
 import { checkCliDocs } from "./cli-docs-test.mjs"
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
@@ -50,6 +51,7 @@ try {
   const page = await browser.newPage()
   const errors = []
   page.on("pageerror", (error) => errors.push(error.message))
+  await checkAnalytics(browser, base)
   await checkCliDocs(browser, base)
   await checkHomepage(page, base)
   await checkComparisons(page, base)
