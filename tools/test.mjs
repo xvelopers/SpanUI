@@ -52,6 +52,23 @@ await page.route("**/*", (route) =>
     : route.abort()
 )
 
+async function waitForFonts() {
+  await page.evaluate(async () => {
+    await document.fonts.load("14px Geist")
+    await document.fonts.ready
+  })
+}
+
+// Finish the font request before a short example navigates to the next page.
+function examplesFor(el) {
+  const prefix = page.url().replace(/\.html$/, "")
+  return async (suffix) => {
+    await page.goto(prefix + "--" + suffix + ".html")
+    await el.waitFor()
+    await waitForFonts()
+  }
+}
+
 const checks = {
   async "number-field"(el) {
     const input = el.getByRole("spinbutton")
@@ -367,8 +384,8 @@ const checks = {
   },
   async "color-picker"(el) {
     await checkColorPicker(el)
-    const prefix = page.url().replace(/\.html$/, "")
-    await page.goto(prefix + "--controlled.html")
+    const example = examplesFor(el)
+    await example("controlled")
     await el.getByRole("button", { name: "Brand color" }).click()
     const field = el.locator("[data-hex]")
     await field.fill("#6c9")
@@ -377,7 +394,7 @@ const checks = {
     await el.getByRole("slider", { name: "Opacity" }).fill("50")
     assert.equal(await page.locator("output").innerText(), "#66cc9980")
     for (const variant of ["swatch-only", "circular"]) {
-      await page.goto(prefix + "--" + variant + ".html")
+      await example(variant)
       const trigger = el.locator("[data-color-trigger]")
       await trigger.waitFor()
       assert.equal(await trigger.innerText(), "")
@@ -386,14 +403,13 @@ const checks = {
       await page.mouse.click(1, 1)
       await field.waitFor({ state: "hidden" })
     }
-    await page.goto(prefix + "--inline.html")
+    await example("inline")
     await field.waitFor()
     assert.equal(await el.locator("[data-color-trigger]").count(), 0)
-    await page.goto(prefix + "--native.html")
+    await example("native")
     await el.locator("input[type=color]").fill("#a41d85")
     assert.equal(await el.locator("input[type=text]").inputValue(), "#A41D85")
-    await page.goto(prefix + "--disabled.html")
-    await el.waitFor()
+    await example("disabled")
     assert.ok(await el.locator("[data-color-trigger]").isDisabled())
   },
   async "segmented-control"(el) {
@@ -405,11 +421,7 @@ const checks = {
     assert.equal(await el.locator(":checked").count(), 1)
     await radios.first().click()
     assert.ok(await radios.first().isChecked())
-    const prefix = page.url().replace(/\.html$/, "")
-    const example = async (suffix) => {
-      await page.goto(prefix + "--" + suffix + ".html")
-      await el.waitFor()
-    }
+    const example = examplesFor(el)
     await example("sizes")
     const heights = await page
       .locator(".ui-segmented-control")
@@ -658,10 +670,7 @@ try {
             .press("ArrowRight")
       }
       await el.waitFor({ state: "visible" })
-      await page.evaluate(async () => {
-        await document.fonts.load("14px Geist")
-        await document.fonts.ready
-      })
+      await waitForFonts()
       // Measure layout before transforms so a rotating SVG has a stable size.
       const box = await el.evaluate((node) => ({
         width: node.clientWidth,
