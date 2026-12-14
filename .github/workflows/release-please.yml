@@ -1,0 +1,40 @@
+name: Prepare SpanUI release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: release-please-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Update the release PR or tag a merged release
+        id: release
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      # A tag created with GITHUB_TOKEN does not trigger a push workflow.
+      - name: Build and publish the exact release tag
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          [[ "$TAG" =~ ^cli-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh workflow run cli-release.yml --repo "$GITHUB_REPOSITORY" \
+            --ref "$TAG" -f mode=npm-and-github -f version="${TAG#cli-v}"

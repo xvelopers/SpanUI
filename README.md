@@ -165,6 +165,8 @@ After running `npm run generate`, build and test the [CLI](packages/cli/README.m
 
 For component changes, include a regression test and verify both copy formats. With the docs server running, use `npm run test:parity` to compare React, Vue and HTML. See [component parity checks](tools/QA.md#component-parity) for coverage and single-file testing.
 
+Use conventional commit titles such as `feat:` and `fix:` for changes that ship with the CLI. [How releases work](packages/cli/RELEASING.md)
+
 ## Build and verify
 
 Use a clean checkout with Node.js 24 and npm. The browser tests also require Chrome.

@@ -1,23 +1,24 @@
 # Releasing the SpanUI CLI
 
-[SpanUI CLI release](https://github.com/xvelopers/SpanUI/actions/workflows/cli-release.yml) uses Node.js 24. Changes to the CLI and its inputs on main run the package checks automatically. The website package stays private.
+[Prepare SpanUI release](https://github.com/xvelopers/SpanUI/actions/workflows/release-please.yml) runs on pushes to `main`. Release Please opens or updates a release PR for conventional commits. Use `fix:` for patches, `feat:` for minor releases and `feat!:` for breaking changes. Use `docs:` or `chore:` for changes that do not need a package release.
 
-## Test a release
+## Review and merge
 
-1. Set the version in `packages/cli/package.json` and merge to main.
-2. Open the workflow and check the package job. The job builds the exports, installs the tarball offline, tests the installed CLI and MCP server, and runs an npm publishing dry run. The artifact includes the tarball and SHA256SUMS.
-3. For a local check run `npm ci`, `npm run generate`, `npm run build:cli` and `npm run test:cli` at the repository root.
+1. Check the release PR's changelog, version and package changes. The root package, lockfile, CLI package and release manifest share one version. The root package stays private.
+2. Merge the PR when you want to publish. Release Please creates the GitHub release and `cli-v<version>` tag. The workflow dispatches [SpanUI CLI release](https://github.com/xvelopers/SpanUI/actions/workflows/cli-release.yml) at that tag.
+3. The CLI workflow builds the component exports, installs the tarball offline and tests the installed CLI and MCP server. It publishes the tested tarball to npm with provenance, compares its integrity against npm and attaches the tarball and `SHA256SUMS` to the release.
 
-## First release
+## Repository setup
 
-1. Verify the npm account, enable two-factor authentication and check the package name. Run the workflow manually on main with mode `github` and the exact version. This creates a GitHub release tagged `cli-v<version>` with the tested tarball and checksum.
-2. Download both files from that release to a clean directory. Check the SHA-256 digest against SHA256SUMS. Use `npm login` and verify the account with `npm whoami`. Publish the downloaded tarball interactively, for example `npm publish ./spanui-0.1.0.tgz --access public --ignore-scripts`. Verify with `npm view spanui@0.1.0 dist.integrity`.
-3. Before the next npm release, configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) under the package settings. Choose GitHub Actions, owner `xvelopers`, repository `SpanUI`, workflow filename `cli-release.yml`, no environment, and allow `npm publish`. Configure this close to the next release because npm requires a successful first publish within two days. The workflow uses OIDC and needs no npm token.
+- Enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings. The workflow creates the PR. A maintainer decides when to merge.
+- Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for the `spanui` package with GitHub owner `xvelopers`, repository `SpanUI`, workflow `cli-release.yml`, no environment and permission to publish. Authentication uses OIDC.
 
-## Subsequent releases
+## Checks and recovery
 
-Choose **Run workflow** on main, enter the new version and select the mode.
+Ordinary pushes that change CLI inputs run package checks without publishing. For a local check, run `npm ci`, `npm run generate`, `npm run build:cli` and `npm run test:cli` from the repository root with Node.js 24.
 
-- **check** builds and tests the package without publishing.
-- **github** creates a GitHub release only. Use this for the first release or for recovery after a successful npm publish if the GitHub release step failed. Verify the checksum against the published package before recovery.
-- **npm-and-github** publishes the tested package with provenance, then creates the GitHub release. Check both the registry and release assets after the run. Use a new version for each new npm release.
+Prefer rerunning failed jobs to reuse the original artifact. If dispatch failed, select the existing release tag in **SpanUI CLI release**, enter its exact numeric version and choose the matching mode.
+
+- **check** builds and tests without publishing. This also works on main.
+- **npm-and-github** publishes and uploads assets. Use only if this version is absent from npm.
+- **github** restores assets after a successful npm publish. The tarball must match npm's integrity hash.

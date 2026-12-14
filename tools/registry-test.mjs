@@ -45,6 +45,7 @@ assert.equal(
 const shared = new Set([
   "/",
   "/create",
+  "/templates",
   comparisons.overview.href,
   ...guides.map(({ name }) => (name ? "/docs/" + name : "/docs")),
 ])
