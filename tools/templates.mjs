@@ -9,11 +9,16 @@ import { iconModule, iconNames } from "./icons.mjs"
 
 const project = fileURLToPath(new URL("../", import.meta.url))
 const output = join(project, "public/standalone")
-const source = join(project, "templates/bloom-studio")
-const root = join(project, "tools/fixtures/bloom-studio")
+export const templates = ["bloom-studio", "fold-pdf"]
 const read = (file) => readFile(file, "utf8")
 
-export async function publishBloomStudio() {
+export async function publishTemplates() {
+  for (const slug of templates) await publishTemplate(slug)
+}
+
+async function publishTemplate(slug) {
+  const source = join(project, "templates", slug)
+  const root = join(project, "tools/fixtures", slug)
   const files = {}
   const icons = new Set()
   // Resolve only the modular files used by the template, including nested imports.
@@ -41,7 +46,7 @@ export async function publishBloomStudio() {
   const pick = (...names) =>
     Object.fromEntries(names.map((name) => [name, versions[name]]))
   const manifest = {
-    name: "spanui-bloom-studio",
+    name: "spanui-" + slug,
     version: "1.0.0",
     private: true,
     type: "module",
@@ -81,7 +86,7 @@ export async function publishBloomStudio() {
       lib: {
         entry: join(root, "main.ts"),
         formats: ["iife"],
-        name: "BloomStudio",
+        name: "SpanUITemplate",
       },
     },
   })
@@ -96,7 +101,7 @@ export async function publishBloomStudio() {
       () => "<script>" + js.replaceAll("</script", "<\\/script") + "</script>"
     )
   files["preview.html"] = Buffer.from(preview)
-  await writeFile(join(output, "bloom-studio.html"), preview)
-  await writeFile(join(output, "bloom-studio.zip"), zipSync(files))
+  await writeFile(join(output, slug + ".html"), preview)
+  await writeFile(join(output, slug + ".zip"), zipSync(files))
 }
-if (import.meta.main) await publishBloomStudio()
+if (import.meta.main) await publishTemplates()

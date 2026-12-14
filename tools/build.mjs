@@ -1,4 +1,4 @@
-import { publishBloomStudio } from "./templates.mjs"
+import { publishTemplates } from "./templates.mjs"
 import { publishCreate } from "./create.mjs"
 import { previewHead } from "./preview.mjs"
 import { publishHtml } from "./html.mjs"
@@ -502,7 +502,7 @@ await build({
 const remaining = docs.filter((id) => !componentIds.includes(id))
 await publishHtml(destination, mcpIndex)
 await publishCreate(destination)
-await publishBloomStudio()
+await publishTemplates()
 await publishGuides(mcpIndex, destination)
 await writeFile("fixtures/mcp-index.json", JSON.stringify(mcpIndex))
 // The Worker needs search metadata, not the Node-based example generators.

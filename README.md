@@ -118,9 +118,9 @@ For a complete example, choose **Copy standalone** for a single file, **Copy mod
 
 ## Download a template
 
-Open [Templates](https://spanui.com/templates) to try the Bloom Studio dashboard, projects, editor and teams. Download the Vue project and open `preview.html` offline. For development, run `npm install` and `npm run dev` in the extracted folder.
+Open [Templates](https://spanui.com/templates) to try the Bloom Studio dashboard or the [FoldPDF document workspace](https://spanui.com/templates#fold-pdf). Download a Vue project and open `preview.html` offline. For development, run `npm install` and `npm run dev` in the extracted folder.
 
-Edit the template in [templates/bloom-studio](templates/bloom-studio). Run `npm run generate` to package the current modular SpanUI files and build both the preview and ZIP. Run `npm run test:templates` to check the download.
+Edit [Bloom Studio](templates/bloom-studio) or [FoldPDF](templates/fold-pdf). Run `npm run generate` to package the current modular SpanUI files and build each preview and ZIP. Run `npm run test:templates` to check the downloads.
 
 ## Create a theme
 

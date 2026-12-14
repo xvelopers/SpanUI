@@ -5,6 +5,7 @@ import { projectFile } from "../components/layouts.ts"
 import { unzipSync } from "fflate"
 import { chromium } from "playwright-core"
 import { checkPageHeader } from "./block-exports-test.mjs"
+import { checkFoldPDF } from "./fold-pdf-test.mjs"
 
 const base = new URL("../public/standalone/", import.meta.url)
 const dev = process.argv.includes("--dev")
@@ -81,6 +82,7 @@ if (!dev) {
 }
 const browser = await chromium.launch({ channel: "chrome" })
 try {
+  if (!dev) await checkFoldPDF(browser, base)
   const page = await browser.newPage({
     viewport: { width: 1488, height: 718 },
     offline: !dev,

@@ -54,6 +54,27 @@
 .page nav {
   gap: 2px;
 }
+.page .templates {
+  gap: 6px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.templates a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+}
+.templates a:hover,
+.templates a[data-selected="true"] {
+  background: var(--muted);
+  color: var(--foreground);
+}
 .preview {
   margin: 12px auto 16px;
   overflow: hidden;

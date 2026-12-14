@@ -98,7 +98,10 @@ for (const folder of ["dist/client/"]) {
     if (name === "license.txt" || name === "docs/index.html") continue
     if (name.endsWith(".zip")) {
       for (const [path, bytes] of Object.entries(unzipSync(await read(file)))) {
-        if (name === "standalone/bloom-studio.zip" && path === "LICENSE.md")
+        if (
+          /^standalone\/(bloom-studio|fold-pdf)\.zip$/.test(name) &&
+          path === "LICENSE.md"
+        )
           assert.deepEqual(Buffer.from(bytes), await read("LICENSE.md"))
         else check(bytes, file + "/" + path)
         entries++

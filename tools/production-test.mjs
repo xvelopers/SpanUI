@@ -75,7 +75,26 @@ try {
   assert.ok(
     templateFiles["preview.html"] && templateFiles["ui/layouts/app-shell.vue"]
   )
-  console.log("PASS template gallery, navigation and ZIP")
+  await page.getByRole("link", { name: "FoldPDF", exact: true }).click()
+  const fold = page.frameLocator('iframe[title="FoldPDF preview"]')
+  await fold.getByRole("heading", { name: "Start" }).waitFor()
+  await screens.getByRole("button", { name: "Editor", exact: true }).click()
+  await fold.getByRole("toolbar", { name: "Editor toolbar" }).waitFor()
+  await screens.getByRole("button", { name: "Settings", exact: true }).click()
+  await fold.getByRole("heading", { name: "Appearance" }).waitFor()
+  await screens.getByRole("button", { name: "New document" }).click()
+  await fold.getByRole("heading", { name: "New document" }).waitFor()
+  await fold.getByRole("button", { name: "Back to start" }).click()
+  await screens.getByRole("button", { name: "Start", pressed: true }).waitFor()
+  assert.equal(
+    await page.locator("a[download]").getAttribute("href"),
+    "/standalone/fold-pdf.zip"
+  )
+  await get("/standalone/fold-pdf.zip")
+  await page.reload()
+  await fold.getByRole("complementary", { name: "Discover" }).waitFor()
+  assert.equal(await page.locator("h1").innerText(), "FoldPDF")
+  console.log("PASS template gallery, navigation and ZIPs")
   for (const fw of ["react", "vue"]) {
     const route = base + "/docs/components/" + fw + "/select"
     const res = await page.goto(route, { waitUntil: "domcontentloaded" })
