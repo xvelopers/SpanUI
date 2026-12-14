@@ -20,7 +20,7 @@
     "test:parity": "node tools/parity-test.mjs",
     "test:production": "node tools/distribution-test.mjs && node tools/production-test.mjs --full",
     "test:integration": "cd tools && node registry-test.mjs && node shared-behavior-test.mjs && node collections-test.mjs && node workflows-test.mjs",
-    "test:exports": "cd tools && node exports-test.mjs && node html-test.mjs && node form-core-test.mjs && node test.mjs && node test.mjs --standalone && node mcp-test.mjs",
+    "test:exports": "cd tools && node exports-test.mjs && node html-test.mjs && node form-core-test.mjs && node test.mjs && node test.mjs --standalone && node mcp-test.mjs && node mcp-test.mjs --http",
     "test:p0": "cd tools && node p0-test.mjs",
     "test:gallery": "cd tools && node gallery-test.mjs",
     "test:pages": "cd tools && node pages-test.mjs",

@@ -498,6 +498,24 @@ await publishHtml(destination, mcpIndex)
 await publishCreate(destination)
 await publishGuides(mcpIndex, destination)
 await writeFile("fixtures/mcp-index.json", JSON.stringify(mcpIndex))
+// The Worker needs search metadata, not the Node-based example generators.
+const summaries = (group) =>
+  Object.fromEntries(
+    Object.entries(group).map(([id, { title, parts }]) => [
+      id,
+      { title, parts },
+    ])
+  )
+await writeFile(
+  "fixtures/mcp-worker.json",
+  JSON.stringify({
+    layoutIds,
+    registry,
+    licenses,
+    blocks: summaries(blocks),
+    pages: summaries(pages),
+  })
+)
 await writeFile(
   destination + "/index.json",
   JSON.stringify({ converted: componentIds, remaining }, null, 2)

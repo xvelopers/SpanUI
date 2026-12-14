@@ -1,3 +1,4 @@
+import { serveMcp } from "./mcp-http.mjs"
 import { aliases, sitePaths } from "../src/lib/paths.ts"
 
 const redirects = aliases()
@@ -12,6 +13,7 @@ export default {
       return Response.redirect(url, 308)
     }
     const path = url.pathname.replace(/\/$/, "") || "/"
+    if (path === "/mcp") return serveMcp(request, env)
     const target = redirects.get(path)
     if (target) {
       url.pathname = target

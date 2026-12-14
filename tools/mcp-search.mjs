@@ -1,6 +1,4 @@
 import { defaultFramework } from "../components/frameworks.ts"
-import { blocks } from "./blocks.mjs"
-import { pages } from "./pages.mjs"
 
 // Phrases agents use for controls whose catalog names differ.
 const aliases = {
@@ -95,7 +93,8 @@ function terms(text) {
 
 export function search(
   index,
-  { query, kind, framework = defaultFramework, limit = 5 }
+  { query, kind, framework = defaultFramework, limit = 5 },
+  { blocks = {}, pages = {} } = {}
 ) {
   const phrase = normalize(query)
   if (!phrase) return []

@@ -7,27 +7,35 @@ import { readFile } from "node:fs/promises"
 import { createInterface } from "node:readline"
 import { fileURLToPath } from "node:url"
 
-const proc = spawn(
-  process.execPath,
-  process.argv[2]
-    ? [process.argv[2], "mcp"]
-    : [fileURLToPath(new URL("./mcp.mjs", import.meta.url))]
-)
-const responses = createInterface({ input: proc.stdout })[
-  Symbol.asyncIterator
-]()
+function stdio() {
+  const proc = spawn(
+    process.execPath,
+    process.argv[2]
+      ? [process.argv[2], "mcp"]
+      : [fileURLToPath(new URL("./mcp.mjs", import.meta.url))]
+  )
+  const responses = createInterface({ input: proc.stdout })[
+    Symbol.asyncIterator
+  ]()
+  return {
+    close: () => proc.stdin.end(),
+    async exchange(message) {
+      proc.stdin.write(JSON.stringify(message) + "\n")
+      if ("id" in message) return JSON.parse((await responses.next()).value)
+    },
+  }
+}
+const transport =
+  process.argv[2] === "--http" ? await import("./mcp-http-test.mjs") : stdio()
 let id = 0
 async function send(method, params, notify = false) {
-  proc.stdin.write(
-    JSON.stringify({
-      jsonrpc: "2.0",
-      method,
-      params,
-      ...(notify ? {} : { id: ++id }),
-    }) + "\n"
-  )
+  const response = await transport.exchange({
+    jsonrpc: "2.0",
+    method,
+    params,
+    ...(notify ? {} : { id: ++id }),
+  })
   if (notify) return
-  const response = JSON.parse((await responses.next()).value)
   assert.equal(response.id, id)
   assert.ok(!response.error)
   return response.result
@@ -536,5 +544,5 @@ try {
     "components and examples in React and Vue"
   )
 } finally {
-  proc.stdin.end()
+  transport.close?.()
 }

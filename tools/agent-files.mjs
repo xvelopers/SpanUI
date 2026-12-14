@@ -116,6 +116,7 @@ export async function publishGuides(index, folder) {
     "Run npx spanui@latest mcp for the packaged read-only stdio server.",
     "",
     "## Read-only MCP",
+    "For Streamable HTTP, connect to https://spanui.com/mcp without an API key. Use the local stdio server for offline access.",
     "In the SpanUI checkout, run npm ci and npm run generate with Node.js 24. Configure a stdio client to launch node with the absolute path to tools/mcp.mjs. No website process is required.",
     "Use get_guide with name index, skill or full. Pass framework to search_components, describe_component and list_examples. Use the exact returned ID and variant suffix with get_component. For one file request format standalone. For local imports inspect manifest, then request files.",
     "HTML search covers components. Blocks, pages, icons and layouts use React or Vue. Browser form helpers use framework javascript with get_form_module.",

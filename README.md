@@ -118,7 +118,7 @@ Use [SpanUI Create](https://spanui.com/create) to preview colors, typography and
 
 ## Coding assistants
 
-Start the [read-only MCP server](https://spanui.com/docs/mcp) to let your editor search components and read their source.
+Connect your editor to the [read-only MCP server](https://spanui.com/docs/mcp) to search components and read their source. For Streamable HTTP, use `https://spanui.com/mcp`. To run locally over stdio, use the CLI.
 
 ```bash
 npx spanui@latest mcp

@@ -91,6 +91,10 @@ export async function checkCliDocs(browser, base) {
       await page.setViewportSize({ width: 1080, height: 840 })
     }
     await page.goto(base + "/docs/mcp", { waitUntil: "networkidle" })
+    await page
+      .getByText("https://spanui.com/mcp", { exact: true })
+      .first()
+      .waitFor()
     await copy("npx spanui@latest mcp")
     for (const fw of frameworkIds) {
       await page.goto(base + "/docs/components/" + fw + "/button")

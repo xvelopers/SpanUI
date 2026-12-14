@@ -230,11 +230,21 @@ export function Guide({ name }: { name: string }) {
     return (
       <>
         <p>
-          The local Model Context Protocol server lets a coding assistant read
-          SpanUI components, examples and pages. It runs over standard input and
-          output and does not edit your project.
+          The SpanUI Model Context Protocol (MCP) server lets your coding
+          assistant search components and read source files, examples and pages.
+          Both connection options are read-only. Choose one per editor.
         </p>
-        <h2>Start the MCP server</h2>
+        <h2>Connect with a URL</h2>
+        <p>
+          Add a remote MCP server in your editor. Choose Streamable HTTP and
+          paste this URL. No API key is required.
+        </p>
+        <Sample code="https://spanui.com/mcp" />
+        <p>
+          The hosted server receives your tool requests. Use the local option
+          to keep searches on your computer.
+        </p>
+        <h2>Run locally with the CLI</h2>
         <CliCommand command="npx spanui@latest mcp" />
         <p>
           Use Node.js 22.12 or later. The server waits for messages over stdio.
