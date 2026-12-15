@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.2.0...cli-v0.3.0) (2026-12-15)
+
+
+### Features
+
+* **create:** add 23 style presets, a searchable thumbnail gallery and scoped theme exports ([e0c89a2](https://github.com/xvelopers/SpanUI/commit/e0c89a209079e1bd23d5f3a6e5e1f01fa2ea1450))
+* expand SpanUI to Svelte and Angular and add the blog ([ed952a7](https://github.com/xvelopers/SpanUI/commit/ed952a7182a36bbba5874710f49486b48459f2ec))
+* **home:** add an inline style picker and share preview backgrounds with the customizer ([e696e1c](https://github.com/xvelopers/SpanUI/commit/e696e1c1970d8b97042eb3af232db98e1832c4a0))
+* **templates:** publish FoldPDF workspace with editor and settings ([fc5edc2](https://github.com/xvelopers/SpanUI/commit/fc5edc217f552a4b8320abe3f1a3a2d5c83f23a1))
+
+
+### Bug Fixes
+
+* **themes:** align split buttons and prevent chat and navigation clipping ([6a0f8ca](https://github.com/xvelopers/SpanUI/commit/6a0f8ca479d4fce06fe29a5d29fdba5c84630cc3))
+
 ## [0.2.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.1.0...cli-v0.2.0) (2026-12-14)
 
 
