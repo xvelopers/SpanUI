@@ -8,6 +8,7 @@ import {
   frameworkPath,
   guides,
 } from "../components/navigation.ts"
+import { blogPaths } from "../src/lib/blog.ts"
 import { aliases, sitePaths } from "../src/lib/paths.ts"
 
 const paths = new Set(sitePaths())
@@ -46,6 +47,8 @@ const shared = new Set([
   "/",
   "/create",
   "/templates",
+  "/blog",
+  ...blogPaths.map(({ href }) => href),
   comparisons.modest.href,
   comparisons.overview.href,
   ...guides.map(({ name }) => (name ? "/docs/" + name : "/docs")),
