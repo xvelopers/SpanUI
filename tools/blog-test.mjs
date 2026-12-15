@@ -128,8 +128,12 @@ export async function checkBlog(browser, base) {
         await demo.getByRole("tooltip").waitFor({ state: "hidden" })
       }
       if (art === "frameworks") {
-        await demo.getByRole("button").click()
-        await demo.getByRole("button", { pressed: true }).waitFor()
+        const pin = demo.getByRole("button", { name: "Pin project" })
+        await demo.locator("output").filter({ hasText: /^Unpinned$/ }).waitFor()
+        assert.equal(await pin.getAttribute("aria-pressed"), "false")
+        await pin.press("Space")
+        await demo.locator("output").filter({ hasText: /^Pinned$/ }).waitFor()
+        assert.equal(await pin.getAttribute("aria-pressed"), "true")
       }
       if (art === "native") {
         await demo.getByRole("button", { name: "View invitation" }).click()
