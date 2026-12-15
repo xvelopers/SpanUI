@@ -1,4 +1,5 @@
 import { styleRegistry, styles, type Preset } from "./themes/index.ts"
+import { themeCSS } from "./themes/generator.ts"
 import {
   bases,
   colors,
@@ -10,7 +11,7 @@ import {
   radii,
 } from "./themes/tokens.ts"
 
-export { styleRegistry, styles, type Preset }
+export { styleRegistry, styles, themeCSS, type Preset }
 export {
   bases,
   colors,
@@ -22,11 +23,17 @@ export {
   fontAsset,
   palette,
 } from "./themes/tokens.ts"
-export { themeCSS } from "./themes/generator.ts"
 
-export function fontPath(p: Preset) {
+function fontPath(p: Preset) {
   const name = fontAsset(p.font)
   return name ? "/standalone/" + name + "-latin-wght-normal.woff2" : ""
+}
+
+// Keep the picker, overview and component frames in sync without exporting their backdrop.
+export function previewCSS(p: Preset, scope: string) {
+  const css = themeCSS(p, scope, fontPath(p))
+  const background = styleRegistry[p.style].previewBackground
+  return background ? css + `\n${scope} { background: ${background}; }\n` : css
 }
 
 export const initial: Preset = {

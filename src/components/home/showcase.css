@@ -1,34 +1,55 @@
 @import "./examples.css";
+.home-page {
+  --home-surface: var(--background);
+  --preview-margin: 24px;
+  --preview-padding: 32px;
+  --preview-width: 1900px;
+}
 .showcase {
-  --primary: #171717;
-  --field-bg: #f1f1f1;
-  --chart-1: #d4d4d4;
-  --chart-2: #737373;
-  --chart-3: #525252;
-  --chart-4: #404040;
-  --chart-5: #262626;
-  --gap: 24px;
+  --preview-padding-block: 124px;
+  --gap: clamp(24px, 2vw, 32px);
   --columns: 3;
+  display: grid;
+  grid-template: var(--preview-padding-block) auto / minmax(0, 1fr);
+  isolation: isolate;
+  margin-inline: var(--preview-margin);
+  border-radius: 1.125rem;
+  margin-bottom: 24px;
+}
+/* The picker shares the top padding but keeps the site's colors and type. */
+.showcase-preview {
+  --field-bg: var(--muted);
+  --chart-2: color-mix(in srgb, var(--chart-1) 60%, var(--card));
+  grid-area: 1 / 1 / -1;
   position: relative;
   isolation: isolate;
+  border-radius: inherit;
   overflow: clip;
-  background: linear-gradient(to bottom, var(--background), var(--muted) 24rem);
-  padding: var(--gap) 24px 0;
+  overflow-clip-margin: 1px;
+  padding: var(--preview-padding-block) var(--preview-padding);
 }
-.dark .showcase {
-  --primary: #e5e5e5;
-  --field-bg: #292929;
-  --chart-1: #525252;
-  --chart-2: #737373;
-  --chart-3: #a3a3a3;
-  --chart-4: #d4d4d4;
-  --chart-5: #f5f5f5;
-  background: var(--background);
+/* Blend the panel into the page behind the examples, even in a contrasting preset. */
+.showcase-preview::before {
+  --fade: clamp(12rem, 14vw, 14rem);
+  --edge:
+    var(--home-surface),
+    color-mix(in srgb, var(--home-surface) 82%, transparent) 25%,
+    color-mix(in srgb, var(--home-surface) 18%, transparent) 75%, transparent;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--edge)) top,
+    linear-gradient(to top, var(--edge)) bottom;
+  background-size: 100% var(--fade);
+  background-repeat: no-repeat;
 }
 .preview-rails {
   pointer-events: none;
   position: absolute;
-  top: 48px;
+  top: var(--preview-padding-block);
   left: 50%;
   transform: translateX(-50%);
   display: grid;
@@ -46,31 +67,25 @@
 .preview-rails .ui-card {
   padding-inline: 20px;
 }
-.showcase::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 16rem;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    var(--background),
-    color-mix(in srgb, var(--muted) 80%, transparent),
-    transparent
-  );
-}
-.dark .showcase::after {
-  background: linear-gradient(to top, var(--background), transparent);
-}
-.showcase:focus-within::after {
-  opacity: 0.2;
-}
 .showcase-grid {
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: var(--gap);
-  max-width: 1600px;
+  max-width: var(--preview-width);
   margin: auto;
+}
+/* Echo the four neutral presets' backdrops in the chart and chat examples. */
+.showcase[data-style="Default"] .showcase-grid {
+  --chart-1: light-dark(#316fdc, #84baff);
+}
+.showcase[data-style="Minimal"] .showcase-grid {
+  --chart-1: light-dark(#b5572b, #ffae83);
+}
+.showcase[data-style="Rounded"] .showcase-grid {
+  --chart-1: light-dark(#8459d8, #c2b5fa);
+}
+.showcase[data-style="Compact"] .showcase-grid {
+  --chart-1: light-dark(#118170, #76d8be);
 }
 .showcase-grid > div {
   display: flex;
@@ -84,16 +99,10 @@
     --columns: 4;
   }
 }
-@media (min-width: 1536px) {
-  .showcase-grid {
-    max-width: 1900px;
-  }
-}
 @media (min-width: 1900px) {
   .showcase {
     --columns: 5;
     --gap: 40px;
-    padding: 24px 24px 0;
   }
 }
 @media (max-width: 1899px) {
@@ -111,34 +120,44 @@
     display: none;
   }
 }
+@media (max-width: 1023px) {
+  .home-page {
+    --preview-margin: 14px;
+    --preview-padding: 24px;
+    --preview-width: 768px;
+  }
+}
 @media (min-width: 768px) and (max-width: 1023px) {
   .showcase {
     --columns: 2;
     --gap: 32px;
-    padding: 48px 48px 0;
-  }
-  .showcase-grid {
-    max-width: 768px;
   }
   .showcase .charts-column {
     display: none;
   }
 }
 @media (max-width: 767px) {
+  .home-page {
+    --preview-padding: 16px;
+    --preview-width: none;
+  }
+  .showcase {
+    --preview-padding-block: 112px;
+    border-radius: 14px;
+  }
   .showcase[data-expanded="false"] {
-    /* Preserve the reference’s two-column phone preview until it is expanded. */
-    zoom: 0.42;
     --columns: 2;
-    --gap: 24px;
-    padding: 24px 24px 0;
-    zoom: tan(atan2(100vw, 914px));
+  }
+  .showcase[data-expanded="false"] .showcase-preview {
+    container-type: inline-size;
+  }
+  .showcase[data-expanded="false"] .showcase-grid {
+    /* Scale just the two-column sample, leaving the frame full size. */
+    zoom: 0.42;
+    zoom: tan(atan2(100cqi, 866px));
   }
   .showcase[data-expanded="true"] {
     --columns: 1;
-    padding: 0 12px 12px;
-  }
-  .showcase[data-expanded="true"]::after {
-    display: none;
   }
   .showcase[data-expanded="true"] .preview-toggle {
     margin: 0 auto 16px;
@@ -243,14 +262,14 @@
 .showcase .ui-progress {
   height: 8px;
 }
-.showcase .ui-button {
+.showcase-preview .ui-button {
   --btn-radius: 999px;
   padding-inline: 11px;
 }
-.showcase .ui-button[data-size^="icon"] {
+.showcase-preview .ui-button[data-size^="icon"] {
   padding-inline: 0;
 }
-.showcase .ui-button[data-size="icon-sm"] {
+.showcase-preview .ui-button[data-size="icon-sm"] {
   width: 26px;
   height: 26px;
   background-color: var(--muted);
@@ -309,9 +328,17 @@
 .showcase .ui-switch {
   height: 20px;
 }
-.showcase .ui-card.mini-nav {
+#home-showcase .ui-card.mini-nav {
   --space: 8px;
   gap: 0;
+}
+.showcase .mini-nav .detail-stack,
+.showcase .account-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.showcase .elements :is(.elements-buttons, .metric-row, .control-row) {
+  flex-wrap: wrap;
+  row-gap: 8px;
 }
 .showcase .mini-nav > div:first-child {
   padding-inline: 20px;
@@ -328,7 +355,7 @@
   padding-bottom: 20px;
 }
 .showcase .chat .ui-message-scroller {
-  height: 308px;
+  height: 240px;
 }
 .showcase .chat .ui-textarea {
   height: 40px;
@@ -344,18 +371,25 @@
 .showcase .chat form:focus-within {
   box-shadow: 0 0 0 2px var(--ring);
 }
-@container (width < 325px) {
-  .showcase .ui-card {
+@container (width < 365px) {
+  #home-showcase .ui-card:not(.mini-nav) {
     --space: 16px;
   }
-  .elements .ui-button,
-  .showcase .mini-nav .ui-button {
+  .elements .ui-button {
     padding-inline: 7px;
     font-size: 13px;
     gap: 4px;
   }
+  .elements .ui-badge {
+    padding-inline: 5px;
+  }
   .showcase .mini-grid {
     gap: 12px;
+  }
+  #home-showcase .mini-nav .ui-button {
+    font-size: 12px;
+    gap: 5px;
+    padding-inline: 5px;
   }
 }
 @container (width < 295px) {
@@ -363,10 +397,11 @@
     padding-inline: 5px;
     font-size: 12px;
   }
-  .elements .ui-badge {
-    padding-inline: 5px;
+  #home-showcase .ui-card.mini-nav {
+    --space: 4px;
   }
-  .showcase .mini-nav .ui-button {
-    font-size: 12px;
+  #home-showcase .mini-nav .ui-button {
+    padding-inline: 3px;
+    gap: 4px;
   }
 }

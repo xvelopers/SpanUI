@@ -249,6 +249,6 @@ export type StyleDefinition = {
     Pick<ThemeOptions, "base" | "primary" | "font" | "radius" | "mode">
   >
   tokens?: LayoutTokens
-  mutedOverview?: boolean
+  previewBackground?: string
   rules?: (targets: ReturnType<typeof selectors>) => string
 }

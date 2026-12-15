@@ -41,27 +41,25 @@ export function UIElements() {
         <div className="control-row">
           <Badge>Badge</Badge>
           <Badge variant="secondary">Secondary</Badge>
-          <RadioGroup
-            orientation="horizontal"
-            aria-label="Fruit preference"
-            className="trailing-action"
-          >
-            <input
-              type="radio"
-              name="fruit"
-              value="apple"
-              defaultChecked
-              aria-label="Apple"
-            />
-            <input
-              type="radio"
-              name="fruit"
-              value="banana"
-              aria-label="Banana"
-            />
-          </RadioGroup>
-          <Checkbox defaultChecked aria-label="Enable email alerts" />
-          <Switch defaultChecked aria-label="Enable compact notifications" />
+          <div className="control-row trailing-action">
+            <RadioGroup orientation="horizontal" aria-label="Fruit preference">
+              <input
+                type="radio"
+                name="fruit"
+                value="apple"
+                defaultChecked
+                aria-label="Apple"
+              />
+              <input
+                type="radio"
+                name="fruit"
+                value="banana"
+                aria-label="Banana"
+              />
+            </RadioGroup>
+            <Checkbox defaultChecked aria-label="Enable email alerts" />
+            <Switch defaultChecked aria-label="Enable compact notifications" />
+          </div>
         </div>
         <div className="metric-row">
           <AlertDialog

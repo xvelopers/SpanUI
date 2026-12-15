@@ -16,6 +16,9 @@ import { Chat } from "./chat"
 import { AnalyticsCard } from "./analytics-card"
 import { NotificationSettings } from "./notification-settings"
 import { PowerUsage } from "./power-usage"
+import { ShowcaseStyles } from "./showcase-styles"
+import { useTheme } from "../theme-provider"
+import { changeStyle, initial, previewCSS } from "@/lib/create-theme"
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false)
@@ -61,58 +64,71 @@ function SidePreviews() {
 export function Showcase() {
   const mobile = useMediaQuery("(max-width:767px)")
   const [expanded, setExpanded] = useState(false)
+  const [style, setStyle] = useState(initial.style)
+  const { resolvedTheme } = useTheme()
+  const preset = changeStyle(initial, style)
+  if (preset.mode === "System")
+    preset.mode = resolvedTheme === "dark" ? "Dark" : "Light"
   return (
-    <section
-      className="showcase"
-      data-expanded={expanded}
-      aria-label="SpanUI component examples"
-    >
-      <SidePreviews />
-      <button
-        type="button"
-        className="preview-toggle"
-        aria-expanded={expanded}
-        aria-controls="home-examples"
-        onClick={() => setExpanded(!expanded)}
+    <>
+      <style>{previewCSS(preset, "#home-preview")}</style>
+      <section
+        id="home-showcase"
+        data-style={style}
+        className="showcase"
+        data-expanded={expanded}
+        aria-label="SpanUI component examples"
       >
-        {expanded ? (
-          "Show compact preview"
-        ) : (
-          <span className="visually-hidden">Expand component examples</span>
-        )}
-      </button>
-      <div
-        id="home-examples"
-        className="showcase-grid"
-        inert={mobile && !expanded}
-      >
-        <div className="controls-column">
-          <UIElements />
-          <SidebarNav />
-          <SavingsTargets />
+        <ShowcaseStyles preset={preset} select={setStyle} />
+        <div id="home-preview" className="showcase-preview">
+          <SidePreviews />
+          <button
+            type="button"
+            className="preview-toggle"
+            aria-expanded={expanded}
+            aria-controls="home-examples"
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? (
+              "Show compact preview"
+            ) : (
+              <span className="visually-hidden">Expand component examples</span>
+            )}
+          </button>
+          <div
+            id="home-examples"
+            className="showcase-grid"
+            inert={mobile && !expanded}
+          >
+            <div className="controls-column">
+              <UIElements />
+              <SidebarNav />
+              <SavingsTargets />
+            </div>
+            <div className="charts-column">
+              <ContributionHistory />
+              <ClaimableBalance />
+              <DividendIncome />
+            </div>
+            <div className="forms-column">
+              <NewMilestone />
+              <PayoutThreshold />
+              <AccountAccess />
+            </div>
+            <div className="messages-column">
+              <Chat />
+              <QrConnect />
+              <Payments />
+            </div>
+            <div className="settings-column">
+              <DistributeTrack />
+              <AnalyticsCard />
+              <NotificationSettings />
+              <PowerUsage />
+            </div>
+          </div>
         </div>
-        <div className="charts-column">
-          <ContributionHistory />
-          <ClaimableBalance />
-          <DividendIncome />
-        </div>
-        <div className="forms-column">
-          <NewMilestone />
-          <PayoutThreshold />
-          <AccountAccess />
-        </div>
-        <div className="messages-column">
-          <QrConnect />
-          <Chat />
-          <Payments />
-        </div>
-        <div className="settings-column">
-          <DistributeTrack />
-          <AnalyticsCard />
-          <NotificationSettings />
-          <PowerUsage />
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

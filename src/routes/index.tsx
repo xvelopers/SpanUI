@@ -1,4 +1,4 @@
-import { IconArrowUpRight } from "@tabler/icons-react"
+import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react"
 import { version } from "../../packages/cli/package.json"
 import { CliCommand, initCommand } from "@/components/cli-command"
 import { Inline } from "@/generated/layouts/inline"
@@ -71,6 +71,7 @@ function Home() {
           <Inline gap="sm" className="hero-actions">
             <Link href="/docs/installation" className="hero-primary">
               Get Started
+              <IconArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link href={"/standalone/" + framework} className="hero-secondary">
               View Components

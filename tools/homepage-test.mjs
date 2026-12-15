@@ -1,6 +1,80 @@
 import assert from "node:assert/strict"
 import cli from "../packages/cli/package.json" with { type: "json" }
 import { frameworkIds, frameworks } from "../components/frameworks.ts"
+import { decode, styles } from "../src/lib/create-theme.ts"
+
+async function checkShowcaseStyles(page) {
+  const picker = page.getByRole("group", { name: "Preview styles" })
+  const trigger = picker.getByRole("button", { name: /^All styles,/ })
+  const menu = picker.getByRole("menu")
+  async function choose(name) {
+    await trigger.click()
+    await menu.getByRole("menuitem", { name, exact: true }).click()
+    await menu.waitFor({ state: "hidden" })
+  }
+  const showcase = page.locator("#home-showcase")
+  const previewSurface = showcase.locator("#home-preview")
+  const examples = page.locator("#home-examples")
+  const background = (el) => getComputedStyle(el).background
+  const pageBackground = await page.locator(".home-page").evaluate(background)
+  await trigger.click()
+  assert.deepEqual(await menu.getByRole("menuitem").allTextContents(), styles)
+  await page.keyboard.press("Escape")
+  await menu.waitFor({ state: "hidden" })
+  assert.ok(await trigger.evaluate((el) => el === document.activeElement))
+  await picker.getByRole("button", { name: "Shuffle style" }).click()
+  assert.notEqual(await showcase.getAttribute("data-style"), "Default")
+  // Both edges should blend with the page even when the preset has a dark canvas.
+  await choose("Terminal")
+  assert.ok(
+    await previewSurface.evaluate((el) => {
+      const fade = getComputedStyle(el, "::before")
+      const surface = getComputedStyle(document.documentElement).backgroundColor
+      const edges = fade.backgroundImage.split("linear-gradient(").slice(1)
+      return (
+        edges.length === 2 &&
+        edges.every((edge) => edge.includes(surface)) &&
+        Number(fade.zIndex) < 0 &&
+        fade.pointerEvents === "none"
+      )
+    })
+  )
+  const backdrops = new Set()
+  for (const style of styles) {
+    await choose(style)
+    assert.equal(
+      await trigger.getAttribute("aria-label"),
+      "All styles, current style " + style
+    )
+    assert.equal(await showcase.getAttribute("data-style"), style)
+    assert.equal(
+      await page.locator(".home-page").evaluate(background),
+      pageBackground
+    )
+    if (["Default", "Minimal", "Rounded", "Compact"].includes(style))
+      backdrops.add(await previewSurface.evaluate(background))
+    const url = new URL(
+      await picker.getByRole("link").getAttribute("href"),
+      page.url()
+    )
+    assert.equal(url.pathname, "/create")
+    assert.equal(url.searchParams.get("framework"), "vue")
+    assert.equal(decode(url.searchParams.get("preset")).style, style)
+  }
+  assert.equal(backdrops.size, 4)
+  await choose("Rounded")
+  const selectedBackground = await previewSurface.evaluate(background)
+  const radius = (el) => getComputedStyle(el).borderTopLeftRadius
+  const rounded = await examples.locator(".ui-card").first().evaluate(radius)
+  await picker.getByRole("link", { name: "Customize Rounded" }).click()
+  const preview = page.locator('#create-preview[data-style="Rounded"]')
+  await preview.waitFor()
+  assert.equal(
+    await preview.locator(".ui-card").first().evaluate(radius),
+    rounded
+  )
+  assert.equal(await preview.evaluate(background), selectedBackground)
+}
 
 export async function checkHomepage(page, base) {
   const button = (name) => page.getByRole("button", { name, exact: true })
@@ -121,6 +195,32 @@ export async function checkHomepage(page, base) {
       columns,
       "columns at " + width
     )
+    assert.ok(
+      await page.locator("#home-showcase").evaluate((el) => {
+        const bounds = el.getBoundingClientRect()
+        const css = getComputedStyle(el.querySelector("#home-preview"))
+        const picker = el.querySelector(".showcase-styles")
+        const controls = picker.getBoundingClientRect()
+        const grid = el.querySelector("#home-examples").getBoundingClientRect()
+        const top = grid.top - bounds.top
+        const bottom = bounds.bottom - grid.bottom
+        return (
+          bounds.left > 0 &&
+          bounds.right < document.documentElement.clientWidth &&
+          parseFloat(css.borderRadius) >= 14 &&
+          top >= 100 &&
+          Math.abs(top - bottom) < 2 &&
+          controls.top > bounds.top &&
+          controls.bottom < grid.top &&
+          Math.abs(controls.left - grid.left) < 2 &&
+          Math.abs(controls.right - grid.right) < 2 &&
+          picker.scrollWidth <= picker.clientWidth + 1 &&
+          !["fixed", "sticky"].includes(getComputedStyle(picker).position) &&
+          css.overflow === "clip"
+        )
+      }),
+      "picker inside the top padding and aligned with the cards at " + width
+    )
     assert.equal(
       await page.evaluate(
         () =>
@@ -152,6 +252,9 @@ export async function checkHomepage(page, base) {
   await page.keyboard.press("Escape")
   await page.locator("#site-menu").waitFor({ state: "hidden" })
   await page.setViewportSize({ width: 1440, height: 900 })
+  await button("Sketch").click()
+  await page.locator('#home-showcase[data-style="Sketch"]').waitFor()
+  await button("Default").click()
   await button("Alert Dialog").click()
   await page.getByRole("alertdialog").waitFor()
   await button("Allow").click()
@@ -199,7 +302,8 @@ export async function checkHomepage(page, base) {
     exact: true,
   })
   assert.equal(await browse.getAttribute("href"), "/standalone/vue")
-  await page.reload()
+  await checkShowcaseStyles(page)
+  await page.goto(base + "/")
   await page
     .getByRole("button", { name: /Switch framework, currently Vue/ })
     .waitFor()

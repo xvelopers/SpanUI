@@ -18,8 +18,6 @@ import {
   bases,
   colors,
   fonts,
-  fontPath,
-  styleRegistry,
   radii,
   iconSets,
   modes,
@@ -28,6 +26,7 @@ import {
   encode,
   decode,
   shuffle,
+  previewCSS,
   themeCSS,
   palette,
   type Preset,
@@ -153,7 +152,7 @@ function Example({ id, preset }: { id: string; preset: Preset }) {
   const { framework } = useFramework()
   const ref = useRef<HTMLIFrameElement>(null)
   const css =
-    themeCSS(preset, "html:root", fontPath(preset)) +
+    previewCSS(preset, "html:root") +
     "\nhtml:root body {font-family:var(--font-sans);color:var(--foreground)}"
   function styleFrame() {
     const doc = ref.current?.contentDocument
@@ -369,14 +368,13 @@ function Create() {
       </aside>
       <div className="cr-stage">
         <style>
-          {themeCSS(p, ":is(#create-preview, #cr-current-style)", fontPath(p))}
+          {previewCSS(p, ":is(#create-preview, #cr-current-style)")}
         </style>
         <div
           id="create-preview"
           ref={canvas}
           data-view={preview}
           data-style={p.style}
-          data-muted={styleRegistry[p.style].mutedOverview || undefined}
         >
           {preview === "overview" ? (
             <Overview icons={p.icons} />

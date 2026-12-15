@@ -53,7 +53,7 @@ export function Chat() {
         {messages.length === 0 ? (
           <div className="chat-empty">
             <div className="chat-icon">
-              <IconMessageCircle strokeDasharray="3 3" size={20} />
+              <IconMessageCircle size={22} />
             </div>
             <strong className="chat-title">Morning, SpanUI!</strong>
             <p className="chat-hint">

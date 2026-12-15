@@ -110,6 +110,11 @@ const styleTrigger = page.getByRole("button", {
 })
 const gallery = page.getByRole("dialog", { name: "Choose a style" })
 const styleNames = () => gallery.locator(".cr-style-select").allTextContents()
+function backdrop(el) {
+  const { backgroundImage, backgroundColor, backgroundSize } =
+    getComputedStyle(el)
+  return { backgroundImage, backgroundColor, backgroundSize }
+}
 async function chooseStyle(name) {
   await styleTrigger.click()
   await button(name, gallery).click()
@@ -138,22 +143,18 @@ async function checkStyles() {
   const tile = gallery.locator(".cr-thumb").first()
   assert.ok((await tile.boundingBox()).width > 230)
   assert.ok((await tile.boundingBox()).height > 180)
-  const backdrops = await gallery
-    .locator(".cr-thumb")
-    .evaluateAll((tiles) =>
-      tiles.slice(0, 4).map((el) => getComputedStyle(el).backgroundImage)
-    )
-  assert.equal(new Set(backdrops).size, 4)
-  assert.ok(!backdrops.includes("none"))
+  const backdrops = new Map()
+  for (const style of ["Default", "Minimal", "Rounded", "Compact"]) {
+    const sample = await gallery
+      .locator("#cr-sample-" + style)
+      .evaluate(backdrop)
+    assert.notEqual(sample.backgroundImage, "none")
+    backdrops.set(style, sample)
+    assert.doesNotMatch(themeCSS(decode(style)), /gradient\(/)
+  }
   assert.equal(
-    await page
-      .locator("#cr-current-style")
-      .evaluate((el) => getComputedStyle(el).backgroundImage),
-    backdrops[0]
-  )
-  assert.equal(
-    await preview.evaluate((el) => getComputedStyle(el).backgroundImage),
-    "none"
+    new Set([...backdrops.values()].map((b) => b.backgroundImage)).size,
+    4
   )
   for (const style of styles) {
     const preset = decode(style)
@@ -202,6 +203,16 @@ async function checkStyles() {
   await page.keyboard.press("Escape")
   await gallery.waitFor({ state: "hidden" })
   assert.equal(await preview.getAttribute("data-style"), "Default")
+  for (const [style, expected] of backdrops) {
+    if (style !== "Default") await chooseStyle(style)
+    assert.deepEqual(await preview.evaluate(backdrop), expected, style)
+    assert.deepEqual(
+      await page.locator("#cr-current-style").evaluate(backdrop),
+      expected,
+      style
+    )
+  }
+  await button("Reset theme").click()
   assert.match(
     themeCSS(decode("Rounded.Neutral.Neutral.Auto.Geist.Lucide.None.Light")),
     /--btn-radius: var\(--radius\)/
@@ -344,7 +355,14 @@ try {
     const frame = page.frameLocator(
       'iframe[title="' + label + ' tabs preview"]'
     )
+    // Frameworks can render tabs before the frame's load handler applies the theme.
+    await frame.locator("style#create-theme").waitFor({ state: "attached" })
     await frame.getByRole("tab").first().press("ArrowRight")
+    assert.deepEqual(
+      await frame.locator("html").evaluate(backdrop),
+      await preview.evaluate(backdrop),
+      label
+    )
     assert.equal(
       await frame.getByRole("tab").nth(1).getAttribute("aria-selected"),
       "true"

@@ -26,14 +26,20 @@
   background: var(--muted);
   padding: 0.625rem;
 }
+.chat-icon {
+  color: color-mix(in srgb, var(--chart-1) 76%, var(--foreground));
+  background: color-mix(in srgb, var(--chart-1) 14%, var(--card));
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--chart-1) 5%, transparent);
+  margin-bottom: 4px;
+}
 .chat-title {
-  margin-top: 0.25rem;
   font-size: 1.125rem;
   line-height: 1.75rem;
   font-weight: 500;
 }
 .chat-hint {
-  max-width: 10rem;
+  max-width: 14rem;
+  text-wrap: balance;
   line-height: 1.5rem;
   color: var(--muted-foreground);
 }
@@ -159,21 +165,19 @@
 .contribution-bar {
   min-height: 0.5rem;
   border-radius: var(--radius);
-}
-.contribution-bar[data-index="0"] {
   background: var(--chart-1);
 }
+.contribution-bar[data-index="0"] {
+  opacity: 0.3;
+}
 .contribution-bar[data-index="1"] {
-  background: var(--chart-2);
+  opacity: 0.48;
 }
 .contribution-bar[data-index="2"] {
-  background: var(--chart-3);
+  opacity: 0.64;
 }
 .contribution-bar[data-index="3"] {
-  background: var(--chart-4);
-}
-.contribution-bar[data-index="4"] {
-  background: var(--chart-5);
+  opacity: 0.82;
 }
 .chart-label {
   text-align: center;

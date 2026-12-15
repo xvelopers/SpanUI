@@ -9,10 +9,9 @@ import { Switch } from "@spanui/react/switch"
 import { Check, ChevronsUpDown, Search, X } from "lucide-react"
 import {
   changeStyle,
-  fontPath,
+  previewCSS,
   styleRegistry,
   styles,
-  themeCSS,
   type Preset,
 } from "@/lib/create-theme"
 
@@ -138,7 +137,7 @@ function StyleGallery({
           const id = "cr-sample-" + style
           return (
             <div className="cr-style-tile" key={style}>
-              <style>{themeCSS(next, "#" + id, fontPath(next))}</style>
+              <style>{previewCSS(next, "#" + id)}</style>
               <Thumbnail id={id} style={style} />
               <button
                 type="button"
