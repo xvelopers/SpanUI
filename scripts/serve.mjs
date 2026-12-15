@@ -1,8 +1,16 @@
 // Local verification uses only the deployable static directory.
 import { createServer } from "node:http"
-import { readFileSync, createReadStream, readdirSync } from "node:fs"
+import { statSync, readFileSync, createReadStream, readdirSync } from "node:fs"
 import { extname, join } from "node:path"
 import { fileURLToPath } from "node:url"
+
+import {
+  extendSchedule,
+  indexingPath,
+  noIndex,
+  sitemapXml,
+} from "../src/lib/blog-indexing.ts"
+import { sitePaths } from "../src/lib/paths.ts"
 
 const root = fileURLToPath(new URL("../dist/client/", import.meta.url))
 const port = Number(process.argv[2] ?? process.env.PORT ?? 4000)
@@ -17,6 +25,11 @@ for (const path of readdirSync(root, {
   files.set(url, file)
   if (url.endsWith("/index.html")) files.set(url.slice(0, -11) || "/", file)
 }
+// Local builds simulate launch at build time. The deployed Worker persists dates.
+const schedule = extendSchedule({}, statSync(files.get("/sitemap.xml")).mtimeMs)
+const origin = new URL(
+  readFileSync(files.get("/robots.txt"), "utf8").split("Sitemap: ")[1].trim()
+).origin
 const redirects = new Map(
   readFileSync(join(root, "_redirects"), "utf8")
     .trim()
@@ -40,6 +53,23 @@ createServer((req, res) => {
   if (redirects.has(path)) {
     res.writeHead(307, { Location: redirects.get(path) + url.search })
     return res.end()
+  }
+  const canonical = indexingPath(path)
+  const now = Date.now()
+  if (canonical === "/sitemap.xml") {
+    res.writeHead(200, {
+      "Content-Type": types[".xml"],
+      "Cache-Control": "no-store",
+    })
+    return res.end(
+      req.method === "HEAD"
+        ? undefined
+        : sitemapXml(sitePaths(), origin, schedule, now)
+    )
+  }
+  if (noIndex(canonical, schedule, now)) {
+    res.setHeader("X-Robots-Tag", "noindex")
+    res.setHeader("Cache-Control", "no-store")
   }
   const file = files.get(path)
   res.writeHead(file ? 200 : 404, {

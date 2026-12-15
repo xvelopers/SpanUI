@@ -9,6 +9,7 @@
     "skipLibCheck": true,
     "noEmit": true
   },
+  "exclude": ["fixtures/*/widgets-src/**"],
   "include": [
     "fixtures/**/*.tsx",
     "fixtures/single-*/module-*.ts",

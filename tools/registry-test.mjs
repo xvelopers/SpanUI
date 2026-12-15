@@ -16,7 +16,7 @@ assert.deepEqual(
   components.map(({ name }) => name),
   componentIds
 )
-assert.deepEqual(frameworkIds, ["react", "vue", "html"])
+assert.deepEqual(frameworkIds, ["react", "vue", "svelte", "angular", "html"])
 for (const id of ["unknown", "React", "constructor", "__proto__", null]) {
   assert.equal(isFramework(id), false)
   assert.equal(standaloneRoute(["components", id, "button"]), null)
@@ -46,6 +46,7 @@ const shared = new Set([
   "/",
   "/create",
   "/templates",
+  comparisons.modest.href,
   comparisons.overview.href,
   ...guides.map(({ name }) => (name ? "/docs/" + name : "/docs")),
 ])
@@ -58,8 +59,8 @@ for (const path of paths) {
     // Shared routes have no framework segment. Create stores its selection in the query.
     if (
       shared.has(path) ||
-      (target === "html" &&
-        next === "/standalone/html" &&
+      (!["react", "vue"].includes(target) &&
+        next === "/standalone/" + target &&
         !/^\/standalone\/[^/]+$/.test(path))
     )
       continue

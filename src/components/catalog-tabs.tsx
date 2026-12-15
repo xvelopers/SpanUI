@@ -16,7 +16,7 @@ export function CatalogTabs({
 }) {
   return (
     <SegmentedControl as="nav" aria-label="Framework">
-      {(suffix.startsWith("/examples") ? adapterIds : frameworkIds).map(
+      {(suffix.startsWith("/examples/") ? adapterIds : frameworkIds).map(
         (item) => (
           <Link
             key={item}

@@ -32,7 +32,7 @@ const matched = [
   "toggle",
 ]
 
-// Run inside the browser so all three previews load in the same environment.
+// Run inside the browser so all previews load in the same environment.
 async function inspectBatch({
   examples,
   frameworkIds,
@@ -214,7 +214,10 @@ async function checkControls(page, fw) {
   }
   const toggle = await visit("toggle")
   await toggle.press("Space")
-  assert.equal(await toggle.getAttribute("aria-pressed"), "true")
+  // Zoneless Angular commits signal changes on the next render.
+  await toggle.and(page.locator('[aria-pressed="true"]')).waitFor()
+  await toggle.press("Space")
+  await toggle.and(page.locator('[aria-pressed="false"]')).waitFor()
   const group = await visit("toggle-group")
   const buttons = group.getByRole("button")
   await buttons.first().press("Space")
@@ -279,6 +282,17 @@ async function checkControls(page, fw) {
     .locator('[role="menu"]:popover-open')
     .waitFor({ state: "detached" })
   assert.ok(await focused(menu))
+
+  // The host can wrap the trigger or the popup in a composed submenu.
+  for (const id of ["dropdown-menu-sub-content", "dropdown-menu-sub-trigger"]) {
+    await page.goto(base + fw + "-" + id + ".html")
+    await page.locator(".ui-dropdown-menu-trigger").first().click()
+    const trigger = page.locator(".ui-dropdown-menu-sub-trigger").first()
+    await trigger.press("ArrowRight")
+    await nested.waitFor()
+    await press("Escape")
+    assert.ok(await focused(trigger), fw + " " + id + " focus restoration")
+  }
   console.log(
     "PASS",
     fw,

@@ -1,4 +1,4 @@
-import { type Framework } from "@spanui/frameworks"
+import { isAdapter, type Framework } from "@spanui/frameworks"
 import { Inline } from "@/generated/layouts/inline"
 import { CatalogTabs } from "./catalog-tabs"
 import { Button } from "@spanui/react/button"
@@ -54,11 +54,17 @@ export function StandaloneExamples({
         <div>
           <h1 className="page-title">Component examples</h1>
           <p className="catalog-lead">
-            Try a component and copy its source. For complete pages,{" "}
-            <Link href={blocksPath(framework)} className="inline-link">
-              browse Blocks
-            </Link>
-            .
+            Try a component and copy its source.
+            {isAdapter(framework) && (
+              <>
+                {" "}
+                For complete pages,{" "}
+                <Link href={blocksPath(framework)} className="inline-link">
+                  browse Blocks
+                </Link>
+                .
+              </>
+            )}
           </p>
         </div>
         <CatalogTabs framework={framework} suffix="/examples" />

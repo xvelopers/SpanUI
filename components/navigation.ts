@@ -3,6 +3,7 @@ import { componentIds } from "./catalog.ts"
 import {
   defaultFramework,
   adapterIds,
+  isAdapter,
   frameworks,
   isFramework,
   type Framework,
@@ -21,6 +22,7 @@ export const components = componentIds.map((name) => ({
 export const guides = [
   { name: "", title: "Introduction" },
   { name: "installation", title: "Installation" },
+  { name: "css", title: "CSS only" },
   { name: "icons", title: "Icons" },
   { name: "theming", title: "Theming" },
   { name: "mcp", title: "MCP" },
@@ -36,6 +38,7 @@ export const comparisons = {
     title: "Vue without Tailwind",
   },
   overview: { href: "/compare/shadcn", title: "SpanUI vs shadcn/ui" },
+  modest: { href: "/compare/modest-ui", title: "SpanUI vs Modest UI" },
 }
 
 export const formTopics = [
@@ -54,7 +57,7 @@ export function formsPath(framework: string, slug = "") {
 }
 
 export function formLinks(framework: Framework) {
-  if (framework === "html") return []
+  if (!isAdapter(framework)) return []
   return formTopics.map(({ title, slug }) => ({
     href: formsPath(framework, slug),
     title: slug === "state" ? frameworks[framework].label + " forms" : title,
@@ -119,7 +122,7 @@ export function apiPath(framework: string, slug: string) {
   )
 }
 export function apiLinks(framework: string) {
-  if (framework === "html") return []
+  if (!isAdapter(framework)) return []
   return apiTopics.map((topic) => ({
     ...topic,
     section: apiSection(framework, topic.slug),
@@ -129,7 +132,7 @@ export function apiLinks(framework: string) {
 
 export { layouts }
 export function layoutLinks(framework: string) {
-  if (framework === "html") return []
+  if (!isAdapter(framework)) return []
   return layouts.map((item) => ({
     ...item,
     href: "/docs/layouts/" + framework + "/" + item.slug,
@@ -187,14 +190,14 @@ export function frameworkOf(path: string): Framework {
 export function frameworkPath(path: string, target: Framework) {
   const current = frameworkOf(path)
   if (
-    target === "html" &&
+    !isAdapter(target) &&
     !path.startsWith("/docs/components/") &&
-    !/^\/standalone\/[^/]+\/?$/.test(path)
+    !/^\/standalone\/[^/]+(?:\/examples)?\/?$/.test(path)
   )
-    return "/standalone/html"
+    return "/standalone/" + target
   if (
-    current !== "html" &&
-    target !== "html" &&
+    isAdapter(current) &&
+    isAdapter(target) &&
     path === comparisons[current].href
   )
     return comparisons[target].href

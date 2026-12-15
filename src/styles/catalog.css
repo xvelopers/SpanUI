@@ -129,3 +129,10 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
 }
+
+@media (max-width: 480px) {
+  .catalog-heading .ui-segmented-control {
+    --segment-padding: clamp(0.25rem, 1.65vw, 0.625rem);
+    font-size: 0.8125rem;
+  }
+}

@@ -72,7 +72,7 @@ export function createMcpHandler({
     ),
     tool(
       "search_components",
-      "Find SpanUI components, blocks and pages by name or intent. Pass framework for matching example suffixes. HTML excludes blocks and pages.",
+      "Find SpanUI components, blocks and pages by name or intent. Pass framework for matching example suffixes. HTML, Angular and Svelte exclude blocks and pages.",
       {
         query: { type: "string", minLength: 1, maxLength: 200 },
         framework,
@@ -101,7 +101,7 @@ export function createMcpHandler({
     ),
     tool(
       "get_component",
-      "Component defaults to standalone. React and Vue examples and variants default to modular source with local imports. Request standalone for a complete one-file example, manifest for filenames, files for all modular sources. HTML returns a paste-ready snippet or modular HTML, CSS and optional JavaScript files. Sample photos use placeholders unless includeAssets is true.",
+      "Component defaults to standalone. React, Vue, Svelte and Angular examples and variants default to modular source with local imports. Request standalone for a complete one-file example, manifest for filenames, files for all modular sources. HTML returns a paste-ready snippet or modular HTML, CSS and optional JavaScript files. Sample photos use placeholders unless includeAssets is true.",
       {
         name: component,
         framework,
@@ -500,7 +500,7 @@ export function createMcpHandler({
         capabilities: { tools: {} },
         serverInfo: { name: "spanui", version: "1.2.0" },
         instructions:
-          "Use get_guide for the library index or skill. SpanUI Create at /create previews and exports themes. Search by intent and framework (react, vue or html), inspect describe_component, then fetch only the SpanUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
+          "Use get_guide for the library index or skill. SpanUI Create at /create previews and exports themes. Search by intent and framework (react, vue, svelte, angular or html), inspect describe_component, then fetch only the SpanUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
       }
     } else if (method === "ping") result = {}
     else if (!initialized) return error(-32002, "Initialize first")

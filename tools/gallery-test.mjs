@@ -1,3 +1,9 @@
+import {
+  adapterIds,
+  nativeIds,
+  frameworks,
+  isAdapter,
+} from "../components/frameworks.ts"
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { chromium } from "playwright-core"
@@ -24,7 +30,7 @@ await page.addInitScript(() => {
   })
 })
 async function verifyCopy(section, framework, name) {
-  const ext = framework === "react" ? "tsx" : "vue"
+  const ext = frameworks[framework].extension
   const file = name + "." + ext
   const expected = await readFile(
     new URL("public/standalone/" + framework + "-" + name + ".txt", app),
@@ -36,8 +42,8 @@ async function verifyCopy(section, framework, name) {
   assert.equal(await page.evaluate(() => window.lastCopy), expected, file)
 }
 try {
-  for (const framework of ["react", "vue"]) {
-    const dark = framework === "vue"
+  for (const framework of [...adapterIds, ...nativeIds]) {
+    const dark = framework === "vue" || framework === "angular"
     await page.emulateMedia({ colorScheme: dark ? "dark" : "light" })
     await page.setViewportSize({ width: 1366, height: 840 })
     const response = await page.goto(base + "/standalone/" + framework, {
@@ -120,6 +126,7 @@ try {
     const pick = sections.filter({
       has: page.getByRole("link", { name: "Select", exact: true }),
     })
+    await pick.scrollIntoViewIfNeeded()
     const dropdown = pick.frameLocator("iframe")
     await dropdown.getByRole("combobox").click()
     const list = dropdown.getByRole("listbox")
@@ -146,7 +153,9 @@ try {
     await filter.fill("toggle")
     await page.getByRole("link", { name: "Toggle", exact: true }).click()
     await page.waitForURL(base + "/docs/components/" + framework + "/toggle")
-    await page.getByRole("heading", { name: "Toggle", level: 1, exact: true }).waitFor()
+    await page
+      .getByRole("heading", { name: "Toggle", level: 1, exact: true })
+      .waitFor()
     await verifyCopy(
       page.locator('[data-slot="standalone-preview"]'),
       framework,
@@ -156,7 +165,10 @@ try {
       .frameLocator('[data-slot="standalone-preview"] iframe')
       .getByRole("button")
     await toggle.click()
-    assert.equal(await toggle.getAttribute("aria-pressed"), "true")
+    await page
+      .frameLocator('[data-slot="standalone-preview"] iframe')
+      .getByRole("button", { pressed: true })
+      .waitFor()
     assert.deepEqual(errors, [])
     console.log("PASS", framework, "Toggle docs, copy and interaction")
     await page.goto(base + "/standalone/" + framework + "/examples", {
@@ -209,6 +221,7 @@ try {
       framework,
       "examples search, Select groups, code and copy"
     )
+    if (!isAdapter(framework)) continue
     await page.goto(base + "/docs/components/" + framework + "/date-picker")
     const pickerFrame = page.locator('iframe[src$="-date-picker.html"]')
     await page.waitForFunction(

@@ -1,0 +1,46 @@
+<div id="shell" class="pl-shell">
+  <span-widget name="sidebar"></span-widget>
+  <section
+    class="pl-dashboard-layout"
+    data-shell-inset=""
+    data-scroll="content"
+  >
+    <header class="pl-page-header">
+      <button
+        class="ui-button"
+        data-variant="ghost"
+        data-size="icon-sm"
+        data-shell-toggle=""
+        aria-label="Toggle sidebar"
+      >
+        <span-widget name="toggle"></span-widget>
+      </button>
+      <div id="trail" class="row grow" data-page-title=""></div>
+      <h1 class="grow">Dashboard</h1>
+
+      <button
+        class="ui-button jump"
+        data-variant="outline"
+        aria-label="Search or jump to"
+        data-action="search"
+      >
+        <span-widget name="searchIcon"></span-widget
+        ><span>Search or jump to...</span><kbd class="ui-kbd">⌘ K</kbd>
+      </button>
+      <button
+        class="ui-button inbox"
+        data-variant="outline"
+        data-size="icon-lg"
+        aria-label="Tasks"
+        data-action="tasks"
+      >
+        <span-widget name="tasksIcon"></span-widget
+        ><span class="ui-badge" data-variant="destructive">0</span>
+      </button>
+    </header>
+    <main class="pl-page-content workspace">
+      <span-widget id="screen"></span-widget>
+    </main>
+  </section>
+  <span-widget name="dialogs"></span-widget>
+</div>

@@ -1,3 +1,4 @@
+import { isAdapter } from "@spanui/frameworks"
 import { frameworks, type Framework } from "@spanui/frameworks"
 import { Inline } from "@/generated/layouts/inline"
 import { Stack } from "@/generated/layouts/stack"
@@ -95,30 +96,31 @@ export function StandaloneGallery({
               <>
                 Copy any of {entries.length} components into a plain HTML page.
                 Each snippet includes its CSS and any JavaScript it needs.{" "}
-                <Link href="/docs/installation" className="catalog-link">
-                  Setup guide
-                </Link>
               </>
             ) : (
               <>
                 Copy any of {entries.length} components into your{" "}
                 {frameworks[framework].label} {frameworks[framework].version}{" "}
                 app. Each file includes its own CSS.{" "}
-                <Link
-                  href={"/standalone/" + framework + "/examples"}
-                  className="catalog-link"
-                >
-                  Browse examples
-                </Link>
-                {" · "}
-                <Link
-                  href={comparisons[framework].href}
-                  className="catalog-link"
-                >
-                  Setup guide
-                </Link>
               </>
             )}
+            <Link
+              href={"/standalone/" + framework + "/examples"}
+              className="catalog-link"
+            >
+              Browse examples
+            </Link>
+            {" · "}
+            <Link
+              href={
+                isAdapter(framework)
+                  ? comparisons[framework].href
+                  : "/docs/installation"
+              }
+              className="catalog-link"
+            >
+              Setup guide
+            </Link>
           </p>
         </Stack>
         <CatalogTabs framework={framework} suffix={suffix} />

@@ -2,13 +2,13 @@ import { createFileRoute } from "@tanstack/react-router"
 import { comparisons } from "@spanui/navigation"
 import { ComparisonGuide, Demo, loadDemo } from "@/components/comparison-guide"
 import Link from "@/components/site-link"
-import { pageHead } from "@/lib/head"
+import { articleHead } from "@/lib/head"
 
 const title = "SpanUI vs shadcn/ui"
 
 export const Route = createFileRoute("/compare/shadcn")({
   head: () =>
-    pageHead(
+    articleHead(
       comparisons.overview.href,
       title + " – Dependencies, CSS and Setup",
       "Compare how SpanUI and shadcn/ui handle styles, installation and component dependencies. Try a React carousel powered by CSS scroll snap."

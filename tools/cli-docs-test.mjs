@@ -42,7 +42,10 @@ export async function checkCliDocs(browser, base) {
     for (const route of ["/", "/docs", "/docs/installation"]) {
       await page.goto(base + route, { waitUntil: "networkidle" })
       if (route === "/") {
-        assert.equal(await page.locator(".hero > .cli-command + h1").count(), 1)
+        assert.equal(
+          await page.locator(".hero > .hero-install + h1").count(),
+          1
+        )
         assert.equal(await page.locator(".hero .cli-command").count(), 1)
         await page.setViewportSize({ width: 360, height: 800 })
         await page.locator(".hero .cli-command").click()
@@ -80,7 +83,11 @@ export async function checkCliDocs(browser, base) {
         )
       )
       for (const other of frameworkIds.filter((id) => id !== fw)) {
-        assert.ok(!text.includes("button." + frameworks[other].extension))
+        assert.ok(
+          !new RegExp("button\\." + frameworks[other].extension + "\\b").test(
+            text
+          )
+        )
       }
       await page.setViewportSize({ width: 320, height: 780 })
       assert.ok(

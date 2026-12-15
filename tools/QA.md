@@ -4,11 +4,15 @@ Run these commands from the repository root after [building the exports](README.
 
 ## SpanUI Create
 
-Run `node tools/create-test.mjs` to exercise the editor, preset links, clipboard, mobile controls and framework previews. The test checks the contents of all three ZIP downloads. The production suite repeats it against the prerendered site so shared links are checked on a fresh page load.
+Run `node tools/create-test.mjs` to exercise the editor, preset links, clipboard, mobile controls and framework previews. The test checks the contents of all five framework ZIP downloads. The production suite repeats it against the prerendered site so shared links are checked on a fresh page load.
 
 ## Component parity
 
-`npm run test:parity` checks the React, Vue and HTML previews in Chrome. Run `npm run test:parity -- --standalone` to substitute the single-file React and Vue exports. HTML previews include the plain JavaScript directly. The production suite runs the default check against the static build.
+`npm run test:parity` checks the React, Vue, Svelte, Angular and HTML previews in Chrome. Run `npm run test:parity -- --standalone` to substitute the single-file React, Vue, Svelte and Angular exports. HTML previews include the plain JavaScript directly. The production suite runs the default check against the static build.
+
+Run `npm run test:browser-examples` against the local preview to verify every HTML, Svelte and Angular variant, its ZIP and the two copy modes. The suite also checks Accordion deep links, grouped Select options and initial Number Field values. Define shared examples in [browser-examples.mjs](browser-examples.mjs). Each component needs at least one named example in addition to the overview.
+
+Angular previews compile with strict AOT template checking. Run `npm run typecheck:svelte` to validate the generated Svelte components and examples. Run `node tools/native-test.mjs` after generation to compare the downloadable demo ZIPs to the compiled fixtures and mount parent components with reactive form controls and dialogs.
 
 Every main preview must load its shared CSS, follow the light and dark color schemes and fit at 320px and 768px. For examples with matching states, the suite also compares computed colors, typography, borders and spacing. Example content and variants can differ between frameworks.
 

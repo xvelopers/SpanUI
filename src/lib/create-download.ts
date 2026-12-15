@@ -52,9 +52,9 @@ export async function download(p: Preset, framework: Framework, url: string) {
       : `Copy theme.css, the fonts folder (if present), and the components you need into a ${frameworks[framework].label} ${frameworks[framework].version} project with TypeScript. Import the stylesheet once from your app entry.
 
     import "./theme.css"
-    ${framework === "react" ? 'import { Button } from "./components/button"' : 'import Button from "./components/button.vue"'}
+    ${framework === "react" || framework === "angular" ? 'import { Button } from "./components/button"' : 'import Button from "./components/button.' + framework + '"'}
 
-Use <Button>Continue</Button> in your ${framework === "react" ? "JSX" : "template"}.`
+${framework === "angular" ? "Add Button to imports and use <span-button>Continue</span-button>" : "Use <Button>Continue</Button>"} in your ${framework === "react" ? "JSX" : "template"}.`
   files["README.md"] = strToU8(`# SpanUI for ${frameworks[framework].label}
 
 ${instructions}

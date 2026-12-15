@@ -5,84 +5,129 @@ import { projectFile } from "../components/layouts.ts"
 import { unzipSync } from "fflate"
 import { chromium } from "playwright-core"
 import { checkPageHeader } from "./block-exports-test.mjs"
+import { frameworkIds } from "../components/frameworks.ts"
 import { checkFoldPDF } from "./fold-pdf-test.mjs"
 
 const base = new URL("../public/standalone/", import.meta.url)
 const dev = process.argv.includes("--dev")
-const preview = dev
-  ? new URL(process.env.PREVIEW_URL || "http://127.0.0.1:4175/")
-  : new URL("bloom-studio.html", base)
-if (!dev) {
-  const files = unzipSync(await readFile(new URL("bloom-studio.zip", base)))
-  assert.deepEqual(Buffer.from(files["preview.html"]), await readFile(preview))
-  for (const file of [
-    "App.vue",
-    "Dashboard.vue",
-    "DashboardFeed.vue",
-    "DashboardMetrics.vue",
-    "StudioBadge.vue",
-    "StudioCard.vue",
-    "StudioDialog.vue",
-    "StudioSidebar.vue",
-    "ProjectCards.vue",
-    "SearchPage.vue",
-    "StudioGuide.vue",
-    "StudioCalendar.vue",
-    "WorkspacePage.vue",
-    "WorkspaceResults.vue",
-    "workspace.ts",
-    "ui/calendar.vue",
-    "Detail.vue",
-    "Teams.vue",
-    "Projects.vue",
-    "package.json",
-    "ui/layouts/app-shell.vue",
-    "ui/card.vue",
-    "ui/metric-card.vue",
-    "ui/table.vue",
-    "ui/layouts/block-page.vue",
-    "ui/layouts/block.vue",
-    "ui/layouts/split-layout.vue",
-  ])
-    assert.ok(files[file], file)
-  assert.ok(!files["ui/layouts/metric-card.vue"])
-  for (const name of [
-    "app-shell",
-    "dashboard-layout",
-    "block",
-    "block-page",
-    "split-layout",
-    "page-header",
-    "page-content",
-    "sidebar",
-    "sidebar-menu-item",
-    "card",
-    "metric-card",
-    "badge",
-    "dialog",
-  ]) {
-    assert.deepEqual(
-      Buffer.from(files[projectFile(name + ".vue")]),
-      await readFile(new URL("vue-" + name + "-modular.txt", base)),
-      name + " should match the SpanUI export"
-    )
-  }
-  for (const [file, code] of Object.entries(files)) {
-    if (!file.endsWith(".vue")) continue
-    for (const [, path] of Buffer.from(code)
-      .toString()
-      .matchAll(/from "(\.\.?\/.+?)"/g)) {
-      const target = posix.join(posix.dirname(file), path)
-      assert.ok(
-        files[target] || files[target + ".ts"],
-        file + " needs " + target
-      )
-    }
-  }
-}
 const browser = await chromium.launch({ channel: "chrome" })
 try {
-  if (!dev) await checkFoldPDF(browser, base)
+  for (const fw of dev ? ["vue"] : frameworkIds) {
+    console.log("Checking", fw)
+    await checkTemplate(fw)
+  }
+} finally {
+  await browser.close()
+}
+
+async function checkTemplate(fw) {
+  const prefix = fw === "vue" ? "" : fw + "-"
+  const preview = dev
+    ? new URL(process.env.PREVIEW_URL || "http://127.0.0.1:4175/")
+    : new URL(prefix + "bloom-studio.html", base)
+  if (!dev && prefix) {
+    for (const slug of ["bloom-studio", "fold-pdf"]) {
+      const files = unzipSync(
+        await readFile(new URL(prefix + slug + ".zip", base))
+      )
+      assert.deepEqual(
+        Buffer.from(files["preview.html"]),
+        await readFile(new URL(prefix + slug + ".html", base))
+      )
+      const entry = {
+        react: "App.tsx",
+        angular: "App.ts",
+        svelte: "App.svelte",
+        html: "main.js",
+      }[fw]
+      for (const file of [
+        entry,
+        "index.html",
+        "widgets.css",
+        "widgets-src/index.ts",
+        "widgets-src/tsconfig.json",
+        "widgets-src/package.json",
+        fw === "html" ? "widgets.global.js" : "widgets.js",
+      ])
+        assert.ok(files[file], prefix + slug + " needs " + file)
+      if (fw !== "html") {
+        const pkg = JSON.parse(Buffer.from(files["package.json"]).toString())
+        assert.ok(pkg.dependencies[fw === "angular" ? "@angular/core" : fw])
+      }
+    }
+  }
+  if (!dev && !prefix) {
+    const files = unzipSync(await readFile(new URL("bloom-studio.zip", base)))
+    assert.deepEqual(
+      Buffer.from(files["preview.html"]),
+      await readFile(preview)
+    )
+    for (const file of [
+      "App.vue",
+      "Dashboard.vue",
+      "DashboardFeed.vue",
+      "DashboardMetrics.vue",
+      "StudioBadge.vue",
+      "StudioCard.vue",
+      "StudioDialog.vue",
+      "StudioSidebar.vue",
+      "ProjectCards.vue",
+      "SearchPage.vue",
+      "StudioGuide.vue",
+      "StudioCalendar.vue",
+      "WorkspacePage.vue",
+      "WorkspaceResults.vue",
+      "workspace.ts",
+      "ui/calendar.vue",
+      "Detail.vue",
+      "Teams.vue",
+      "Projects.vue",
+      "package.json",
+      "ui/layouts/app-shell.vue",
+      "ui/card.vue",
+      "ui/metric-card.vue",
+      "ui/table.vue",
+      "ui/layouts/block-page.vue",
+      "ui/layouts/block.vue",
+      "ui/layouts/split-layout.vue",
+    ])
+      assert.ok(files[file], file)
+    assert.ok(!files["ui/layouts/metric-card.vue"])
+    for (const name of [
+      "app-shell",
+      "dashboard-layout",
+      "block",
+      "block-page",
+      "split-layout",
+      "page-header",
+      "page-content",
+      "sidebar",
+      "sidebar-menu-item",
+      "card",
+      "metric-card",
+      "badge",
+      "dialog",
+    ]) {
+      assert.deepEqual(
+        Buffer.from(files[projectFile(name + ".vue")]),
+        await readFile(new URL("vue-" + name + "-modular.txt", base)),
+        name + " should match the SpanUI export"
+      )
+    }
+    for (const [file, code] of Object.entries(files)) {
+      if (!file.endsWith(".vue")) continue
+      for (const [, path] of Buffer.from(code)
+        .toString()
+        .matchAll(/from "(\.\.?\/.+?)"/g)) {
+        const target = posix.join(posix.dirname(file), path)
+        assert.ok(
+          files[target] || files[target + ".ts"],
+          file + " needs " + target
+        )
+      }
+    }
+  }
+  if (!dev) await checkFoldPDF(browser, base, prefix)
   const page = await browser.newPage({
     viewport: { width: 1488, height: 718 },
     offline: !dev,
@@ -374,6 +419,5 @@ try {
     dev ? "dev preview" : "offline ZIP",
     "all sidebar pages, split search, project blocks, editing, resizing and mobile navigation"
   )
-} finally {
-  await browser.close()
+  await page.close()
 }

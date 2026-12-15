@@ -1,3 +1,4 @@
+import { publishNative } from "./native.mjs"
 import { publishTemplates } from "./templates.mjs"
 import { publishCreate } from "./create.mjs"
 import { previewHead } from "./preview.mjs"
@@ -25,7 +26,7 @@ import {
   standalone,
   standaloneDescriptions,
 } from "../components/catalog.ts"
-import { adapterIds, frameworks } from "../components/frameworks.ts"
+import { adapterIds, frameworkIds, frameworks } from "../components/frameworks.ts"
 import { componentApi } from "./mcp-index.mjs"
 import { pages } from "./pages.mjs"
 
@@ -500,7 +501,8 @@ await build({
   outdir: "fixtures/single-dist",
 })
 const remaining = docs.filter((id) => !componentIds.includes(id))
-await publishHtml(destination, mcpIndex)
+const templates = await publishHtml(destination, mcpIndex)
+await publishNative(destination,mcpIndex,templates)
 await publishCreate(destination)
 await publishTemplates()
 await publishGuides(mcpIndex, destination)
@@ -528,7 +530,7 @@ await writeFile(
   JSON.stringify({ converted: componentIds, remaining }, null, 2)
 )
 console.log(
-  "Standalone components (" + adapterIds.join(", ") + "):",
+  "Standalone components (" + frameworkIds.join(", ") + "):",
   componentIds.length,
   "of",
   docs.length

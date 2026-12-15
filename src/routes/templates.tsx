@@ -1,14 +1,12 @@
-import {
-  createFileRoute,
-  Link,
-  useHydrated,
-  useLocation,
-} from "@tanstack/react-router"
-import { useState, useRef, useEffect } from "react"
-import { Download, ArrowUpRight, FileText, PanelsTopLeft } from "lucide-react"
+import { createFileRoute } from "@tanstack/react-router"
+import { useState, useRef, useEffect, type ComponentProps } from "react"
+import { Download, ArrowUpRight } from "lucide-react"
 import { Button } from "@spanui/react/button"
 import { Badge } from "@spanui/react/badge"
 import { pageHead } from "@/lib/head"
+import { frameworkIds, frameworks } from "@spanui/frameworks"
+import { useFramework } from "@/components/framework-provider"
+import logos from "@/components/spanui-framework-switcher.module.css"
 import styles from "@/styles/templates.module.css"
 
 export const Route = createFileRoute("/templates")({
@@ -16,7 +14,7 @@ export const Route = createFileRoute("/templates")({
     pageHead(
       "/templates",
       "Templates",
-      "Preview and download Vue templates built with SpanUI, including the Bloom Studio dashboard and FoldPDF document workspace."
+      "Preview and download the Bloom Studio dashboard and FoldPDF workspace in React, Vue, Svelte, Angular and HTML."
     ),
   component: Templates,
 })
@@ -25,7 +23,6 @@ const templates = [
   {
     slug: "bloom-studio",
     name: "Bloom Studio",
-    icon: PanelsTopLeft,
     description:
       "Plan creative projects, track client feedback and organize teams in one workspace.",
     screens: [
@@ -38,7 +35,6 @@ const templates = [
   {
     slug: "fold-pdf",
     name: "FoldPDF",
-    icon: FileText,
     description:
       "Preview local PDFs, draft documents and explore a responsive workspace with 15 tool screens.",
     screens: [
@@ -53,31 +49,21 @@ const templates = [
 ]
 
 function Templates() {
-  const hash = useLocation({ select: (location) => location.hash })
-  // URL fragments are unavailable when prerendering the gallery.
-  const hydrated = useHydrated()
-  const selected =
-    templates.find((item) => hydrated && item.slug === hash) ?? templates[0]
   return (
     <div className={styles.page}>
-      <nav className={styles.templates} aria-label="Choose a template">
-        {templates.map(({ name, slug, icon: Icon }) => (
-          <Link
-            to="/templates"
-            hash={slug}
-            key={slug}
-            data-selected={selected.slug === slug}
-            activeOptions={{ includeHash: true }}
-            resetScroll={false}
-          >
-            <Icon size={16} />
-            {name}
-          </Link>
-        ))}
-      </nav>
-      <TemplatePreview key={selected.slug} template={selected} />
+      <h1 className="visually-hidden">Templates</h1>
+      {templates.map((template) => (
+        <TemplatePreview key={template.slug} template={template} />
+      ))}
     </div>
   )
+}
+
+// Set the source once per framework. Updating it during in-app navigation
+// would reset local documents when the shareable link points to Start.
+function PreviewFrame({ src, ...props }: ComponentProps<"iframe">) {
+  const [initial] = useState(src)
+  return <iframe {...props} src={initial} />
 }
 
 function TemplatePreview({
@@ -86,25 +72,26 @@ function TemplatePreview({
   template: (typeof templates)[number]
 }) {
   const { slug, name, description, screens } = template
-  const url = "/standalone/" + slug
-  const initial = url + ".html#/" + screens[0][1]
+  const { framework, selectFramework } = useFramework()
+  const { label, version } = frameworks[framework]
+  const url =
+    "/standalone/" + (framework === "vue" ? "" : framework + "-") + slug
+  const [path, setPath] = useState(screens[0][1])
+  const preview = url + ".html#/" + path
   const [active, setActive] = useState(0)
   const frameRef = useRef<HTMLIFrameElement>(null)
-  const [preview, setPreview] = useState(initial)
   useEffect(() => {
     const element = frameRef.current!
     const frame = element.contentWindow!
     function sync() {
       const path = frame.location.hash.slice(2)
+      if (!path) return
       const index = screens.findIndex(([, id]) => id === path)
       const details = path.startsWith("projects/")
       setActive(details ? 2 : index)
       // Local files and drafts exist only in the current frame.
-      const shareable =
-        index >= 0 ||
-        details ||
-        (slug === "fold-pdf" && path && path !== "view")
-      setPreview(shareable ? url + ".html#/" + path : initial)
+      const shareable = slug !== "fold-pdf" || path !== "view"
+      setPath(shareable ? path : screens[0][1])
     }
     function connect() {
       frame.addEventListener("hashchange", sync)
@@ -116,29 +103,64 @@ function TemplatePreview({
       element.removeEventListener("load", connect)
       frame.removeEventListener("hashchange", sync)
     }
-  }, [initial, screens, slug, url])
+  }, [screens, slug, url])
   return (
-    <>
+    <section
+      id={slug}
+      className={styles.template}
+      aria-labelledby={slug + "-title"}
+    >
       <header>
         <div>
           <div className={styles.meta}>
-            Templates <Badge variant="secondary">Vue 3</Badge>
-            <Badge variant="secondary">TypeScript</Badge>
+            Templates{" "}
+            <Badge variant="secondary">
+              {label} {version}
+            </Badge>
+            <Badge variant="secondary">
+              {framework === "html" ? "JavaScript" : "TypeScript"}
+            </Badge>
           </div>
-          <h1>{name}</h1>
+          <h2 id={slug + "-title"}>{name}</h2>
           <p>{description}</p>
         </div>
         <div className={styles.actions}>
-          <a target="_blank" rel="noopener" href={preview}>
+          <a
+            target="_blank"
+            rel="noopener"
+            href={preview}
+            aria-label={"Open preview for " + name}
+          >
             Open preview <ArrowUpRight size={16} />
           </a>
-          <a download={"spanui-" + slug + ".zip"} href={url + ".zip"}>
+          <a
+            download={"spanui-" + slug + "-" + framework + ".zip"}
+            href={url + ".zip"}
+            aria-label={"Download ZIP for " + name}
+          >
             <Download size={16} />
             Download ZIP
           </a>
         </div>
       </header>
-      <nav aria-label="Template screens">
+      <div
+        role="group"
+        aria-label={name + " framework"}
+        className={styles.versions}
+      >
+        {frameworkIds.map((id) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={framework === id}
+            onClick={() => selectFramework(id)}
+          >
+            <span aria-hidden className={logos.logo} data-framework={id} />
+            {frameworks[id].label}
+          </button>
+        ))}
+      </div>
+      <nav aria-label={name + " screens"}>
         {screens.map(([label], i) => (
           <Button
             key={label}
@@ -154,15 +176,22 @@ function TemplatePreview({
         ))}
       </nav>
       <div className={styles.preview}>
-        <iframe ref={frameRef} src={initial} title={name + " preview"} />
+        <PreviewFrame
+          key={framework}
+          ref={frameRef}
+          src={preview}
+          title={name + " preview"}
+        />
       </div>
       <p>
-        Includes editable SpanUI components and an offline preview. Extract the
-        ZIP and open <code>preview.html</code>. Changes in the demo reset on
-        reload or when switching templates.
+        Includes the {label} app and an offline preview.{" "}
+        {framework !== "vue" &&
+          "Shared screens use bundled Vue components with editable source. "}{" "}
+        Extract the ZIP and open <code>preview.html</code>. Demo changes reset
+        on reload or framework change.
         {slug === "fold-pdf" &&
           " PDF processing tools demonstrate the interface only."}
       </p>
-    </>
+    </section>
   )
 }

@@ -1,8 +1,8 @@
 import { type Framework } from "@spanui/frameworks"
 import type { ReactNode } from "react"
 import { comparisons } from "@spanui/navigation"
-import DocsLayout from "./docs-layout"
-import Link from "./site-link"
+import { BlogArticle } from "./blog"
+import { posts } from "@/lib/blog"
 import { readExamples } from "./standalone-source"
 import { StandaloneExample } from "./standalone-preview"
 
@@ -32,29 +32,18 @@ export function ComparisonGuide({
   title: string
   children: ReactNode
 }) {
+  const post = posts.find((item) => item.href === comparisons[page].href)!
   return (
-    <DocsLayout>
-      <article data-comparison={page} className="guide-article">
-        <h1 className="guide-heading">{title}</h1>
-        <div className="typeset">{children}</div>
-        <nav aria-label="Related guides" className="guide-links">
-          {Object.values(comparisons)
-            .filter((item) => item !== comparisons[page])
-            .map((item) => (
-              <Link key={item.href} href={item.href} className="prose-link">
-                {item.title} →
-              </Link>
-            ))}
-        </nav>
-      </article>
-    </DocsLayout>
+    <BlogArticle post={post} title={title} comparison={page}>
+      {children}
+    </BlogArticle>
   )
 }
 
 export function Demo({ demo }: { demo: Awaited<ReturnType<typeof loadDemo>> }) {
   return (
     <>
-      <StandaloneExample key={demo.src} {...demo} />
+      <StandaloneExample key={demo.src} {...demo} highlight />
       <p>
         <strong>Copy standalone</strong> includes the entire example in one
         file. To reuse individual components, choose{" "}

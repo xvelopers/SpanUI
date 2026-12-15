@@ -1,0 +1,49 @@
+<div id="shell" class="pl-shell workspace">
+  <span-widget name="rail"></span-widget>
+  <span-widget name="titlebar"></span-widget>
+  <div class="body">
+    <section
+      class="pl-dashboard-layout surface"
+      data-shell-inset=""
+      data-scroll="content"
+    >
+      <header class="row strip">
+        <button
+          class="ui-button"
+          data-size="icon-sm"
+          data-variant="ghost"
+          aria-label="Back to start"
+          data-action="back"
+        >
+          <span-widget name="back"></span-widget>
+        </button>
+        <strong class="truncate"></strong>
+        <button
+          class="ui-button"
+          data-size="icon-sm"
+          data-variant="ghost"
+          aria-label="Open a PDF"
+          data-action="open"
+        >
+          <span-widget name="plus"></span-widget>
+        </button>
+        <button
+          class="ui-button resume"
+          data-variant="outline"
+          data-size="sm"
+          data-action="resume"
+        >
+          Resume draft
+        </button>
+      </header>
+      <main class="pl-page-content" data-flush="true">
+        <span-widget id="screen"></span-widget>
+      </main>
+    </section>
+    <button class="scrim" aria-label="Close panel" data-action="hide"></button>
+    <span-widget id="discover"></span-widget>
+  </div>
+  <input id="picker" hidden type="file" multiple />
+  <input id="folder" hidden type="file" multiple />
+  <span-widget id="dialog"></span-widget>
+</div>

@@ -8,10 +8,10 @@
   color: var(--muted-foreground);
   font-size: 13px;
   font-weight: 400;
-  gap: 4px;
-  width: 80px;
+  gap: 3px;
+  width: 81px;
   height: 30px;
-  padding-inline: 3px;
+  padding-inline: 1px;
   border-radius: 8px;
   cursor: pointer;
 }
@@ -22,7 +22,7 @@
   transform: rotate(180deg);
 }
 .switcher [role="menu"] {
-  width: 126px;
+  width: 138px;
   font-size: 13px;
 }
 .switcher [role="menu"] [role="menuitem"] {
@@ -48,4 +48,12 @@
 
 .logo[data-framework="html"] {
   background-image: url("./framework-logos/html.svg");
+}
+
+.logo[data-framework="angular"] {
+  background-image: url("./framework-logos/angular.svg");
+}
+
+.logo[data-framework="svelte"] {
+  background-image: url("./framework-logos/svelte.svg");
 }

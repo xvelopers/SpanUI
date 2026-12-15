@@ -4,7 +4,11 @@ import { lstatSync, readFileSync, mkdirSync, writeFileSync } from "node:fs"
 import { join, dirname } from "node:path"
 import { spawnSync } from "node:child_process"
 import { search } from "../../tools/mcp-search.mjs"
-import { frameworks, isFramework } from "../../components/frameworks.ts"
+import {
+  frameworks,
+  isFramework,
+  isAdapter,
+} from "../../components/frameworks.ts"
 import {
   layouts,
   layoutIds,
@@ -25,7 +29,7 @@ const help = [
   "  spanui diff <id> [id ...]     Compare local files with the release using Git",
   "  spanui mcp                    Start the read-only MCP server over stdio",
   "",
-  "  --framework, -f   react, vue or html (auto-detected when possible)",
+  "  --framework, -f   react, vue, svelte, angular or html (auto-detected when possible)",
   "  --dir, -d         Destination inside the current project",
   "  --dry-run         Preview init or add without writing",
   "  --source          Print just the source with view",
@@ -55,7 +59,9 @@ function detect() {
     ...pkg.devDependencies,
     ...pkg.peerDependencies,
   }
-  const matches = ["react", "vue"].filter((id) => Object.hasOwn(deps, id))
+  const matches = ["react", "vue", "svelte", "angular"].filter((id) =>
+    Object.hasOwn(deps, id === "angular" ? "@angular/core" : id)
+  )
   if (matches.length === 1) return matches[0]
   if (
     !matches.length &&
@@ -172,7 +178,10 @@ async function main() {
     config.framework ??
     detect() ??
     (["list", "search"].includes(cmd) ? "react" : undefined)
-  check(isFramework(framework), "Select --framework react, vue or html.")
+  check(
+    isFramework(framework),
+    "Select --framework react, vue, svelte, angular or html."
+  )
   const dir = destination(
     opts.dir ??
       config.dir ??
@@ -191,7 +200,7 @@ async function main() {
     )
   }
   const index = { ...loadIndex() }
-  if (framework !== "html") {
+  if (isAdapter(framework)) {
     for (const { slug, title, name } of layouts) {
       const file = uiFile(slug + "." + frameworks[framework].extension)
       const path = "./" + uiFile(slug)

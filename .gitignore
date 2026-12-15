@@ -4,6 +4,7 @@ dist/
 .wrangler/
 .vite/
 public/standalone/
+public/spanui.min.css
 public/llms*.txt
 public/highlight/
 public/license.txt

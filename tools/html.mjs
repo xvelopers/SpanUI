@@ -1,3 +1,4 @@
+import { browserExamples } from "./browser-examples.mjs"
 import { previewHead } from "./preview.mjs"
 import assert from "node:assert/strict"
 import { readFile, readdir, writeFile } from "node:fs/promises"
@@ -11,13 +12,13 @@ const read = (file) => readFile(new URL(file, source), "utf8")
 
 // A classic script next to the root also works when opening the ZIP from disk.
 // It initializes just this instance, without globals or a module loader.
-async function browserScript(id) {
+async function browserScript(id, file) {
   const { outputFiles } = await build({
     stdin: {
       contents:
         'import { mount } from "./' +
-        id +
-        '.js"\nmount(document.currentScript.previousElementSibling)',
+        file +
+        '"\nmount(document.currentScript.previousElementSibling)',
       resolveDir: fileURLToPath(source),
     },
     bundle: true,
@@ -61,6 +62,7 @@ function preview(id, markup, css, script) {
 }
 
 export async function publishHtml(destination, index) {
+  const templates = new Map()
   const sources = await readdir(source)
   assert.deepEqual(
     sources.filter((file) => file.endsWith(".html")).sort(),
@@ -79,7 +81,10 @@ export async function publishHtml(destination, index) {
     const prefix = destination + "/html-" + id
     const markup = (await read(id + ".html")).trim() + "\n"
     assert.doesNotMatch(markup, /<(?:script|style|html|link)\b/i, id)
-    const js = sources.includes(id + ".js") ? await browserScript(id) : ""
+    const file = sources.find(
+      (name) => name === id + ".js" || name === id + ".ts"
+    )
+    const js = file ? await browserScript(id, file) : ""
     const classes = new Set(
       [...(markup + js).matchAll(/\bui-([\w-]+)/g)].map((m) => m[1])
     )
@@ -100,6 +105,7 @@ export async function publishHtml(destination, index) {
     )
     const files = { [entry]: modular, [id + ".css"]: css }
     if (js) files[id + ".js"] = js
+    const variants = browserExamples(id, markup, !!file)
     const api = {
       file: entry,
       files: Object.keys(files),
@@ -113,15 +119,10 @@ export async function publishHtml(destination, index) {
           ? " Use data-variant for circle, swatch or inline. Change the hidden input to type=color for native mode."
           : ""),
       dependencies,
-      examples:
-        id === "color-picker"
-          ? ["Circle", "Swatch", "Inline"].map((title) => ({
-              title,
-              suffix: title.toLowerCase(),
-            }))
-          : [],
+      examples: variants.map(({ title, suffix }) => ({ title, suffix })),
     }
     index[id].html = api
+    templates.set(id, { markup, css, file, variants })
     const outputs = {
       ".html": preview(id, markup, css, script),
       ".txt": code,
@@ -136,23 +137,36 @@ export async function publishHtml(destination, index) {
         )
       ),
     }
-    for (const { suffix: variant } of api.examples) {
-      const example = markup.replace(
-        'data-variant="default"',
-        'data-variant="' + variant + '"'
+    const examples = []
+    for (const { suffix, title, before, after, html, height } of variants) {
+      const key = "--" + suffix
+      const wrap = (behavior) => before + html + "\n" + behavior + after
+      const snippet = "<style>\n" + css + "</style>\n\n" + wrap(script)
+      const page = documentPage(
+        id,
+        '<link rel="stylesheet" href="./' + id + '.css">',
+        wrap(js ? '<script src="./' + id + '.js"></script>' : "")
       )
-      assert.notEqual(example, markup)
-      outputs["--" + variant + ".html"] = preview(id, example, css, script)
-      outputs["--" + variant + ".txt"] = code.replace(markup, () => example)
-      outputs["--" + variant + "-modular.txt"] = modular.replace(
-        markup,
-        () => example
+      outputs[key + ".html"] = preview(id, wrap(script), css, "")
+      outputs[key + ".txt"] = snippet
+      outputs[key + "-standalone.txt"] = snippet
+      outputs[key + "-modular.txt"] = page
+      outputs[key + ".zip"] = zipSync(
+        Object.fromEntries(
+          Object.entries({ ...files, [entry]: page }).map(([name, value]) => [
+            name,
+            strToU8(value),
+          ])
+        )
       )
+      examples.push({ suffix, title, height, code: page, parts: [id] })
     }
+    outputs[".json"] = JSON.stringify(examples)
     await Promise.all(
       Object.entries(outputs).map(([suffix, data]) =>
         writeFile(prefix + suffix, data)
       )
     )
   }
+  return templates
 }

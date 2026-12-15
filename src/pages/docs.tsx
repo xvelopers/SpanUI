@@ -101,16 +101,18 @@ export async function loadDocs(slug: string[] = []) {
   if (api) return { head, kind: "api" as const, data: await loadModule(api) }
   if (form) return { head, kind: "form" as const, data: await loadForm(form) }
   if (guide) return { head, kind: "guide" as const, guide, title }
+  const files =
+    route.framework === "html"
+      ? await readHtml(route.name)
+      : await readStandalone(route, true)
   return {
     head,
     kind: "component" as const,
     route,
     title,
     index,
-    files:
-      route.framework === "html"
-        ? await readHtml(route.name)
-        : await readStandalone(route, true),
+    bytes: new TextEncoder().encode(files.code).length,
+    files,
   }
 }
 
@@ -136,7 +138,8 @@ function Article({ data }: { data: DocsData }) {
       </article>
     )
   const { route, index, title, files } = data
-  const toc = "sources" in files ? htmlToc : standaloneToc(files.examples)
+  const toc =
+    "sources" in files ? htmlToc(files.examples) : standaloneToc(files.examples)
   const prefix = "/docs/components/" + route.framework + "/"
   const previous = components[index - 1],
     next = components[index + 1]
@@ -156,6 +159,21 @@ function Article({ data }: { data: DocsData }) {
             {route.name === "carousel"
               ? "Build a carousel without a slider library. CSS scroll snap aligns each slide after a swipe. Focus the carousel and use the left and right arrow keys to move between slides."
               : standaloneDescriptions[route.name]}
+          </p>
+          <p className="component-stats">
+            {data.bytes < 1024
+              ? data.bytes + " bytes"
+              : (data.bytes / 1024).toFixed(1) + " KiB"}{" "}
+            of standalone source ·{" "}
+            {"sources" in files
+              ? files.dependencies.length +
+                " additional component styles included"
+              : files.dependencies.length +
+                " local " +
+                (files.dependencies.length === 1
+                  ? "dependency"
+                  : "dependencies") +
+                " in the modular version"}
           </p>
         </Stack>
         <DocsBaseSwitcher base={route.framework} component={route.name} />

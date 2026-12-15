@@ -1,4 +1,4 @@
-import { defaultFramework } from "../components/frameworks.ts"
+import { isAdapter, defaultFramework } from "../components/frameworks.ts"
 
 // Phrases agents use for controls whose catalog names differ.
 const aliases = {
@@ -76,7 +76,7 @@ function normalize(text) {
 }
 
 const ignored = new Set(
-  "a an and are as at by can component for from html i in is it me my need of on or please react show that the to use vue want with you".split(
+  "a an and are as at by can component for from html i in is it me my need of on or please react show that the to use svelte angular vue want with you".split(
     " "
   )
 )
@@ -102,7 +102,7 @@ export function search(
   const matches = []
   function rank(name, type, description, details, examples = []) {
     if (kind && kind !== type) return
-    if (framework === "html" && type !== "component") return
+    if (!isAdapter(framework) && type !== "component") return
     const label = normalize(name)
     const keywords = aliases[name] ?? aliases[name.replace(/-\d+$/, "")] ?? ""
     const fields = [

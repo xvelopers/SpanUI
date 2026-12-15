@@ -71,7 +71,7 @@ export const Route = createFileRoute("/create")({
     pageHead(
       "/create",
       "Create a theme",
-      "Customize colors, typography and shape, preview SpanUI components and export your theme for React, Vue or HTML."
+      "Customize colors, typography and shape, preview SpanUI components and export your theme for React, Vue, Svelte, Angular or HTML."
     ),
   component: Create,
 })

@@ -8,13 +8,14 @@ export const siteConfig = {
   ),
   ogImage: "/spanui.svg",
   description:
-    "Copy standalone React, Vue and HTML components with embedded styles and native browser behavior.",
+    "Copy standalone React, Vue, Svelte, Angular and HTML components with embedded styles and native browser behavior.",
   navItems: [
     { href: "/docs", label: "Docs" },
     { href: "/standalone/react", label: "Components" },
     { href: "/blocks", label: "Blocks" },
     { href: "/docs/theming", label: "Theming" },
     { href: "/docs/mcp", label: "MCP" },
+    { href: "/blog", label: "Blog" },
   ],
 }
 

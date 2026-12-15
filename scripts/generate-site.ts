@@ -1,12 +1,13 @@
-import {
-  frameworks,
-  frameworkIds,
-  isAdapter,
-} from "../components/frameworks.ts"
+import { zipSync, strToU8 } from "fflate"
+import { snippets } from "../src/lib/blog-snippets.ts"
+import { demos } from "../src/lib/blog-examples.ts"
+import { frameworks, frameworkIds } from "../components/frameworks.ts"
 import { mkdir, readFile, writeFile, copyFile } from "node:fs/promises"
 import { loadEnv } from "vite"
+import { transform } from "esbuild"
 import { createHighlighter } from "shiki"
 import { sitePaths, aliases } from "../src/lib/paths.ts"
+import { sitemapXml } from "../src/lib/blog-indexing.ts"
 import { siteOrigin } from "../src/lib/origin.ts"
 import { components } from "../components/navigation.ts"
 
@@ -29,18 +30,17 @@ for (const name of ["container", "grid", "inline", "stack"]) {
 }
 await copyFile("LICENSE.md", "public/license.txt")
 const output = (name: string, body: string) => writeFile("public/" + name, body)
+const sheet = await transform(await readFile("components/spanui.css", "utf8"), {
+  loader: "css",
+  minify: true,
+})
+await output("spanui.min.css", sheet.code)
 await output(
   "robots.txt",
   "User-agent: *\nAllow: /\n\nSitemap: " + origin + "/sitemap.xml\n"
 )
-await output(
-  "sitemap.xml",
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    pages
-      .map((path) => "<url><loc>" + origin + path + "</loc></url>")
-      .join("\n") +
-    "\n</urlset>\n"
-)
+// A raw static snapshot must not advertise pending articles.
+await output("sitemap.xml", sitemapXml(pages, origin, {}, 0))
 await output(
   "_redirects",
   Array.from(redirects, ([from, to]) => from + " " + to + " 307").join("\n") +
@@ -58,37 +58,92 @@ const highlighter = await createHighlighter({
     ...frameworkIds.map((fw) => frameworks[fw].extension),
     "css",
     "javascript",
+    "shellscript",
   ],
 })
 let count = 0
+async function highlight(id: string, code: string, lang: string) {
+  const html = highlighter.codeToHtml(code, {
+    lang,
+    themes: { dark: "github-dark", light: "github-light" },
+    transformers: [
+      {
+        pre(node) {
+          node.properties["class"] = "highlighted-source"
+        },
+        code(node) {
+          node.properties["data-line-numbers"] = ""
+        },
+        line(node) {
+          node.properties["data-line"] = ""
+        },
+      },
+    ],
+  })
+
+  await output("highlight/" + id + ".json", JSON.stringify({ html }))
+  count++
+}
+
+for (const [file, code] of Object.entries(snippets)) {
+  await highlight(
+    "blog-" + file,
+    code,
+    file.endsWith(".sh") ? "shellscript" : file.split(".").pop()!
+  )
+}
+for (const [name, { code }] of Object.entries(demos)) {
+  const id = "blog-" + name
+  await highlight(id, code, "html")
+  await output("standalone/" + id + ".html", code)
+  await writeFile(
+    "public/standalone/" + id + ".zip",
+    zipSync({ "index.html": strToU8(code) })
+  )
+}
+
 for (const fw of frameworkIds) {
-  if (isAdapter(fw)) {
-    const entries = await Promise.all(
-      components.map(async ({ name, title }) => {
-        const variants: Array<{ title: string; suffix: string }> = JSON.parse(
+  const entries = await Promise.all(
+    components.map(async ({ name, title }) => {
+      const variants: Array<{ title: string; suffix: string; code: string }> =
+        JSON.parse(
           await readFile(
             "public/standalone/" + fw + "-" + name + ".json",
             "utf8"
           )
         )
-        return {
-          name,
-          title,
-          examples: [
-            { title: "Overview", hash: "" },
-            ...variants.map(({ title, suffix }) => ({
-              title,
-              hash: "#example-" + suffix,
-            })),
-          ],
+      // Only variants embedded in articles need their own highlighted source.
+      for (const { suffix, code } of variants) {
+        if (
+          (name === "switch" && suffix === "description") ||
+          (fw === "react" &&
+            ((name === "dialog" && suffix === "close-button") ||
+              (name === "carousel" && suffix === "size")))
+        ) {
+          await highlight(
+            fw + "-" + name + "--" + suffix,
+            code,
+            frameworks[fw].extension
+          )
         }
-      })
-    )
-    await output(
-      "standalone/" + fw + "-examples-index.json",
-      JSON.stringify(entries)
-    )
-  }
+      }
+      return {
+        name,
+        title,
+        examples: [
+          { title: "Overview", hash: "" },
+          ...variants.map(({ title, suffix }) => ({
+            title,
+            hash: "#example-" + suffix,
+          })),
+        ],
+      }
+    })
+  )
+  await output(
+    "standalone/" + fw + "-examples-index.json",
+    JSON.stringify(entries)
+  )
   for (const { name } of components) {
     const key = fw + "-" + name
     const manifest = JSON.parse(
@@ -105,31 +160,15 @@ for (const fw of frameworkIds) {
         /data:image\/(avif|jpeg|png);base64,[A-Za-z0-9+/=]+/g,
         "data:image/$1;base64,…"
       )
-      const html = highlighter.codeToHtml(code, {
-        lang:
-          suffix === "-css"
-            ? "css"
-            : suffix === "-js"
-              ? "javascript"
-              : frameworks[fw].extension,
-        themes: { dark: "github-dark", light: "github-light" },
-        transformers: [
-          {
-            pre(node) {
-              node.properties["class"] = "highlighted-source"
-            },
-            code(node) {
-              node.properties["data-line-numbers"] = ""
-            },
-            line(node) {
-              node.properties["data-line"] = ""
-            },
-          },
-        ],
-      })
-
-      await output("highlight/" + id + ".json", JSON.stringify({ html }))
-      count++
+      await highlight(
+        id,
+        code,
+        suffix === "-css"
+          ? "css"
+          : suffix === "-js"
+            ? "javascript"
+            : frameworks[fw].extension
+      )
     }
   }
 }

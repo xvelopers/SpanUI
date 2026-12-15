@@ -1,6 +1,12 @@
 {
   "name": "spanui",
-  "main": "scripts/cloudflare.mjs",
+  "main": "scripts/worker.mjs",
+  "durable_objects": {
+    "bindings": [{ "name": "BLOG_SCHEDULE", "class_name": "BlogSchedule" }]
+  },
+  "migrations": [
+    { "tag": "blog-v1", "new_sqlite_classes": ["BlogSchedule"] }
+  ],
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
   "routes": [

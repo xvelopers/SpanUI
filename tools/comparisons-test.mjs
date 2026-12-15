@@ -1,14 +1,17 @@
 import assert from "node:assert/strict"
+import { checkOnboarding } from "./onboarding-test.mjs"
 import { checkExports, mockClipboard } from "./block-exports-test.mjs"
 
 export async function checkComparisons(page, base) {
   await mockClipboard(page)
   const targets = new Map([
-    ["/", "React, Vue &amp; HTML Components Without Tailwind"],
+    ["/", "React, Vue, Svelte, Angular &amp; HTML Components Without Tailwind"],
   ])
   for (const [id, name] of [
     ["react", "React"],
     ["vue", "Vue"],
+    ["svelte", "Svelte"],
+    ["angular", "Angular"],
   ]) {
     targets.set(
       "/standalone/" + id,
@@ -18,6 +21,7 @@ export async function checkComparisons(page, base) {
       "/docs/components/" + id + "/carousel",
       name + " Carousel Without a Library"
     )
+    if (id === "svelte" || id === "angular") continue
     targets.set(
       "/docs/forms/" + id + "/validation",
       name + " Form Validation Without a Library"
@@ -105,4 +109,5 @@ export async function checkComparisons(page, base) {
   console.log(
     "PASS comparison pages, live demos, both copy formats and framework navigation"
   )
+  await checkOnboarding(page, base)
 }

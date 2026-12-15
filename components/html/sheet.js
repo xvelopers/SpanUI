@@ -1,1 +1,1 @@
-export { mount } from "./dialog.js"
+export { mount } from "./dialog.ts"

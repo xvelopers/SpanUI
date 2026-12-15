@@ -1,4 +1,6 @@
 import assert from "node:assert/strict"
+import cli from "../packages/cli/package.json" with { type: "json" }
+import { frameworkIds, frameworks } from "../components/frameworks.ts"
 
 export async function checkHomepage(page, base) {
   const button = (name) => page.getByRole("button", { name, exact: true })
@@ -11,6 +13,49 @@ export async function checkHomepage(page, base) {
     })
     .waitFor()
   await page.evaluate(() => document.fonts.ready)
+  const version = page.getByRole("link", {
+    name: `SpanUI v${cli.version} release notes`,
+  })
+  assert.equal(
+    await version.getAttribute("href"),
+    `https://github.com/xvelopers/SpanUI/releases/tag/cli-v${cli.version}`
+  )
+  assert.equal(await version.innerText(), "v" + cli.version)
+  const hero = page.getByRole("heading", { level: 1 })
+  await hero.getByText("UI components for", { exact: true }).waitFor()
+  assert.match(
+    await page.locator(".hero-description").innerText(),
+    /100\+ components/
+  )
+  assert.equal(await page.locator('.hero a[href="/compare/shadcn"]').count(), 0)
+  for (const id of frameworkIds) {
+    const link = hero.getByRole("link", {
+      name: frameworks[id].label,
+      exact: true,
+    })
+    assert.equal(await link.getAttribute("href"), "/standalone/" + id)
+    const logo = link.locator('[data-framework="' + id + '"]')
+    await logo.waitFor()
+    assert.notEqual(
+      await logo.evaluate((el) => getComputedStyle(el).backgroundImage),
+      "none"
+    )
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const logos = hero.getByRole("link")
+  assert.equal(
+    await logos.evaluateAll((links) =>
+      links.every((el) => getComputedStyle(el).animationName === "none")
+    ),
+    true
+  )
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  assert.equal(
+    await logos.evaluateAll((links) =>
+      links.every((el) => getComputedStyle(el).animationName === "hero-wave")
+    ),
+    true
+  )
   const brand = page.getByRole("link", { name: "SpanUI home", exact: true })
   await brand.locator("svg").waitFor()
   await page.waitForFunction(() => {
@@ -42,6 +87,23 @@ export async function checkHomepage(page, base) {
         width < 768 ? ".showcase-grid[inert]" : ".showcase-grid:not([inert])"
       )
       .waitFor()
+    await version.click({ trial: true })
+    const { gap, sameSize } = await hero.evaluate((title) => {
+      const pill = document.querySelector(".hero-install")
+      const subtitle = title.querySelector(".hero-subtitle")
+      return {
+        gap:
+          title.getBoundingClientRect().top -
+          pill.getBoundingClientRect().bottom,
+        sameSize:
+          getComputedStyle(subtitle).fontSize ===
+          getComputedStyle(title).fontSize,
+      }
+    })
+    assert.ok(
+      gap >= 16 && sameSize,
+      "hero spacing and heading sizes at " + width
+    )
     if (width === 1440) {
       const [overview, planning, support, account] = await page
         .locator(".mini-grid > article")
@@ -170,9 +232,9 @@ export async function checkHomepage(page, base) {
     "Blocks",
     "Templates",
     "Charts",
-    "Forms",
     "Theming",
     "MCP",
+    "Blog",
   ])
   await nav.getByRole("link", { name: "Theming" }).click()
   await page.waitForURL(base + "/docs/theming")

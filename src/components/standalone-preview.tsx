@@ -1,3 +1,4 @@
+import { isAdapter } from "@spanui/frameworks"
 import { Inline } from "@/generated/layouts/inline"
 import * as React from "react"
 import Link from "@/components/site-link"
@@ -17,6 +18,7 @@ import {
   IconFiles,
 } from "@tabler/icons-react"
 
+import { CodeBody } from "./spanui-code"
 import { copyToClipboard } from "./copy-button"
 
 // Keep examples isolated, but share one viewport-level notification stack.
@@ -255,15 +257,21 @@ export function ExportActions({
   code,
   className = "",
   downloadLabel,
+  singleFile = false,
 }: {
   path: string
   code?: string
   className?: string
   downloadLabel?: string
+  singleFile?: boolean
 }) {
   return (
     <div data-not-typeset className={"export-actions " + className}>
-      <CopySource path={path} code={code} />
+      {singleFile && code ? (
+        <CopySource source={code} label="Copy code" />
+      ) : (
+        <CopySource path={path} code={code} />
+      )}
       <a
         className="download-link"
         href={path + ".zip"}
@@ -283,14 +291,20 @@ export function StandaloneExample({
   code,
   height,
   src,
+  highlight = false,
+  singleFile = false,
+  inline = false,
 }: {
   title: string
   code: string
   height: number
   src: string
+  highlight?: boolean
+  singleFile?: boolean
+  inline?: boolean
 }) {
   const [showCode, setShowCode] = React.useState(false)
-  const frame = usePreviewSize()
+  const frame = usePreviewSize(!inline)
   useSonnerPreview(frame, /\/(react|vue)-sonner--/.test(src))
   return (
     <section
@@ -325,28 +339,44 @@ export function StandaloneExample({
           >
             <IconArrowUpRight className="link-icon" />
           </a>
-          <ExportActions code={code} path={src.slice(0, -5)} />
+          <ExportActions
+            code={code}
+            path={src.slice(0, -5)}
+            singleFile={singleFile}
+            downloadLabel={
+              highlight || src.startsWith("/standalone/html-")
+                ? "Download " + title + " ZIP"
+                : undefined
+            }
+          />
         </Inline>
       </Inline>
       <iframe
         ref={frame}
         title={title + " example"}
         loading="lazy"
-        src={src}
+        src={inline ? undefined : src}
+        srcDoc={inline ? code : undefined}
+        sandbox={inline ? "allow-scripts" : undefined}
         style={{ height }}
         hidden={showCode}
         className="preview-frame"
       />
-      {showCode && (
-        <pre style={{ height }} className="source-plain">
-          <code>
-            {code.replace(
-              /data:image\/(avif|jpeg|png);base64,[A-Za-z0-9+/=]+/g,
-              "data:image/$1;base64,…"
-            )}
-          </code>
-        </pre>
-      )}
+      {showCode &&
+        (highlight ? (
+          <div data-rehype-pretty-code-figure="" className="example-code">
+            <CodeBody key={src} path={src.slice(0, -5)} code={code} />
+          </div>
+        ) : (
+          <pre style={{ height }} className="source-plain">
+            <code>
+              {code.replace(
+                /data:image\/(avif|jpeg|png);base64,[A-Za-z0-9+/=]+/g,
+                "data:image/$1;base64,…"
+              )}
+            </code>
+          </pre>
+        ))}
     </section>
   )
 }
@@ -395,9 +425,13 @@ function withPalette(code: string, framework: string, theme: string) {
   // Only match the component's own top-level CSS. Bundled dependencies
   // declare their styles inside indented closures. Small parts use JSX.
   const start =
-    framework !== "react"
-      ? /<style>\r?\n/
-      : /^const css = .*?`\r?\n|<style\b[^>]*>\{\x60/m
+    framework === "svelte"
+      ? /<style>\r?\n:global\s*\{\r?\n/
+      : framework === "angular"
+        ? /styles: \x60\r?\n/
+        : framework !== "react"
+          ? /<style>\r?\n/
+          : /^const css = .*?`\r?\n|<style\b[^>]*>\{\x60/m
   const match = start.exec(code)
   if (!match) throw Error("Component stylesheet unavailable")
   const offset = match.index + match[0].length
@@ -434,7 +468,7 @@ export function StandalonePreview({
     return () => observer.disconnect()
   }, [mounted])
   const frame = usePreviewSize(!heading)
-  useSonnerPreview(frame, mounted && name === "sonner" && framework !== "html")
+  useSonnerPreview(frame, mounted && name === "sonner" && isAdapter(framework))
   const applyTheme = React.useCallback(() => {
     const doc = frame.current?.contentDocument
     if (!doc?.head) return
@@ -451,7 +485,7 @@ export function StandalonePreview({
   React.useEffect(applyTheme, [applyTheme])
   const path = "/standalone/" + framework + "-" + name
   const htmlHeight =
-    framework === "html" &&
+    !isAdapter(framework) &&
     (name.startsWith("dropdown-menu") ||
       ["menubar", "context-menu", "alert-dialog", "popover"].includes(name))
       ? 340
@@ -477,7 +511,7 @@ export function StandalonePreview({
         "component-preview " + (heading ? "gallery-preview" : "docs-preview")
       }
     >
-      {name === "sonner" && framework !== "html" && (
+      {name === "sonner" && isAdapter(framework) && (
         <div style={{ display: "contents" }}>
           {theme && <style>{theme}</style>}
           <Sonner />

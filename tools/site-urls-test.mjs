@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { sitePaths } from "../src/lib/paths.ts"
 
 const base = new URL(process.env.PREVIEW_URL || "http://127.0.0.1:4000").origin
 const origin = new URL(process.env.VITE_SITE_URL || base).origin
@@ -36,10 +37,12 @@ const samples = [
   "/standalone/vue/examples",
   "/standalone/react/examples/dashboard",
 ]
-for (const path of process.argv.includes("--all") ? paths : samples) {
-  assert.ok(paths.includes(path), path)
+for (const path of process.argv.includes("--all") ? sitePaths() : samples) {
   const res = await get(path)
   assert.equal(res.status, 200, path)
+  const pending = res.headers.get("X-Robots-Tag") === "noindex"
+  assert.equal(paths.includes(path), !pending, path)
+  if (!path.startsWith("/blog/")) assert.equal(pending, false, path)
   const html = await res.text()
   assert.match(html, /<h1[ >]/, path + " missing prerendered heading")
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]

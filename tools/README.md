@@ -1,10 +1,16 @@
 # Standalone components
 
-Open [SpanUI](http://127.0.0.1:4000) with the docs server running. Use **Copy component** to save a single file in a React 19 or Vue 3.5+ project that supports TypeScript. Click the component name for usage and examples. Each component includes its styles. The previews inherit the page color scheme and use Geist. Copied controls inherit typography from their host.
+Open [SpanUI](http://127.0.0.1:4000) with the docs server running. Use **Copy component** to save a single file in a React 19, Vue 3.5+, Svelte 5.20+ or Angular 20+ project that supports TypeScript. Click the component name for usage and examples. Each component includes its styles. The previews inherit the page color scheme and use Geist. Copied controls inherit typography from their host.
+
+## Svelte and Angular
+
+[Native templates](native-template.mjs) turn the shared HTML sources into editable templates with Svelte snippets and Angular content projection. [The generator](native.mjs) includes the typed controls, native bindings and styles, compiles previews with the Svelte compiler and Angular AOT, and produces independent single-file and modular examples. Use a default import for Svelte and a named standalone component in Angular. Each component guide lists its supported inputs and bindings.
+
+Run `npm run typecheck:svelte` after generation. Angular strict template checks run during generation. Run `npm run test:parity` and `npm run test:parity -- --standalone` against the site to check interactions and styles in all five targets. Blocks, page examples, layouts and form helper adapters currently target React and Vue.
 
 ## Plain HTML
 
-Each [HTML adapter](../components/html) has a single root element in its HTML file. Use the existing `ui-*` classes so the [generator](html.mjs) can include the matching styles. When interaction needs JavaScript, add a file with the same base name exporting `mount(root)`. Import shared behavior from `../core/` as needed. The generator bundles it into a classic browser script and places it after the root in both the copyable snippet and the separate-file ZIP.
+Each [HTML adapter](../components/html) has a single root element in its HTML file. Use the existing `ui-*` classes so the [generator](html.mjs) can include the matching styles. When interaction needs JavaScript, add a file with the same base name (.ts or .js) exporting `mount(root)`. Import shared behavior from `../core/` as needed. The generator bundles it into a classic browser script and places it after the root in both the copyable snippet and the separate-file ZIP.
 
 ## Examples
 
@@ -16,7 +22,7 @@ Use **Grid** on [Blocks](http://127.0.0.1:4000/blocks/all#blocks) for compact pr
 
 ## Grouped imports
 
-Card, Dropdown Menu, Input OTP and Field offer a **Grouped imports** ZIP in both frameworks. Extract it alongside your example. Keep the family folder and the sibling `spanui-parts/` folder together. Other families use the same path for shared modules. Compare any customizations before replacing an existing module.
+Card, Dropdown Menu, Input OTP and Field offer a **Grouped imports** ZIP in each framework except HTML. Extract it alongside your example. Keep the family folder and the sibling `spanui-parts/` folder together. Other families use the same path for shared modules. Compare any customizations before replacing an existing module.
 
 ```ts
 import { Card, CardHeader, CardTitle, CardContent } from "./card"
@@ -26,7 +32,7 @@ Vue standalone examples keep an editable setup script and template at the top. A
 
 ## Working on components
 
-Each component has one stylesheet in `components/styles/` with the same base name as its adapters. React imports the file as raw text for its style element. Vue references it with a style block’s `src` attribute. The HTML generator collects styles for the component and the other controls used in its markup and script. All three formats include the CSS in the download.
+Each component has one stylesheet in `components/styles/` with the same base name as its adapters. React imports the file as raw text for its style element. Vue references it with a style block’s `src` attribute. The HTML generator collects styles for the component and the other controls used in its markup and script. All five formats include the CSS in the download.
 
 Use named imports from `../core/` for browser behavior shared across adapters. Keep these modules independent of React and Vue. For React and Vue, the generator inlines the module and its local dependency, including shared types. The HTML generator compiles the same helpers to browser JavaScript. Use named function, constant and type exports without aliases. Keep helpers private in downloads unless the adapter explicitly re-exports them, as Sonner does for `toast`.
 
@@ -43,7 +49,7 @@ npm test
 npm run test:production
 ```
 
-The integration tests mount standalone and modular exports in React and Vue. They exercise dynamic Tabs and Command lists, a filtered invoice table, an asynchronous customer form and conditional checkout fields. The export suite checks the catalog, examples, form core and MCP responses. The production smoke test starts a temporary static file server for `dist/client/` on loopback, opens both frameworks' Select guides and previews, checks the ZIPs, API JSON and full agent guide, then stops the server. The root production script passes `--full` to check gallery deep links, highlighting and theme persistence, then test forms, form guides, layouts, blocks, pages, gallery and sitemap URLs on that server. To serve the build yourself, run `npm start`.
+The Svelte and Angular integration tests compare every demo archive with its compiled source and exercise dynamic options, two-way bindings, projected children and controlled dialogs. The integration tests also mount standalone and modular exports in React and Vue. They exercise dynamic Tabs and Command lists, a filtered invoice table, an asynchronous customer form and conditional checkout fields. The export suite checks the catalog, examples, form core and MCP responses. The production smoke test starts a temporary static file server for `dist/client/` on loopback, opens both frameworks' Select guides and previews, checks the ZIPs, API JSON and full agent guide, then stops the server. The root production script passes `--full` to check gallery deep links, highlighting and theme persistence, then test forms, form guides, layouts, blocks, pages, gallery and sitemap URLs on that server. To serve the build yourself, run `npm start`.
 
 ## Local development
 
@@ -61,7 +67,7 @@ Run `npm run test:blocks` and `npm run test:pages` to check copy actions, docume
 
 The build reads the component preview names from [the local catalog](examples/catalog.json) and fails if a referenced example has no implementation. The example templates in `tools/examples`, `tools/blocks.mjs` and `tools/pages.mjs` generate framework-specific source. The build bundles the same source for preview.
 
-Edit components in `components/{react,vue,html}`. After changing shared styles or behavior, compare all three previews with [the parity suite](QA.md#component-parity). Use the generated files for downloads and MCP responses. See the [pilot results](QA.md#dynamic-collections) and [repository assessment](SEPARATION.md). After editing a file, run `npm run generate` and refresh the browser. The production build runs it automatically. It generates isolated previews in `public/standalone`. The docs and preview tooling use development dependencies that are never imported by the copied components.
+Edit components in `components/{react,vue,html}`. After changing shared styles or behavior, compare all five previews with [the parity suite](QA.md#component-parity). Use the generated files for downloads and MCP responses. See the [pilot results](QA.md#dynamic-collections) and [repository assessment](SEPARATION.md). After editing a file, run `npm run generate` and refresh the browser. The production build runs it automatically. It generates isolated previews in `public/standalone`. The docs and preview tooling use development dependencies that are never imported by the copied components.
 
 ## Themes
 
@@ -97,8 +103,8 @@ The server is read-only and works offline without a running website. Use these t
 | Tool | Example arguments | Result |
 | --- | --- | --- |
 | `get_guide` | `{"name":"index"}` | Generated library index. Choose `skill` for the agent instructions or `full` for the entire API guide. |
-| `list_components` | `{}` | Component IDs shared by React, Vue and HTML |
-| `search_components` | `{"query":"searchable dropdown","kind":"component","framework":"vue","limit":3}` | Ranked matches by name, keywords, docs and variants. Use the target framework to match examples. HTML excludes blocks and pages. Limit defaults to 5 and accepts 1–20. |
+| `list_components` | `{}` | Component IDs shared by React, Vue, Svelte, Angular and HTML |
+| `search_components` | `{"query":"searchable dropdown","kind":"component","framework":"vue","limit":3}` | Ranked matches by name, keywords, docs and variants. Use the target framework to match examples. HTML, Svelte and Angular exclude blocks and pages. Limit defaults to 5 and accepts 1–20. |
 | `describe_component` | `{"framework":"vue","name":"select"}` | Filename, import, API, usage and variant suffixes |
 | `list_examples` | `{"framework":"html","name":"color-picker"}` | Example titles and suffixes including `circle`, `swatch` and `inline` |
 | `get_component` | `{"framework":"vue","name":"select"}` | Complete component with embedded CSS. Add `"example":true` for the demo or `"variant":"groups"` for a specific example. |

@@ -32,7 +32,12 @@ export function connect(button: HTMLButtonElement, popup: HTMLElement) {
   for (const child of popup.querySelectorAll<HTMLElement>(
     "[role=menu][popover]"
   )) {
-    const parent = child?.previousElementSibling as HTMLElement | null
+    // A component host may wrap either the trigger or its panel.
+    // Prefer the trigger in this submenu, keeping bare sibling markup valid.
+    const parent =
+      child.closest(".ui-dropdown-menu-sub")
+        ?.querySelector<HTMLElement>(".ui-dropdown-menu-sub-trigger") ??
+      (child.previousElementSibling as HTMLElement | null)
     function positionChild() {
       if (!parent || !child?.matches(":popover-open")) return
       const box = parent.getBoundingClientRect()

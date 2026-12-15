@@ -2,6 +2,7 @@ import {
   frameworks,
   frameworkIds,
   adapterIds,
+  nativeIds,
   defaultFramework,
 } from "../components/frameworks.ts"
 import { readFile, writeFile } from "node:fs/promises"
@@ -21,18 +22,19 @@ const families = {
 // Every family uses the same module paths. Merging archives shares dependencies.
 export async function publishFamilies(index, fw, sources, destination) {
   const ext = "." + frameworks[fw].extension
+  const defaultExport = fw === "vue" || fw === "svelte"
   for (const [name, rule] of Object.entries(families)) {
     const members = Object.keys(index).filter((id) => familyOf(id) === name)
     const files = {}
     const imports = members.map((id) => {
-      const alias = fw === "vue" ? "default as " : ""
+      const alias = defaultExport ? "default as " : ""
       return (
         "export { " +
         alias +
         symbolName(id) +
         ' } from "../spanui-parts/' +
         id +
-        (fw === "vue" ? ext : "") +
+        (defaultExport ? ext : "") +
         '"'
       )
     })
@@ -45,7 +47,9 @@ export async function publishFamilies(index, fw, sources, destination) {
     const family = {
       name,
       members,
-      rule,
+      rule: nativeIds.includes(fw)
+        ? "Import the parts you need from this directory. The component examples show where each part goes inside its parent."
+        : rule,
       entry,
       archive: "/standalone/" + key + ".zip",
       import:
@@ -120,14 +124,14 @@ export async function publishGuides(index, folder) {
     "For Streamable HTTP, connect to https://spanui.com/mcp without an API key. Use the local stdio server for offline access.",
     "In the SpanUI checkout, run npm ci and npm run generate with Node.js 24. Configure a stdio client to launch node with the absolute path to tools/mcp.mjs. No website process is required.",
     "Use get_guide with name index, skill or full. Pass framework to search_components, describe_component and list_examples. Use the exact returned ID and variant suffix with get_component. For one file request format standalone. For local imports inspect manifest, then request files.",
-    "HTML search covers components. Blocks, pages, icons and layouts use React or Vue. Browser form helpers use framework javascript with get_form_module.",
+    "HTML, Svelte and Angular search covers components. Blocks, pages, icons and layouts use React or Vue. Browser form helpers use framework javascript with get_form_module.",
     "",
     "## Source files",
     "Read /standalone/index.json for component IDs. Replace {framework} and {id} below with a framework ID and component ID.",
     "Copy /standalone/{framework}-{id}.txt for standalone source or download /standalone/{framework}-{id}.zip for modular files. Inspect /standalone/{framework}-{id}-api.json for available examples and metadata.",
     "",
     "For HTML, paste the snippet into the body. Keep any script immediately after the markup. The ZIP contains HTML, CSS and optional JavaScript. For listed styles use /standalone/html-{id}--{suffix}.txt.",
-    "For a React or Vue example use /standalone/{framework}-{id}-demo-standalone.txt. For editable shared modules use /standalone/{framework}-{id}-demo.zip. For a named variant use /standalone/{framework}-{id}--{suffix}-standalone.txt. Reuse shared modules across components.",
+    "For a React, Vue, Svelte or Angular example use /standalone/{framework}-{id}-demo-standalone.txt. For editable shared modules use /standalone/{framework}-{id}-demo.zip. For a named variant use /standalone/{framework}-{id}--{suffix}-standalone.txt. Reuse shared modules across components.",
     "",
     "## React and Vue composition",
     ...Object.values(families).map((rule) => "- " + rule),

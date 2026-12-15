@@ -1,56 +1,165 @@
-# SpanUI
+# <img src="https://spanui.com/spanui.svg" width="26" height="26" alt=""> SpanUI
 
-Copy editable components into React 19, Vue 3.5+ or plain HTML projects. Each file includes its own CSS. The CLI works offline after installation and includes a read-only MCP server.
+Add editable UI components to **React, Vue, Svelte, Angular or plain HTML** projects. Each file includes its own CSS. Edit it directly without installing Tailwind or adding a SpanUI runtime dependency.
 
-[Browse components](https://spanui.com) · [Installation](https://spanui.com/docs/installation) · [GitHub](https://github.com/xvelopers/SpanUI)
+[Components](https://spanui.com/standalone/react) · [Blocks](https://spanui.com/blocks) · [Templates](https://spanui.com/templates) · [Theme editor](https://spanui.com/create) · [GitHub](https://github.com/xvelopers/SpanUI)
 
-## Quick start
+## Add a button
 
-Open a terminal in your project folder. Use Node.js 22.12 or later and npm.
+Run this from your project root with **Node.js 22.12+** and npm.
 
 ```bash
-npx spanui@latest init
 npx spanui@latest add button
 ```
 
-The first command saves your framework and destination folder in `spanui.json`. The second adds an editable button with its own CSS.
+SpanUI detects React, Vue, Svelte (`svelte`) and Angular (`@angular/core`) from `package.json`. If none is present, it checks for `index.html`. In an empty folder or a project with multiple frameworks, add a flag to choose the target.
 
-You can skip `init` and run `add` directly. SpanUI detects the framework from your project. To choose it explicitly, use `-f`.
+| Target | Default output |
+| --- | --- |
+| [React 19](https://spanui.com/docs/components/react/button) · `-f react` | `src/components/ui/button.tsx` |
+| [Vue 3.5+](https://spanui.com/docs/components/vue/button) · `-f vue` | `src/components/ui/button.vue` |
+| [Svelte 5.20+](https://spanui.com/docs/components/svelte/button) · `-f svelte` | `src/components/ui/button.svelte` |
+| [Angular 20+](https://spanui.com/docs/components/angular/button) · `-f angular` | `src/components/ui/button.ts` |
+| [Plain HTML](https://spanui.com/docs/components/html/button) · `-f html` | `ui/button.html` |
 
-| Project | Command | Default file |
-| --- | --- | --- |
-| React | `npx spanui@latest add button -f react` | `src/components/ui/button.tsx` |
-| Vue | `npx spanui@latest add button -f vue` | `src/components/ui/button.vue` |
-| HTML | `npx spanui@latest add button -f html` | `ui/button.html` |
+### React
 
-For React and Vue, `spanui add split-layout` writes to the `layouts/` subfolder of your configured UI directory. For example, `spanui add button split-layout -f vue --dir ui` creates `ui/button.vue` and `ui/layouts/split-layout.vue`. Each CLI file is standalone.
+In `src/App.tsx`, import `Button` by name.
 
-The dashboard widgets `metric-card` and `chart-panel` install directly in the UI directory alongside `card`.
+```tsx
+import { Button } from "./components/ui/button"
 
-See the [installation guide](https://spanui.com/docs/installation) for the next step. Add `--dry-run` to preview files before writing.
+export default function App() {
+  return <Button variant="outline">Save changes</Button>
+}
+```
 
-Import `{ Button }` from `./components/ui/button` in `src/App.tsx` or import `Button` from `./components/ui/button.vue` in `src/App.vue`. For HTML, paste the generated snippet into the body and keep any script immediately after the markup.
+### Vue
 
-## Inspect and customize
+In `src/App.vue`, use the default export.
+
+```vue
+<script setup lang="ts">
+import Button from "./components/ui/button.vue"
+</script>
+
+<template>
+  <Button variant="outline">Save changes</Button>
+</template>
+```
+
+<details>
+<summary><strong>Svelte 5</strong> · <code>src/components/ui/button.svelte</code></summary>
+
+In `src/App.svelte` use the generated component.
+
+```svelte
+<script lang="ts">
+  import Button from "./components/ui/button.svelte"
+</script>
+
+<Button variant="outline">Save</Button>
+```
+
+[Button examples](https://spanui.com/docs/components/svelte/button) · [Browse Svelte 5 components](https://spanui.com/standalone/svelte)
+
+</details>
+
+<details>
+<summary><strong>Angular 20+</strong> · <code>src/components/ui/button.ts</code></summary>
+
+In `src/app/app.ts` use the generated component.
+
+```ts
+import { Component } from "@angular/core"
+import { Button } from "../components/ui/button"
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [Button],
+  template: `<span-button variant="outline">Save</span-button>`,
+})
+export class App {}
+```
+
+[Button examples](https://spanui.com/docs/components/angular/button) · [Browse Angular 20+ components](https://spanui.com/standalone/angular)
+
+</details>
+
+### Plain HTML
+
+Paste the contents of `ui/button.html` inside your page's `<body>`. Keep the included `<style>` block. For interactive components, keep the script after the markup.
+
+Prefer to copy by hand? Open a [React](https://spanui.com/standalone/react), [Vue](https://spanui.com/standalone/vue), [Svelte](https://spanui.com/standalone/svelte), [Angular](https://spanui.com/standalone/angular) or [HTML](https://spanui.com/standalone/html) example and choose **Copy component**.
+
+## Find and preview components
+
+Search by what you want to build. For example, “searchable dropdown” finds `combobox`.
 
 ```bash
 npx spanui@latest search "searchable dropdown"
 npx spanui@latest view combobox
+npx spanui@latest add combobox --dry-run
 ```
 
-- `npx spanui@latest list` lists component and layout IDs for your framework.
-- `npx spanui@latest view button --source -f react` prints the exact file.
-- `npx spanui@latest add color-picker -f html --dir widgets` chooses a folder within this project.
-- `npx spanui@latest diff button` compares the local file with this release using Git.
+Use `list` to see all available IDs. Use `view combobox --source` to print the exact file. Add `-f react`, `-f vue`, `-f svelte`, `-f angular` or `-f html` to inspect a specific framework.
 
-Use `--dry-run` with init or add to preview destinations. Identical files are skipped. A conflicting file stops the whole batch before writing. To merge changes, copy into another directory and compare the files. SpanUI never installs runtime dependencies or replaces existing files.
+## Choose a folder and add layouts
 
-## Coding assistants
+The optional `init` command saves the framework and folder in `spanui.json`. For example, to keep Vue components in `src/ui`, run these commands.
 
-Start the read-only server with `npx spanui@latest mcp`. For a project-local installation you can set the command to `npx` with arguments `["--offline", "spanui", "mcp"]`. The server shares the packaged components, examples and guides. It does not write files.
+```bash
+npx spanui@latest init -f vue --dir src/ui
+npx spanui@latest add button metric-card split-layout
+```
 
-See [MCP tools](https://spanui.com/docs/mcp) and [the library index](https://spanui.com/llms.txt).
+```text
+src/ui/
+├── button.vue
+├── metric-card.vue
+└── layouts/
+    └── split-layout.vue
+```
+
+React and Vue layouts go in `layouts/`. Dashboard widgets such as `metric-card` and `chart-panel` sit alongside other components. Try the Split Layout examples for [React](https://spanui.com/docs/layouts/react/split-layout) or [Vue](https://spanui.com/docs/layouts/vue/split-layout).
+
+## Update without losing local edits
+
+SpanUI skips identical files. If any file conflicts with your edits, `add` stops before writing the batch. Use `diff` to compare your file with the latest release (requires Git). To merge changes by hand, add a fresh copy in a separate folder.
+
+```bash
+npx spanui@latest diff button
+npx spanui@latest add button --dir spanui-review
+```
+
+## Work offline
+
+Install the CLI once as a development dependency. This pins the catalog version so your team can use the same files offline.
+
+```bash
+npm install --save-dev --save-exact spanui
+npx --offline spanui search "date picker"
+npx --offline spanui add date-picker
+```
+
+## Connect a coding assistant
+
+The [read-only MCP server](https://spanui.com/docs/mcp) lets your editor search components, inspect source, and read examples. Use `https://spanui.com/mcp` for Streamable HTTP, or configure a local stdio server with the installed CLI.
+
+```json
+{
+  "mcpServers": {
+    "spanui": {
+      "command": "npx",
+      "args": ["--offline", "spanui", "mcp"]
+    }
+  }
+}
+```
+
+Run `npx spanui@latest --help` for all commands. See the [installation guide](https://spanui.com/docs/installation) or [report an issue](https://github.com/xvelopers/SpanUI/issues).
 
 ## License
 
-MIT. Includes work adapted from [shadcn/ui](https://github.com/shadcn-ui/ui) and icons from Lucide and Tabler. License notices ship in the package.
+[MIT](https://github.com/xvelopers/SpanUI/blob/main/LICENSE.md). Includes work adapted from [shadcn/ui](https://github.com/shadcn-ui/ui) and icons from Lucide and Tabler. License notices ship with the package.

@@ -1,0 +1,75 @@
+.pl-shell.workspace {
+  --shell-width: 48px;
+  --shell-header: 42px;
+  height: 100dvh;
+  grid-template-rows: 42px minmax(0, 1fr);
+  background: var(--chrome);
+}
+.body {
+  position: relative;
+  min-width: 0;
+  display: flex;
+}
+.surface {
+  flex: 1;
+  border: var(--line);
+  border-bottom: 0;
+  border-right: 0;
+  border-radius: 10px 0 0;
+  box-shadow: 0 0 28px #17283905;
+}
+.strip {
+  height: 44px;
+  padding: 0 8px;
+  border-bottom: var(--line);
+  gap: 6px;
+}
+.strip button {
+  --btn-fg: var(--muted-foreground);
+  --btn-icon: 16px;
+}
+.resume {
+  margin-left: auto;
+}
+main {
+  container-type: inline-size;
+  scrollbar-width: thin;
+}
+@media (max-width: 999px) {
+  .body aside {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 2;
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: #0006;
+    z-index: 1;
+  }
+}
+@media (max-width: 759px) {
+  .surface {
+    border: 0;
+    border-radius: 0;
+  }
+}
+@media print {
+  .pl-shell.workspace > :is(header, nav),
+  .strip,
+  .body aside,
+  .scrim {
+    display: none;
+  }
+  .pl-shell.workspace,
+  .body,
+  .surface,
+  .surface main {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    border: 0;
+    box-shadow: none;
+  }
+}

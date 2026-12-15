@@ -58,7 +58,7 @@ export async function componentSource(framework, file) {
   return inlineStyles(framework, file, source)
 }
 
-async function inlineBehavior(id, imports, exported = [], parents = []) {
+export async function inlineBehavior(id, imports, exported = [], parents = []) {
   assert.ok(!parents.includes(id), "Circular behavior import: " + id)
   let source = (await read("core/" + id + ".ts")).trimEnd()
   const dependency = source.match(localImport)

@@ -1,1 +1,1 @@
-export { mount } from "./input-otp.js"
+export { mount } from "./input-otp.ts"

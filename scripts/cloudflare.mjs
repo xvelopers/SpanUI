@@ -1,6 +1,14 @@
 import { serveMcp } from "./mcp-http.mjs"
 import { aliases, sitePaths } from "../src/lib/paths.ts"
 
+import {
+  indexingPath,
+  isArticle,
+  noIndex,
+  sitemapXml,
+} from "../src/lib/blog-indexing.ts"
+import { siteOrigin } from "../src/lib/origin.ts"
+
 const redirects = aliases()
 const pages = new Set(sitePaths())
 
@@ -20,12 +28,38 @@ export default {
       return Response.redirect(url, 307)
     }
 
+    const canonical = indexingPath(path)
+    const sitemap = canonical === "/sitemap.xml"
+    const scheduled = sitemap || canonical === "/blog" || isArticle(canonical)
+    const schedule = scheduled
+      ? await env.BLOG_SCHEDULE.getByName("spanui").getSchedule()
+      : {}
+    const now = Date.now()
+    if (sitemap) {
+      return new Response(
+        request.method === "HEAD"
+          ? null
+          : sitemapXml(pages, siteOrigin(env.VITE_SITE_URL), schedule, now),
+        {
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "no-store",
+          },
+        }
+      )
+    }
+
     // Keep component previews at their exact .html URLs alongside page routes.
     if (pages.has(path)) {
       url.pathname = path === "/" ? "/index.html" : path + "/index.html"
     } else if (path === "/favicon.ico") {
       url.pathname = "/spanui.svg"
     }
-    return env.ASSETS.fetch(new Request(url, request))
+    const response = await env.ASSETS.fetch(new Request(url, request))
+    if (!noIndex(canonical, schedule, now)) return response
+    const result = new Response(response.body, response)
+    result.headers.set("X-Robots-Tag", "noindex")
+    result.headers.set("Cache-Control", "no-store")
+    return result
   },
 }

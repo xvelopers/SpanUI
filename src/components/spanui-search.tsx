@@ -1,14 +1,19 @@
-import { frameworks, frameworkIds, type Framework } from "@spanui/frameworks"
+import {
+  frameworks,
+  frameworkIds,
+  type Framework,
+  isAdapter,
+} from "@spanui/frameworks"
 import * as React from "react"
 import Link from "@/components/site-link"
 import { standaloneDescriptions } from "@spanui/catalog"
 import {
   apiLinks,
-  comparisons,
   formLinks,
   frameworkPath,
   layoutLinks,
 } from "@spanui/navigation"
+import { posts } from "@/lib/blog"
 import { Command } from "@spanui/react/command"
 import { IconArrowBack, IconArrowRight, IconSearch } from "@tabler/icons-react"
 
@@ -38,9 +43,16 @@ export function DocsSearch({
   const links = [
     { title: "Home", href: "/" },
     ...pages,
-    ...formLinks(framework)
-      .slice(1)
-      .map(({ title, href }) => ({ title: "Forms · " + title, href })),
+    ...(!isAdapter(framework)
+      ? [
+          { title: "React forms", href: "/docs/forms/react" },
+          { title: "Vue forms", href: "/docs/forms/vue" },
+        ]
+      : []),
+    ...formLinks(framework).map(({ title, href }) => ({
+      title: "Forms · " + title,
+      href,
+    })),
     ...layoutLinks(framework).map(({ title, href }) => ({
       title: "Layouts · " + title,
       href,
@@ -50,8 +62,8 @@ export function DocsSearch({
       href,
     })),
     { title: "Installation", href: "/docs/installation" },
+    { title: "CSS only", href: "/docs/css" },
     { title: "CLI commands", href: "/docs/installation#cli" },
-    ...Object.values(comparisons),
   ]
   for (const alternate of frameworkIds) {
     if (alternate === framework) continue
@@ -232,6 +244,22 @@ export function DocsSearch({
                   <span>
                     {title} — {standaloneDescriptions[name]}
                   </span>
+                </Link>
+              ))}
+            </div>
+            <div role="group" aria-label="Blog">
+              {posts.map(({ title, href, category }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  role="option"
+                  tabIndex={-1}
+                  data-value=""
+                  data-keywords={category}
+                  onClick={() => dialog.current?.close()}
+                >
+                  <IconArrowRight size={16} aria-hidden="true" />
+                  {title}
                 </Link>
               ))}
             </div>

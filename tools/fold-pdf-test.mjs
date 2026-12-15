@@ -3,9 +3,11 @@ import { readFile } from "node:fs/promises"
 import { unzipSync } from "fflate"
 import { projectFile } from "../components/layouts.ts"
 
-export async function checkFoldPDF(browser, base) {
-  const files = unzipSync(await readFile(new URL("fold-pdf.zip", base)))
-  const url = new URL("fold-pdf.html", base)
+export async function checkFoldPDF(browser, base, prefix = "") {
+  const files = unzipSync(
+    await readFile(new URL(prefix + "fold-pdf.zip", base))
+  )
+  const url = new URL(prefix + "fold-pdf.html", base)
   assert.deepEqual(Buffer.from(files["preview.html"]), await readFile(url))
   for (const id of [
     "app-shell",
@@ -22,7 +24,9 @@ export async function checkFoldPDF(browser, base) {
     "dropdown-menu",
   ]) {
     assert.deepEqual(
-      Buffer.from(files[projectFile(id + ".vue")]),
+      Buffer.from(
+        files[(prefix ? "widgets-src/" : "") + projectFile(id + ".vue")]
+      ),
       await readFile(new URL("vue-" + id + "-modular.txt", base)),
       id
     )

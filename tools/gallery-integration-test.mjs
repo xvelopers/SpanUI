@@ -1,3 +1,4 @@
+import { frameworkIds } from "../components/frameworks.ts"
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { chromium } from "playwright-core"
@@ -42,9 +43,9 @@ async function checkFrameworkSwitcher() {
   const reactWidth = await checkBrand("React")
   await trigger.click()
   await menu.waitFor()
-  assert.equal(await menu.getByRole("menuitem").count(), 3)
+  assert.equal(await menu.getByRole("menuitem").count(), frameworkIds.length)
   assert.ok((await menu.boundingBox()).width <= 140)
-  for (const id of ["react", "vue", "html"]) {
+  for (const id of frameworkIds) {
     const mark = menu.locator('[data-framework="' + id + '"]')
     await mark.evaluate(async (el) => {
       const url = getComputedStyle(el).backgroundImage.slice(5, -2)
@@ -174,12 +175,14 @@ try {
       const links = [
         "/standalone/" + fw,
         fw === "vue" ? "/blocks/vue" : "/blocks",
-        "/docs/forms/" + fw,
+        "/blog",
       ]
       for (const link of links)
         await page
           .locator('header nav a[href="' + link + '"]')
           .waitFor({ timeout: 5000 })
+      assert.equal(await page.locator('header nav a[href^="/docs/forms/"]').count(), 0)
+      await sidebar.locator('a[href="/docs/forms/' + fw + '"]').waitFor()
       await toggle("Actions").click()
       await page
         .locator('aside a[href="/docs/components/' + fw + '/button"]')
@@ -188,6 +191,8 @@ try {
       await toggle("Actions").click()
       await page.getByRole("button", { name: "Search documentation" }).click()
       const modal = page.getByRole("dialog")
+      await modal.getByRole("combobox").fill("Forms")
+      await modal.locator('a[href="/docs/forms/' + fw + '"]').waitFor()
       await modal.getByRole("combobox").fill("Button")
       await modal
         .locator('a[href="/docs/components/' + fw + '/button"]')

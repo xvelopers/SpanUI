@@ -397,29 +397,30 @@
 .cli-command .ui-button.copy-control:hover {
   background: var(--accent);
 }
-.hero > .cli-command {
+.hero-install > .cli-command {
   position: relative;
   margin: 0;
   gap: 0.5rem;
-  padding: 0 0.125rem 0 0.75rem;
+  padding: 0 0.25rem 0 0.5rem;
+  border: 0;
   border-radius: 999px;
-  background: var(--muted);
+  background: transparent;
 }
-.hero > .cli-command code {
+.hero-install > .cli-command code {
   font-size: 0.75rem;
 }
 /* Keep the copy target over the whole chip while the button is pressed. */
-.hero > .cli-command .ui-button.copy-control {
+.hero-install > .cli-command .ui-button.copy-control {
   transform: none;
 }
-.hero > .cli-command .copy-control::after {
+.hero-install > .cli-command .copy-control::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 999px;
   cursor: pointer;
 }
-.hero > .cli-command:hover {
+.hero-install > .cli-command:hover {
   background: var(--accent);
 }
 

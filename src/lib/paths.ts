@@ -1,3 +1,4 @@
+import { blogPaths } from "./blog.ts"
 import {
   frameworkIds,
   defaultFramework,
@@ -21,6 +22,8 @@ export function sitePaths() {
     "/",
     "/create",
     "/templates",
+    "/blog",
+    ...blogPaths.map(({href})=>href),
     ...Object.values(comparisons).map(({ href }) => href),
     ...guides.map(({ name }) => (name ? "/docs/" + name : "/docs")),
   ]
@@ -36,7 +39,6 @@ export function sitePaths() {
         ...layoutLinks(framework).map((link) => link.href),
         ...apiLinks(framework).map((link) => link.href),
         ...formLinks(framework).map((link) => link.href),
-        prefix + "/examples",
         ...["dashboard", "tasks", "authentication", "playground", "rtl"].map(
           (name) => prefix + "/examples/" + name
         )
@@ -44,6 +46,7 @@ export function sitePaths() {
     }
     paths.push(
       prefix,
+      prefix + "/examples",
       ...components.map(
         ({ name }) => "/docs/components/" + framework + "/" + name
       )

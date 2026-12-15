@@ -287,9 +287,11 @@ try {
             await sidebar.getAttribute("data-collapsible"),
             icon ? "icon" : "offcanvas"
           )
+          // offsetWidth rounds to zero before the collapse transition finishes.
           await page.waitForFunction(
             (width) =>
-              document.querySelector(".ui-sidebar").offsetWidth === width,
+              document.querySelector(".ui-sidebar").getBoundingClientRect()
+                .width === width,
             icon ? 48 : 0
           )
           assert.equal(await sidebar.isVisible(), icon, key)

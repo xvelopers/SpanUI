@@ -1,13 +1,13 @@
 import { frameworks } from "@spanui/frameworks"
 import { createFileRoute } from "@tanstack/react-router"
 import { pageHead } from "@/lib/head"
-import { adapterOfParam } from "@/lib/framework"
+import { frameworkOfParam } from "@/lib/framework"
 import { StandaloneExamples } from "@/components/standalone-examples"
 import { readFileFromRoot } from "@/lib/read-file"
 type Entries = React.ComponentProps<typeof StandaloneExamples>["entries"]
 export const Route = createFileRoute("/standalone/$framework/examples/")({
   loader: async ({ params }) => {
-    const framework = adapterOfParam(params.framework)
+    const framework = frameworkOfParam(params.framework)
     const entries: Entries = JSON.parse(
       await readFileFromRoot(
         "public/standalone/" + framework + "-examples-index.json"
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/standalone/$framework/examples/")({
   head: ({ params }) =>
     pageHead(
       "/standalone/" + params.framework + "/examples",
-      frameworks[adapterOfParam(params.framework)].label + " examples"
+      frameworks[frameworkOfParam(params.framework)].label + " examples"
     ),
   component: Examples,
 })

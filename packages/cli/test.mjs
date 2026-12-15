@@ -111,7 +111,7 @@ try {
       )
     }
     assert.match(invoke(...args), /^unchanged /)
-    if (fw === "html") continue
+    if (fw !== "react" && fw !== "vue") continue
     const layouts = ["add", ...layoutIds, "-f", fw, "-d", dir]
     invoke(...layouts, "--dry-run")
     assert.ok(!existsSync(local(dir + "/layouts")))
@@ -140,6 +140,16 @@ try {
     assert.match(invoke("view", "split-layout", "-f", fw), /docs\/layouts\//)
   }
   console.log("PASS all component copies and idempotent installs")
+  for (const [dep, extension] of [
+    ["@angular/core", "ts"],
+    ["svelte", "svelte"],
+  ]) {
+    write("package.json", JSON.stringify({ devDependencies: { [dep]: "*" } }))
+    assert.ok(
+      invoke("add", "button", "--dry-run").includes("button." + extension)
+    )
+  }
+  write("package.json", '{"private":true}')
   write("index.html", "")
   assert.match(invoke("add", "button", "--dry-run"), /button\.html/)
   write("package.json", '{"dependencies":{"react":"19"}}')

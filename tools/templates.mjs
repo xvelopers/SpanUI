@@ -4,6 +4,7 @@ import { join, dirname, posix } from "node:path"
 import { projectFile } from "../components/layouts.ts"
 import { build } from "vite"
 import vue from "@vitejs/plugin-vue"
+import { publishApps } from "./template-apps.mjs"
 import { zipSync } from "fflate"
 import { iconModule, iconNames } from "./icons.mjs"
 
@@ -103,5 +104,6 @@ async function publishTemplate(slug) {
   files["preview.html"] = Buffer.from(preview)
   await writeFile(join(output, slug + ".html"), preview)
   await writeFile(join(output, slug + ".zip"), zipSync(files))
+  await publishApps(slug, files, pick)
 }
 if (import.meta.main) await publishTemplates()

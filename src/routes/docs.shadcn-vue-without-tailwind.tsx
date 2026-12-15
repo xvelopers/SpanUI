@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { comparisons } from "@spanui/navigation"
 import { ComparisonGuide, Demo, loadDemo } from "@/components/comparison-guide"
-import { Sample } from "@/components/spanui-guides"
+import { BlogCode } from "@/components/blog-demos"
 import Link from "@/components/site-link"
-import { pageHead } from "@/lib/head"
+import { articleHead } from "@/lib/head"
 
 const title = "A shadcn-vue alternative without Tailwind CSS"
 
 export const Route = createFileRoute("/docs/shadcn-vue-without-tailwind")({
   head: () =>
-    pageHead(
+    articleHead(
       comparisons.vue.href,
       title,
       "Copy a Vue 3.5 switch with its own CSS, bind it with v-model:checked and customize its color without installing Tailwind or an extra UI package."
@@ -47,31 +47,7 @@ function VueGuide() {
         project with TypeScript enabled. Use this in <code>App.vue</code> to
         bind the named <code>checked</code> model.
       </p>
-      <Sample
-        code={`<script setup lang="ts">
-import { ref } from "vue"
-import Switch from "./switch.vue"
-
-const reminders = ref(false)
-</script>
-
-<template>
-  <label class="reminders">
-    <Switch v-model:checked="reminders" />
-    Email reminders
-  </label>
-  <p>{{ reminders ? "Enabled" : "Disabled" }}</p>
-</template>
-
-<style scoped>
-.reminders {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  --primary: #047857;
-}
-</style>`}
-      />
+      <BlogCode file="App.vue" />
       <h2>Keep your existing theme</h2>
       <p>
         The switch inherits <code>--primary</code> from its label when checked.

@@ -42,9 +42,7 @@ export async function readExamples(
   )
 }
 
-export const standaloneToc = (examples: Example[]) => [
-  { title: "Installation", url: "#installation", depth: 2 },
-  { title: "Usage", url: "#usage", depth: 2 },
+export const exampleToc = (examples: Example[]) => [
   ...(examples.length
     ? [{ title: "Examples", url: "#examples", depth: 2 }]
     : []),
@@ -53,6 +51,12 @@ export const standaloneToc = (examples: Example[]) => [
     url: "#example-" + suffix,
     depth: 3,
   })),
+]
+
+export const standaloneToc = (examples: Example[]) => [
+  { title: "Installation", url: "#installation", depth: 2 },
+  { title: "Usage", url: "#usage", depth: 2 },
+  ...exampleToc(examples),
   { title: "API Reference", url: "#api-reference", depth: 2 },
 ]
 
@@ -83,7 +87,18 @@ export async function readStandalone(
     JSON.parse(manifest)
   const {
     family,
+    usage,
+    guide,
+    schema,
   }: {
+    usage?: string
+    guide?: string
+    schema?: {
+      properties: Record<
+        string,
+        { type: string; default: unknown; bindable: boolean }
+      >
+    }
     family?: {
       name: string
       rule: string
@@ -98,7 +113,7 @@ export async function readStandalone(
     ...parts.map((part) => part + "." + ext),
     ...(iconIndex[id] ? ["icons.ts"] : []),
   ]
-  const api = standalone[name]
+  const api = usage ?? standalone[name]
   const examples = withExamples ? await readExamples(framework, name) : []
   const installation =
     "Save the source below as src/components/ui/" +
@@ -148,6 +163,8 @@ export async function readStandalone(
     examples,
     api,
     raw,
+    guide,
+    properties: guide ? Object.entries(schema?.properties ?? {}) : [],
     ext,
     name,
     framework,
@@ -295,38 +312,71 @@ export function StandaloneSource({
       )}
       <ExportActions code={data.example} path={data.path + "-demo"} />
       <Code file={data.demo} path={data.path + "-demo"} code={data.example} />
-      {data.examples.length > 0 && (
-        <>
-          <h2 id="examples">Examples</h2>
-          <p>
-            Save examples beside the components they import. If you already have
-            a local component, you can reuse it across examples.
-          </p>
-          {data.examples.map(({ title, suffix, code, height }) => (
-            <div key={suffix}>
-              <h3 id={"example-" + suffix} className="api-section">
-                {title}
-              </h3>
-              <StandaloneExample
-                title={title}
-                code={code}
-                height={height}
-                src={
-                  "/standalone/" +
-                  data.framework +
-                  "-" +
-                  data.name +
-                  "--" +
-                  suffix +
-                  ".html"
-                }
-              />
+      <ComponentExamples examples={data.examples} path={data.path} />
+      <h2 id="api-reference">API Reference</h2>
+      <p>{data.guide ?? data.api}</p>
+      {data.properties.length > 0 && (
+        <dl className="component-properties">
+          {data.properties.map(([key, property]) => (
+            <div key={key}>
+              <dt>
+                <code>
+                  {property.bindable
+                    ? data.framework === "svelte"
+                      ? "bind:" + key
+                      : "[(" + key + ")]"
+                    : key}
+                </code>
+              </dt>
+              <dd>
+                <code>{property.type}</code>
+                <br />
+                Default{" "}
+                <code>
+                  {Array.isArray(property.default)
+                    ? property.default.length + " items"
+                    : JSON.stringify(property.default)}
+                </code>
+              </dd>
             </div>
           ))}
-        </>
+        </dl>
       )}
-      <h2 id="api-reference">API Reference</h2>
-      <p>{data.api}</p>
+    </>
+  )
+}
+
+export function ComponentExamples({
+  examples,
+  path,
+  html = false,
+}: {
+  examples: Example[]
+  path: string
+  html?: boolean
+}) {
+  if (!examples.length) return null
+  return (
+    <>
+      <h2 id="examples">Examples</h2>
+      <p>
+        {html
+          ? "Copy the standalone snippet into your page, or download the ZIP for separate HTML, CSS and JavaScript files."
+          : "Save examples beside the components they import. If you already have a local component, you can reuse it across examples."}
+      </p>
+      {examples.map(({ title, suffix, code, height }) => (
+        <div key={suffix}>
+          <h3 id={"example-" + suffix} className="api-section">
+            {title}
+          </h3>
+          <StandaloneExample
+            title={title}
+            code={code}
+            height={height}
+            src={path + "--" + suffix + ".html"}
+          />
+        </div>
+      ))}
     </>
   )
 }

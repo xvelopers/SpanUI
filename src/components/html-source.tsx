@@ -5,25 +5,32 @@ import { SegmentedControl } from "@spanui/react/segmented-control"
 import { Inline } from "@/generated/layouts/inline"
 import { readFileFromRoot } from "@/lib/read-file"
 import { CopySource, StandalonePreview } from "./standalone-preview"
-import { Code } from "./standalone-source"
+import {
+  Code,
+  ComponentExamples,
+  exampleToc,
+  readExamples,
+} from "./standalone-source"
 
-export const htmlToc = [
+export const htmlToc = (examples: Awaited<ReturnType<typeof readExamples>>) => [
   { title: "Installation", url: "#installation", depth: 2 },
   { title: "Source files", url: "#usage", depth: 2 },
+  ...exampleToc(examples),
 ]
 
 export async function readHtml(name: string) {
   const path = "/standalone/html-" + name
   const read = (suffix: string) => readFileFromRoot("public" + path + suffix)
-  const [code, modular, css, manifest] = await Promise.all([
+  const [code, modular, css, manifest, examples] = await Promise.all([
     read(".txt"),
     read("-modular.txt"),
     read("-css.txt"),
     read("-manifest.json"),
+    readExamples("html", name),
   ])
-  const { javascript, examples } = JSON.parse(manifest) as {
+  const { javascript, dependencies } = JSON.parse(manifest) as {
+    dependencies: string[]
     javascript: boolean
-    examples: { title: string; suffix: string }[]
   }
   const sources = [
     { label: "HTML", file: name + ".html", suffix: "-modular", code: modular },
@@ -46,8 +53,15 @@ export async function readHtml(name: string) {
     addCommand(name, "html") +
     "\n```\n\n### Manual\n\nPaste this snippet into the body of an HTML page.\n\n```html\n" +
     code +
-    "```"
-  return { name, path, code, sources, raw, javascript, examples }
+    "```" +
+    "\n\n## Examples\n" +
+    examples
+      .map(
+        ({ title, suffix }) =>
+          "\n- [" + title + "](" + path + "--" + suffix + ".html)"
+      )
+      .join("")
+  return { name, path, code, sources, raw, javascript, examples, dependencies }
 }
 
 export function HtmlSource({
@@ -70,19 +84,22 @@ export function HtmlSource({
     <>
       {picker && (
         <SegmentedControl aria-label="Picker style" size="sm">
-          {[{ title: "Default", suffix: "default" }, ...data.examples].map(
-            ({ title, suffix }) => (
-              <label key={title}>
-                <input
-                  type="radio"
-                  name={group + "-variant"}
-                  checked={variant === suffix}
-                  onChange={() => setVariant(suffix)}
-                />
-                {title}
-              </label>
-            )
-          )}
+          {[
+            { title: "Default", suffix: "default" },
+            ...data.examples.filter(({ suffix }) =>
+              ["circle", "swatch", "inline"].includes(suffix)
+            ),
+          ].map(({ title, suffix }) => (
+            <label key={title}>
+              <input
+                type="radio"
+                name={group + "-variant"}
+                checked={variant === suffix}
+                onChange={() => setVariant(suffix)}
+              />
+              {title}
+            </label>
+          ))}
         </SegmentedControl>
       )}
       <StandalonePreview
@@ -144,6 +161,7 @@ export function HtmlSource({
         path={data.path + current.suffix}
         code={current.code}
       />
+      <ComponentExamples examples={data.examples} path={data.path} html />
     </>
   )
 }

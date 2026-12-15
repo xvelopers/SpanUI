@@ -1,0 +1,86 @@
+@let p = page();
+<div
+  class="pl-shell workspace"
+  [attr.data-theme]="p.theme"
+  [style]="p.colors"
+  (dragover)="$event.preventDefault()"
+  (drop)="workspace.drop($event)"
+>
+  <span-widget name="rail"></span-widget>
+  <span-widget name="titlebar"></span-widget>
+  <div class="body">
+    <section
+      class="pl-dashboard-layout surface"
+      data-shell-inset=""
+      data-scroll="content"
+      [inert]="p.overlay"
+    >
+      @if (!p.editing) {
+        <header class="row strip">
+          @if (p.heading) {
+            <button
+              class="ui-button"
+              data-size="icon-sm"
+              data-variant="ghost"
+              [attr.aria-label]="
+                p.route === 'settings' ? 'Back from settings' : 'Back to start'
+              "
+              (click)="workspace.back()"
+            >
+              <span-widget name="back"></span-widget>
+            </button>
+            <strong class="truncate">{{ p.heading }}</strong>
+          } @else {
+            <button
+              class="ui-button"
+              data-size="icon-sm"
+              data-variant="ghost"
+              aria-label="Open a PDF"
+              (click)="workspace.open()"
+            >
+              <span-widget name="plus"></span-widget>
+            </button>
+          }
+          @if (p.resume) {
+            <button
+              class="ui-button resume"
+              data-variant="outline"
+              data-size="sm"
+              (click)="workspace.resume()"
+            >
+              Resume draft
+            </button>
+          }
+        </header>
+      }
+      <main class="pl-page-content" data-flush="true">
+        <span-widget [attr.name]="screen()"></span-widget>
+      </main>
+    </section>
+    @if (p.overlay) {
+      <button
+        class="scrim"
+        aria-label="Close panel"
+        (click)="workspace.hide()"
+      ></button>
+    }
+    @if (p.discover) {
+      <span-widget name="discover"></span-widget>
+    }
+  </div>
+  <input
+    id="picker"
+    hidden
+    type="file"
+    multiple
+    (change)="workspace.picked($event)"
+  />
+  <input
+    id="folder"
+    hidden
+    type="file"
+    multiple
+    (change)="workspace.picked($event)"
+  />
+  <span-widget [attr.name]="p.dialog"></span-widget>
+</div>

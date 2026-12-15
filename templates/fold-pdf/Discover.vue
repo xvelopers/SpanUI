@@ -69,7 +69,7 @@ const selected = ref<(typeof platforms)[number]>()
 const showDownloads = ref(false)
 // The gallery serves the bundled HTML directly. Extracted Vite projects include it beside index.html.
 const offline =
-  location.protocol === "file:" || location.pathname.endsWith("/fold-pdf.html")
+  location.protocol === "file:" || location.pathname.endsWith("fold-pdf.html")
     ? location.href.split("#")[0]
     : "./preview.html"
 function downloads(platform?: (typeof platforms)[number]) {

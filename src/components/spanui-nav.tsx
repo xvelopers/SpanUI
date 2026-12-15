@@ -1,4 +1,4 @@
-import { defaultFramework } from "@spanui/frameworks"
+import { isAdapter, defaultFramework } from "@spanui/frameworks"
 import { Button } from "@spanui/react/button"
 import * as React from "react"
 import Link from "@/components/site-link"
@@ -9,7 +9,6 @@ import {
   components,
   comparisons,
   formLinks,
-  formsPath,
   guides,
 } from "@spanui/navigation"
 
@@ -26,7 +25,7 @@ import { FrameworkSwitcher } from "./spanui-framework-switcher"
 export function SpanUIHeader() {
   const path = useLocation({ select: (location) => location.pathname })
   const { framework } = useFramework()
-  const adapter = framework === "html" ? defaultFramework : framework
+  const adapter = isAdapter(framework) ? framework : defaultFramework
   const examples = "/standalone/" + framework + "/examples"
   const pages = [
     { href: "/docs", title: "Docs" },
@@ -34,9 +33,9 @@ export function SpanUIHeader() {
     { href: blocksPath(adapter), title: "Blocks" },
     { title: "Templates", href: "/templates" },
     { title: "Charts", href: "/docs/components/" + framework + "/chart" },
-    { href: formsPath(adapter), title: "Forms" },
     { href: "/docs/theming", title: "Theming" },
     { href: "/docs/mcp", title: "MCP" },
+    { href: "/blog", title: "Blog" },
   ]
   const items = components.map(({ title, name }) => ({
     name,
@@ -48,8 +47,10 @@ export function SpanUIHeader() {
     const active =
       path === href ||
       (title === "Docs" &&
-        /^\/docs\/(hooks|composables|utilities|layouts)\//.test(path)) ||
-      (title === "Forms" && path.startsWith("/docs/forms/")) ||
+        /^\/docs\/(hooks|composables|utilities|layouts|forms)\//.test(path)) ||
+      (title === "Blog" &&
+        (path.startsWith("/blog/") ||
+          Object.values(comparisons).some((item) => item.href === path))) ||
       (title === "Blocks" &&
         (path.startsWith("/blocks/") || path.startsWith(examples + "/"))) ||
       (title === "Components" &&
@@ -188,9 +189,7 @@ export function SpanUISidebar() {
         {guides.map(({ name, title }) =>
           link({ href: "/docs" + (name ? "/" + name : ""), title })
         )}
-        <h2 className="rail-section">Comparisons</h2>
-        {Object.values(comparisons).map(link)}
-        {framework !== "html" && (
+        {isAdapter(framework) && (
           <>
             <GroupedNavigation
               key={"layouts-" + path}

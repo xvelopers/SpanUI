@@ -1,3 +1,4 @@
+import { frameworkIds, frameworks } from "../components/frameworks.ts"
 import { projectFile } from "../components/layouts.ts"
 import assert from "node:assert/strict"
 import { checkBranding } from "./branding.mjs"
@@ -37,8 +38,7 @@ for (const path of [
   "/docs/theming",
   "/docs/installation",
   "/docs/mcp",
-  "/standalone/react",
-  "/standalone/vue",
+  ...frameworkIds.map((fw) => "/standalone/" + fw),
 ]) {
   await load(path)
 }
@@ -47,7 +47,7 @@ for (const name of ["base", "aria", "radix"]) {
   assert.equal(new URL(response.url).pathname, "/docs/components/react/trace")
   await response.body?.cancel()
 }
-for (const framework of ["react", "vue"]) {
+for (const framework of frameworkIds) {
   const catalog = await load("/standalone/" + framework + "/examples")
   const todo = [...converted]
   let count = 0
@@ -61,13 +61,18 @@ for (const framework of ["react", "vue"]) {
         const switcher = html.match(
           /<nav aria-label="Framework"[^>]*>([\s\S]+?)<\/nav>/
         )?.[1]
-        assert.ok(
-          switcher?.includes(">React</a>") &&
-            switcher.includes(">Vue</a>") &&
-            switcher.includes(">HTML</a>"),
-          path + " missing switcher"
-        )
-        assert.equal(switcher.match(/<a /g).length, 3, path)
+        assert.ok(switcher, path + " missing switcher")
+        assert.equal(switcher.match(/<a /g).length, frameworkIds.length, path)
+        for (const fw of frameworkIds) {
+          assert.ok(
+            switcher.includes('href="/docs/components/' + fw + "/" + id + '"'),
+            path + " missing link to " + fw
+          )
+          assert.ok(
+            switcher.includes(">" + frameworks[fw].label + "</a>"),
+            path
+          )
+        }
         const variants = await read(key)
         for (const suffix of ["", ...variants.map((v) => v.suffix)]) {
           const src =
@@ -86,7 +91,7 @@ for (const framework of ["react", "vue"]) {
     converted.length,
     "pages and",
     count,
-    "example links"
+    "previews"
   )
 }
 const browser = await chromium.launch({

@@ -28,8 +28,6 @@ export function checkBranding(text, path) {
     text = text.replaceAll(comparisonChunk, "")
     for (const href of comparisonPaths) text = text.replaceAll(href, "")
     text = text.replaceAll(comparisons.overview.title, "")
-    if (page === "/" || bundle)
-      text = text.replaceAll("Compare SpanUI with shadcn/ui", "")
   }
   if (bundle)
     text = text.replaceAll(

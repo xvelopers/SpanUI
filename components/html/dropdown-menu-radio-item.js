@@ -1,1 +1,1 @@
-export { mount } from "./dropdown-menu.js"
+export { mount } from "./dropdown-menu.ts"

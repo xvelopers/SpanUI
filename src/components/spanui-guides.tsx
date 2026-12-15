@@ -1,10 +1,11 @@
 import { useFramework } from "./framework-provider"
-import { frameworks } from "@spanui/frameworks"
+import { frameworks, isAdapter } from "@spanui/frameworks"
 import { CliCommand, initCommand, AddCommands } from "./cli-command"
 import Link from "@/components/site-link"
 
 import { CopyButton } from "./copy-button"
 import { IconBrowser } from "./spanui-icons"
+import { StarterPrompt, sampleForm, cssCdnUrl } from "./quick-start"
 
 export function Sample({ code }: { code: string }) {
   return (
@@ -53,14 +54,23 @@ function InstallationGuide() {
       ) : (
         <>
           <p>
-            Import the button in <code>src/App.{extension}</code> ({label}{" "}
-            {version}).
+            Import the button in{" "}
+            <code>
+              {framework === "angular"
+                ? "src/app/app.ts"
+                : "src/App." + extension}
+            </code>{" "}
+            ({label} {version}).
           </p>
           <Sample
             code={
-              framework === "react"
-                ? 'import { Button } from "./components/ui/button"\n\nexport default function App() {\n  return <Button>Save</Button>\n}'
-                : '<script setup lang="ts">\nimport Button from "./components/ui/button.vue"\n</script>\n\n<template>\n  <Button>Save</Button>\n</template>'
+              framework === "svelte"
+                ? '<script lang="ts">\n  import Button from "./components/ui/button.svelte"\n</script>\n\n<Button variant="outline">Save</Button>'
+                : framework === "angular"
+                  ? 'import { Component } from "@angular/core"\nimport { Button } from "../components/ui/button"\n\n@Component({\n  selector: "app-root",\n  standalone: true,\n  imports: [Button],\n  template: `<span-button variant="outline">Save</span-button>`,\n})\nexport class App {}'
+                  : framework === "react"
+                    ? 'import { Button } from "./components/ui/button"\n\nexport default function App() {\n  return <Button>Save</Button>\n}'
+                    : '<script setup lang="ts">\nimport Button from "./components/ui/button.vue"\n</script>\n\n<template>\n  <Button>Save</Button>\n</template>'
             }
           />
         </>
@@ -71,6 +81,10 @@ function InstallationGuide() {
         </Link>
         {" · "}
         <Link href={"/standalone/" + framework}>Browse {label} components</Link>
+      </p>
+      <p>
+        Styling an existing HTML page?{" "}
+        <Link href="/docs/css">Use the CSS-only stylesheet</Link>.
       </p>
       <details className="setup-option">
         <summary>Install without the CLI</summary>
@@ -126,13 +140,66 @@ function InstallationGuide() {
 export function Guide({ name }: { name: string }) {
   const { framework } = useFramework()
   if (name === "installation") return <InstallationGuide />
+  if (name === "css")
+    return (
+      <>
+        <p>
+          Style native forms, buttons, tables, headings and cards with one
+          stylesheet. No build step or JavaScript is required.
+        </p>
+        <h2 id="cdn">1. Add the CDN link</h2>
+        <p>
+          Paste this tag inside <code>&lt;head&gt;</code> to load SpanUI from{" "}
+          <a href={cssCdnUrl}>jsDelivr</a>.
+        </p>
+        <Sample code={`<link rel="stylesheet"\n  href="${cssCdnUrl}">`} />
+        <p>
+          This URL follows the main branch. For a fixed version,{" "}
+          <a href="/spanui.min.css" download>
+            download the CSS
+          </a>{" "}
+          and serve it from your project.
+        </p>
+        <h2>2. Wrap your HTML</h2>
+        <p>
+          Put <code>span-ui</code> on a section or on the body. The styles apply
+          to native elements inside that wrapper.
+        </p>
+        <Sample code={sampleForm} />
+        <iframe
+          title="CSS-only invitation form"
+          sandbox=""
+          style={{ width: "100%", height: 272, border: 0 }}
+          srcDoc={'<link rel="stylesheet" href="/spanui.min.css">' + sampleForm}
+        />
+        <h2>3. Customize the theme</h2>
+        <p>
+          The stylesheet follows the system color scheme. Override the variables
+          on the wrapper or write your own CSS outside the <code>spanui</code>{" "}
+          cascade layer.
+        </p>
+        <Sample
+          code={
+            ".span-ui {\n  --primary: #4338ca;\n  --primary-foreground: white;\n  --radius: 8px;\n}"
+          }
+        />
+        <p>
+          For sorting and pagination, copy the{" "}
+          <Link href="/docs/components/html/data-table">HTML Data Table</Link>{" "}
+          with its script. See{" "}
+          <Link href="/compare/modest-ui">SpanUI vs Modest UI</Link> for more on
+          the differences.
+        </p>
+      </>
+    )
   if (name === "icons")
     return (
       <>
         <p>
           SpanUI uses Lucide for controls and Tabler for dashboard navigation
           and metrics. Both sets inherit the current text color. Search by name,
-          then copy an SVG for plain HTML or an import for React or Vue.
+          then copy an SVG for Svelte, Angular or plain HTML or an import for
+          React or Vue.
         </p>
         <IconBrowser />
         <h2>Use icons in your project</h2>
@@ -194,7 +261,9 @@ export function Guide({ name }: { name: string }) {
         </p>
         <p>
           Choose a color in the <Link href="/standalone/react">React</Link>,{" "}
-          <Link href="/standalone/vue">Vue</Link> or{" "}
+          <Link href="/standalone/vue">Vue</Link>,{" "}
+          <Link href="/standalone/svelte">Svelte</Link>,{" "}
+          <Link href="/standalone/angular">Angular</Link> or{" "}
           <Link href="/standalone/html">HTML</Link> gallery. The preview updates
           immediately. Copy the component to include that palette in its style
           block.
@@ -234,6 +303,12 @@ export function Guide({ name }: { name: string }) {
           assistant search components and read source files, examples and pages.
           Both connection options are read-only. Choose one per editor.
         </p>
+        <h2 id="starter">Try a starter prompt</h2>
+        <p>
+          After setup, paste this request into your assistant. Use the framework
+          selector to change the example.
+        </p>
+        <StarterPrompt />
         <h2>Connect with a URL</h2>
         <p>
           Add a remote MCP server in your editor. Choose Streamable HTTP and
@@ -241,8 +316,8 @@ export function Guide({ name }: { name: string }) {
         </p>
         <Sample code="https://spanui.com/mcp" />
         <p>
-          The hosted server receives your tool requests. Use the local option
-          to keep searches on your computer.
+          The hosted server receives your tool requests. Use the local option to
+          keep searches on your computer.
         </p>
         <h2>Run locally with the CLI</h2>
         <CliCommand command="npx spanui@latest mcp" />
@@ -300,7 +375,7 @@ export function Guide({ name }: { name: string }) {
           </p>
           <Sample
             code={JSON.stringify(
-              framework === "html"
+              !isAdapter(framework)
                 ? { framework, name: "color-picker", variant: "circle" }
                 : { framework, name: "select", variant: "groups" },
               null,
@@ -313,7 +388,7 @@ export function Guide({ name }: { name: string }) {
             <code> manifest</code> lists dependencies, <code>modular</code>{" "}
             returns the entry file and <code>files</code> returns all sources.
           </p>
-          {framework !== "html" && (
+          {isAdapter(framework) && (
             <p>
               Examples use small image placeholders. Set{" "}
               <code>includeAssets</code> to true to include original images.
@@ -322,7 +397,7 @@ export function Guide({ name }: { name: string }) {
         </details>
         <details className="setup-option">
           <summary>
-            {framework === "html"
+            {!isAdapter(framework)
               ? "Form validation"
               : "Forms, layouts and blocks"}
           </summary>
@@ -331,14 +406,14 @@ export function Guide({ name }: { name: string }) {
           </p>
           <Sample
             code={JSON.stringify(
-              framework === "html"
+              !isAdapter(framework)
                 ? { framework: "javascript", name: "form-validation" }
                 : { framework, name: "use-form" },
               null,
               2
             )}
           />
-          {framework !== "html" && (
+          {isAdapter(framework) && (
             <>
               <p>
                 Use <code>get_layout</code> for layout files or{" "}
@@ -428,9 +503,10 @@ export function Guide({ name }: { name: string }) {
   return (
     <>
       <p>
-        SpanUI is a collection of React, Vue and HTML components you can copy
-        into your project. Each file contains its markup, styles and behavior.
-        You can edit it just like any other source file in your app.
+        SpanUI is a collection of React, Vue, Svelte, Angular and HTML
+        components you can copy into your project. Each file contains its
+        markup, styles and behavior. You can edit it just like any other source
+        file in your app.
       </p>
       <p id="credits">
         Thanks to the <a href="https://ui.shadcn.com/">shadcn/ui</a>{" "}
@@ -454,10 +530,12 @@ export function Guide({ name }: { name: string }) {
       </p>
       <h2>Explore the library</h2>
       <p>
-        {framework === "html" ? (
+        {!isAdapter(framework) ? (
           <>
             Try the{" "}
-            <Link href="/docs/components/html/color-picker">color picker</Link>
+            <Link href={"/docs/components/" + framework + "/color-picker"}>
+              color picker
+            </Link>
             ,{" "}
           </>
         ) : (

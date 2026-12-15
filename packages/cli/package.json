@@ -1,7 +1,7 @@
 {
   "name": "spanui",
   "version": "0.2.0",
-  "description": "Copy editable React, Vue and plain HTML components with built-in CSS. Includes a read-only MCP server.",
+  "description": "Copy editable React, Vue, Svelte, Angular and plain HTML components with built-in CSS. Includes a read-only MCP server.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -25,6 +25,8 @@
     "components",
     "react",
     "vue",
+    "svelte",
+    "angular",
     "html",
     "css",
     "mcp"

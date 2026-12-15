@@ -244,6 +244,43 @@ try {
         )
       }
   }
+  for (const framework of ["svelte", "angular"]) {
+    for (const name of componentIds) {
+      const args = { name, framework }
+      const api = await query("describe_component", args)
+      const component = await call("get_component", args)
+      const files = await query("get_component", {
+        ...args,
+        example: true,
+        format: "files",
+      })
+      assert.equal(files[api.file], component)
+      assert.ok(api.usage && api.import)
+      const manifest = await query("get_component", {
+        ...args,
+        example: true,
+        format: "manifest",
+      })
+      assert.ok(files[manifest.entry].includes(api.import))
+      for (const variant of api.variants) {
+        assert.ok(
+          (
+            await call("get_component", {
+              ...args,
+              variant,
+              format: "standalone",
+            })
+          ).includes("ui-" + name)
+        )
+      }
+    }
+    console.log(
+      "PASS MCP",
+      framework,
+      componentIds.length,
+      "components and examples"
+    )
+  }
   const picker = { name: "color-picker", framework: "html" }
   const [first] = await query("search_components", {
     framework: "html",
@@ -262,7 +299,7 @@ try {
   const styles = await query("list_examples", picker)
   assert.deepEqual(
     styles.map((s) => s.suffix),
-    ["circle", "swatch", "inline"]
+    ["circle", "swatch", "inline", "rtl"]
   )
   for (const { suffix: variant } of styles) {
     const files = await query("get_component", {
@@ -270,6 +307,14 @@ try {
       variant,
       format: "files",
     })
+    if (variant === "rtl") {
+      assert.match(files["color-picker.html"], /dir="rtl"/)
+      assert.match(
+        await call("get_component", { ...picker, variant }),
+        /dir="rtl"/
+      )
+      continue
+    }
     assert.ok(
       files["color-picker.html"].includes('data-variant="' + variant + '"')
     )
@@ -299,7 +344,10 @@ try {
     ["search_components", { query: "select", limit: 21 }],
     ["describe_component", { name: "constructor", framework: "vue" }],
     ["describe_component", { name: "select", framework: "unknown" }],
-    ["get_component", { name: "select", framework: "html", variant: "groups" }],
+    [
+      "get_component",
+      { name: "select", framework: "html", variant: "unknown-example" },
+    ],
     ["get_layout", { name: "stack", framework: "html" }],
     ["describe_component", { name: "select" }],
   ]) {

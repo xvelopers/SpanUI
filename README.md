@@ -14,6 +14,10 @@
   &emsp;
   <a href="https://spanui.com/standalone/vue"><img src="./src/components/framework-logos/vue.svg" width="32" height="28" alt="Vue components"></a>
   &emsp;
+  <a href="https://spanui.com/standalone/svelte"><img src="./src/components/framework-logos/svelte.svg" width="32" height="32" alt="Svelte components"></a>
+  &emsp;
+  <a href="https://spanui.com/standalone/angular"><img src="./src/components/framework-logos/angular.svg" width="32" height="32" alt="Angular components"></a>
+  &emsp;
   <a href="https://spanui.com/standalone/react"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./src/components/framework-logos/react-dark.svg">
     <img src="./src/components/framework-logos/react.svg" width="33" height="30" alt="React components">
@@ -21,7 +25,7 @@
 </p>
 
 <p align="center">
-  Copy components into your React, Vue or HTML project.<br>
+  Copy components into your React, Vue, Svelte, Angular or HTML project.<br>
   Each file includes its own CSS. Edit it directly, with no Tailwind setup.
 </p>
 
@@ -43,7 +47,7 @@ Open a terminal in your project folder. You’ll need **Node.js 22.12 or later**
 npx spanui@latest init
 ```
 
-SpanUI detects your framework and saves the settings in `spanui.json`. This step is optional. If detection fails, add `-f react`, `-f vue` or `-f html`.
+SpanUI detects your framework and saves the settings in `spanui.json`. This step is optional. If detection fails, add `-f react`, `-f vue`, `-f svelte`, `-f angular` or `-f html`.
 
 ### 2. Add a button
 
@@ -98,6 +102,45 @@ import Button from "./components/ui/button.vue"
 </details>
 
 <details>
+<summary><strong>Svelte 5.20+</strong> · <code>src/components/ui/button.svelte</code></summary>
+
+In `src/App.svelte` use the generated component.
+
+```svelte
+<script lang="ts">
+  import Button from "./components/ui/button.svelte"
+</script>
+
+<Button variant="outline">Save</Button>
+```
+
+[Button examples](https://spanui.com/docs/components/svelte/button) · [Browse Svelte 5 components](https://spanui.com/standalone/svelte)
+
+</details>
+
+<details>
+<summary><strong>Angular 20+</strong> · <code>src/components/ui/button.ts</code></summary>
+
+In `src/app/app.ts` use the generated component.
+
+```ts
+import { Component } from "@angular/core"
+import { Button } from "../components/ui/button"
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [Button],
+  template: `<span-button variant="outline">Save</span-button>`,
+})
+export class App {}
+```
+
+[Button examples](https://spanui.com/docs/components/angular/button) · [Browse Angular 20+ components](https://spanui.com/standalone/angular)
+
+</details>
+
+<details>
 <summary><strong>Plain HTML</strong> · <code>ui/button.html</code></summary>
 
 Paste the contents of `ui/button.html` inside the `<body>` of your page. The snippet includes its own CSS. For interactive components, keep the included script immediately after the markup.
@@ -110,17 +153,28 @@ Paste the contents of `ui/button.html` inside the `<body>` of your page. The sni
 
 ## Install without the CLI
 
-1. Browse [React](https://spanui.com/standalone/react), [Vue](https://spanui.com/standalone/vue) or [HTML](https://spanui.com/standalone/html) components.
+For [CSS-only styling](https://spanui.com/docs/css), add the jsDelivr CDN link inside `<head>` and place `class="span-ui"` on a wrapper.
+
+```html
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/xvelopers/SpanUI@main/components/spanui.min.css">
+```
+
+The CDN follows the main branch. To keep a fixed version, [download the stylesheet](https://spanui.com/spanui.min.css). Interactive snippets include their own CSS and scripts.
+
+1. Browse [React](https://spanui.com/standalone/react), [Vue](https://spanui.com/standalone/vue), [Svelte](https://spanui.com/standalone/svelte), [Angular](https://spanui.com/standalone/angular) or [HTML](https://spanui.com/standalone/html) components.
 2. Open a component and choose **Copy component**.
-3. For React or Vue, save the file with the name shown in the preview and import it into your app. For HTML, paste the snippet into your page body.
+3. For React, Vue, Svelte or Angular, save the file with the name shown in the preview and import it into your app. For HTML, paste the snippet into your page body.
+
+Search component examples for [React](https://spanui.com/standalone/react/examples), [Vue](https://spanui.com/standalone/vue/examples), [Svelte](https://spanui.com/standalone/svelte/examples), [Angular](https://spanui.com/standalone/angular/examples) or [HTML](https://spanui.com/standalone/html/examples). Open an example to try it, then switch from **Preview** to **Code**.
 
 For a complete example, choose **Copy standalone** for a single file, **Copy modular** to reuse local imports, or **Download ZIP** for separate files and dependencies.
 
 ## Download a template
 
-Open [Templates](https://spanui.com/templates) to try the Bloom Studio dashboard or the [FoldPDF document workspace](https://spanui.com/templates#fold-pdf). Download a Vue project and open `preview.html` offline. For development, run `npm install` and `npm run dev` in the extracted folder.
+Open [Templates](https://spanui.com/templates) to try the Bloom Studio dashboard or the [FoldPDF document workspace](https://spanui.com/templates#fold-pdf). Choose React, Vue, Svelte, Angular or HTML and download the ZIP. Open `preview.html` offline. For HTML, edit `index.html` and `main.js` directly. For framework projects run `npm install` and `npm run dev` in the extracted folder.
 
-Edit [Bloom Studio](templates/bloom-studio) or [FoldPDF](templates/fold-pdf). Run `npm run generate` to package the current modular SpanUI files and build each preview and ZIP. Run `npm run test:templates` to check the downloads.
+Edit [Bloom Studio](templates/bloom-studio) or [FoldPDF](templates/fold-pdf). The [app shells](templates/apps) for React, Angular, Svelte and HTML use local custom elements backed by the same Vue screens. The runtime is bundled. Edit the included `widgets-src` project and run `npm install` and `npm run build` inside it to rebuild the widgets. Run `npm run generate` from the repository root to package the current modular SpanUI files and build all ten previews and ZIPs. Run `npm run test:templates` to check the downloads.
 
 ## Create a theme
 
@@ -148,13 +202,25 @@ npm run dev
 
 Open [SpanUI](http://127.0.0.1:4000). The root lockfile covers the site, generator, CLI build and tests. The generator builds the ZIPs, previews, component source and MCP index under `public/standalone`. Run `npm run generate` after changing those sources.
 
+## Work on the blog
+
+Open [Blog](http://127.0.0.1:4000/blog) to check articles and category filters. Add a post to `blogPaths` in [the catalog](src/lib/blog.ts), then register its article component in [the article route](src/routes/blog.$slug.tsx) and its cover in [BlogArt](src/components/blog-art.tsx). The first entry is featured. The catalog also feeds site search, prerendering and the sitemap.
+
+[Interactive examples](src/lib/blog-examples.ts) use the docs Preview and Code controls. The sandboxed preview, clipboard, new tab and ZIP all use the same HTML. Add short samples to [blog snippets](src/lib/blog-snippets.ts) with a filename extension that matches the language. Run `npm run generate` to rebuild Shiki highlighting and downloads. Keep the existing comparison and tutorial URLs stable when updating their content. Run `npm run build` and `npm run test:production` to check the static articles, metadata, copies and navigation.
+
+### Blog indexing
+
+All articles are readable from launch. The Blog homepage, docs and existing comparison URLs are eligible for search immediately. On the first request for the Blog, one of its articles or the sitemap, the Cloudflare Worker records release times in the `BLOG_SCHEDULE` Durable Object. The first article in `blogPaths` becomes eligible after 48 hours, then one more every 48 hours. New URLs join the end of the queue. If the last release was over 48 hours ago, the first new arrival is eligible immediately. Reordering the list or redeploying does not move saved dates.
+
+Deploy with [the Worker configuration](wrangler.jsonc) to keep this schedule. Pending pages return `X-Robots-Tag: noindex` and stay out of `/sitemap.xml`. Keep crawling enabled in robots.txt so Google can read the header. Search engines control their own crawl and indexing times. The local production preview simulates a fresh launch at build time. A static-only host lacks the Worker’s headers and automatic releases. Run `node tools/blog-indexing-test.mjs` to simulate the full schedule.
+
 ## Work on the CLI
 
 After running `npm run generate`, build and test the [CLI](packages/cli/README.md) with `npm run build:cli` and `npm run test:cli`. Run `npm run cli -- --help` to try the local build. See [CLI releases](packages/cli/RELEASING.md) for publishing.
 
 ## Contributing
 
-- Edit a component’s CSS in [components/styles](components/styles). For example, changing `button.css` updates Button in React, Vue and HTML. Put shared browser behavior in [components/core](components/core). Keep rendering, state bindings and lifecycle hooks in the [React](components/react), [Vue](components/vue) and [HTML](components/html) adapters.
+- Edit a component’s CSS in [components/styles](components/styles). For example, changing `button.css` updates Button in React, Vue, Svelte, Angular and HTML. Put shared browser behavior in [components/core](components/core). Keep rendering, state bindings and lifecycle hooks in the [React](components/react), [Vue](components/vue), [HTML](components/html) and [Svelte and Angular](tools/native-template.mjs) adapters.
 - Run `npm run generate` after edits. The generator embeds shared CSS and behavior in both copy formats. To use a component outside this repository, copy it from the docs or use the generated files in `public/standalone`.
 - [The component catalog](components/catalog.ts) defines the public component IDs, usage notes and descriptions. The generator checks each registered framework for matching component files and demos before writing downloads. Some related components share [companion demos](tools/families.mjs).
 - [The framework registry](components/frameworks.ts) defines the available frameworks, display names, versions and file extensions for the docs, downloads and MCP server. Register a framework once its adapters, previews and exports are ready.
@@ -163,7 +229,7 @@ After running `npm run generate`, build and test the [CLI](packages/cli/README.m
 - [Standalone guide](tools/README.md) covers the generator, forms, layouts and local MCP server.
 - [Quality checks](tools/QA.md) and [migration notes](tools/SEPARATION.md) describe test coverage and remaining manual checks.
 
-For component changes, include a regression test and verify both copy formats. With the docs server running, use `npm run test:parity` to compare React, Vue and HTML. See [component parity checks](tools/QA.md#component-parity) for coverage and single-file testing.
+For component changes, include a regression test and verify both copy formats. With the docs server running, use `npm run test:parity` to compare React, Vue, Svelte, Angular and HTML. See [component parity checks](tools/QA.md#component-parity) for coverage and single-file testing.
 
 Use conventional commit titles such as `feat:` and `fix:` for changes that ship with the CLI. [How releases work](packages/cli/RELEASING.md)
 

@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { comparisons } from "@spanui/navigation"
 import { ComparisonGuide, Demo, loadDemo } from "@/components/comparison-guide"
-import { Sample } from "@/components/spanui-guides"
+import { BlogCode } from "@/components/blog-demos"
 import Link from "@/components/site-link"
-import { pageHead } from "@/lib/head"
+import { articleHead } from "@/lib/head"
 
 const title = "Can you use shadcn without Tailwind CSS?"
 
 export const Route = createFileRoute("/docs/shadcn-without-tailwind")({
   head: () =>
-    pageHead(
+    articleHead(
       comparisons.react.href,
       title,
       "Learn which shadcn/ui styles need Tailwind and how to use a standalone React dialog with plain CSS, native focus handling and no extra UI packages."
@@ -57,28 +57,12 @@ function ReactGuide() {
         choose <strong>Copy component</strong>. Save it as{" "}
         <code>dialog.tsx</code> next to this file in a React 19 project.
       </p>
-      <Sample
-        code={`import { Dialog } from "./dialog"
-
-export default function OrderDetails() {
-  return (
-    <Dialog trigger="View order" title="Order #2048">
-      <p>Delivery is scheduled for Friday.</p>
-    </Dialog>
-  )
-}`}
-      />
+      <BlogCode file="OrderDetails.tsx" />
       <p>
         To change just the panel, add this rule to your app’s stylesheet. The
         native dialog keeps handling Escape and focus.
       </p>
-      <Sample
-        code={`.ui-dialog-panel {
-  --radius: 1rem;
-  --background: light-dark(#f8fafc, #0f172a);
-  --foreground: light-dark(#0f172a, #f8fafc);
-}`}
-      />
+      <BlogCode file="dialog.css" />
       <p>
         If you are switching an existing project, port one dialog first. Check
         each trigger, close action and controlled state before removing packages
