@@ -178,7 +178,15 @@ Edit [Bloom Studio](templates/bloom-studio) or [FoldPDF](templates/fold-pdf). Th
 
 ## Create a theme
 
-Use [SpanUI Create](https://spanui.com/create) to preview colors, typography and corner radius. Choose **Get Code** to copy the CSS or download a ZIP with the components, theme and font. Open `index.html` to try the HTML download offline.
+Use [SpanUI Create](https://spanui.com/create) to try a style on the dashboard or an individual component. Start with Default, Minimal, Rounded or Compact, or try [Terminal](https://spanui.com/create?preset=Terminal), [Sketch](https://spanui.com/create?preset=Sketch), [Brutalist](https://spanui.com/create?preset=Brutalist) or [Editorial](https://spanui.com/create?preset=Editorial). Adjust colors, typography, corners and light or dark mode.
+
+Click the style preview in the sidebar to browse large thumbnails. On mobile, open **Customize** first. Search for “game” to compare Adventure, Fantasy, Racing, Pixel, Woodland, Hologram and Gummy. Pick a thumbnail to apply the style, or use the left and right arrow keys on the sidebar preview to cycle through styles.
+
+Try [Origami](https://spanui.com/create?preset=Origami) for paper folds or [Ticket](https://spanui.com/create?preset=Ticket) for perforated edges. For tactile controls, try [Studio](https://spanui.com/create?preset=Studio), [Aqua](https://spanui.com/create?preset=Aqua) or [Leather](https://spanui.com/create?preset=Leather).
+
+Try [Risograph](https://spanui.com/create?preset=Risograph) for offset ink, [Bauhaus](https://spanui.com/create?preset=Bauhaus) for geometric shapes, [Comic](https://spanui.com/create?preset=Comic) for illustrated panels or [Pixel](https://spanui.com/create?preset=Pixel) for retro game controls.
+
+Choose **Get Code** to copy the CSS or download a ZIP with the components, theme and font. If you copy only the CSS, load the selected font in your app or choose System. Open `index.html` to try the HTML download offline.
 
 ## Coding assistants
 

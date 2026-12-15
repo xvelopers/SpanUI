@@ -5,6 +5,7 @@ import { pageHead } from "@/lib/head"
 import { isFramework, frameworks, frameworkIds } from "@spanui/frameworks"
 import { components } from "@spanui/navigation"
 import { Button } from "@spanui/react/button"
+import { StylePicker } from "@/components/create-style-picker"
 import { DropdownMenu } from "@spanui/react/dropdown-menu"
 import { DropdownMenuTrigger } from "@spanui/react/dropdown-menu-trigger"
 import { DropdownMenuItem } from "@spanui/react/dropdown-menu-item"
@@ -17,7 +18,8 @@ import {
   bases,
   colors,
   fonts,
-  styles,
+  fontPath,
+  styleRegistry,
   radii,
   iconSets,
   modes,
@@ -42,7 +44,6 @@ import {
   Monitor,
   SlidersHorizontal,
   X,
-  PanelsTopLeft,
   Shapes,
   Radius,
   Type,
@@ -148,11 +149,6 @@ function FrameworkPicker() {
   )
 }
 
-function fontPath(p: Preset) {
-  return p.font === "System"
-    ? ""
-    : "/standalone/" + p.font.toLowerCase() + "-latin-wght-normal.woff2"
-}
 function Example({ id, preset }: { id: string; preset: Preset }) {
   const { framework } = useFramework()
   const ref = useRef<HTMLIFrameElement>(null)
@@ -241,6 +237,8 @@ function Create() {
   }
   const css = themeCSS(p)
   const baseColor = (value: Preset["base"]) => bases[value][6]
+  const accentColor = (value: Preset["primary"]) =>
+    palette(value)[p.mode === "Dark" ? 1 : 0]
   return (
     <div className="cr-shell" data-not-typeset>
       <h1 className="cr-hidden">SpanUI Create</h1>
@@ -273,27 +271,7 @@ function Create() {
           </Button>
         </div>
         <div className="cr-scroll" id="create-settings">
-          <div className="cr-group">
-            <Choice
-              label="Style"
-              value={p.style}
-              options={styles}
-              icon={<PanelsTopLeft />}
-              change={(style) =>
-                update({
-                  style,
-                  radius: (
-                    {
-                      Default: "Medium",
-                      Minimal: "Small",
-                      Rounded: "Large",
-                      Compact: "Small",
-                    } as const
-                  )[style],
-                })
-              }
-            />
-          </div>
+          <StylePicker preset={p} change={update} />
           <div className="cr-group">
             <Choice
               label="Base color"
@@ -311,14 +289,14 @@ function Create() {
               label="Primary color"
               value={p.primary}
               options={keys(colors)}
-              swatch={(v) => palette(v)[0]}
+              swatch={accentColor}
               change={(primary) => update({ primary })}
             />
             <Choice
               label="Chart color"
               value={p.chart}
               options={["Auto", ...keys(colors)]}
-              swatch={(v) => palette(v === "Auto" ? p.primary : v)[0]}
+              swatch={(v) => accentColor(v === "Auto" ? p.primary : v)}
               change={(chart) => update({ chart })}
             />
           </div>
@@ -390,8 +368,16 @@ function Create() {
         </div>
       </aside>
       <div className="cr-stage">
-        <style>{themeCSS(p, "#create-preview", fontPath(p))}</style>
-        <div id="create-preview" ref={canvas} data-view={preview}>
+        <style>
+          {themeCSS(p, ":is(#create-preview, #cr-current-style)", fontPath(p))}
+        </style>
+        <div
+          id="create-preview"
+          ref={canvas}
+          data-view={preview}
+          data-style={p.style}
+          data-muted={styleRegistry[p.style].mutedOverview || undefined}
+        >
           {preview === "overview" ? (
             <Overview icons={p.icons} />
           ) : (

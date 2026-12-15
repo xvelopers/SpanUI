@@ -255,9 +255,21 @@ export function Guide({ name }: { name: string }) {
     return (
       <>
         <p>
-          Open <Link href="/create">SpanUI Create</Link> to preview a theme
-          across components. Choose colors, typography and corner radius, then
-          copy the CSS or download the themed files for your framework.
+          Open <Link href="/create">SpanUI Create</Link> and select the style
+          preview to browse thumbnails. On mobile, open Customize first. Try
+          Terminal for a monospace dashboard, Sketch for hand-drawn controls,
+          Brutalist for bold outlines or Editorial for serif type. Search for
+          “game” to compare Adventure, Fantasy, Racing, Pixel, Woodland,
+          Hologram and Gummy. Try Origami, Ticket, Risograph, Bauhaus or Comic
+          for paper and print styles. Choose Studio, Aqua or Leather for tactile
+          controls. Switch from Overview to an individual component to try it in
+          your framework.
+        </p>
+        <p>
+          Adjust the colors, font, corner radius and appearance. Choose Get Code
+          to download the components and import <code>theme.css</code> once. If
+          you copy only the CSS, load the selected font separately or choose
+          System. Share preset copies a link with your settings.
         </p>
         <p>
           Choose a color in the <Link href="/standalone/react">React</Link>,{" "}

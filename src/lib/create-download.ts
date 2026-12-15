@@ -1,7 +1,7 @@
 import { strToU8, unzipSync, zipSync } from "fflate"
 import { frameworks, type Framework } from "@spanui/frameworks"
 import { components } from "@spanui/navigation"
-import { themeCSS, type Preset } from "./create-theme"
+import { fontAsset, themeCSS, type Preset } from "./create-theme"
 
 async function asset(path: string) {
   const response = await fetch(path)
@@ -25,8 +25,8 @@ export async function download(p: Preset, framework: Framework, url: string) {
     "LICENSE.md": license,
   }
   let fontUrl = ""
-  if (p.font !== "System") {
-    const name = p.font.toLowerCase()
+  const name = fontAsset(p.font)
+  if (name) {
     fontUrl = "fonts/" + name + ".woff2"
     files[fontUrl] = await asset(
       "/standalone/" + name + "-latin-wght-normal.woff2"

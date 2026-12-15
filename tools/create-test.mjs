@@ -4,7 +4,15 @@ import { chromium } from "playwright-core"
 import { strFromU8, unzipSync } from "fflate"
 import { frameworkIds, frameworks } from "../components/frameworks.ts"
 import { componentIds } from "../components/catalog.ts"
-import { initial, decode, encode, themeCSS } from "../src/lib/create-theme.ts"
+import {
+  changeStyle,
+  initial,
+  decode,
+  encode,
+  themeCSS,
+  fontAsset,
+  styles,
+} from "../src/lib/create-theme.ts"
 import { mockClipboard } from "./block-exports-test.mjs"
 
 const base = process.env.PREVIEW_URL || "http://127.0.0.1:4000"
@@ -58,7 +66,7 @@ async function openPreviewMenu() {
   )
   return menu
 }
-async function checkZip(framework) {
+async function checkZip(framework, expected) {
   const ready = page.waitForEvent("download")
   await button("Download ZIP", modal).click()
   const download = await ready
@@ -66,14 +74,12 @@ async function checkZip(framework) {
   const files = unzipSync(await readFile(await download.path()))
   const preset = JSON.parse(strFromU8(files["preset.json"]))
   assert.equal(preset.framework, framework)
-  assert.equal(preset.icons, "Tabler")
-  assert.equal(preset.font, "Inter")
-  assert.equal(preset.primary, "#135790cc")
-  assert.equal(
-    strFromU8(files["theme.css"]),
-    themeCSS(preset, ":root", "fonts/inter.woff2")
-  )
-  assert.ok(files["fonts/inter.woff2"].length > 10000)
+  assert.equal(encode(preset), encode(expected))
+  assert.equal(new URL(preset.url).searchParams.get("preset"), encode(expected))
+  const font = "fonts/" + fontAsset(expected.font) + ".woff2"
+  assert.equal(strFromU8(files["theme.css"]), themeCSS(preset, ":root", font))
+  assert.ok(files[font].length > 10000)
+  assert.ok(files["fonts/LICENSE.txt"].length > 100)
   assert.ok(
     files["icons/wallet.svg"] &&
       files["icons/LICENSE.txt"] &&
@@ -99,9 +105,171 @@ async function checkZip(framework) {
     "components, preset, font, icons and theme"
   )
 }
+const styleTrigger = page.getByRole("button", {
+  name: /^Choose style, current style /,
+})
+const gallery = page.getByRole("dialog", { name: "Choose a style" })
+const styleNames = () => gallery.locator(".cr-style-select").allTextContents()
+async function chooseStyle(name) {
+  await styleTrigger.click()
+  await button(name, gallery).click()
+  await gallery.waitFor({ state: "hidden" })
+  await page.locator('#create-preview[data-style="' + name + '"]').waitFor()
+  assert.equal(
+    await styleTrigger.getAttribute("aria-label"),
+    "Choose style, current style " + name
+  )
+  assert.ok(await styleTrigger.evaluate((el) => document.activeElement === el))
+}
+async function checkStyles() {
+  assert.equal(await page.locator(".cr-styles .cr-thumb").count(), 0)
+  await styleTrigger.click()
+  await gallery.waitFor()
+  assert.deepEqual(await styleNames(), styles)
+  assert.equal(
+    await gallery.locator(".cr-thumb[inert] .ui-card").count(),
+    styles.length
+  )
+  assert.equal(await gallery.getByRole("switch").count(), 0)
+  assert.equal(
+    await button("Default", gallery).getAttribute("aria-pressed"),
+    "true"
+  )
+  const tile = gallery.locator(".cr-thumb").first()
+  assert.ok((await tile.boundingBox()).width > 230)
+  assert.ok((await tile.boundingBox()).height > 180)
+  const backdrops = await gallery
+    .locator(".cr-thumb")
+    .evaluateAll((tiles) =>
+      tiles.slice(0, 4).map((el) => getComputedStyle(el).backgroundImage)
+    )
+  assert.equal(new Set(backdrops).size, 4)
+  assert.ok(!backdrops.includes("none"))
+  assert.equal(
+    await page
+      .locator("#cr-current-style")
+      .evaluate((el) => getComputedStyle(el).backgroundImage),
+    backdrops[0]
+  )
+  assert.equal(
+    await preview.evaluate((el) => getComputedStyle(el).backgroundImage),
+    "none"
+  )
+  for (const style of styles) {
+    const preset = decode(style)
+    assert.equal(preset.style, style)
+    assert.deepEqual(decode(encode(preset)), preset)
+    assert.deepEqual(changeStyle(initial, style), preset)
+    const css = themeCSS(preset, "#sample")
+    assert.match(css, /--card-space:/)
+    assert.match(css, /--button-height:/)
+    assert.doesNotMatch(css, /undefined|:root|#create-preview/)
+  }
+  assert.equal(
+    encode(initial),
+    "Default.Neutral.Neutral.Auto.Geist.Lucide.Medium.System"
+  )
+  assert.doesNotMatch(
+    themeCSS(initial),
+    /--panel-border|--terminal-grid|--ink-edge/
+  )
+  assert.doesNotMatch(themeCSS(decode("Sketch")), /--terminal-grid/)
+  assert.doesNotMatch(themeCSS(decode("Terminal")), /--ink-edge/)
+  const search = page.getByRole("searchbox", { name: "Search styles" })
+  await search.fill("GAME")
+  assert.deepEqual(await styleNames(), [
+    "Adventure",
+    "Fantasy",
+    "Racing",
+    "Pixel",
+    "Woodland",
+    "Hologram",
+    "Gummy",
+  ])
+  await search.fill("paper")
+  assert.deepEqual(await styleNames(), ["Origami", "Ticket"])
+  await search.fill("audio")
+  assert.deepEqual(await styleNames(), ["Studio"])
+  await search.fill("no matches")
+  await page.getByText("No matching styles").waitFor()
+  await search.fill("")
+  await button("Default", gallery).press("ArrowRight")
+  assert.ok(
+    await button("Minimal", gallery).evaluate(
+      (el) => document.activeElement === el
+    )
+  )
+  await page.keyboard.press("Escape")
+  await gallery.waitFor({ state: "hidden" })
+  assert.equal(await preview.getAttribute("data-style"), "Default")
+  assert.match(
+    themeCSS(decode("Rounded.Neutral.Neutral.Auto.Geist.Lucide.None.Light")),
+    /--btn-radius: var\(--radius\)/
+  )
+  const styleCases = [
+    ["Terminal", "Geist Mono", "Dark", "10px", "react"],
+    ["Sketch", "Playpen Sans", "Light", "13px", "vue"],
+    ["Brutalist", "Inter", "Light", "16px", "html"],
+    ["Editorial", "Fraunces", "Light", "3px", "react"],
+    ["Adventure", "Fredoka", "Light", "16px", "html"],
+    ["Fantasy", "Cinzel", "Dark", "10px", "vue"],
+    ["Racing", "Exo 2", "Dark", "14px", "react"],
+    ["Risograph", "Inter", "Light", "12px", "vue"],
+    ["Bauhaus", "Figtree", "Light", "14px", "react"],
+    ["Comic", "Playpen Sans", "Light", "14px", "html"],
+    ["Pixel", "Pixelify Sans", "Light", "16px", "vue"],
+    ["Origami", "Fraunces", "Light", "10px", "html"],
+    ["Studio", "Geist Mono", "Dark", "14px", "react"],
+    ["Aqua", "Inter", "Light", "14px", "vue"],
+    ["Ticket", "Geist Mono", "Light", "12px", "html"],
+    ["Woodland", "Fraunces", "Light", "14px", "react"],
+    ["Hologram", "Exo 2", "Dark", "14px", "vue"],
+    ["Gummy", "Fredoka", "Light", "17px", "html"],
+    ["Leather", "Fraunces", "Dark", "10px", "react"],
+  ]
+  for (const [style, font, mode, height, framework] of styleCases) {
+    const preset = decode(style)
+    assert.equal(preset.font, font)
+    assert.equal(preset.mode, mode)
+    await chooseStyle(style)
+    assert.equal(new URL(page.url()).searchParams.get("preset"), encode(preset))
+    assert.equal(
+      await preview
+        .locator(".ui-progress")
+        .first()
+        .evaluate((el) => getComputedStyle(el).height),
+      height
+    )
+    assert.ok(
+      await preview.evaluate(async (el, font) => {
+        const family = getComputedStyle(el).fontFamily
+        return (
+          family.includes(font) &&
+          (await document.fonts.load('14px "' + font + '"')).length > 0
+        )
+      }, font)
+    )
+    await page.locator(".cr-code").click()
+    await modal
+      .getByRole("radio", { name: frameworks[framework].label, exact: true })
+      .check()
+    await button("Copy CSS", modal).click()
+    assert.equal(await page.evaluate(() => window.lastCopy), themeCSS(preset))
+    await checkZip(framework, preset)
+    await button("Close", modal).click()
+  }
+  await button("Reset theme").click()
+  await styleTrigger.press("ArrowRight")
+  await page.locator('#create-preview[data-style="Minimal"]').waitFor()
+  await button("Reset theme").click()
+}
 try {
   assert.deepEqual(decode(encode(initial)), initial)
   assert.deepEqual(decode("bad.foo.#ffGG00.red;}.x.url().17.Blue"), initial)
+  assert.equal(
+    changeStyle({ ...initial, primary: "#123456" }, "Terminal").primary,
+    "#123456"
+  )
   await page.goto(base + "/docs/theming", { waitUntil: "networkidle" })
   await page.getByRole("link", { name: "New", exact: true }).click()
   await page.waitForURL(base + "/create")
@@ -112,7 +280,8 @@ try {
   await preview.getByText("$1,000.00", { exact: true }).first().waitFor()
   await button("Save settings").click()
   await button("Settings saved").waitFor()
-  await choose("Style", "Rounded")
+  await checkStyles()
+  await chooseStyle("Rounded")
   await choose("Base color", "Slate")
   await choose("Primary color", "Violet")
   await choose("Chart color", "Blue")
@@ -126,7 +295,9 @@ try {
   })
   await colorField.fill("#135790cc")
   await colorField.press("Enter")
-  await page.keyboard.press("Escape")
+  // Escape in a hex field reverts its edit. Toggle the swatch to close the panel.
+  await button("Custom primary color").click()
+  await colorField.waitFor({ state: "hidden" })
   await page.waitForFunction(() =>
     getComputedStyle(document.querySelector("#create-preview"))
       .getPropertyValue("--primary")
@@ -159,7 +330,7 @@ try {
         )
       )
       .waitFor()
-    await checkZip(id)
+    await checkZip(id, decode(expected))
   }
   await button("Close", modal).click()
   const menu = await openPreviewMenu()
@@ -199,13 +370,37 @@ try {
   await page.keyboard.press("Enter")
   await preview.getByRole("heading", { name: "Payout settings" }).waitFor()
   await button("Customize").click()
+  await chooseStyle("Sketch")
   await choose("Appearance", "Light")
   await button("Done").click()
   assert.ok(
     await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth
+      () =>
+        document.documentElement.scrollWidth <= innerWidth &&
+        document.querySelector("#create-preview").scrollWidth <=
+          document.querySelector("#create-preview").clientWidth
     )
   )
+  for (const framework of frameworkIds) {
+    await page.goto(
+      base + "/create?preset=Terminal&preview=progress&framework=" + framework,
+      { waitUntil: "networkidle" }
+    )
+    const frame = page.frameLocator(
+      '#create-preview iframe[title="' +
+        frameworks[framework].label +
+        ' progress preview"]'
+    )
+    const bar = frame.locator(".ui-progress").first()
+    assert.equal(
+      await bar.evaluate((el) => getComputedStyle(el).height),
+      "10px"
+    )
+    assert.match(
+      await bar.evaluate((el) => getComputedStyle(el).maskImage),
+      /repeating-linear-gradient/
+    )
+  }
   assert.deepEqual(errors, [])
   console.log(
     "PASS Create dashboard, shared presets, component previews and mobile settings"

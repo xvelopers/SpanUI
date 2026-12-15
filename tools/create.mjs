@@ -24,6 +24,7 @@ import {
 } from "@tabler/icons-react"
 import { componentIds } from "../components/catalog.ts"
 import { frameworkIds, frameworks } from "../components/frameworks.ts"
+import { fonts, fontAsset } from "../src/lib/themes/tokens.ts"
 
 // Fetch one archive on demand instead of making a request per component.
 export async function publishCreate(dir) {
@@ -46,7 +47,7 @@ ${code}
     }
     await writeFile(dir + "/create-" + id + ".zip", zipSync(files))
   }
-  for (const name of ["inter", "roboto", "geist"]) {
+  for (const name of fonts.map(fontAsset).filter(Boolean)) {
     const from = "../node_modules/@fontsource-variable/" + name
     await copyFile(
       from + "/files/" + name + "-latin-wght-normal.woff2",
