@@ -122,7 +122,8 @@ ${scope} .ui-card {
 ${scope} :is(.ui-dialog-panel,.ui-popover-panel,.ui-select-menu,.ui-dropdown-menu-panel,.ui-textarea) {
   border-radius: min(var(--radius), 1.25rem);
 }
-${scope} .ui-button[data-size="default"] {
+${scope} .ui-button[data-size="default"],
+${scope} .ui-button-group > .ui-button:is([data-size="icon"], :not([data-size])) {
   --btn-height: var(--button-height);
   --btn-radius: ${tokens.pillButtons && p.radius !== "None" ? "999px" : "var(--radius)"};
 }

@@ -27,6 +27,7 @@
   padding: 0.625rem;
 }
 .chat-icon {
+  border-radius: min(calc(var(--radius) * 1.5), 16px);
   color: color-mix(in srgb, var(--chart-1) 76%, var(--foreground));
   background: color-mix(in srgb, var(--chart-1) 14%, var(--card));
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--chart-1) 5%, transparent);
@@ -56,12 +57,13 @@
   padding: 0.75rem;
 }
 .chat-composer {
-  border-radius: 20px;
-  background: color-mix(in oklab, var(--foreground) 5%, transparent);
-  padding: 0.625rem;
+  border: var(--panel-border, 1px solid var(--border));
+  border-radius: min(calc(var(--radius) * 1.5), 20px);
+  background: color-mix(in srgb, var(--muted) 55%, var(--card));
+  padding: 0.875rem 0.75rem 0.75rem;
 }
 .chat-actions {
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -74,9 +76,13 @@
   flex-shrink: 0;
   cursor: pointer;
   place-items: center;
-  border-radius: 50%;
+  border-radius: min(var(--radius), 50%);
   border: 1px solid var(--border);
-  background: var(--background);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.chat-attach:hover {
+  background: var(--accent);
 }
 .chat-attach:focus-within,
 .upload-label:focus-within {

@@ -348,6 +348,8 @@
   justify-content: start;
   padding-inline: 10px;
   gap: 8px;
+}
+.showcase .mini-nav .ui-button[data-variant="ghost"] {
   font-weight: 400;
 }
 .showcase .chat > header {
@@ -357,19 +359,24 @@
 .showcase .chat .ui-message-scroller {
   height: 240px;
 }
-.showcase .chat .ui-textarea {
-  height: 40px;
-  padding: 0;
+/* The composer owns the frame and focus ring, including in outlined presets. */
+#home-preview .chat-composer textarea.ui-textarea {
+  height: auto;
+  min-height: 2lh;
+  max-height: 6lh;
+  padding: 0 2px;
   border: 0;
   background: none;
   border-radius: 0;
-}
-.showcase .chat .ui-textarea:focus-visible {
   box-shadow: none;
   outline: none;
 }
-.showcase .chat form:focus-within {
-  box-shadow: 0 0 0 2px var(--ring);
+.chat-composer:focus-within {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+.showcase .chat-actions .ui-button {
+  --btn-radius: var(--radius);
 }
 @container (width < 365px) {
   #home-showcase .ui-card:not(.mini-nav) {
@@ -401,7 +408,9 @@
     --space: 4px;
   }
   #home-showcase .mini-nav .ui-button {
+    --btn-icon: 0.75rem;
     padding-inline: 3px;
     gap: 4px;
+    letter-spacing: -0.025em;
   }
 }

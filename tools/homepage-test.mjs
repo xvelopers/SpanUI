@@ -15,6 +15,7 @@ async function checkShowcaseStyles(page) {
   const showcase = page.locator("#home-showcase")
   const previewSurface = showcase.locator("#home-preview")
   const examples = page.locator("#home-examples")
+  const draft = examples.getByRole("textbox", { name: "Chat message" })
   const background = (el) => getComputedStyle(el).background
   const pageBackground = await page.locator(".home-page").evaluate(background)
   await trigger.click()
@@ -39,6 +40,7 @@ async function checkShowcaseStyles(page) {
       )
     })
   )
+  await page.setViewportSize({ width: 1237, height: 901 })
   const backdrops = new Set()
   for (const style of styles) {
     await choose(style)
@@ -47,6 +49,39 @@ async function checkShowcaseStyles(page) {
       "All styles, current style " + style
     )
     assert.equal(await showcase.getAttribute("data-style"), style)
+    await page.evaluate(() => document.fonts.ready)
+    const split = examples.getByRole("group", { name: "Quick actions" })
+    assert.ok(
+      await split.evaluate((group) => {
+        const [label, toggle] = group.querySelectorAll("button")
+        const a = label.getBoundingClientRect()
+        const b = toggle.getBoundingClientRect()
+        const left = getComputedStyle(label)
+        const right = getComputedStyle(toggle)
+        return (
+          a.height > 0 &&
+          a.height === b.height &&
+          a.top === b.top &&
+          b.height === b.width &&
+          left.borderTopRightRadius === "0px" &&
+          right.borderTopLeftRadius === "0px"
+        )
+      }),
+      style + " split button should line up at the seam"
+    )
+    assert.ok(
+      await draft.evaluate((el) => {
+        const css = getComputedStyle(el)
+        return (
+          el.clientHeight > 0 &&
+          el.scrollHeight <= el.clientHeight + 1 &&
+          css.borderWidth === "0px" &&
+          css.boxShadow === "none" &&
+          css.backgroundImage === "none"
+        )
+      }),
+      style + " should show the entire draft in one composer"
+    )
     assert.equal(
       await page.locator(".home-page").evaluate(background),
       pageBackground
@@ -62,6 +97,45 @@ async function checkShowcaseStyles(page) {
     assert.equal(decode(url.searchParams.get("preset")).style, style)
   }
   assert.equal(backdrops.size, 4)
+  await choose("Comic")
+  await draft.fill("One\nTwo\nThree\nFour")
+  assert.ok(
+    await draft.evaluate(
+      (el) =>
+        getComputedStyle(el).outlineStyle === "none" &&
+        getComputedStyle(el.form).outlineStyle === "solid"
+    )
+  )
+  assert.ok(
+    await draft.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)
+  )
+  await draft.fill("A longer draft\n".repeat(12))
+  assert.ok(await draft.evaluate((el) => el.scrollHeight > el.clientHeight))
+  await draft.press("Shift+Enter")
+  assert.ok((await draft.inputValue()).endsWith("\n\n"))
+  await draft.press("Enter")
+  assert.equal(await draft.inputValue(), "")
+  await page.getByRole("button", { name: "Reset chat" }).click()
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.getByRole("button", { name: "Expand component examples" }).click()
+  const notifications = examples.getByRole("button", {
+    name: "Notifications",
+    exact: true,
+  })
+  await notifications.click()
+  for (const style of ["Terminal", "Studio", "Ticket"]) {
+    await choose(style)
+    await page.evaluate(() => document.fonts.ready)
+    assert.ok(
+      await notifications.evaluate(
+        (el) => el.scrollWidth <= el.clientWidth + 1
+      ),
+      style + " mobile navigation label"
+    )
+  }
+  await page.getByRole("button", { name: "Show compact preview" }).click()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator(".showcase-grid[inert]").waitFor()
   await choose("Rounded")
   const selectedBackground = await previewSurface.evaluate(background)
   const radius = (el) => getComputedStyle(el).borderTopLeftRadius

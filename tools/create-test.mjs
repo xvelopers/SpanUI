@@ -401,6 +401,30 @@ try {
   )
   for (const framework of frameworkIds) {
     await page.goto(
+      base + "/create?preset=Comic&preview=button-group&framework=" + framework,
+      { waitUntil: "networkidle" }
+    )
+    const frame = page.frameLocator("#create-preview iframe")
+    await frame.locator("style#create-theme").waitFor({ state: "attached" })
+    // React and Vue use a split button. The other demos omit data-size.
+    const buttons = frame.locator(".ui-button-group > button")
+    await buttons.first().waitFor()
+    const sizes = await buttons.evaluateAll((items) =>
+      items.map((item) => ({
+        height: item.offsetHeight,
+        square:
+          item.dataset.size !== "icon" ||
+          item.offsetHeight === item.offsetWidth,
+      }))
+    )
+    assert.ok(sizes.length >= 2)
+    assert.ok(
+      sizes.every(({ height, square }) => height === 38 && square),
+      framework + " Comic button group"
+    )
+  }
+  for (const framework of frameworkIds) {
+    await page.goto(
       base + "/create?preset=Terminal&preview=progress&framework=" + framework,
       { waitUntil: "networkidle" }
     )

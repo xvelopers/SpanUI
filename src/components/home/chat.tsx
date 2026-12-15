@@ -14,8 +14,7 @@ import { Button } from "@spanui/react/button"
 import { Textarea } from "@spanui/react/textarea"
 import { MessageScroller } from "@spanui/react/message-scroller"
 
-const prompt =
-  "I'm building a chat for our app and the scroll behavior is driving me nuts. Every new message jumps to the bottom."
+const prompt = "How can I keep my place when new messages arrive in a chat?"
 export function Chat() {
   const [messages, setMessages] = useState<string[]>([])
   const [draft, setDraft] = useState(prompt)
@@ -83,7 +82,7 @@ export function Chat() {
           }}
         >
           <Textarea
-            rows={2}
+            rows={4}
             aria-label="Chat message"
             value={draft}
             placeholder="Send a message…"

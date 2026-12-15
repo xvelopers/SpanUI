@@ -164,7 +164,9 @@ export function selectors(scope: string) {
   const panel = `${scope} :is(.ui-card, .ui-alert, .ui-dialog-panel, .ui-alert-dialog-panel, .ui-popover-panel, .ui-hover-card-panel, .ui-dropdown-menu-panel, .ui-context-menu-panel, .ui-select-menu)`
   const title = `${scope} :is(.ui-card > header, .ui-dialog-panel, .ui-alert-dialog-panel) > :is(h2, h3, strong)`
   const field = `${scope} :is(.ui-input, .ui-select, .ui-textarea, .ui-combobox, .ui-tags-input)`
-  const button = `${scope} .ui-button:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"])`
+  // An ID on a preview would override the joined corners defined by ButtonGroup.
+  const buttonScope = scope.includes("#") ? `:where(${scope})` : scope
+  const button = `${buttonScope} .ui-button:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"])`
   const selectedTab = `${scope} .ui-tabs [role="tab"][aria-selected="true"]`
   // Keep the same interaction states on textured surfaces, regardless of the finish.
   const surfaceControls = `
