@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.3.0...cli-v0.4.0) (2026-12-16)
+
+
+### Features
+
+* **cli:** install layouts individually or together and match Create exports ([a4ddf4a](https://github.com/xvelopers/SpanUI/commit/a4ddf4a0fe609fd4776bdb540b4e9a59b311dfb0))
+
+
+### Bug Fixes
+
+* **css:** reuse SpanUI controls and follow the docs theme in the invite form ([ef34ce2](https://github.com/xvelopers/SpanUI/commit/ef34ce2748a3667befd2dfb817e9b67c9fa4d6fc))
+
 ## [0.3.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.2.0...cli-v0.3.0) (2026-12-15)
 
 
