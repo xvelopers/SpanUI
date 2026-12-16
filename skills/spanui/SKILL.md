@@ -17,6 +17,12 @@ Run `npx spanui@latest init` in the project folder to save defaults in `spanui.j
 - For shared files request `get_component` with `format: "manifest"` first, then `format: "files"`. For React, Vue, Angular and Svelte, set `example: true` to include a working example. For a block or page use `get_page` with `mode: "manifest"` then `mode: "full"`. Request original assets with `includeAssets` where supported.
 - Without MCP, read `/llms.txt` and `/llms-full.txt` from the project's SpanUI site. Use `/standalone/{framework}-{id}-api.json` for the current interface. The React, Vue, Svelte or Angular demo ZIP at `/standalone/{framework}-{id}-demo.zip` contains all local imports. In this repository, generated files are under `public/standalone` after the standalone build.
 
+React and Vue support `npx spanui@latest add layout/grid layout/stack` for selected layouts and `npx spanui@latest add layouts` for all layouts and dashboard widgets. Short names like `grid` still work. Check `spanui.json` before installing. The default CLI puts layouts in `src/components/ui/layouts/` and widgets alongside components in `src/components/ui/`.
+
+For new React or Vue projects matching Create, use `npx spanui@latest init --split` instead of regular init. In Create → Get Code, “Include layouts and dashboard widgets” is checked by default. Copy `ui/` into `src/` and import `./ui/theme.css`. Layouts and widgets live in `src/ui/layouts/`, shared components in `src/ui/components/`, and the shared icon module in `src/ui/icons.ts`. Uncheck the option for the original components-only layout. Existing projects can set `split` to true and `dir` to `src/ui` in `spanui.json`. This does not move existing files.
+
+The MCP `get_layout` files format follows the individual modular ZIP paths. For a split project, use the CLI to resolve imports and dependencies instead of copying those paths directly.
+
 For themes, open [SpanUI Create](https://spanui.com/create). Share a preset link or export theme CSS and files through Get Code. A preset link describes the theme and framework, not the contents of a project.
 
 ## Compose and verify

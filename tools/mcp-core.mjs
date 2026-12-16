@@ -121,7 +121,7 @@ export function createMcpHandler({
     ),
     tool(
       "get_layout",
-      "Get a reusable layout module. Use format example for its working documentation preview.",
+      "Get a React or Vue layout or dashboard widget. Use format example for its working preview. The files format uses modular ZIP paths. For split projects use npx spanui@latest add layout/<name> to resolve shared imports.",
       {
         name: { type: "string", enum: layoutIds },
         framework: adapter,
@@ -500,7 +500,7 @@ export function createMcpHandler({
         capabilities: { tools: {} },
         serverInfo: { name: "spanui", version: "1.2.0" },
         instructions:
-          "Use get_guide for the library index or skill. SpanUI Create at /create previews and exports themes. Search by intent and framework (react, vue, svelte, angular or html), inspect describe_component, then fetch only the SpanUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
+          "Use get_guide for the library index or skill. SpanUI Create at /create previews and exports themes. React and Vue include layouts and widgets by default. Match that folder structure with npx spanui@latest init --split in new projects. Use npx spanui@latest add layout/grid for one layout or npx spanui@latest add layouts for all. Check spanui.json first. Search by intent and framework (react, vue, svelte, angular or html), inspect describe_component, then fetch only the SpanUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
       }
     } else if (method === "ping") result = {}
     else if (!initialized) return error(-32002, "Initialize first")

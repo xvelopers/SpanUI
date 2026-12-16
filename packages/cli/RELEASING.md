@@ -8,6 +8,12 @@
 2. Merge the PR when you want to publish. Release Please creates the GitHub release and `cli-v<version>` tag. The workflow dispatches [SpanUI CLI release](https://github.com/xvelopers/SpanUI/actions/workflows/cli-release.yml) at that tag.
 3. The CLI workflow builds the component exports, installs the tarball offline and tests the installed CLI and MCP server. It publishes the tested tarball to npm with provenance, compares its integrity against npm and attaches the tarball and `SHA256SUMS` to the release.
 
+## Refresh the website after publication
+
+The homepage reads the CLI package version at build time. After npm confirms the release, check out the merged release commit and run `npm run build` again. A build from before the release PR still links to the previous tag.
+
+Before deploying the Worker, run `node tools/production-test.mjs` to check the static homepage against the CLI version and `node tools/mcp-test.mjs --http` to check the hosted MCP implementation. After deployment verify the public release badge and link on both domains and check the live MCP guides.
+
 ## Repository setup
 
 - Enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings. The workflow creates the PR. A maintainer decides when to merge.

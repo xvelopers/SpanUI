@@ -109,6 +109,8 @@ try {
   })
   assert.ok(hello.capabilities.tools)
   assert.equal(hello.serverInfo.name, "spanui")
+  assert.match(hello.instructions, /init --split/)
+  assert.match(hello.instructions, /add layouts/)
   await send("notifications/initialized", {}, true)
   const { tools } = await send("tools/list", {})
   for (const tool of tools) {
@@ -234,6 +236,13 @@ try {
     assert.match(guide, /get_guide/)
     assert.match(guide, /npx spanui@latest init/)
     assert.match(guide, /npx spanui@latest mcp/)
+    for (const phrase of [
+      "init --split",
+      "add layout/grid",
+      "add layouts",
+      "Include layouts and dashboard widgets",
+      "src/ui/components/",
+    ]) assert.ok(guide.includes(phrase), name + " missing " + phrase)
     if (name === "skill") continue
     assert.ok(guide.includes(componentIds.length + " components"))
     for (const id of componentIds)
