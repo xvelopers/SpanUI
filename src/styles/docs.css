@@ -8,6 +8,10 @@
   margin-bottom: 1rem;
   text-wrap: balance;
 }
+.css-form-preview .span-ui {
+  color-scheme: inherit;
+  font-family: inherit;
+}
 .article-title {
   margin-bottom: 1.25rem;
 }

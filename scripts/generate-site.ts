@@ -4,7 +4,7 @@ import { demos } from "../src/lib/blog-examples.ts"
 import { frameworks, frameworkIds } from "../components/frameworks.ts"
 import { mkdir, readFile, writeFile, copyFile } from "node:fs/promises"
 import { loadEnv } from "vite"
-import { transform } from "esbuild"
+import { generateCssOnly } from "./css-only.ts"
 import { createHighlighter } from "shiki"
 import { sitePaths, aliases } from "../src/lib/paths.ts"
 import { sitemapXml } from "../src/lib/blog-indexing.ts"
@@ -30,11 +30,7 @@ for (const name of ["container", "grid", "inline", "stack"]) {
 }
 await copyFile("LICENSE.md", "public/license.txt")
 const output = (name: string, body: string) => writeFile("public/" + name, body)
-const sheet = await transform(await readFile("components/spanui.css", "utf8"), {
-  loader: "css",
-  minify: true,
-})
-await output("spanui.min.css", sheet.code)
+await generateCssOnly()
 await output(
   "robots.txt",
   "User-agent: *\nAllow: /\n\nSitemap: " + origin + "/sitemap.xml\n"

@@ -166,17 +166,21 @@ export function Guide({ name }: { name: string }) {
           to native elements inside that wrapper.
         </p>
         <Sample code={sampleForm} />
-        <iframe
-          title="CSS-only invitation form"
-          sandbox=""
-          style={{ width: "100%", height: 272, border: 0 }}
-          srcDoc={'<link rel="stylesheet" href="/spanui.min.css">' + sampleForm}
+        <link rel="stylesheet" href="/spanui.min.css" />
+        <section
+          data-not-typeset
+          aria-label="CSS-only invitation form"
+          className="css-form-preview"
+          onSubmit={(event) => event.preventDefault()}
+          dangerouslySetInnerHTML={{ __html: sampleForm }}
         />
         <h2>3. Customize the theme</h2>
         <p>
-          The stylesheet follows the system color scheme. Override the variables
-          on the wrapper or write your own CSS outside the <code>spanui</code>{" "}
-          cascade layer.
+          SpanUI follows the system theme by default. If your site sets{" "}
+          <code>color-scheme</code> on a parent element, use{" "}
+          <code>color-scheme: inherit</code> on the wrapper to follow your
+          site’s theme. You can also override the variables outside the{" "}
+          <code>spanui</code> cascade layer.
         </p>
         <Sample
           code={

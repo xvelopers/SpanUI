@@ -1,0 +1,114 @@
+/*! SpanUI · MIT · https://spanui.com/license.txt */
+@layer spanui {
+  :where(.span-ui) {
+    color-scheme: light dark;
+    color: var(--foreground, light-dark(#171717, #fafafa));
+    background: var(--background, light-dark(white, #0a0a0a));
+    font:
+      1rem/1.5 system-ui,
+      sans-serif;
+    accent-color: var(--primary, light-dark(#171717, #fafafa));
+  }
+  :where(.span-ui *, .span-ui) {
+    box-sizing: border-box;
+    border-color: var(--border, light-dark(#e5e5e5, #ffffff26));
+  }
+  :where(.span-ui :focus-visible) {
+    outline: 2px solid var(--ring, currentColor);
+    outline-offset: 3px;
+  }
+  :where(.span-ui :is(h1, h2, h3, h4)) {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  :where(.span-ui a) {
+    color: var(--primary, currentColor);
+    text-underline-offset: 0.2em;
+  }
+  :where(.span-ui :is(form, fieldset):not([hidden])) {
+    display: grid;
+    gap: 1rem;
+    min-inline-size: 0;
+  }
+  :where(.span-ui :is(article, fieldset, details, dialog)) {
+    padding: 1.25rem;
+    margin-inline: 0;
+    border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff26));
+    border-radius: calc(var(--radius, 0.625rem) * 1.4);
+    background: var(--card, light-dark(white, #171717));
+    color: inherit;
+    box-shadow: 0 1px 3px #0000000a;
+  }
+  :where(.span-ui dialog) {
+    margin: auto;
+  }
+  :where(.span-ui :is(label, legend, summary, th, button)) {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  :where(.span-ui :is(input, textarea, select, button)) {
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: inherit;
+    max-width: 100%;
+  }
+  :where(.span-ui textarea) {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+    border: 1px solid var(--border, light-dark(#ddd, #ffffff38));
+    border-radius: var(--radius, 0.625rem);
+    box-shadow: 0 1px 2px #00000008;
+  }
+  :where(
+    .span-ui
+      label:has(> :is(input:not([type="checkbox"], [type="radio"]), select))
+  ) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1;
+  }
+  :where(
+    .span-ui
+      :is(
+        summary,
+        button,
+        input[type="submit"],
+        input[type="button"],
+        input[type="reset"]
+      ):enabled,
+    .span-ui summary
+  ) {
+    cursor: pointer;
+  }
+  :where(.span-ui :disabled) {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  :where(.span-ui :is([aria-invalid="true"], :user-invalid)) {
+    border-color: var(--destructive, #dc2626);
+  }
+  :where(.span-ui table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  :where(.span-ui :is(th, td)) {
+    text-align: start;
+    padding: 0.625rem;
+    border-bottom: 1px solid var(--border, light-dark(#e5e5e5, #ffffff26));
+  }
+  :where(.span-ui :is(code, pre)) {
+    background: var(--muted, light-dark(#f5f5f5, #262626));
+    padding: 0.15em 0.35em;
+    border-radius: 0.3em;
+  }
+  :where(.span-ui pre) {
+    overflow: auto;
+    padding: 1rem;
+  }
+}
