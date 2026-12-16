@@ -105,6 +105,20 @@ npx spanui@latest add combobox --dry-run
 
 Use `list` to see all available IDs. Use `view combobox --source` to print the exact file. Add `-f react`, `-f vue`, `-f svelte`, `-f angular` or `-f html` to inspect a specific framework.
 
+## Match the Create ZIP
+
+In SpanUI Create, **Include layouts and dashboard widgets** is checked by default for React and Vue. Copy the resulting `ui/` into `src/`. To use the same structure from the CLI, start with the following commands in a project without a SpanUI config.
+
+```bash
+npx spanui@latest init --split
+npx spanui@latest add button layout/grid layout/stack
+npx spanui@latest add layouts
+```
+
+The last command installs every layout and dashboard widget. With split enabled, layouts and widgets live under `src/ui/layouts/` and share dependencies in `src/ui/components/`. An existing project can set `"split": true` and `"dir": "src/ui"` in spanui.json. This does not move previously installed files. Preview changes with `--dry-run`.
+
+Both `layout/grid` and `grid` work with either folder structure.
+
 ## Choose a folder and add layouts
 
 The optional `init` command saves the framework and folder in `spanui.json`. For example, to keep Vue components in `src/ui`, run these commands.

@@ -718,6 +718,17 @@
 .cr-dialog .cr-line {
   flex-wrap: wrap;
 }
+.cr-dialog .ui-segmented-control[data-full-width] > label {
+  flex-basis: auto;
+  padding-inline: 5px;
+  white-space: nowrap;
+}
+.cr-layouts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
 .cr-dialog h2 {
   font-size: 20px;
   letter-spacing: -0.03em;

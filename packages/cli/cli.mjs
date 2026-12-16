@@ -13,6 +13,8 @@ import {
   layouts,
   layoutIds,
   uiFile,
+  splitFile,
+  splitLayoutSource,
   isDashboardWidget,
 } from "../../components/layouts.ts"
 import { loadIndex, preview, read } from "./registry.mjs"
@@ -26,11 +28,14 @@ const help = [
   "  spanui search <query>         Find components and layouts by name or intent",
   "  spanui view <id>              Inspect usage and examples, or print --source",
   "  spanui add <id> [id ...]      Copy standalone files and keep local edits",
+  "  spanui add layout/grid        Install a named React or Vue layout",
+  "  spanui add layouts            Install all React or Vue layouts and widgets",
   "  spanui diff <id> [id ...]     Compare local files with the release using Git",
   "  spanui mcp                    Start the read-only MCP server over stdio",
   "",
   "  --framework, -f   react, vue, svelte, angular or html (auto-detected when possible)",
   "  --dir, -d         Destination inside the current project",
+  "  --split           Separate components/ and layouts/ under src/ui (React or Vue)",
   "  --dry-run         Preview init or add without writing",
   "  --source          Print just the source with view",
   "  --help, -h        Show help",
@@ -146,6 +151,7 @@ async function main() {
       framework: { type: "string", short: "f" },
       dir: { type: "string", short: "d" },
       "dry-run": { type: "boolean" },
+      split: { type: "boolean" },
       source: { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
@@ -182,10 +188,12 @@ async function main() {
     isFramework(framework),
     "Select --framework react, vue, svelte, angular or html."
   )
+  const split = opts.split || (config.split === true && isAdapter(framework))
+  check(!split || isAdapter(framework), "--split requires React or Vue.")
   const dir = destination(
     opts.dir ??
       config.dir ??
-      (framework === "html" ? "ui" : "src/components/ui")
+      (split ? "src/ui" : framework === "html" ? "ui" : "src/components/ui")
   )
   if (cmd === "init") {
     check(!args.length, "Usage: spanui init --framework vue")
@@ -193,7 +201,8 @@ async function main() {
       [
         inspect(
           "spanui.json",
-          JSON.stringify({ framework, dir }, null, 2) + "\n"
+          JSON.stringify({ framework, dir, ...(split && { split }) }, null, 2) +
+            "\n"
         ),
       ],
       dry
@@ -202,8 +211,9 @@ async function main() {
   const index = { ...loadIndex() }
   if (isAdapter(framework)) {
     for (const { slug, title, name } of layouts) {
-      const file = uiFile(slug + "." + frameworks[framework].extension)
-      const path = "./" + uiFile(slug)
+      const base = split ? splitFile(slug) : uiFile(slug)
+      const file = base + "." + frameworks[framework].extension
+      const path = "./" + base
       index[slug] = {
         description:
           title +
@@ -243,14 +253,51 @@ async function main() {
     args.length && (cmd !== "view" || args.length === 1),
     "Usage: spanui " + cmd + " <component>"
   )
-  const entries = [...new Set(args)].map((id) => {
+  const ids = new Set()
+  for (const arg of args) {
+    if (arg === "layouts" || arg.startsWith("layout/")) {
+      check(isAdapter(framework), "Layouts require React or Vue.")
+      if (arg === "layouts") {
+        check(cmd !== "view", "Use view layout/<id> for one layout.")
+        for (const id of layoutIds) ids.add(id)
+      } else {
+        const id = arg.slice("layout/".length)
+        check(
+          layoutIds.includes(id),
+          "Unknown layout " + id + ". Run spanui list."
+        )
+        ids.add(id)
+      }
+    } else ids.add(arg)
+  }
+  // In split mode the layout files share dependencies with the Create ZIP.
+  // Set iteration also visits newly added dependencies, once each.
+  if (
+    split &&
+    cmd !== "view" &&
+    [...ids].some((id) => layoutIds.includes(id))
+  ) {
+    const parts = JSON.parse(preview(framework + "-layouts.json"))
+    for (const id of ids)
+      if (layoutIds.includes(id)) for (const part of parts[id]) ids.add(part)
+  }
+  const entries = [...ids].map((id) => {
     check(
       Object.hasOwn(index, id),
       "Unknown component " + id + ". Run spanui search or spanui list."
     )
     const item = index[id]
-    const api = item[framework]
-    const source = preview(framework + "-" + id + ".txt")
+    const api = { ...item[framework] }
+    if (split && !layoutIds.includes(id)) {
+      api.file = "components/" + api.file
+      if (api.import)
+        api.import = api.import.replace('from "./', 'from "./components/')
+    }
+    const key = framework + "-" + id
+    const source =
+      split && layoutIds.includes(id)
+        ? splitLayoutSource(preview(key + "-modular.txt"))
+        : preview(key + ".txt")
     return { id, item, api, source }
   })
   if (cmd === "view") {
@@ -273,6 +320,15 @@ async function main() {
     destination(dirname(file))
     return inspect(file, source)
   })
+  if (
+    split &&
+    entries.some(
+      ({ id, source }) =>
+        layoutIds.includes(id) && source.includes('from "../icons"')
+    )
+  ) {
+    plan.push(inspect(join(dir, "icons.ts"), preview(framework + "-icons.ts")))
+  }
   if (cmd === "diff") return plan.forEach(diff)
   apply(plan, dry)
 }

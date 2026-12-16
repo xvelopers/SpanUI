@@ -16,6 +16,7 @@ import {
 } from "../src/lib/create-theme.ts"
 import { mockClipboard } from "./block-exports-test.mjs"
 
+import { layoutIds } from "../components/layouts.ts"
 const base = process.env.PREVIEW_URL || "http://127.0.0.1:4000"
 const browser = await chromium.launch({
   channel: process.env.CHROME_CHANNEL || "chrome",
@@ -366,7 +367,13 @@ async function checkStyles() {
       .check()
     await button("Copy CSS", modal).click()
     assert.equal(await page.evaluate(() => window.lastCopy), themeCSS(preset))
-    await checkZip(framework, preset)
+    if (framework === "react" || framework === "vue") {
+      const option = modal.getByRole("checkbox", { name: /Include layouts/ })
+      assert.equal(await option.isChecked(), true)
+      await option.uncheck()
+      await checkZip(framework, preset)
+      await option.check()
+    } else await checkZip(framework, preset)
     await button("Close", modal).click()
   }
   await button("Reset theme").click()
@@ -442,7 +449,33 @@ try {
         )
       )
       .waitFor()
+    const option = modal.getByRole("checkbox", { name: /Include layouts/ })
+    if (id === "react" || id === "vue") {
+      assert.equal(await option.isChecked(), true)
+      const ready = page.waitForEvent("download")
+      await button("Download ZIP", modal).click()
+      const files = unzipSync(await readFile(await (await ready).path()))
+      const ext = frameworks[id].extension
+      for (const slug of layoutIds)
+        assert.ok(files["ui/layouts/" + slug + "." + ext])
+      for (const slug of componentIds)
+        assert.ok(files["ui/components/" + slug + "." + ext])
+      assert.ok(files["ui/icons.ts"])
+      assert.ok(files["ui/theme.css"] && files["ui/icons/wallet.svg"])
+      assert.equal(
+        Object.keys(files).filter((path) => path.endsWith("/card." + ext))
+          .length,
+        1
+      )
+      assert.match(
+        strFromU8(files["ui/layouts/metric-card." + ext]),
+        /\.\.\/components\/card/
+      )
+      assert.match(strFromU8(files["README.md"]), /ui\/layouts\/grid/)
+      await option.uncheck()
+    } else assert.equal(await option.count(), 0)
     await checkZip(id, decode(expected))
+    if (id === "react" || id === "vue") await option.check()
   }
   await button("Close", modal).click()
   const menu = await openPreviewMenu()

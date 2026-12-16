@@ -547,6 +547,35 @@ try {
           assert.equal(await current.innerText(), "Block Page")
           assert.equal(await article.locator("h1").innerText(), "Block Page")
         }
+        const install = article.locator(".component-install")
+        const command = "npx spanui@latest add layout/" + id
+        const copyCommand = async (value) => {
+          await install
+            .getByRole("button", { name: "Copy " + value, exact: true })
+            .click()
+          await page.waitForFunction((text) => window.lastCopy === text, value)
+        }
+        await copyCommand(command)
+        await install.locator(".framework-override summary").click()
+        await copyCommand(command + " -f " + framework)
+        if (id === "grid") {
+          const managers = install.getByRole("group", {
+            name: "Package manager",
+          })
+          for (const [manager, runner] of [
+            ["pnpm", "pnpm dlx"],
+            ["yarn", "yarn dlx"],
+            ["bun", "bunx"],
+            ["npm", "npx"],
+          ]) {
+            await managers.getByText(manager, { exact: true }).click()
+            await copyCommand(command.replace("npx", runner))
+          }
+          await page.setViewportSize(mobile)
+          await fit()
+          await page.setViewportSize(desktop)
+        }
+        await install.getByRole("tab", { name: "Manual" }).click()
         if (["metric-card", "chart-panel"].includes(id)) {
           const file = id + (framework === "vue" ? ".vue" : ".tsx")
           await article.getByText("ui/" + file, { exact: true }).waitFor()

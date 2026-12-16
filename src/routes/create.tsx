@@ -2,7 +2,13 @@ import { ColorPicker } from "@spanui/react/color-picker"
 import { useState, useRef, useEffect, type ReactNode } from "react"
 import { createFileRoute, useHydrated } from "@tanstack/react-router"
 import { pageHead } from "@/lib/head"
-import { isFramework, frameworks, frameworkIds } from "@spanui/frameworks"
+import { Checkbox } from "@spanui/react/checkbox"
+import {
+  isAdapter,
+  isFramework,
+  frameworks,
+  frameworkIds,
+} from "@spanui/frameworks"
 import { themeSetup } from "@/lib/theme-setup"
 import { components } from "@spanui/navigation"
 import { Button } from "@spanui/react/button"
@@ -186,6 +192,7 @@ function Create() {
   const [expanded, setExpanded] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const [message, setMessage] = useState("")
+  const [includeLayouts, setIncludeLayouts] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const canvas = useRef<HTMLDivElement>(null)
@@ -226,7 +233,7 @@ function Create() {
     setError("")
     try {
       const { download } = await import("@/lib/create-download")
-      await download(p, framework, link())
+      await download(p, framework, link(), includeLayouts)
     } catch {
       setError(
         "Could not download the files. Check your connection and try again."
@@ -436,6 +443,16 @@ function Create() {
             {p.font === "System" ? "" : ", " + p.font + " font files"} and the{" "}
             {p.icons} icons from the overview.
           </p>
+          {isAdapter(framework) && (
+            <label className="cr-layouts">
+              <Checkbox
+                checked={includeLayouts}
+                onCheckedChange={setIncludeLayouts}
+                disabled={busy}
+              />
+              Include layouts and dashboard widgets
+            </label>
+          )}
           <div className="cr-line">
             <strong>theme.css</strong>
             <Button
@@ -452,9 +469,13 @@ function Create() {
           <p>
             {framework === "html"
               ? "Open index.html to browse the examples offline."
-              : "Import theme.css once at the top of " +
-                themeSetup[framework].entry +
-                "."}
+              : isAdapter(framework) && includeLayouts
+                ? "Copy ui/ into src/ and import ./ui/theme.css in " +
+                  themeSetup[framework].entry +
+                  "."
+                : "Import theme.css once at the top of " +
+                  themeSetup[framework].entry +
+                  "."}
             {p.font !== "System"
               ? " If you copy only the CSS, load " +
                 p.font +

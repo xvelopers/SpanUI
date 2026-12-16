@@ -6,6 +6,7 @@ import { readFileFromRoot } from "@/lib/read-file"
 import { blockCategory, blocksPath, layoutLinks } from "@spanui/navigation"
 import { MobileLayoutNavigation } from "./spanui-grouped-nav"
 import { DocsBaseSwitcher } from "./docs-base-switcher"
+import { ComponentInstallation } from "./component-installation"
 import { BlockViewer, type BlockInfo } from "./spanui-block-viewer"
 import { ExportActions, CopySource } from "./standalone-preview"
 
@@ -264,30 +265,36 @@ export function LayoutGuide({
         eager
       />
       <div className="typeset article-prose">
-        <h2>Install {topic.name}</h2>
-        <p>
-          Save the component as{" "}
-          <code>
-            {projectFile(topic.slug + "." + frameworks[framework].extension)}
-          </code>
-          .{" "}
-          {isDashboardWidget(topic.slug) ? (
-            <>
-              The modular ZIP puts this dashboard widget and its Card dependency
-              together in <code>ui/</code>.
-            </>
-          ) : (
-            <>
-              The modular ZIP keeps layouts in <code>ui/layouts/</code> and
-              shared components and icons in <code>ui/</code>. Keep these
-              folders together when copying files.
-            </>
-          )}{" "}
-          The standalone copy includes its own dependencies.
-        </p>
-        <div data-slot="layout-module">
-          <ExportActions path={path} code={source} />
-        </div>
+        <ComponentInstallation
+          layout
+          name={topic.slug}
+          framework={framework}
+          key={topic.slug + framework}
+        >
+          <p>
+            Save the component as{" "}
+            <code>
+              {projectFile(topic.slug + "." + frameworks[framework].extension)}
+            </code>
+            .{" "}
+            {isDashboardWidget(topic.slug) ? (
+              <>
+                The modular ZIP puts this dashboard widget and its Card
+                dependency together in <code>ui/</code>.
+              </>
+            ) : (
+              <>
+                The modular ZIP keeps layouts in <code>ui/layouts/</code> and
+                shared components and icons in <code>ui/</code>. Keep these
+                folders together when copying files.
+              </>
+            )}{" "}
+            The standalone copy includes its own dependencies.
+          </p>
+          <div data-slot="layout-module">
+            <ExportActions path={path} code={source} />
+          </div>
+        </ComponentInstallation>
         <h2>Usage</h2>
         {topic.slug === "split-layout" && (
           <SplitExamples framework={framework} related={related} />

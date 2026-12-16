@@ -44,8 +44,8 @@ function InstallationGuide() {
       ) : (
         <>
           <p>
-            Import the button in <code>{appFile(framework)}</code>{" "}
-            ({label} {version}).
+            Import the button in <code>{appFile(framework)}</code> ({label}{" "}
+            {version}).
           </p>
           <Sample code={buttonExample(framework, "components/ui")} />
         </>
@@ -58,8 +58,8 @@ function InstallationGuide() {
         <Link href={"/standalone/" + framework}>Browse {label} components</Link>
       </p>
       <p>
-        <Link href="/docs/theming">Apply a theme</Link> to your button and
-        other SpanUI components with one stylesheet.
+        <Link href="/docs/theming">Apply a theme</Link> to your button and other
+        SpanUI components with one stylesheet.
       </p>
       <p>
         Styling an existing HTML page?{" "}
@@ -88,6 +88,22 @@ function InstallationGuide() {
       </details>
       <details className="setup-option">
         <summary>More CLI commands</summary>
+        {isAdapter(framework) && (
+          <>
+            <p>
+              Add specific layouts or install all layouts and dashboard widgets.
+            </p>
+            <CliCommand command="npx spanui@latest add layout/grid layout/stack" />
+            <CliCommand command="npx spanui@latest add layouts" />
+            <p>
+              To match the default React and Vue ZIP from{" "}
+              <Link href="/create">Create</Link>, use this command instead of
+              the standard init in a new project. It separates{" "}
+              <code>src/ui/components/</code> and <code>src/ui/layouts/</code>.
+            </p>
+            <CliCommand command="npx spanui@latest init --split" />
+          </>
+        )}
         <p>List available components.</p>
         <CliCommand command="npx spanui@latest list" />
         <p>Find a component and inspect its usage.</p>

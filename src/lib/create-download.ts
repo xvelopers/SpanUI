@@ -1,5 +1,5 @@
 import { strToU8, unzipSync, zipSync } from "fflate"
-import { frameworks, type Framework } from "@spanui/frameworks"
+import { isAdapter, frameworks, type Framework } from "@spanui/frameworks"
 import { components } from "@spanui/navigation"
 import { fontAsset, themeCSS, type Preset } from "./create-theme"
 import { appFile, buttonExample, themeSetup } from "./theme-setup"
@@ -14,16 +14,23 @@ async function asset(path: string) {
   return new Uint8Array(await response.arrayBuffer())
 }
 
-export async function download(p: Preset, framework: Framework, url: string) {
-  const [library, icons, license] = await Promise.all([
+export async function download(
+  p: Preset,
+  framework: Framework,
+  url: string,
+  includeLayouts = true
+) {
+  const split = includeLayouts && isAdapter(framework)
+  const [library, icons, license, layouts] = await Promise.all([
     asset("/standalone/create-" + framework + ".zip"),
     asset("/standalone/create-" + p.icons.toLowerCase() + ".zip"),
     asset("/license.txt"),
+    split ? asset("/standalone/create-" + framework + "-layouts.zip") : null,
   ])
   const files: Record<string, Uint8Array> = {
     ...unzipSync(library),
     ...unzipSync(icons),
-    "LICENSE.md": license,
+    ...(layouts ? unzipSync(layouts) : {}),
   }
   let fontUrl = ""
   const name = fontAsset(p.font)
@@ -37,6 +44,13 @@ export async function download(p: Preset, framework: Framework, url: string) {
     )
   }
   files["theme.css"] = strToU8(themeCSS(p, ":root", fontUrl))
+  if (split) {
+    for (const [path, data] of Object.entries(files)) {
+      files["ui/" + path] = data
+      delete files[path]
+    }
+  }
+  files["LICENSE.md"] = license
   files["preset.json"] = strToU8(
     JSON.stringify({ framework, ...p, url }, null, 2)
   )
@@ -48,8 +62,33 @@ export async function download(p: Preset, framework: Framework, url: string) {
 <body><h1>SpanUI components</h1><ul>${components.map(({ name, title }) => '<li><a href="components/' + name + '.html">' + title + "</a></li>").join("")}</ul></body></html>`)
   }
   const { entry, code } = themeSetup[framework]
-  const instructions =
-    framework === "html"
+  const instructions = split
+    ? `Copy ui/ into src/ and keep components/, layouts/, icons/, fonts/ (if present) and theme.css together. Add this line at the top of ${entry}.
+
+    import "./ui/theme.css"
+
+Try this in ${appFile(framework)}.
+
+${
+  framework === "react"
+    ? `    import { Grid } from "./ui/layouts/grid"
+    import { Button } from "./ui/components/button"
+
+    export default function App() {
+      return <Grid columns={2} responsive><Button>Save</Button><Button>Cancel</Button></Grid>
+    }`
+    : `    <script setup lang="ts">
+    import Grid from "./ui/layouts/grid.vue"
+    import Button from "./ui/components/button.vue"
+    </script>
+
+    <template>
+      <Grid :columns="2" responsive><Button>Save</Button><Button>Cancel</Button></Grid>
+    </template>`
+}
+
+To use the CLI with this folder, run \`npx spanui@latest init --split\` in a new project or set "split": true and "dir": "src/ui" in spanui.json.`
+    : framework === "html"
       ? `Open index.html to browse all components offline. Each example links to theme.css. Keep each script directly after its markup.
 
 For an existing page, place theme.css and the fonts folder (if present) next to the HTML file. Add this line inside the head.

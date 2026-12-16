@@ -34,6 +34,10 @@ for (const id of layoutIds) {
   }
 }
 
+for (const fw of adapterIds) {
+  sources[fw + "-icons.ts"] = await preview(fw + "-icons.ts")
+}
+
 // Include only the generated text read by MCP. Avoid thousands of small files
 // in node_modules. Normal CLI commands never load the larger examples archive.
 const extra = { "../llms.txt": await preview("../llms.txt") }

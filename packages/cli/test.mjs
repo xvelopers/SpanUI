@@ -82,6 +82,35 @@ try {
     pkg.version
   )
   console.log("PASS installed", packed.filename, packed.size, "bytes")
+  assert.match(reject("add", "layouts", "-f", "html"), /React or Vue/)
+  assert.match(reject("add", "layout/button", "-f", "react"), /Unknown layout/)
+  for (const fw of ["react", "vue"]) {
+    const ext = frameworks[fw].extension
+    const dir = "split-" + fw
+    const opts = ["--split", "-f", fw, "-d", dir]
+    assert.match(invoke("add", "layout/grid", ...opts, "--dry-run"), /grid/)
+    assert.ok(!existsSync(local(dir)))
+    invoke("add", "layout/block-page", "layout/metric-card", ...opts)
+    assert.ok(existsSync(local(dir + "/icons.ts")))
+    assert.ok(existsSync(local(dir + "/layouts/split-layout." + ext)))
+    assert.ok(existsSync(local(dir + "/components/card." + ext)))
+    const all = ["add", "layouts", "layout/grid", "button", ...opts]
+    invoke(...all)
+    assert.equal(
+      invoke(...all).match(/^unchanged /gm).length,
+      layoutIds.length + 3
+    )
+    assert.match(
+      read(dir + "/layouts/metric-card." + ext),
+      /\.\.\/components\/card/
+    )
+    assert.ok(existsSync(local(dir + "/components/button." + ext)))
+    write(dir + "/components/card." + ext, "my edits")
+    assert.match(reject("add", "layouts", "badge", ...opts), /conflict/)
+    assert.ok(!existsSync(local(dir + "/components/badge." + ext)))
+    assert.match(invoke("view", "layout/grid", "-f", fw), /layouts\/grid/)
+    assert.match(invoke("add", "layouts", "-f", fw, "--dry-run"), /grid/)
+  }
   assert.match(invoke("search", "searchable dropdown"), /^combobox /)
   assert.equal(
     invoke("list").trim().split(/\r?\n/).length,
@@ -194,6 +223,16 @@ try {
   reject("add", "grid", "--dir", "safe")
   assert.ok(!existsSync(local("elsewhere/grid.vue")))
   assert.ok(!existsSync(local("elsewhere/tabs.vue")))
+  rmSync(local("spanui.json"))
+  invoke("init", "--split")
+  assert.deepEqual(JSON.parse(read("spanui.json")), {
+    framework: "vue",
+    dir: "src/ui",
+    split: true,
+  })
+  invoke("add", "layout/chart-panel")
+  assert.ok(existsSync(local("src/ui/components/card.vue")))
+  assert.ok(existsSync(local("src/ui/layouts/chart-panel.vue")))
   console.log("PASS detection, init, diff, conflicts, path checks and symlinks")
   console.log(run([resolve("tools/mcp-test.mjs"), cli]).trim())
 } finally {

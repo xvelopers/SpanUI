@@ -23,7 +23,16 @@ import {
   IconPlus,
 } from "@tabler/icons-react"
 import { componentIds } from "../components/catalog.ts"
-import { frameworkIds, frameworks } from "../components/frameworks.ts"
+import {
+  layoutIds,
+  splitFile,
+  splitLayoutSource,
+} from "../components/layouts.ts"
+import {
+  frameworkIds,
+  frameworks,
+  isAdapter,
+} from "../components/frameworks.ts"
 import { fonts, fontAsset } from "../src/lib/themes/tokens.ts"
 
 // Fetch one archive on demand instead of making a request per component.
@@ -46,6 +55,21 @@ ${code}
         strToU8(source)
     }
     await writeFile(dir + "/create-" + id + ".zip", zipSync(files))
+    if (isAdapter(id)) {
+      const extras = {
+        "icons.ts": await readFile(dir + "/" + id + "-icons.ts"),
+      }
+      for (const slug of layoutIds) {
+        const source = await readFile(
+          dir + "/" + id + "-" + slug + "-modular.txt",
+          "utf8"
+        )
+        extras[splitFile(slug) + "." + frameworks[id].extension] = strToU8(
+          splitLayoutSource(source)
+        )
+      }
+      await writeFile(dir + "/create-" + id + "-layouts.zip", zipSync(extras))
+    }
   }
   for (const name of fonts.map(fontAsset).filter(Boolean)) {
     const from = "../node_modules/@fontsource-variable/" + name

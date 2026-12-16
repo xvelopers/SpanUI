@@ -59,7 +59,9 @@ This creates an editable file in your project. To preview the destination first,
 
 For React or Vue, `spanui add split-layout` places the layout in the `layouts/` subfolder of your configured UI directory. In template and block ZIPs, keep `ui/layouts/` alongside the components in `ui/` so relative imports resolve.
 
-Dashboard widgets such as `metric-card` and `chart-panel` live in `ui/` alongside `card`.
+For a separate `components/` and `layouts/` tree matching Create, run `npx spanui@latest init --split` in a new React or Vue project. Use `npx spanui@latest add layout/grid layout/stack` for selected layouts or `npx spanui@latest add layouts` for all layouts and widgets. The split tree puts widgets in `src/ui/layouts/` and their shared components in `src/ui/components/`.
+
+With the default CLI settings, dashboard widgets such as `metric-card` and `chart-panel` live in `ui/` alongside `card`.
 
 ### 3. Use the button
 
@@ -186,7 +188,7 @@ Try [Origami](https://spanui.com/create?preset=Origami) for paper folds or [Tick
 
 Try [Risograph](https://spanui.com/create?preset=Risograph) for offset ink, [Bauhaus](https://spanui.com/create?preset=Bauhaus) for geometric shapes, [Comic](https://spanui.com/create?preset=Comic) for illustrated panels or [Pixel](https://spanui.com/create?preset=Pixel) for retro game controls.
 
-Choose **Get Code** to copy the CSS or download a ZIP with the components, theme and font. If you copy only the CSS, load the selected font in your app or choose System. Open `index.html` to try the HTML download offline. See [Theming](https://spanui.com/docs/theming) for previews and setup instructions for your framework.
+Choose **Get Code** to copy the CSS or download a ZIP with the components, theme and font. For React and Vue, **Include layouts and dashboard widgets** is checked by default. Leave it checked to download a single `ui/` folder with separate `components/` and `layouts/` directories. Copy it into `src/` and import `./ui/theme.css`. If you copy only the CSS, load the selected font in your app or choose System. Open `index.html` to try the HTML download offline. See [Theming](https://spanui.com/docs/theming) for previews and setup instructions for your framework.
 
 ## Coding assistants
 

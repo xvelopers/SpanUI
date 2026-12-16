@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ReactNode } from "react"
 import { Tabs } from "@spanui/react/tabs"
 import { SegmentedControl } from "@spanui/react/segmented-control"
 import { frameworks, type Framework } from "@spanui/frameworks"
+import { uiFile, splitFile } from "@spanui/layouts"
 import { AddCommands } from "./cli-command"
 
 const runners = {
@@ -70,15 +71,17 @@ export function ComponentInstallation({
   name,
   framework,
   children,
+  layout = false,
 }: {
   name: string
   framework: Framework
   children: ReactNode
+  layout?: boolean
 }) {
   const html = framework === "html"
   const file =
     (html ? "ui/" : "src/components/ui/") +
-    name +
+    (layout ? uiFile(name) : name) +
     "." +
     frameworks[framework].extension
   return (
@@ -94,7 +97,10 @@ export function ComponentInstallation({
           </button>
         </div>
         <div role="tabpanel">
-          <InstallCommand name={name} framework={framework} />
+          <InstallCommand
+            name={layout ? "layout/" + name : name}
+            framework={framework}
+          />
           <p>
             {html ? (
               <>
@@ -106,6 +112,16 @@ export function ComponentInstallation({
               <>
                 Run this in your project folder. By default, SpanUI creates{" "}
                 <code>{file}</code>.
+                {layout && (
+                  <>
+                    {" "}
+                    With <code>init --split</code>, the file goes in{" "}
+                    <code>
+                      src/ui/{splitFile(name)}.{frameworks[framework].extension}
+                    </code>
+                    .
+                  </>
+                )}
               </>
             )}
           </p>

@@ -120,6 +120,19 @@ export function isDashboardWidget(id: string) {
   return dashboardWidgetIds.some((slug) => slug === id)
 }
 
+// The optional split export keeps widgets with layouts and shares component files.
+export function splitFile(id: string) {
+  return (layoutIds.includes(id) ? "layouts/" : "components/") + id
+}
+
+export function splitLayoutSource(source: string) {
+  return source.replace(
+    /(from ["'])\.\/([\w-]+)(?=(?:\.vue)?["'])/g,
+    (_, prefix, id) =>
+      prefix + (layoutIds.includes(id) ? "./" + id : "../" + splitFile(id))
+  )
+}
+
 // Shared paths for modular downloads, the file viewer and the CLI.
 export function uiFile(file: string) {
   const id = file.split(".")[0]
