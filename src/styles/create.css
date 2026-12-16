@@ -191,6 +191,7 @@
   font: inherit;
   font-weight: 550;
   line-height: 20px;
+  text-decoration: none;
   cursor: pointer;
   outline: none;
 }

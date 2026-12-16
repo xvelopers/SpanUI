@@ -3,6 +3,7 @@ import { useState, useRef, useEffect, type ReactNode } from "react"
 import { createFileRoute, useHydrated } from "@tanstack/react-router"
 import { pageHead } from "@/lib/head"
 import { isFramework, frameworks, frameworkIds } from "@spanui/frameworks"
+import { themeSetup } from "@/lib/theme-setup"
 import { components } from "@spanui/navigation"
 import { Button } from "@spanui/react/button"
 import { StylePicker } from "@/components/create-style-picker"
@@ -451,7 +452,9 @@ function Create() {
           <p>
             {framework === "html"
               ? "Open index.html to browse the examples offline."
-              : "Import theme.css once in your app entry."}
+              : "Import theme.css once at the top of " +
+                themeSetup[framework].entry +
+                "."}
             {p.font !== "System"
               ? " If you copy only the CSS, load " +
                 p.font +

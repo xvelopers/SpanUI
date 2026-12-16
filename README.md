@@ -186,7 +186,7 @@ Try [Origami](https://spanui.com/create?preset=Origami) for paper folds or [Tick
 
 Try [Risograph](https://spanui.com/create?preset=Risograph) for offset ink, [Bauhaus](https://spanui.com/create?preset=Bauhaus) for geometric shapes, [Comic](https://spanui.com/create?preset=Comic) for illustrated panels or [Pixel](https://spanui.com/create?preset=Pixel) for retro game controls.
 
-Choose **Get Code** to copy the CSS or download a ZIP with the components, theme and font. If you copy only the CSS, load the selected font in your app or choose System. Open `index.html` to try the HTML download offline.
+Choose **Get Code** to copy the CSS or download a ZIP with the components, theme and font. If you copy only the CSS, load the selected font in your app or choose System. Open `index.html` to try the HTML download offline. See [Theming](https://spanui.com/docs/theming) for previews and setup instructions for your framework.
 
 ## Coding assistants
 

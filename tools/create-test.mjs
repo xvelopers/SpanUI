@@ -4,6 +4,7 @@ import { chromium } from "playwright-core"
 import { strFromU8, unzipSync } from "fflate"
 import { frameworkIds, frameworks } from "../components/frameworks.ts"
 import { componentIds } from "../components/catalog.ts"
+import { themeSetup } from "../src/lib/theme-setup.ts"
 import {
   changeStyle,
   initial,
@@ -72,6 +73,11 @@ async function checkZip(framework, expected) {
   const download = await ready
   assert.equal(download.suggestedFilename(), "spanui-" + framework + ".zip")
   const files = unzipSync(await readFile(await download.path()))
+  const readme = strFromU8(files["README.md"])
+  assert.ok(readme.includes(themeSetup[framework].code))
+  assert.ok(readme.includes(themeSetup[framework].entry))
+  if (framework === "angular")
+    assert.match(readme, /from "\.\.\/components\/button"/)
   const preset = JSON.parse(strFromU8(files["preset.json"]))
   assert.equal(preset.framework, framework)
   assert.equal(encode(preset), encode(expected))
@@ -110,6 +116,100 @@ const styleTrigger = page.getByRole("button", {
 })
 const gallery = page.getByRole("dialog", { name: "Choose a style" })
 const styleNames = () => gallery.locator(".cr-style-select").allTextContents()
+async function checkThemeGuide() {
+  const staticPage = await browser.newPage({ javaScriptEnabled: false })
+  try {
+    await staticPage.goto(base + "/docs/theming")
+    assert.ok(await staticPage.locator("#setup").isVisible())
+    assert.ok(await staticPage.locator(".theme-previews").isVisible())
+  } finally {
+    await staticPage.close()
+  }
+  const guide = page.locator(".guide-article")
+  await page.goto(base + "/docs/installation", { waitUntil: "networkidle" })
+  await guide.getByRole("link", { name: "Apply a theme" }).click()
+  await page.waitForURL(base + "/docs/theming")
+  const open = button("All " + styles.length + " styles", guide)
+  await open.click()
+  assert.deepEqual(await styleNames(), styles)
+  assert.equal(
+    await gallery.locator(".cr-thumb[inert] .ui-card").count(),
+    styles.length
+  )
+  const links = gallery.getByRole("link")
+  assert.deepEqual(
+    await links.evaluateAll((items) =>
+      items.map((item) => new URL(item.href).searchParams.get("preset"))
+    ),
+    styles
+  )
+  await links.first().press("ArrowRight")
+  assert.ok(await links.nth(1).evaluate((el) => el === document.activeElement))
+  await page.keyboard.press("Escape")
+  await gallery.waitFor({ state: "hidden" })
+  assert.ok(await open.evaluate((el) => el === document.activeElement))
+  await page.setViewportSize({ width: 320, height: 780 })
+  assert.equal(
+    await guide.locator('input[name="framework"], [role="tab"]').count(),
+    0
+  )
+  assert.doesNotMatch(
+    await guide.textContent(),
+    /Browse styles by category|components\/button|button from the ZIP/
+  )
+  const selector = page.getByRole("button", {
+    name: /Switch framework, currently/,
+  })
+  for (const id of frameworkIds) {
+    const { label } = frameworks[id]
+    await selector.click()
+    await page.getByRole("menuitem", { name: label, exact: true }).click()
+    await guide
+      .getByRole("heading", { name: "3. Apply the theme in " + label })
+      .waitFor()
+    const tree = await guide.locator(".theme-files pre").innerText()
+    assert.ok(tree.startsWith(id === "html" ? "project/" : "src/"))
+    assert.ok(tree.includes(themeSetup[id].entry.split("/").pop()))
+    assert.match(tree, /theme\.css\n└── fonts\//)
+    assert.ok(
+      await guide
+        .locator(".theme-previews a")
+        .evaluateAll(
+          (links, fw) =>
+            links.every(
+              (link) => new URL(link.href).searchParams.get("framework") === fw
+            ),
+          id
+        )
+    )
+    const snippet = guide.locator(".guide-snippet").first()
+    const css =
+      id === "angular"
+        ? '@import "./theme.css";'
+        : id === "html"
+          ? '<link rel="stylesheet" href="./theme.css">'
+          : 'import "./theme.css"'
+    assert.equal(await snippet.locator("code").innerText(), css)
+    await button("Copy snippet", snippet).click()
+    await page.waitForFunction((text) => window.lastCopy === text, css)
+    assert.ok((await guide.innerText()).includes(themeSetup[id].entry))
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth
+      )
+    )
+  }
+  await open.click()
+  await gallery.getByRole("searchbox").fill("pixel")
+  assert.deepEqual(await styleNames(), ["Pixel"])
+  await links.first().click()
+  await page.locator('#create-preview[data-style="Pixel"]').waitFor()
+  assert.equal(new URL(page.url()).searchParams.get("framework"), "html")
+  await page.setViewportSize({ width: 1280, height: 840 })
+  console.log(
+    "PASS installation link, theme gallery, framework setup, copy and mobile preset links"
+  )
+}
 function backdrop(el) {
   const { backgroundImage, backgroundColor, backgroundSize } =
     getComputedStyle(el)
@@ -281,6 +381,7 @@ try {
     changeStyle({ ...initial, primary: "#123456" }, "Terminal").primary,
     "#123456"
   )
+  await checkThemeGuide()
   await page.goto(base + "/docs/theming", { waitUntil: "networkidle" })
   await page.getByRole("link", { name: "New", exact: true }).click()
   await page.waitForURL(base + "/create")

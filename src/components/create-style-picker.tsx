@@ -6,9 +6,11 @@ import { Card } from "@spanui/react/card"
 import { Input } from "@spanui/react/input"
 import { Progress } from "@spanui/react/progress"
 import { Switch } from "@spanui/react/switch"
-import { Check, ChevronsUpDown, Search, X } from "lucide-react"
+import { ArrowUpRight, Check, ChevronsUpDown, Search, X } from "lucide-react"
+import type { Framework } from "@spanui/frameworks"
 import {
   changeStyle,
+  initial,
   previewCSS,
   styleRegistry,
   styles,
@@ -20,7 +22,7 @@ type PickerProps = {
   change: (next: Preset) => void
 }
 
-// The preview and its selection button are siblings. Only the button is interactive.
+// Keep the interactive link or button outside the inert preview.
 function Thumbnail({ id, style }: { id: string; style: Preset["style"] }) {
   return (
     <div
@@ -54,13 +56,40 @@ function Thumbnail({ id, style }: { id: string; style: Preset["style"] }) {
   )
 }
 
+function styleUrl(style: Preset["style"], framework: Framework) {
+  return (
+    "/create?framework=" + framework + "&preset=" + encodeURIComponent(style)
+  )
+}
+
+export function StyleLink({
+  style,
+  framework,
+  id,
+}: {
+  style: Preset["style"]
+  framework: Framework
+  id: string
+}) {
+  return (
+    <div className="cr-style-tile">
+      <style>{previewCSS(changeStyle(initial, style), "#" + id)}</style>
+      <Thumbnail id={id} style={style} />
+      <a className="cr-style-select" href={styleUrl(style, framework)}>
+        {style}
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </a>
+    </div>
+  )
+}
+
 function moveFocus(event: KeyboardEvent<HTMLDivElement>) {
   const grid = event.currentTarget
   const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length
-  const buttons = Array.from(
-    grid.querySelectorAll<HTMLButtonElement>(".cr-style-select")
+  const items = Array.from(
+    grid.querySelectorAll<HTMLElement>(".cr-style-select")
   )
-  const index = buttons.indexOf(event.target as HTMLButtonElement)
+  const index = items.indexOf(event.target as HTMLElement)
   if (index < 0) return
   const moves: Record<string, number> = {
     ArrowLeft: index - 1,
@@ -68,18 +97,16 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>) {
     ArrowUp: index - columns,
     ArrowDown: index + columns,
     Home: 0,
-    End: buttons.length - 1,
+    End: items.length - 1,
   }
   if (!(event.key in moves)) return
   event.preventDefault()
-  buttons[moves[event.key]]?.focus()
+  items[moves[event.key]]?.focus()
 }
 
-function StyleGallery({
-  preset,
-  change,
-  close,
-}: PickerProps & { close: () => void }) {
+export function StyleGallery(
+  props: (PickerProps | { framework: Framework }) & { close: () => void }
+) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState("")
   const term = query.trim().toLowerCase()
@@ -101,7 +128,7 @@ function StyleGallery({
       className="cr-style-gallery"
       data-not-typeset
       aria-labelledby="cr-style-title"
-      onClose={close}
+      onClose={props.close}
       onClick={(event) => {
         if (event.target === event.currentTarget) dialog.current?.close()
       }}
@@ -132,9 +159,19 @@ function StyleGallery({
       <div className="cr-styles" onKeyDown={moveFocus}>
         {matches.length === 0 && <p role="status">No matching styles</p>}
         {matches.map((style) => {
+          const id = "cr-sample-" + style
+          if ("framework" in props)
+            return (
+              <StyleLink
+                key={style}
+                id={id}
+                style={style}
+                framework={props.framework}
+              />
+            )
+          const { preset, change } = props
           const selected = preset.style === style
           const next = selected ? preset : changeStyle(preset, style)
-          const id = "cr-sample-" + style
           return (
             <div className="cr-style-tile" key={style}>
               <style>{previewCSS(next, "#" + id)}</style>

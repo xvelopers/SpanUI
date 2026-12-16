@@ -2,6 +2,17 @@ import { frameworks } from "@spanui/frameworks"
 import { useFramework } from "./framework-provider"
 import { CopyButton } from "./copy-button"
 
+export function Sample({ code }: { code: string }) {
+  return (
+    <div data-not-typeset className="guide-snippet">
+      <CopyButton key={code} value={code} aria-label="Copy snippet" />
+      <pre className="snippet-body">
+        <code>{code}</code>
+      </pre>
+    </div>
+  )
+}
+
 export function StarterPrompt() {
   const { framework } = useFramework()
   const { label, version } = frameworks[framework]

@@ -87,6 +87,9 @@ export async function loadDocs(slug: string[] = []) {
   let description = route
     ? standaloneDescriptions[route.name]
     : title + " for the SpanUI component library."
+  if (guide?.name === "theming")
+    description =
+      "Preview SpanUI styles, customize a preset and apply theme.css to an existing React, Vue, Svelte, Angular or HTML project."
   if (route?.name === "carousel") {
     pageTitle = framework + " Carousel Without a Library"
     description = `Build a ${framework} carousel with CSS scroll snap, touch gestures and keyboard controls. Try the examples and copy the source without installing a slider package.`

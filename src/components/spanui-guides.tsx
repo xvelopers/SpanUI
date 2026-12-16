@@ -3,20 +3,10 @@ import { frameworks, isAdapter } from "@spanui/frameworks"
 import { CliCommand, initCommand, AddCommands } from "./cli-command"
 import Link from "@/components/site-link"
 
-import { CopyButton } from "./copy-button"
 import { IconBrowser } from "./spanui-icons"
-import { StarterPrompt, sampleForm, cssCdnUrl } from "./quick-start"
-
-export function Sample({ code }: { code: string }) {
-  return (
-    <div data-not-typeset className="guide-snippet">
-      <CopyButton value={code} aria-label="Copy snippet" />
-      <pre className="snippet-body">
-        <code>{code}</code>
-      </pre>
-    </div>
-  )
-}
+import { Sample, StarterPrompt, sampleForm, cssCdnUrl } from "./quick-start"
+import { appFile, buttonExample } from "@/lib/theme-setup"
+import ThemeGuide from "./theme-guide"
 
 function InstallationGuide() {
   const { framework } = useFramework()
@@ -54,25 +44,10 @@ function InstallationGuide() {
       ) : (
         <>
           <p>
-            Import the button in{" "}
-            <code>
-              {framework === "angular"
-                ? "src/app/app.ts"
-                : "src/App." + extension}
-            </code>{" "}
+            Import the button in <code>{appFile(framework)}</code>{" "}
             ({label} {version}).
           </p>
-          <Sample
-            code={
-              framework === "svelte"
-                ? '<script lang="ts">\n  import Button from "./components/ui/button.svelte"\n</script>\n\n<Button variant="outline">Save</Button>'
-                : framework === "angular"
-                  ? 'import { Component } from "@angular/core"\nimport { Button } from "../components/ui/button"\n\n@Component({\n  selector: "app-root",\n  standalone: true,\n  imports: [Button],\n  template: `<span-button variant="outline">Save</span-button>`,\n})\nexport class App {}'
-                  : framework === "react"
-                    ? 'import { Button } from "./components/ui/button"\n\nexport default function App() {\n  return <Button>Save</Button>\n}'
-                    : '<script setup lang="ts">\nimport Button from "./components/ui/button.vue"\n</script>\n\n<template>\n  <Button>Save</Button>\n</template>'
-            }
-          />
+          <Sample code={buttonExample(framework, "components/ui")} />
         </>
       )}
       <p>
@@ -81,6 +56,10 @@ function InstallationGuide() {
         </Link>
         {" · "}
         <Link href={"/standalone/" + framework}>Browse {label} components</Link>
+      </p>
+      <p>
+        <Link href="/docs/theming">Apply a theme</Link> to your button and
+        other SpanUI components with one stylesheet.
       </p>
       <p>
         Styling an existing HTML page?{" "}
@@ -255,62 +234,7 @@ export function Guide({ name }: { name: string }) {
         </p>
       </>
     )
-  if (name === "theming")
-    return (
-      <>
-        <p>
-          Open <Link href="/create">SpanUI Create</Link> and select the style
-          preview to browse thumbnails. On mobile, open Customize first. Try
-          Terminal for a monospace dashboard, Sketch for hand-drawn controls,
-          Brutalist for bold outlines or Editorial for serif type. Search for
-          “game” to compare Adventure, Fantasy, Racing, Pixel, Woodland,
-          Hologram and Gummy. Try Origami, Ticket, Risograph, Bauhaus or Comic
-          for paper and print styles. Choose Studio, Aqua or Leather for tactile
-          controls. Switch from Overview to an individual component to try it in
-          your framework.
-        </p>
-        <p>
-          Adjust the colors, font, corner radius and appearance. Choose Get Code
-          to download the components and import <code>theme.css</code> once. If
-          you copy only the CSS, load the selected font separately or choose
-          System. Share preset copies a link with your settings.
-        </p>
-        <p>
-          Choose a color in the <Link href="/standalone/react">React</Link>,{" "}
-          <Link href="/standalone/vue">Vue</Link>,{" "}
-          <Link href="/standalone/svelte">Svelte</Link>,{" "}
-          <Link href="/standalone/angular">Angular</Link> or{" "}
-          <Link href="/standalone/html">HTML</Link> gallery. The preview updates
-          immediately. Copy the component to include that palette in its style
-          block.
-        </p>
-        <h2>Use your own colors</h2>
-        <p>
-          Choose Neutral to copy the original file unchanged. Parts such as Card
-          Title, Dropdown Menu items and Input OTP slots inherit colors from
-          their parent. Apply the palette to the parent for a consistent group.
-          Put these custom properties on a parent element to style a group of
-          components.
-        </p>
-        <Sample
-          code={
-            ".workspace {\n  color-scheme: light dark;\n  --primary: light-dark(#2563eb, #93c5fd);\n  --primary-foreground: light-dark(white, #0a0a0a);\n  --ring: var(--primary);\n  --radius: 0.625rem;\n}"
-          }
-        />
-        <h2>Dark mode</h2>
-        <p>
-          Use <code>color-scheme: light dark</code> to follow the device
-          preference or <code>color-scheme: dark</code> to set a dark theme. The
-          theme button in the header changes this documentation site.
-        </p>
-        <h2>Customize one component</h2>
-        <p>
-          Open the copied file and adjust the CSS for its <code>.ui-</code>{" "}
-          class. You can change spacing, borders or focus styles without adding
-          a global stylesheet.
-        </p>
-      </>
-    )
+  if (name === "theming") return <ThemeGuide />
   if (name === "mcp")
     return (
       <>

@@ -2,6 +2,7 @@ import { strToU8, unzipSync, zipSync } from "fflate"
 import { frameworks, type Framework } from "@spanui/frameworks"
 import { components } from "@spanui/navigation"
 import { fontAsset, themeCSS, type Preset } from "./create-theme"
+import { appFile, buttonExample, themeSetup } from "./theme-setup"
 
 async function asset(path: string) {
   const response = await fetch(path)
@@ -46,15 +47,21 @@ export async function download(p: Preset, framework: Framework, url: string) {
 <style>body{margin:2rem}ul{columns:14rem;line-height:2}a{color:inherit}</style></head>
 <body><h1>SpanUI components</h1><ul>${components.map(({ name, title }) => '<li><a href="components/' + name + '.html">' + title + "</a></li>").join("")}</ul></body></html>`)
   }
+  const { entry, code } = themeSetup[framework]
   const instructions =
     framework === "html"
-      ? "Open index.html to browse all components offline. Each example links to theme.css. Keep each script directly after its markup."
-      : `Copy theme.css, the fonts folder (if present), and the components you need into a ${frameworks[framework].label} ${frameworks[framework].version} project with TypeScript. Import the stylesheet once from your app entry.
+      ? `Open index.html to browse all components offline. Each example links to theme.css. Keep each script directly after its markup.
 
-    import "./theme.css"
-    ${framework === "react" || framework === "angular" ? 'import { Button } from "./components/button"' : 'import Button from "./components/button.' + framework + '"'}
+For an existing page, place theme.css and the fonts folder (if present) next to the HTML file. Add this line inside the head.
 
-${framework === "angular" ? "Add Button to imports and use <span-button>Continue</span-button>" : "Use <Button>Continue</Button>"} in your ${framework === "react" ? "JSX" : "template"}.`
+    ${code}`
+      : `Copy theme.css and the fonts folder (if present) into src/ in your ${frameworks[framework].label} ${frameworks[framework].version} project. Add this line at the top of ${entry}.
+
+    ${code}
+
+Already using SpanUI? Keep your existing components. To try the included button, copy components/button.${frameworks[framework].extension} to src/components/ and use this example in ${appFile(framework)}.
+
+${buttonExample(framework, "components").replace(/^/gm, "    ")}`
   files["README.md"] = strToU8(`# SpanUI for ${frameworks[framework].label}
 
 ${instructions}
