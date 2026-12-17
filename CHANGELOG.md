@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/xvelopers/SpanUI/compare/cli-v0.6.0...cli-v0.6.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* align calendar menus and date and time pickers with SpanUI themes ([ffc0b08](https://github.com/xvelopers/SpanUI/commit/ffc0b087d4deaec5c8956405615733dd16e9b932))
+
 ## [0.6.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.5.0...cli-v0.6.0) (2026-12-17)
 
 
