@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.4.0...cli-v0.5.0) (2026-12-17)
+
+
+### Features
+
+* **cli:** use spanui/components and spanui/layouts by default ([8038c37](https://github.com/xvelopers/SpanUI/commit/8038c37887bb81a36e1968b754fada85874aadfd))
+
 ## [0.4.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.3.0...cli-v0.4.0) (2026-12-16)
 
 
