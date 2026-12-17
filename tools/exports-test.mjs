@@ -2,6 +2,7 @@ import { adapterIds, frameworks } from "../components/frameworks.ts"
 import { componentSource } from "./component-source.mjs"
 import { iconNames, iconModule } from "./icons.mjs"
 import { layoutIds } from "./layouts/index.mjs"
+import { projectSource } from "./exports.mjs"
 import { projectFile } from "../components/layouts.ts"
 import { formModules, formFile } from "./form-files.mjs"
 import assert from "node:assert/strict"
@@ -144,7 +145,11 @@ for (const framework of adapterIds) {
       const code = strFromU8(files[entry])
       assert.equal(
         code,
-        entry === names[0] ? source : modules.get(posix.basename(entry)),
+        entry === names[0]
+          ? source
+          : project && entry.startsWith("spanui/components/")
+            ? projectSource(entry, modules.get(posix.basename(entry)))
+            : modules.get(posix.basename(entry)),
         key + " " + entry
       )
       for (const [, part] of code.matchAll(/\bfrom ["'](\.\.?\/[^"']+)["']/g)) {

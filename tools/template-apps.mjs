@@ -54,7 +54,7 @@ async function widgets(slug, vue, pick) {
   const css = (
     await Promise.all(
       layouts
-        .filter((id) => files["ui/layouts/" + id + ".vue"])
+        .filter((id) => files["spanui/layouts/" + id + ".vue"])
         .map((id) => layout(id + ".css"))
     )
   ).join("\n")
@@ -75,7 +75,7 @@ async function widgets(slug, vue, pick) {
   files["index.ts"] = await source("widgets/" + slug + ".ts")
   files["tsconfig.json"] = json({
     ...JSON.parse(vue["tsconfig.json"].toString()),
-    include: ["*.vue", "*.ts", "ui"],
+    include: ["*.vue", "*.ts", "spanui"],
   })
   files["vite.config.js"] = await source("widgets/vite.config.js")
   files["package.json"] = json({

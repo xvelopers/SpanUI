@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from "vue"
-import Button from "./ui/button.vue"
+import Button from "./spanui/components/button.vue"
 import StudioDialog from "./StudioDialog.vue"
-import Input from "./ui/input.vue"
-import Label from "./ui/label.vue"
+import Input from "./spanui/components/input.vue"
+import Label from "./spanui/components/label.vue"
 import { pages, slug } from "./workspace"
 import { go, panel, projects, teams, selectedTeam, makeProject } from "./data"
 

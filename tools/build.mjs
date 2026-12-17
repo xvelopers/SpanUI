@@ -26,7 +26,11 @@ import {
   standalone,
   standaloneDescriptions,
 } from "../components/catalog.ts"
-import { adapterIds, frameworkIds, frameworks } from "../components/frameworks.ts"
+import {
+  adapterIds,
+  frameworkIds,
+  frameworks,
+} from "../components/frameworks.ts"
 import { componentApi } from "./mcp-index.mjs"
 import { pages } from "./pages.mjs"
 
@@ -151,10 +155,11 @@ for (const filename of ["geist-latin-wght-normal.woff2", "LICENSE"]) {
 for (const framework of adapterIds) {
   const { extension } = frameworks[framework]
   const directory = "fixtures/" + framework
-  await mkdir(directory + "/ui/layouts", { recursive: true })
+  for (const subdir of ["layouts", "components"])
+    await mkdir(directory + "/spanui/" + subdir, { recursive: true })
   const catalog = iconModule(framework)
   await Promise.all(
-    [directory, directory + "/ui", source + "/" + framework].map((folder) =>
+    [directory, directory + "/spanui", source + "/" + framework].map((folder) =>
       writeFile(folder + "/icons.ts", catalog)
     )
   )
@@ -174,8 +179,13 @@ for (const framework of adapterIds) {
     const modular = projectSource(path, code)
     await writeFile(
       destination + "/" + framework + "-" + id + "-modular.txt",
-      modular
+      layoutIds.includes(id) ? modular : code
     )
+    if (!layoutIds.includes(id))
+      await writeFile(
+        destination + "/" + framework + "-" + id + "-project.txt",
+        modular
+      )
     await writeFile(directory + "/" + path, modular)
     // Component-only demos still use their flat, colocated component files.
     if (!layoutIds.includes(id)) await writeFile(directory + "/" + file, code)
@@ -502,7 +512,7 @@ await build({
 })
 const remaining = docs.filter((id) => !componentIds.includes(id))
 const templates = await publishHtml(destination, mcpIndex)
-await publishNative(destination,mcpIndex,templates)
+await publishNative(destination, mcpIndex, templates)
 await publishCreate(destination)
 await publishTemplates()
 await publishGuides(mcpIndex, destination)

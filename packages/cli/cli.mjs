@@ -14,7 +14,6 @@ import {
   layoutIds,
   uiFile,
   splitFile,
-  splitLayoutSource,
   isDashboardWidget,
 } from "../../components/layouts.ts"
 import { loadIndex, preview, read } from "./registry.mjs"
@@ -34,8 +33,8 @@ const help = [
   "  spanui mcp                    Start the read-only MCP server over stdio",
   "",
   "  --framework, -f   react, vue, svelte, angular or html (auto-detected when possible)",
-  "  --dir, -d         Destination inside the current project",
-  "  --split           Separate components/ and layouts/ under src/ui (React or Vue)",
+  "  --dir, -d         Root directory (default src/spanui, or spanui for HTML)",
+  "  --split           Use components/ and layouts/ in a legacy directory",
   "  --dry-run         Preview init or add without writing",
   "  --source          Print just the source with view",
   "  --help, -h        Show help",
@@ -188,12 +187,13 @@ async function main() {
     isFramework(framework),
     "Select --framework react, vue, svelte, angular or html."
   )
-  const split = opts.split || (config.split === true && isAdapter(framework))
-  check(!split || isAdapter(framework), "--split requires React or Vue.")
-  const dir = destination(
-    opts.dir ??
-      config.dir ??
-      (split ? "src/ui" : framework === "html" ? "ui" : "src/components/ui")
+  const defaultDir = framework === "html" ? "spanui" : "src/spanui"
+  const dir = destination(opts.dir ?? config.dir ?? defaultDir)
+  // Older config files saved a directory without a split field for flat installs.
+  const split = opts.split || (config.split ?? !config.dir)
+  check(
+    typeof split === "boolean",
+    "Expected a boolean split setting in spanui.json."
   )
   if (cmd === "init") {
     check(!args.length, "Usage: spanui init --framework vue")
@@ -201,8 +201,15 @@ async function main() {
       [
         inspect(
           "spanui.json",
-          JSON.stringify({ framework, dir, ...(split && { split }) }, null, 2) +
-            "\n"
+          JSON.stringify(
+            {
+              framework,
+              dir,
+              ...((split || config.split === false) && { split }),
+            },
+            null,
+            2
+          ) + "\n"
         ),
       ],
       dry
@@ -274,6 +281,7 @@ async function main() {
   // Set iteration also visits newly added dependencies, once each.
   if (
     split &&
+    isAdapter(framework) &&
     cmd !== "view" &&
     [...ids].some((id) => layoutIds.includes(id))
   ) {
@@ -289,24 +297,31 @@ async function main() {
     const item = index[id]
     const api = { ...item[framework] }
     if (split && !layoutIds.includes(id)) {
-      api.file = "components/" + api.file
+      api.file = splitFile(id) + "." + frameworks[framework].extension
       if (api.import)
         api.import = api.import.replace('from "./', 'from "./components/')
     }
     const key = framework + "-" + id
     const source =
       split && layoutIds.includes(id)
-        ? splitLayoutSource(preview(key + "-modular.txt"))
+        ? preview(key + "-modular.txt")
         : preview(key + ".txt")
     return { id, item, api, source }
   })
   if (cmd === "view") {
     const { id, item, api, source } = entries[0]
     if (opts.source) return process.stdout.write(source)
-    console.log(api.file, "·", framework)
+    console.log(dir + "/" + api.file, "·", framework)
     console.log(item.description)
     console.log(api.usage ?? item.usage)
-    if (api.import) console.log(api.import)
+    if (api.import) {
+      const base = framework === "angular" ? "../spanui/" : "./spanui/"
+      console.log(
+        dir === defaultDir
+          ? api.import.replace('from "./', 'from "' + base)
+          : api.import
+      )
+    }
     if (api.examples.length)
       console.log("Examples", api.examples.map((ex) => ex.suffix).join(", "))
     const section = layoutIds.includes(id) ? "layouts" : "components"

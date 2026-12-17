@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { posix } from "node:path"
-import { projectFile } from "../components/layouts.ts"
+import { projectFile, projectSuffix } from "../components/layouts.ts"
 import { unzipSync } from "fflate"
 import { chromium } from "playwright-core"
 import { checkPageHeader } from "./block-exports-test.mjs"
@@ -78,21 +78,21 @@ async function checkTemplate(fw) {
       "WorkspacePage.vue",
       "WorkspaceResults.vue",
       "workspace.ts",
-      "ui/calendar.vue",
+      "spanui/components/calendar.vue",
       "Detail.vue",
       "Teams.vue",
       "Projects.vue",
       "package.json",
-      "ui/layouts/app-shell.vue",
-      "ui/card.vue",
-      "ui/metric-card.vue",
-      "ui/table.vue",
-      "ui/layouts/block-page.vue",
-      "ui/layouts/block.vue",
-      "ui/layouts/split-layout.vue",
+      "spanui/layouts/app-shell.vue",
+      "spanui/components/card.vue",
+      "spanui/layouts/metric-card.vue",
+      "spanui/components/table.vue",
+      "spanui/layouts/block-page.vue",
+      "spanui/layouts/block.vue",
+      "spanui/layouts/split-layout.vue",
     ])
       assert.ok(files[file], file)
-    assert.ok(!files["ui/layouts/metric-card.vue"])
+    assert.ok(!files["spanui/components/metric-card.vue"])
     for (const name of [
       "app-shell",
       "dashboard-layout",
@@ -110,7 +110,7 @@ async function checkTemplate(fw) {
     ]) {
       assert.deepEqual(
         Buffer.from(files[projectFile(name + ".vue")]),
-        await readFile(new URL("vue-" + name + "-modular.txt", base)),
+        await readFile(new URL("vue-" + name + projectSuffix(name), base)),
         name + " should match the SpanUI export"
       )
     }

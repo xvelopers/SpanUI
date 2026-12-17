@@ -132,7 +132,7 @@ The React and Vue versions of AppShell, SplitLayout, BlockPage and Block share T
 
 MCP exposes `get_layout` with a framework, module name and optional format (standalone, modular, files or example). Request the complete blocks using `get_page` with layout-01, layout-02 or layout-03. Layout preferences are only stored when a storage key is supplied.
 
-Modular layout, page and block ZIPs use `ui/layouts/` for layouts and `ui/` for shared controls, icons and dashboard widgets. MetricCard and ChartPanel keep their existing layout guide URLs and MCP IDs. Keep form helpers beside the entry file. The CLI uses the same layout subfolder relative to its configured UI directory. Single-file copies still embed all local dependencies.
+Modular layouts, pages and blocks use spanui/layouts/ for layouts and dashboard widgets, spanui/components/ for controls and spanui/icons.ts for shared icons. Form helpers stay beside the entry file. Individual component examples remain self-contained.
 
 ## Forms
 

@@ -10,6 +10,6 @@ Imported PDFs use a read-only browser preview. Draft marks are visual examples. 
 
 Open #/settings to change the theme, accent and sample field colors for this session. Language, AI model, provider, generation and OCR controls preview settings only. No translation engine, API calls or model downloads are included.
 
-App.vue coordinates hash navigation, file selection and the responsive workspace. Edit data.ts for tools, NewDocument.vue for presets and Discover.vue for sample updates. The editable SpanUI components are in ui/ and ui/layouts/. style.css sets the theme. Each view owns its scoped styles.
+App.vue coordinates hash navigation, file selection and the responsive workspace. Edit data.ts for tools, NewDocument.vue for presets and Discover.vue for sample updates. The editable SpanUI components are in spanui/components/ and spanui/layouts/. style.css sets the theme. Each view owns its scoped styles.
 
 CommandPalette.vue uses SpanUI Command and Kbd for grouped search and keyboard navigation. The platform entries in Discover provide instructions for the same offline HTML file. The gallery downloads the bundled workspace. When hosting your own build, include preview.html alongside index.html for the offline download.

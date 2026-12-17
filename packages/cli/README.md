@@ -16,18 +16,18 @@ SpanUI detects React, Vue, Svelte (`svelte`) and Angular (`@angular/core`) from 
 
 | Target | Default output |
 | --- | --- |
-| [React 19](https://spanui.com/docs/components/react/button) · `-f react` | `src/components/ui/button.tsx` |
-| [Vue 3.5+](https://spanui.com/docs/components/vue/button) · `-f vue` | `src/components/ui/button.vue` |
-| [Svelte 5.20+](https://spanui.com/docs/components/svelte/button) · `-f svelte` | `src/components/ui/button.svelte` |
-| [Angular 20+](https://spanui.com/docs/components/angular/button) · `-f angular` | `src/components/ui/button.ts` |
-| [Plain HTML](https://spanui.com/docs/components/html/button) · `-f html` | `ui/button.html` |
+| [React 19](https://spanui.com/docs/components/react/button) · `-f react` | `src/spanui/components/button.tsx` |
+| [Vue 3.5+](https://spanui.com/docs/components/vue/button) · `-f vue` | `src/spanui/components/button.vue` |
+| [Svelte 5.20+](https://spanui.com/docs/components/svelte/button) · `-f svelte` | `src/spanui/components/button.svelte` |
+| [Angular 20+](https://spanui.com/docs/components/angular/button) · `-f angular` | `src/spanui/components/button.ts` |
+| [Plain HTML](https://spanui.com/docs/components/html/button) · `-f html` | `spanui/components/button.html` |
 
 ### React
 
 In `src/App.tsx`, import `Button` by name.
 
 ```tsx
-import { Button } from "./components/ui/button"
+import { Button } from "./spanui/components/button"
 
 export default function App() {
   return <Button variant="outline">Save changes</Button>
@@ -40,7 +40,7 @@ In `src/App.vue`, use the default export.
 
 ```vue
 <script setup lang="ts">
-import Button from "./components/ui/button.vue"
+import Button from "./spanui/components/button.vue"
 </script>
 
 <template>
@@ -49,13 +49,13 @@ import Button from "./components/ui/button.vue"
 ```
 
 <details>
-<summary><strong>Svelte 5</strong> · <code>src/components/ui/button.svelte</code></summary>
+<summary><strong>Svelte 5</strong> · <code>src/spanui/components/button.svelte</code></summary>
 
 In `src/App.svelte` use the generated component.
 
 ```svelte
 <script lang="ts">
-  import Button from "./components/ui/button.svelte"
+  import Button from "./spanui/components/button.svelte"
 </script>
 
 <Button variant="outline">Save</Button>
@@ -66,13 +66,13 @@ In `src/App.svelte` use the generated component.
 </details>
 
 <details>
-<summary><strong>Angular 20+</strong> · <code>src/components/ui/button.ts</code></summary>
+<summary><strong>Angular 20+</strong> · <code>src/spanui/components/button.ts</code></summary>
 
 In `src/app/app.ts` use the generated component.
 
 ```ts
 import { Component } from "@angular/core"
-import { Button } from "../components/ui/button"
+import { Button } from "../spanui/components/button"
 
 @Component({
   selector: "app-root",
@@ -89,7 +89,7 @@ export class App {}
 
 ### Plain HTML
 
-Paste the contents of `ui/button.html` inside your page's `<body>`. Keep the included `<style>` block. For interactive components, keep the script after the markup.
+Paste the contents of `spanui/components/button.html` inside your page's `<body>`. Keep the included `<style>` block. For interactive components, keep the script after the markup.
 
 Prefer to copy by hand? Open a [React](https://spanui.com/standalone/react), [Vue](https://spanui.com/standalone/vue), [Svelte](https://spanui.com/standalone/svelte), [Angular](https://spanui.com/standalone/angular) or [HTML](https://spanui.com/standalone/html) example and choose **Copy component**.
 
@@ -105,38 +105,36 @@ npx spanui@latest add combobox --dry-run
 
 Use `list` to see all available IDs. Use `view combobox --source` to print the exact file. Add `-f react`, `-f vue`, `-f svelte`, `-f angular` or `-f html` to inspect a specific framework.
 
-## Match the Create ZIP
+## Layouts and themes
 
-In SpanUI Create, **Include layouts and dashboard widgets** is checked by default for React and Vue. Copy the resulting `ui/` into `src/`. To use the same structure from the CLI, start with the following commands in a project without a SpanUI config.
-
-```bash
-npx spanui@latest init --split
-npx spanui@latest add button layout/grid layout/stack
-npx spanui@latest add layouts
-```
-
-The last command installs every layout and dashboard widget. With split enabled, layouts and widgets live under `src/ui/layouts/` and share dependencies in `src/ui/components/`. An existing project can set `"split": true` and `"dir": "src/ui"` in spanui.json. This does not move previously installed files. Preview changes with `--dry-run`.
-
-Both `layout/grid` and `grid` work with either folder structure.
-
-## Choose a folder and add layouts
-
-The optional `init` command saves the framework and folder in `spanui.json`. For example, to keep Vue components in `src/ui`, run these commands.
+New projects use `src/spanui/components/` by default, even when you skip `init`. Plain HTML uses `spanui/components/` beside `index.html`. React and Vue also support layouts and dashboard widgets in `src/spanui/layouts/`.
 
 ```bash
-npx spanui@latest init -f vue --dir src/ui
-npx spanui@latest add button metric-card split-layout
+npx spanui@latest add button card
+npx spanui@latest add layout/grid layout/stack
 ```
+
+To install every React or Vue layout and widget, run `npx spanui@latest add layouts`. Shared dependencies are added automatically.
+
+The example above creates these files in React. Vue uses `.vue` files.
 
 ```text
-src/ui/
-├── button.vue
-├── metric-card.vue
+src/spanui/
+├── components/
+│   ├── button.tsx
+│   └── card.tsx
 └── layouts/
-    └── split-layout.vue
+    ├── grid.tsx
+    └── stack.tsx
 ```
 
-React and Vue layouts go in `layouts/`. Dashboard widgets such as `metric-card` and `chart-panel` sit alongside other components. Try the Split Layout examples for [React](https://spanui.com/docs/layouts/react/split-layout) or [Vue](https://spanui.com/docs/layouts/vue/split-layout).
+For a theme, open [SpanUI Create](https://spanui.com/create) and choose **Get Code → Download ZIP**. Copy `spanui/` into `src/` and import `./spanui/theme.css` in your entry file. React and Vue include layouts by default. Keep the shared `icons.ts` file and any font files together with the downloaded folders. For HTML keep `spanui/` beside `index.html`.
+
+## Choose a folder
+
+To save a custom root for components and layouts, run `npx spanui@latest init --dir src/design` in a new project. This writes `spanui.json`. Use `--dir` on an individual command to override the root for that command.
+
+**Upgrading from 0.4.x or earlier?** Existing `spanui.json` settings keep their folder structure. No files are moved. If you previously skipped initialization, preview the paths with `npx spanui@latest add button --dry-run`. To keep an older flat install, save your framework and original folder in `spanui.json`, for example `{"framework":"react","dir":"src/components/ui","split":false}`. For an older split install use `"dir": "src/ui"` and `"split": true`.
 
 ## Update without losing local edits
 

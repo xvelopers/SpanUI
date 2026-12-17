@@ -80,7 +80,7 @@ for (const folder of ["dist/client/"]) {
       )
       assert.ok(
         installation.includes(
-          framework === "html" ? "Copy HTML snippet" : "src/components/ui/"
+          framework === "html" ? "Copy HTML snippet" : "src/spanui/components/"
         ),
         file
       )

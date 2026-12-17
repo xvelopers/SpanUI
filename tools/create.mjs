@@ -23,11 +23,7 @@ import {
   IconPlus,
 } from "@tabler/icons-react"
 import { componentIds } from "../components/catalog.ts"
-import {
-  layoutIds,
-  splitFile,
-  splitLayoutSource,
-} from "../components/layouts.ts"
+import { layoutIds, splitFile } from "../components/layouts.ts"
 import {
   frameworkIds,
   frameworks,
@@ -64,9 +60,8 @@ ${code}
           dir + "/" + id + "-" + slug + "-modular.txt",
           "utf8"
         )
-        extras[splitFile(slug) + "." + frameworks[id].extension] = strToU8(
-          splitLayoutSource(source)
-        )
+        extras[splitFile(slug) + "." + frameworks[id].extension] =
+          strToU8(source)
       }
       await writeFile(dir + "/create-" + id + "-layouts.zip", zipSync(extras))
     }

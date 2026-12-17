@@ -1,7 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import { join, dirname, posix } from "node:path"
-import { projectFile } from "../components/layouts.ts"
+import { projectFile, projectSuffix } from "../components/layouts.ts"
 import { build } from "vite"
 import vue from "@vitejs/plugin-vue"
 import { publishApps } from "./template-apps.mjs"
@@ -30,16 +30,19 @@ async function publishTemplate(slug) {
       /from ["'](\.\.?\/(?:[\w-]+\/)*([\w-]+)\.vue)["']/g
     )) {
       const path = posix.join(posix.dirname(name), specifier)
-      if (!path.startsWith("ui/")) continue
+      if (!path.startsWith("spanui/")) continue
       if (path !== projectFile(id + ".vue"))
         throw Error(name + " imports " + id + " from the wrong folder")
       if (!files[path])
-        await add(path, await read(join(output, "vue-" + id + "-modular.txt")))
+        await add(
+          path,
+          await read(join(output, "vue-" + id + projectSuffix(id)))
+        )
     }
   }
   for (const name of await readdir(source))
     await add(name, await read(join(source, name)))
-  await add("ui/icons.ts", iconModule("vue", [...icons]))
+  await add("spanui/icons.ts", iconModule("vue", [...icons]))
   const { dependencies, devDependencies: dev } = JSON.parse(
     await read(join(project, "package.json"))
   )

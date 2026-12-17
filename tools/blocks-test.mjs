@@ -1,5 +1,5 @@
 import { formFile } from "./form-files.mjs"
-import { projectFile } from "../components/layouts.ts"
+import { projectFile, projectSuffix } from "../components/layouts.ts"
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { strFromU8, unzipSync } from "fflate"
@@ -188,7 +188,7 @@ try {
       await readFile(new URL(key + ".txt", folder), "utf8")
     )
     await dashboard
-      .getByRole("button", { name: "ui/icons.ts", exact: true })
+      .getByRole("button", { name: "spanui/icons.ts", exact: true })
       .click()
     await dashboard.getByText("Copy file", { exact: true }).click()
     assert.equal(
@@ -196,7 +196,7 @@ try {
       await readFile(new URL(key + "-icons.txt", folder), "utf8")
     )
     await dashboard
-      .getByRole("button", { name: "ui/layouts/app-shell" + ext, exact: true })
+      .getByRole("button", { name: "spanui/layouts/app-shell" + ext, exact: true })
       .click()
     await dashboard.getByText("Copy file", { exact: true }).click()
     assert.equal(
@@ -207,7 +207,7 @@ try {
       )
     )
     await dashboard
-      .getByRole("button", { name: "ui/sidebar" + ext, exact: true })
+      .getByRole("button", { name: "spanui/components/sidebar" + ext, exact: true })
       .click()
     await dashboard.getByText("Copy file", { exact: true }).click()
     assert.equal(
@@ -248,7 +248,7 @@ try {
                 : framework +
                   "-" +
                   file.split(".")[0] +
-                  (file === "block-" + name + ext ? ".txt" : "-modular.txt"),
+                  (file === "block-" + name + ext ? ".txt" : projectSuffix(file.split(".")[0])),
             folder
           ),
           "utf8"

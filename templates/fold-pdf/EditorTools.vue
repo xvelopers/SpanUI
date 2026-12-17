@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { Search, ChevronDown, X } from "@lucide/vue"
-import Button from "./ui/button.vue"
-import Input from "./ui/input.vue"
-import Kbd from "./ui/kbd.vue"
+import Button from "./spanui/components/button.vue"
+import Input from "./spanui/components/input.vue"
+import Kbd from "./spanui/components/kbd.vue"
 import { groups } from "./editor"
 defineProps<{ active: string }>()
 defineEmits<{ select: [name: string]; close: [] }>()

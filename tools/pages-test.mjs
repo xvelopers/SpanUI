@@ -1,5 +1,5 @@
 import { frameworkIds, frameworks } from "../components/frameworks.ts"
-import { projectFile } from "../components/layouts.ts"
+import { projectFile, projectSuffix } from "../components/layouts.ts"
 import assert from "node:assert/strict"
 import { checkBranding } from "./branding.mjs"
 import { readFile } from "node:fs/promises"
@@ -140,7 +140,7 @@ try {
         assert.equal(
           strFromU8(files[projectFile(part + ext)]),
           await readFile(
-            new URL(framework + "-" + part + "-modular.txt", folder),
+            new URL(framework + "-" + part + projectSuffix(part), folder),
             "utf8"
           )
         )

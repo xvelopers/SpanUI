@@ -79,7 +79,7 @@ export async function checkCliDocs(browser, base) {
       const text = await guide.innerText()
       assert.ok(
         text.includes(
-          (fw === "html" ? "ui/" : "src/components/ui/") + "button." + extension
+          (fw === "html" ? "spanui/components/" : "src/spanui/components/") + "button." + extension
         )
       )
       for (const other of frameworkIds.filter((id) => id !== fw)) {

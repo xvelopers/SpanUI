@@ -57,23 +57,28 @@ npx spanui@latest add button
 
 This creates an editable file in your project. To preview the destination first, add `--dry-run`.
 
-For React or Vue, `spanui add split-layout` places the layout in the `layouts/` subfolder of your configured UI directory. In template and block ZIPs, keep `ui/layouts/` alongside the components in `ui/` so relative imports resolve.
+New projects use `src/spanui/components/` by default, even when you skip `init`. Plain HTML uses `spanui/components/` beside `index.html`. React and Vue also support layouts and dashboard widgets in `src/spanui/layouts/`.
 
-For a separate `components/` and `layouts/` tree matching Create, run `npx spanui@latest init --split` in a new React or Vue project. Use `npx spanui@latest add layout/grid layout/stack` for selected layouts or `npx spanui@latest add layouts` for all layouts and widgets. The split tree puts widgets in `src/ui/layouts/` and their shared components in `src/ui/components/`.
+```bash
+npx spanui@latest add button card
+npx spanui@latest add layout/grid layout/stack
+```
 
-With the default CLI settings, dashboard widgets such as `metric-card` and `chart-panel` live in `ui/` alongside `card`.
+To install every React or Vue layout and widget, run `npx spanui@latest add layouts`. Shared dependencies are added automatically.
+
+**Upgrading from 0.4.x or earlier?** Existing `spanui.json` settings keep their folder structure. No files are moved. If you previously skipped initialization, preview the paths with `npx spanui@latest add button --dry-run`. To keep an older flat install, save your framework and original folder in `spanui.json`, for example `{"framework":"react","dir":"src/components/ui","split":false}`. For an older split install use `"dir": "src/ui"` and `"split": true`.
 
 ### 3. Use the button
 
 Expand your framework to see how to use the generated file.
 
 <details>
-<summary><strong>React 19</strong> · <code>src/components/ui/button.tsx</code></summary>
+<summary><strong>React 19</strong> · <code>src/spanui/components/button.tsx</code></summary>
 
 In `src/App.tsx`, import the named `Button` export.
 
 ```tsx
-import { Button } from "./components/ui/button"
+import { Button } from "./spanui/components/button"
 
 export default function App() {
   return <Button>Save</Button>
@@ -85,13 +90,13 @@ export default function App() {
 </details>
 
 <details>
-<summary><strong>Vue 3.5+</strong> · <code>src/components/ui/button.vue</code></summary>
+<summary><strong>Vue 3.5+</strong> · <code>src/spanui/components/button.vue</code></summary>
 
 In `src/App.vue`, import the component and use it in your template.
 
 ```vue
 <script setup lang="ts">
-import Button from "./components/ui/button.vue"
+import Button from "./spanui/components/button.vue"
 </script>
 
 <template>
@@ -104,13 +109,13 @@ import Button from "./components/ui/button.vue"
 </details>
 
 <details>
-<summary><strong>Svelte 5.20+</strong> · <code>src/components/ui/button.svelte</code></summary>
+<summary><strong>Svelte 5.20+</strong> · <code>src/spanui/components/button.svelte</code></summary>
 
 In `src/App.svelte` use the generated component.
 
 ```svelte
 <script lang="ts">
-  import Button from "./components/ui/button.svelte"
+  import Button from "./spanui/components/button.svelte"
 </script>
 
 <Button variant="outline">Save</Button>
@@ -121,13 +126,13 @@ In `src/App.svelte` use the generated component.
 </details>
 
 <details>
-<summary><strong>Angular 20+</strong> · <code>src/components/ui/button.ts</code></summary>
+<summary><strong>Angular 20+</strong> · <code>src/spanui/components/button.ts</code></summary>
 
 In `src/app/app.ts` use the generated component.
 
 ```ts
 import { Component } from "@angular/core"
-import { Button } from "../components/ui/button"
+import { Button } from "../spanui/components/button"
 
 @Component({
   selector: "app-root",
@@ -143,9 +148,9 @@ export class App {}
 </details>
 
 <details>
-<summary><strong>Plain HTML</strong> · <code>ui/button.html</code></summary>
+<summary><strong>Plain HTML</strong> · <code>spanui/components/button.html</code></summary>
 
-Paste the contents of `ui/button.html` inside the `<body>` of your page. The snippet includes its own CSS. For interactive components, keep the included script immediately after the markup.
+Paste the contents of `spanui/components/button.html` inside the `<body>` of your page. The snippet includes its own CSS. For interactive components, keep the included script immediately after the markup.
 
 [Button examples](https://spanui.com/docs/components/html/button) · [Browse HTML components](https://spanui.com/standalone/html)
 
@@ -188,7 +193,7 @@ Try [Origami](https://spanui.com/create?preset=Origami) for paper folds or [Tick
 
 Try [Risograph](https://spanui.com/create?preset=Risograph) for offset ink, [Bauhaus](https://spanui.com/create?preset=Bauhaus) for geometric shapes, [Comic](https://spanui.com/create?preset=Comic) for illustrated panels or [Pixel](https://spanui.com/create?preset=Pixel) for retro game controls.
 
-Choose **Get Code** to copy the CSS or download a ZIP with the components, theme and font. For React and Vue, **Include layouts and dashboard widgets** is checked by default. Leave it checked to download a single `ui/` folder with separate `components/` and `layouts/` directories. Copy it into `src/` and import `./ui/theme.css`. If you copy only the CSS, load the selected font in your app or choose System. Open `index.html` to try the HTML download offline. See [Theming](https://spanui.com/docs/theming) for previews and setup instructions for your framework.
+Choose **Get Code** to copy the CSS or download a ZIP with the components, theme and font. For React and Vue, **Include layouts and dashboard widgets** is checked by default. Leave it checked to download a single `spanui/` folder with separate `components/` and `layouts/` directories. Copy it into `src/` and import `./spanui/theme.css`. If you copy only the CSS, load the selected font in your app or choose System. Open `index.html` to try the HTML download offline. See [Theming](https://spanui.com/docs/theming) for previews and setup instructions for your framework.
 
 ## Coding assistants
 

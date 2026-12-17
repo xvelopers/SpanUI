@@ -8,8 +8,8 @@ import {
   PackageOpen,
   Users,
 } from "@lucide/vue"
-import SplitLayout from "./ui/layouts/split-layout.vue"
-import Button from "./ui/button.vue"
+import SplitLayout from "./spanui/layouts/split-layout.vue"
+import Button from "./spanui/components/button.vue"
 import { go } from "./data"
 const props = defineProps<{ params: URLSearchParams }>()
 const topics = [

@@ -21,7 +21,7 @@ Both examples below use SpanUI’s Native Select, which renders a browser `<sele
 
 ## React 19 with an uncontrolled select
 
-Copy [Native Select for React](https://spanui.com/docs/components/react/native-select) into `src/components/ui/native-select.tsx`. You can also add it from the project root.
+Copy [Native Select for React](https://spanui.com/docs/components/react/native-select) into `src/spanui/components/native-select.tsx`. You can also add it from the project root.
 
 ```bash
 npx spanui@latest add native-select -f react
@@ -31,7 +31,7 @@ Save the following in `src/App.tsx`. The browser manages the current selection. 
 
 ```tsx
 import { useState } from "react"
-import { NativeSelect } from "./components/ui/native-select"
+import { NativeSelect } from "./spanui/components/native-select"
 
 export default function App() {
   const [submitted, setSubmitted] = useState("No submission yet")
@@ -59,7 +59,7 @@ Use `defaultValue` when the selection only matters at submit time. If the rest o
 
 ## Vue 3.5 with a live selection
 
-Copy [Native Select for Vue](https://spanui.com/docs/components/vue/native-select) into `src/components/ui/native-select.vue`, or run the Vue command.
+Copy [Native Select for Vue](https://spanui.com/docs/components/vue/native-select) into `src/spanui/components/native-select.vue`, or run the Vue command.
 
 ```bash
 npx spanui@latest add native-select -f vue
@@ -70,7 +70,7 @@ In `src/App.vue`, show both the current choice and the last submission. These tw
 ```vue
 <script setup lang="ts">
 import { ref } from "vue"
-import NativeSelect from "./components/ui/native-select.vue"
+import NativeSelect from "./spanui/components/native-select.vue"
 
 const status = ref("planned")
 const submitted = ref("No submission yet")

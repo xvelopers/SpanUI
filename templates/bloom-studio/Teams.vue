@@ -9,18 +9,18 @@ import {
   Crown,
   Ellipsis,
 } from "@lucide/vue"
-import Avatar from "./ui/avatar.vue"
+import Avatar from "./spanui/components/avatar.vue"
 import Badge from "./StudioBadge.vue"
-import Button from "./ui/button.vue"
-import InputGroup from "./ui/input-group.vue"
-import Input from "./ui/input.vue"
+import Button from "./spanui/components/button.vue"
+import InputGroup from "./spanui/components/input-group.vue"
+import Input from "./spanui/components/input.vue"
 import StudioDialog from "./StudioDialog.vue"
-import Label from "./ui/label.vue"
-import Select from "./ui/select.vue"
-import DropdownMenu from "./ui/dropdown-menu.vue"
-import DropdownMenuTrigger from "./ui/dropdown-menu-trigger.vue"
-import DropdownMenuItem from "./ui/dropdown-menu-item.vue"
-import SplitLayout from "./ui/layouts/split-layout.vue"
+import Label from "./spanui/components/label.vue"
+import Select from "./spanui/components/select.vue"
+import DropdownMenu from "./spanui/components/dropdown-menu.vue"
+import DropdownMenuTrigger from "./spanui/components/dropdown-menu-trigger.vue"
+import DropdownMenuItem from "./spanui/components/dropdown-menu-item.vue"
+import SplitLayout from "./spanui/layouts/split-layout.vue"
 import Records from "./Records.vue"
 import {
   teams,

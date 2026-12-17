@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Plus } from "@lucide/vue"
 import Badge from "./StudioBadge.vue"
-import Button from "./ui/button.vue"
+import Button from "./spanui/components/button.vue"
 import Records from "./Records.vue"
 import { projects, panel, stages, dateLabel, go } from "./data"
 const columns = [

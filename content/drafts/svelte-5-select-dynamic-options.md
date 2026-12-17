@@ -15,7 +15,7 @@ A Svelte 5 select with dynamic options needs a rule for that moment. In this exa
 
 Keep a short ID in `$state` and display the label from the options list. The label might change when you translate the page. The ID can stay the same. In Svelte, [`bind:value`](https://svelte.dev/docs/svelte/bind) lets a child update its parent when the user makes a choice.
 
-This example uses SpanUI’s [Svelte Select](https://spanui.com/docs/components/svelte/select), which exposes a [bindable](https://svelte.dev/docs/svelte/$bindable) string value. Copy the file to `src/components/ui/select.svelte` in a Svelte 5.20+ project.
+This example uses SpanUI’s [Svelte Select](https://spanui.com/docs/components/svelte/select), which exposes a [bindable](https://svelte.dev/docs/svelte/$bindable) string value. Copy the file to `src/spanui/components/select.svelte` in a Svelte 5.20+ project.
 
 ## Build the fruit picker
 
@@ -23,7 +23,7 @@ Save the following as `src/App.svelte`. The fruit list stays in one place. A der
 
 ```svelte
 <script lang="ts">
-  import Select from "./components/ui/select.svelte"
+  import Select from "./spanui/components/select.svelte"
 
   const fruit = [
     { value: "apple", label: "Apple", available: true },

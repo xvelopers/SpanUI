@@ -1,5 +1,5 @@
 import { frameworks, type Framework } from "@spanui/frameworks"
-import { projectFile, isDashboardWidget } from "@spanui/layouts"
+import { projectFile } from "@spanui/layouts"
 import { extraGuides } from "@spanui/layout-guides"
 import Link from "@/components/site-link"
 import { readFileFromRoot } from "@/lib/read-file"
@@ -276,20 +276,9 @@ export function LayoutGuide({
             <code>
               {projectFile(topic.slug + "." + frameworks[framework].extension)}
             </code>
-            .{" "}
-            {isDashboardWidget(topic.slug) ? (
-              <>
-                The modular ZIP puts this dashboard widget and its Card
-                dependency together in <code>ui/</code>.
-              </>
-            ) : (
-              <>
-                The modular ZIP keeps layouts in <code>ui/layouts/</code> and
-                shared components and icons in <code>ui/</code>. Keep these
-                folders together when copying files.
-              </>
-            )}{" "}
-            The standalone copy includes its own dependencies.
+            . Copy <code>spanui/</code> from the modular ZIP into{" "}
+            <code>src/</code> to keep shared imports together. The standalone
+            copy includes its own dependencies.
           </p>
           <div data-slot="layout-module">
             <ExportActions path={path} code={source} />

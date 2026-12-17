@@ -44,13 +44,13 @@ const events = reactive([
 import { computed, ref } from "vue"
 import { Plus, Pencil, CalendarDays } from "@lucide/vue"
 import StudioDialog from "./StudioDialog.vue"
-import SplitLayout from "./ui/layouts/split-layout.vue"
+import SplitLayout from "./spanui/layouts/split-layout.vue"
 import StudioCard from "./StudioCard.vue"
-import Calendar from "./ui/calendar.vue"
-import Button from "./ui/button.vue"
-import Label from "./ui/label.vue"
-import Input from "./ui/input.vue"
-import Select from "./ui/select.vue"
+import Calendar from "./spanui/components/calendar.vue"
+import Button from "./spanui/components/button.vue"
+import Label from "./spanui/components/label.vue"
+import Input from "./spanui/components/input.vue"
+import Select from "./spanui/components/select.vue"
 const selected = ref(day())
 const calendarKey = ref(0)
 function goToDate(date: string) {

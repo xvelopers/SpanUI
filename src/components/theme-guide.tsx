@@ -15,7 +15,8 @@ export default function ThemeGuide() {
   const { label } = frameworks[framework]
   const { entry, code } = themeSetup[framework]
   const [open, setOpen] = useState(false)
-  const file = framework === "html" ? "theme.css" : "src/theme.css"
+  const file =
+    framework === "html" ? "spanui/theme.css" : "src/spanui/theme.css"
 
   return (
     <>
@@ -64,8 +65,9 @@ export default function ThemeGuide() {
         </div>
         <pre data-not-typeset>{`${framework === "html" ? "project" : "src"}/
 ├── ${entry.split("/").pop()}
-├── theme.css
-└── fonts/`}</pre>
+└── spanui/
+    ├── theme.css
+    └── fonts/`}</pre>
       </div>
       <h2 id="setup">3. Apply the theme in {label}</h2>
       <p>

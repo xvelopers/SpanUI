@@ -109,7 +109,7 @@ try {
   })
   assert.ok(hello.capabilities.tools)
   assert.equal(hello.serverInfo.name, "spanui")
-  assert.match(hello.instructions, /init --split/)
+  assert.match(hello.instructions, /src\/spanui\/layouts/)
   assert.match(hello.instructions, /add layouts/)
   await send("notifications/initialized", {}, true)
   const { tools } = await send("tools/list", {})
@@ -237,12 +237,13 @@ try {
     assert.match(guide, /npx spanui@latest init/)
     assert.match(guide, /npx spanui@latest mcp/)
     for (const phrase of [
-      "init --split",
+      "src/spanui/layouts/",
       "add layout/grid",
       "add layouts",
       "Include layouts and dashboard widgets",
-      "src/ui/components/",
-    ]) assert.ok(guide.includes(phrase), name + " missing " + phrase)
+      "src/spanui/components/",
+    ])
+      assert.ok(guide.includes(phrase), name + " missing " + phrase)
     if (name === "skill") continue
     assert.ok(guide.includes(componentIds.length + " components"))
     for (const id of componentIds)
@@ -401,14 +402,12 @@ try {
         name,
         format: "files",
       })
-      if (["metric-card", "chart-panel"].includes(name)) {
-        assert.ok(modules["ui/" + name + ext])
-        assert.ok(modules["ui/card" + ext])
-        assert.ok(!modules["ui/layouts/" + name + ext])
-      } else assert.ok(modules["ui/layouts/" + name + ext])
+      assert.ok(modules["spanui/layouts/" + name + ext])
+      if (["metric-card", "chart-panel"].includes(name))
+        assert.ok(modules["spanui/components/card" + ext])
       if (name === "block-page") {
-        assert.ok(modules["ui/layouts/split-layout" + ext])
-        assert.ok(modules["ui/icons.ts"])
+        assert.ok(modules["spanui/layouts/split-layout" + ext])
+        assert.ok(modules["spanui/icons.ts"])
       }
     }
     const blocks = JSON.parse(

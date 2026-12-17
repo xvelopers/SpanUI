@@ -7,7 +7,7 @@ import {
   ArrowUp,
   ArrowDown,
 } from "@lucide/vue"
-import Button from "./ui/button.vue"
+import Button from "./spanui/components/button.vue"
 import type { Tool } from "./data"
 
 const props = defineProps<{ tool: Tool; files: File[] }>()

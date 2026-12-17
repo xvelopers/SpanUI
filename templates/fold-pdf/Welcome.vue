@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { ChevronDown, FileText, ShieldCheck } from "@lucide/vue"
-import Button from "./ui/button.vue"
-import Grid from "./ui/layouts/grid.vue"
+import Button from "./spanui/components/button.vue"
+import Grid from "./spanui/layouts/grid.vue"
 import Brand from "./Brand.vue"
 import { start, tools } from "./data"
 

@@ -16,20 +16,20 @@ import {
   Plus,
   PanelLeft,
 } from "@lucide/vue"
-import Button from "./ui/button.vue"
+import Button from "./spanui/components/button.vue"
 import Badge from "./StudioBadge.vue"
-import Input from "./ui/input.vue"
-import Textarea from "./ui/textarea.vue"
-import Field from "./ui/field.vue"
-import FieldLabel from "./ui/field-label.vue"
-import Select from "./ui/select.vue"
+import Input from "./spanui/components/input.vue"
+import Textarea from "./spanui/components/textarea.vue"
+import Field from "./spanui/components/field.vue"
+import FieldLabel from "./spanui/components/field-label.vue"
+import Select from "./spanui/components/select.vue"
 import ProjectCards from "./ProjectCards.vue"
 import StudioDialog from "./StudioDialog.vue"
-import BlockPage from "./ui/layouts/block-page.vue"
-import Block from "./ui/layouts/block.vue"
-import DropdownMenu from "./ui/dropdown-menu.vue"
-import DropdownMenuTrigger from "./ui/dropdown-menu-trigger.vue"
-import DropdownMenuItem from "./ui/dropdown-menu-item.vue"
+import BlockPage from "./spanui/layouts/block-page.vue"
+import Block from "./spanui/layouts/block.vue"
+import DropdownMenu from "./spanui/components/dropdown-menu.vue"
+import DropdownMenuTrigger from "./spanui/components/dropdown-menu-trigger.vue"
+import DropdownMenuItem from "./spanui/components/dropdown-menu-item.vue"
 import {
   options,
   stages,

@@ -74,34 +74,43 @@ async function checkZip(framework, expected) {
   const download = await ready
   assert.equal(download.suggestedFilename(), "spanui-" + framework + ".zip")
   const files = unzipSync(await readFile(await download.path()))
+  assert.ok(
+    !Object.keys(files).some((path) => path.startsWith("spanui/layouts/"))
+  )
   const readme = strFromU8(files["README.md"])
   assert.ok(readme.includes(themeSetup[framework].code))
   assert.ok(readme.includes(themeSetup[framework].entry))
   if (framework === "angular")
-    assert.match(readme, /from "\.\.\/components\/button"/)
+    assert.match(readme, /from "\.\.\/spanui\/components\/button"/)
   const preset = JSON.parse(strFromU8(files["preset.json"]))
   assert.equal(preset.framework, framework)
   assert.equal(encode(preset), encode(expected))
   assert.equal(new URL(preset.url).searchParams.get("preset"), encode(expected))
   const font = "fonts/" + fontAsset(expected.font) + ".woff2"
-  assert.equal(strFromU8(files["theme.css"]), themeCSS(preset, ":root", font))
-  assert.ok(files[font].length > 10000)
-  assert.ok(files["fonts/LICENSE.txt"].length > 100)
+  assert.equal(
+    strFromU8(files["spanui/theme.css"]),
+    themeCSS(preset, ":root", font)
+  )
+  assert.ok(files["spanui/" + font].length > 10000)
+  assert.ok(files["spanui/fonts/LICENSE.txt"].length > 100)
   assert.ok(
-    files["icons/wallet.svg"] &&
-      files["icons/LICENSE.txt"] &&
+    files["spanui/icons/wallet.svg"] &&
+      files["spanui/icons/LICENSE.txt"] &&
       files["LICENSE.md"]
   )
   for (const name of componentIds)
     assert.ok(
-      files["components/" + name + "." + frameworks[framework].extension]
+      files["spanui/components/" + name + "." + frameworks[framework].extension]
         ?.length,
       name
     )
   if (framework === "html") {
-    assert.match(strFromU8(files["index.html"]), /components\/tabs.html/)
     assert.match(
-      strFromU8(files["components/tabs.html"]),
+      strFromU8(files["index.html"]),
+      /spanui\/components\/tabs.html/
+    )
+    assert.match(
+      strFromU8(files["spanui/components/tabs.html"]),
       /href="\.\.\/theme.css"/
     )
   }
@@ -171,7 +180,7 @@ async function checkThemeGuide() {
     const tree = await guide.locator(".theme-files pre").innerText()
     assert.ok(tree.startsWith(id === "html" ? "project/" : "src/"))
     assert.ok(tree.includes(themeSetup[id].entry.split("/").pop()))
-    assert.match(tree, /theme\.css\n└── fonts\//)
+    assert.match(tree, /spanui\/\n    ├── theme\.css\n    └── fonts\//)
     assert.ok(
       await guide
         .locator(".theme-previews a")
@@ -186,10 +195,10 @@ async function checkThemeGuide() {
     const snippet = guide.locator(".guide-snippet").first()
     const css =
       id === "angular"
-        ? '@import "./theme.css";'
+        ? '@import "./spanui/theme.css";'
         : id === "html"
-          ? '<link rel="stylesheet" href="./theme.css">'
-          : 'import "./theme.css"'
+          ? '<link rel="stylesheet" href="./spanui/theme.css">'
+          : 'import "./spanui/theme.css"'
     assert.equal(await snippet.locator("code").innerText(), css)
     await button("Copy snippet", snippet).click()
     await page.waitForFunction((text) => window.lastCopy === text, css)
@@ -457,21 +466,21 @@ try {
       const files = unzipSync(await readFile(await (await ready).path()))
       const ext = frameworks[id].extension
       for (const slug of layoutIds)
-        assert.ok(files["ui/layouts/" + slug + "." + ext])
+        assert.ok(files["spanui/layouts/" + slug + "." + ext])
       for (const slug of componentIds)
-        assert.ok(files["ui/components/" + slug + "." + ext])
-      assert.ok(files["ui/icons.ts"])
-      assert.ok(files["ui/theme.css"] && files["ui/icons/wallet.svg"])
+        assert.ok(files["spanui/components/" + slug + "." + ext])
+      assert.ok(files["spanui/icons.ts"])
+      assert.ok(files["spanui/theme.css"] && files["spanui/icons/wallet.svg"])
       assert.equal(
         Object.keys(files).filter((path) => path.endsWith("/card." + ext))
           .length,
         1
       )
       assert.match(
-        strFromU8(files["ui/layouts/metric-card." + ext]),
+        strFromU8(files["spanui/layouts/metric-card." + ext]),
         /\.\.\/components\/card/
       )
-      assert.match(strFromU8(files["README.md"]), /ui\/layouts\/grid/)
+      assert.match(strFromU8(files["README.md"]), /spanui\/layouts\/grid/)
       await option.uncheck()
     } else assert.equal(await option.count(), 0)
     await checkZip(id, decode(expected))

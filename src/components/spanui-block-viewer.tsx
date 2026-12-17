@@ -12,7 +12,7 @@ import {
 import Link from "@/components/site-link"
 import { Input } from "@spanui/react/input"
 import { helperPath } from "@spanui/form-files"
-import { projectFile } from "@spanui/layouts"
+import { projectFile, projectSuffix } from "@spanui/layouts"
 import {
   formTopics,
   formsPath,
@@ -69,7 +69,7 @@ function Files({
       framework +
       "-" +
       file +
-      (file === main ? ".txt" : "-modular.txt")
+      (file === main ? ".txt" : projectSuffix(file))
   const [fetched, setSource] = React.useState("")
   const inline = file === main ? block.code : undefined
   const source = inline ?? fetched

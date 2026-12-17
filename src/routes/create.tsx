@@ -469,13 +469,9 @@ function Create() {
           <p>
             {framework === "html"
               ? "Open index.html to browse the examples offline."
-              : isAdapter(framework) && includeLayouts
-                ? "Copy ui/ into src/ and import ./ui/theme.css in " +
-                  themeSetup[framework].entry +
-                  "."
-                : "Import theme.css once at the top of " +
-                  themeSetup[framework].entry +
-                  "."}
+              : "Copy spanui/ into src/ and import ./spanui/theme.css in " +
+                themeSetup[framework].entry +
+                "."}
             {p.font !== "System"
               ? " If you copy only the CSS, load " +
                 p.font +

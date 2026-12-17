@@ -116,7 +116,7 @@ export async function readStandalone(
   const api = usage ?? standalone[name]
   const examples = withExamples ? await readExamples(framework, name) : []
   const installation =
-    "Save the source below as src/components/ui/" +
+    "Save the source below as src/spanui/components/" +
     file +
     " in your " +
     label +
@@ -216,7 +216,7 @@ export function StandaloneSource({
       />
       <ComponentInstallation name={data.name} framework={data.framework}>
         <p>
-          Copy the code below into <code>src/components/ui/{data.file}</code>.
+          Copy the code below into <code>src/spanui/components/{data.file}</code>.
           The styles are included.
         </p>
         <Code file={data.file} path={data.path} code={data.code} />

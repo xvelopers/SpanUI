@@ -4,7 +4,7 @@ Open preview.html for the offline demo. All eleven sidebar pages and the project
 
 For development use Node.js 24 and run npm install, then npm run dev. Run npm run build to type-check and create dist for static hosting. The bundled preview is a snapshot.
 
-App.vue contains the shell and StudioSidebar.vue contains navigation. Edit data.ts for sample records. Editable SpanUI components live in `ui/`, with AppShell, SplitLayout, BlockPage and other layouts in `ui/layouts/`. No registry, server API or SpanUI site is needed.
+App.vue contains the shell and StudioSidebar.vue contains navigation. Edit data.ts for sample records. Editable SpanUI components live in `spanui/components/`, with AppShell, SplitLayout, BlockPage and other layouts in `spanui/layouts/`. No registry, server API or SpanUI site is needed.
 
 AppShell handles the inset panel, sidebar width and mobile drawer. DashboardLayout uses `scroll="content"` to keep the header visible. Split views use PageContent with `flush` so each pane can set its own padding.
 

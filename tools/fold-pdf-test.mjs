@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { unzipSync } from "fflate"
-import { projectFile } from "../components/layouts.ts"
+import { projectFile, projectSuffix } from "../components/layouts.ts"
 
 export async function checkFoldPDF(browser, base, prefix = "") {
   const files = unzipSync(
@@ -27,7 +27,7 @@ export async function checkFoldPDF(browser, base, prefix = "") {
       Buffer.from(
         files[(prefix ? "widgets-src/" : "") + projectFile(id + ".vue")]
       ),
-      await readFile(new URL("vue-" + id + "-modular.txt", base)),
+      await readFile(new URL("vue-" + id + projectSuffix(id), base)),
       id
     )
   }

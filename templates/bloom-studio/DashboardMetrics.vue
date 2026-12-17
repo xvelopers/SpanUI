@@ -7,8 +7,8 @@ import {
   Users,
   Images,
 } from "@lucide/vue"
-import Button from "./ui/button.vue"
-import MetricCard from "./ui/metric-card.vue"
+import Button from "./spanui/components/button.vue"
+import MetricCard from "./spanui/layouts/metric-card.vue"
 import { slug } from "./workspace"
 import { go, projects, tasks, reviews, teams } from "./data"
 

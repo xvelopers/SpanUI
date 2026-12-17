@@ -578,7 +578,7 @@ try {
         await install.getByRole("tab", { name: "Manual" }).click()
         if (["metric-card", "chart-panel"].includes(id)) {
           const file = id + (framework === "vue" ? ".vue" : ".tsx")
-          await article.getByText("ui/" + file, { exact: true }).waitFor()
+          await article.getByText("spanui/layouts/" + file, { exact: true }).waitFor()
         }
         await checkExports(
           article.locator("[data-slot=layout-module]"),

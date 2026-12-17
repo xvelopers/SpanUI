@@ -13,7 +13,7 @@ import SearchPage from "./SearchPage.vue"
 import WorkspacePage from "./WorkspacePage.vue"
 import StudioCalendar from "./StudioCalendar.vue"
 import StudioGuide from "./StudioGuide.vue"
-import "./ui/kbd.vue"
+import "./spanui/components/kbd.vue"
 
 const { route, section, project, params, split, saveProject, connect } =
   createRouter()

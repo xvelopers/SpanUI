@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Badge from "./ui/badge.vue"
+import Badge from "./spanui/components/badge.vue"
 </script>
 
 <template>

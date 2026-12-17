@@ -12,10 +12,10 @@ import {
   ArrowUpRight,
 } from "@lucide/vue"
 import { ref } from "vue"
-import Button from "./ui/button.vue"
-import Badge from "./ui/badge.vue"
-import Card from "./ui/card.vue"
-import Dialog from "./ui/dialog.vue"
+import Button from "./spanui/components/button.vue"
+import Badge from "./spanui/components/badge.vue"
+import Card from "./spanui/components/card.vue"
+import Dialog from "./spanui/components/dialog.vue"
 
 defineEmits<{ action: [id: string]; close: [] }>()
 const updates = [

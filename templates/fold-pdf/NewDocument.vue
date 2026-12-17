@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { FilePlus, FileText, FormInput } from "@lucide/vue"
-import Button from "./ui/button.vue"
-import Input from "./ui/input.vue"
-import NativeSelect from "./ui/native-select.vue"
-import SegmentedControl from "./ui/segmented-control.vue"
-import Card from "./ui/card.vue"
-import Grid from "./ui/layouts/grid.vue"
+import Button from "./spanui/components/button.vue"
+import Input from "./spanui/components/input.vue"
+import NativeSelect from "./spanui/components/native-select.vue"
+import SegmentedControl from "./spanui/components/segmented-control.vue"
+import Card from "./spanui/components/card.vue"
+import Grid from "./spanui/layouts/grid.vue"
 import type { Draft } from "./data"
 
 const emit = defineEmits<{ create: [draft: Draft] }>()

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { Download, Info } from "@lucide/vue"
-import NativeSelect from "./ui/native-select.vue"
-import Slider from "./ui/slider.vue"
-import Input from "./ui/input.vue"
-import Button from "./ui/button.vue"
-import Card from "./ui/card.vue"
+import NativeSelect from "./spanui/components/native-select.vue"
+import Slider from "./spanui/components/slider.vue"
+import Input from "./spanui/components/input.vue"
+import Button from "./spanui/components/button.vue"
+import Card from "./spanui/components/card.vue"
 import OptionStrip from "./OptionStrip.vue"
 import { preferences as prefs, accents } from "./preferences"
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import type { Mark, Options, Point } from "./editor"
-import Dialog from "./ui/dialog.vue"
-import Input from "./ui/input.vue"
-import Button from "./ui/button.vue"
+import Dialog from "./spanui/components/dialog.vue"
+import Input from "./spanui/components/input.vue"
+import Button from "./spanui/components/button.vue"
 
 const props = defineProps<{
   page: number

@@ -128,6 +128,17 @@ try {
   )
   assert.match(reject("add", "button"), /framework/)
   for (const fw of frameworkIds) {
+    const root = fw === "html" ? "spanui" : "src/spanui"
+    invoke("add", "button", "-f", fw)
+    const viewButton = invoke("view", "button", "-f", fw)
+    assert.ok(
+      viewButton.includes(
+        root + "/components/button." + frameworks[fw].extension
+      )
+    )
+    assert.ok(
+      existsSync(local(root + "/components/button." + frameworks[fw].extension))
+    )
     const dir = "components/" + fw
     const args = ["add", ...componentIds, "-f", fw, "-d", dir]
     invoke(...args, "--dry-run")
@@ -135,7 +146,7 @@ try {
     invoke(...args)
     for (const id of componentIds) {
       assert.equal(
-        read(dir + "/" + id + "." + frameworks[fw].extension),
+        read(dir + "/components/" + id + "." + frameworks[fw].extension),
         readFileSync("public/standalone/" + fw + "-" + id + ".txt", "utf8")
       )
     }
@@ -149,17 +160,19 @@ try {
       const file = id + "." + frameworks[fw].extension
       const widget = ["metric-card", "chart-panel"].includes(id)
       assert.equal(
-        read(dir + (widget ? "/" : "/layouts/") + file),
+        read(dir + "/layouts/" + file),
         readFileSync(
-          "public/standalone/" + fw + "-" + id + "-standalone.txt",
+          "public/standalone/" + fw + "-" + id + "-modular.txt",
           "utf8"
         )
       )
-      assert.ok(!existsSync(local(dir + (widget ? "/layouts/" : "/") + file)))
+      assert.ok(!existsSync(local(dir + "/" + file)))
       if (widget) {
         const view = invoke("view", id, "-f", fw)
         assert.ok(
-          view.includes('from "./' + id + (fw === "vue" ? '.vue"' : '"'))
+          view.includes(
+            'from "./spanui/layouts/' + id + (fw === "vue" ? '.vue"' : '"')
+          )
         )
         assert.ok(view.includes("dashboard widget"))
       }
@@ -186,6 +199,25 @@ try {
   write("package.json", '{"devDependencies":{"vue":"3.5"}}')
   invoke("init", "--dry-run")
   assert.ok(!existsSync(local("spanui.json")))
+  invoke("init")
+  assert.deepEqual(JSON.parse(read("spanui.json")), {
+    framework: "vue",
+    dir: "src/spanui",
+    split: true,
+  })
+  invoke("add", "layout/metric-card")
+  assert.ok(existsSync(local("src/spanui/components/card.vue")))
+  assert.ok(existsSync(local("src/spanui/layouts/metric-card.vue")))
+  // A pre-0.5 custom directory may match the new root and still be flat.
+  write("spanui.json", JSON.stringify({ framework: "vue", dir: "src/spanui" }))
+  invoke("add", "button")
+  assert.ok(existsSync(local("src/spanui/button.vue")))
+  // Configuration written before split folders became the default.
+  write(
+    "spanui.json",
+    JSON.stringify({ framework: "vue", dir: "src/components/ui" }, null, 2) +
+      "\n"
+  )
   invoke("init")
   assert.deepEqual(JSON.parse(read("spanui.json")), {
     framework: "vue",
@@ -224,7 +256,7 @@ try {
   assert.ok(!existsSync(local("elsewhere/grid.vue")))
   assert.ok(!existsSync(local("elsewhere/tabs.vue")))
   rmSync(local("spanui.json"))
-  invoke("init", "--split")
+  invoke("init", "--split", "--dir", "src/ui")
   assert.deepEqual(JSON.parse(read("spanui.json")), {
     framework: "vue",
     dir: "src/ui",

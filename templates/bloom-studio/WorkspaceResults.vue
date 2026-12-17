@@ -13,8 +13,8 @@ import {
 } from "@lucide/vue"
 import Records from "./Records.vue"
 import Badge from "./StudioBadge.vue"
-import Avatar from "./ui/avatar.vue"
-import Button from "./ui/button.vue"
+import Avatar from "./spanui/components/avatar.vue"
+import Button from "./spanui/components/button.vue"
 import { initials, dateLabel } from "./data"
 import { type Entry, type Kind, openEntry, download } from "./workspace"
 

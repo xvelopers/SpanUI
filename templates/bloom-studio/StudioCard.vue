@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Card from "./ui/card.vue"
+import Card from "./spanui/components/card.vue"
 </script>
 
 <template>

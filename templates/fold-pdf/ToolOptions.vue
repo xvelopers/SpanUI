@@ -15,9 +15,9 @@ import {
   Ruler,
   Slash,
 } from "@lucide/vue"
-import Button from "./ui/button.vue"
-import NativeSelect from "./ui/native-select.vue"
-import Dialog from "./ui/dialog.vue"
+import Button from "./spanui/components/button.vue"
+import NativeSelect from "./spanui/components/native-select.vue"
+import Dialog from "./spanui/components/dialog.vue"
 import OptionStrip from "./OptionStrip.vue"
 import { groups, inks, highlights, type Options } from "./editor"
 const props = defineProps<{ tool: string; styleOptions: Options }>()

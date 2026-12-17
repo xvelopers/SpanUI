@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Dialog from "./ui/dialog.vue"
-import Button from "./ui/button.vue"
+import Dialog from "./spanui/components/dialog.vue"
+import Button from "./spanui/components/button.vue"
 defineProps<{ title: string; recent: File[] }>()
 defineEmits<{
   action: [id: string]

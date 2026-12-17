@@ -10,9 +10,9 @@ import {
   CircleHelp,
 } from "@lucide/vue"
 import Brand from "./Brand.vue"
-import Button from "./ui/button.vue"
-import DropdownMenu from "./ui/dropdown-menu.vue"
-import MenuItem from "./ui/dropdown-menu-item.vue"
+import Button from "./spanui/components/button.vue"
+import DropdownMenu from "./spanui/components/dropdown-menu.vue"
+import MenuItem from "./spanui/components/dropdown-menu-item.vue"
 import { start, tools } from "./data"
 defineProps<{ discover: boolean }>()
 defineEmits<{ action: [id: string]; toggle: [] }>()

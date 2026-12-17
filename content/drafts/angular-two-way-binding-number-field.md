@@ -13,11 +13,11 @@ Angular two-way binding with signals can handle both directions. The parent owns
 
 ## Build a seat picker for a team plan
 
-This example uses an Angular 20+ standalone app and SpanUI’s [Angular Number Field](https://spanui.com/docs/components/angular/number-field). Copy the component into `src/components/ui/number-field.ts`. Keep the existing app bootstrap and put the following code in `src/app/app.ts`. If your bootstrap imports a different root class, preserve that class name.
+This example uses an Angular 20+ standalone app and SpanUI’s [Angular Number Field](https://spanui.com/docs/components/angular/number-field). Copy the component into `src/spanui/components/number-field.ts`. Keep the existing app bootstrap and put the following code in `src/app/app.ts`. If your bootstrap imports a different root class, preserve that class name.
 
 ```ts
 import { Component, computed, signal } from "@angular/core"
-import { NumberField } from "../components/ui/number-field"
+import { NumberField } from "../spanui/components/number-field"
 
 @Component({
   selector: "app-root",

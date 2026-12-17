@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SegmentedControl from "./ui/segmented-control.vue"
+import SegmentedControl from "./spanui/components/segmented-control.vue"
 defineProps<{ name: string; items: string[] }>()
 const value = defineModel<string>({ required: true })
 </script>

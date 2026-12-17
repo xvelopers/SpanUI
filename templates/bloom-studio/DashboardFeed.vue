@@ -6,10 +6,10 @@ import {
   TriangleAlert,
   CircleCheck,
 } from "@lucide/vue"
-import Button from "./ui/button.vue"
+import Button from "./spanui/components/button.vue"
 import Badge from "./StudioBadge.vue"
 import StudioCard from "./StudioCard.vue"
-import CardHeader from "./ui/card-header.vue"
+import CardHeader from "./spanui/components/card-header.vue"
 import { go, projects, tasks } from "./data"
 
 defineProps<{ recent?: boolean }>()

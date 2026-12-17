@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { Check, Download, Plus, X } from "@lucide/vue"
-import Block from "./ui/layouts/block.vue"
-import Button from "./ui/button.vue"
-import Field from "./ui/field.vue"
-import FieldLabel from "./ui/field-label.vue"
-import Input from "./ui/input.vue"
-import Textarea from "./ui/textarea.vue"
+import Block from "./spanui/layouts/block.vue"
+import Button from "./spanui/components/button.vue"
+import Field from "./spanui/components/field.vue"
+import FieldLabel from "./spanui/components/field-label.vue"
+import Input from "./spanui/components/input.vue"
+import Textarea from "./spanui/components/textarea.vue"
 import { download } from "./workspace"
 import { dateLabel, type Project } from "./data"
 

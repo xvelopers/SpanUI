@@ -17,8 +17,8 @@ import {
   Download,
   Settings,
 } from "@lucide/vue"
-import Button from "./ui/button.vue"
-import Badge from "./ui/badge.vue"
+import Button from "./spanui/components/button.vue"
+import Badge from "./spanui/components/badge.vue"
 import ToolOptions from "./ToolOptions.vue"
 import PaperMarks from "./PaperMarks.vue"
 import EditorTools from "./EditorTools.vue"

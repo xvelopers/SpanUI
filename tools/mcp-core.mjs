@@ -1,5 +1,5 @@
 import { componentIds as names } from "../components/catalog.ts"
-import { projectFile } from "../components/layouts.ts"
+import { projectFile, projectSuffix } from "../components/layouts.ts"
 import {
   defaultFramework,
   adapterIds,
@@ -121,7 +121,7 @@ export function createMcpHandler({
     ),
     tool(
       "get_layout",
-      "Get a React or Vue layout or dashboard widget. Use format example for its working preview. The files format uses modular ZIP paths. For split projects use npx spanui@latest add layout/<name> to resolve shared imports.",
+      "Get a React or Vue layout or dashboard widget. Use format example for its working preview. The files format returns spanui/layouts/, spanui/components/ and shared icons as needed. Place spanui/ under src/ or run npx spanui@latest add layout/<name>.",
       {
         name: { type: "string", enum: layoutIds },
         framework: adapter,
@@ -257,7 +257,9 @@ export function createMcpHandler({
     const files = { [entry]: code }
     if (mode === "full") {
       for (const id of parts)
-        files[projectFile(id + ext)] = await componentFile(framework, id + ext)
+        files[projectFile(id + ext)] = await preview(
+          framework + "-" + id + projectSuffix(id)
+        )
       for (const file of helpers)
         files[projectFile(file)] = await preview(
           file === "icons.ts"
@@ -339,13 +341,13 @@ export function createMcpHandler({
             key
           )
         )
-          files["ui/icons.ts"] = await preview(key + "-icons.txt")
+          files["spanui/icons.ts"] = await preview(key + "-icons.txt")
         const layouts = JSON.parse(await preview(framework + "-layouts.json"))
         for (const part of layouts[id]) {
           if (!layoutIds.includes(part) && !names.includes(part))
             return invalid("Unknown dependency in layout.")
           files[projectFile(part + ext)] = await preview(
-            framework + "-" + part + "-modular.txt"
+            framework + "-" + part + projectSuffix(part)
           )
         }
       }
@@ -500,7 +502,7 @@ export function createMcpHandler({
         capabilities: { tools: {} },
         serverInfo: { name: "spanui", version: "1.2.0" },
         instructions:
-          "Use get_guide for the library index or skill. SpanUI Create at /create previews and exports themes. React and Vue include layouts and widgets by default. Match that folder structure with npx spanui@latest init --split in new projects. Use npx spanui@latest add layout/grid for one layout or npx spanui@latest add layouts for all. Check spanui.json first. Search by intent and framework (react, vue, svelte, angular or html), inspect describe_component, then fetch only the SpanUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
+          "Use get_guide for the library index or skill. SpanUI Create at /create previews and exports themes. React and Vue include layouts and widgets by default. New CLI installs use src/spanui/components/ and src/spanui/layouts/ by default (spanui/components/ for HTML). Initialization is optional. Preserve existing project directories. Use npx spanui@latest add layout/grid for one layout or npx spanui@latest add layouts for all. Check spanui.json first. Search by intent and framework (react, vue, svelte, angular or html), inspect describe_component, then fetch only the SpanUI component or example needed. Use get_component format manifest to check local imports, files to read them together or standalone for one file. For blocks and pages check the manifest first. No additional runtime packages or Tailwind required.",
       }
     } else if (method === "ping") result = {}
     else if (!initialized) return error(-32002, "Initialize first")

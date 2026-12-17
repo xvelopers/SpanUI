@@ -13,13 +13,13 @@ import {
   ChevronsRight,
   Check,
 } from "@lucide/vue"
-import Button from "./ui/button.vue"
-import Table from "./ui/table.vue"
-import Input from "./ui/input.vue"
-import Select from "./ui/select.vue"
-import DropdownMenu from "./ui/dropdown-menu.vue"
-import DropdownMenuTrigger from "./ui/dropdown-menu-trigger.vue"
-import DropdownMenuItem from "./ui/dropdown-menu-item.vue"
+import Button from "./spanui/components/button.vue"
+import Table from "./spanui/components/table.vue"
+import Input from "./spanui/components/input.vue"
+import Select from "./spanui/components/select.vue"
+import DropdownMenu from "./spanui/components/dropdown-menu.vue"
+import DropdownMenuTrigger from "./spanui/components/dropdown-menu-trigger.vue"
+import DropdownMenuItem from "./spanui/components/dropdown-menu-item.vue"
 import { options } from "./data"
 defineEmits<{ open: [item: T] }>()
 const props = defineProps<{

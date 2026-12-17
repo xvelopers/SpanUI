@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Dialog from "./ui/dialog.vue"
+import Dialog from "./spanui/components/dialog.vue"
 
 defineProps<{ title: string }>()
 defineEmits<{ close: [] }>()

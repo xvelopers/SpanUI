@@ -12,7 +12,9 @@ function InstallationGuide() {
   const { framework } = useFramework()
   const { label, version, extension } = frameworks[framework]
   const html = framework === "html"
-  const file = html ? "ui/button.html" : "src/components/ui/button." + extension
+  const file = html
+    ? "spanui/components/button.html"
+    : "src/spanui/components/button." + extension
 
   return (
     <>
@@ -47,7 +49,7 @@ function InstallationGuide() {
             Import the button in <code>{appFile(framework)}</code> ({label}{" "}
             {version}).
           </p>
-          <Sample code={buttonExample(framework, "components/ui")} />
+          <Sample code={buttonExample(framework)} />
         </>
       )}
       <p>
@@ -96,12 +98,10 @@ function InstallationGuide() {
             <CliCommand command="npx spanui@latest add layout/grid layout/stack" />
             <CliCommand command="npx spanui@latest add layouts" />
             <p>
-              To match the default React and Vue ZIP from{" "}
-              <Link href="/create">Create</Link>, use this command instead of
-              the standard init in a new project. It separates{" "}
-              <code>src/ui/components/</code> and <code>src/ui/layouts/</code>.
+              New projects use <code>src/spanui/components/</code> and{" "}
+              <code>src/spanui/layouts/</code> by default. Existing projects
+              keep their <code>spanui.json</code> settings.
             </p>
-            <CliCommand command="npx spanui@latest init --split" />
           </>
         )}
         <p>List available components.</p>

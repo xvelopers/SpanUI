@@ -15,8 +15,8 @@ import {
   Folder,
   PencilRuler,
 } from "@lucide/vue"
-import Command from "./ui/command.vue"
-import Kbd from "./ui/kbd.vue"
+import Command from "./spanui/components/command.vue"
+import Kbd from "./spanui/components/kbd.vue"
 import { tools } from "./data"
 
 defineEmits<{ action: [id: string]; close: [] }>()

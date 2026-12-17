@@ -6,7 +6,7 @@ export const registry = JSON.parse(read("registry.json"))
 export const licenses = Object.fromEntries(
   ["lucide", "tabler"].map((id) => [id, read(id + "-LICENSE")])
 )
-const localIcons = /^import\s*\{([^}]+)\}\s*from\s*["']\.\.?\/(?:ui\/)?icons["'];?\s*$/gm
+const localIcons = /^import\s*\{([^}]+)\}\s*from\s*["']\.\.?\/(?:spanui\/)?icons["'];?\s*$/gm
 export function iconNames(code) {
   return [
     ...new Set(

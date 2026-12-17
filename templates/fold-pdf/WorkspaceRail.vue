@@ -12,7 +12,7 @@ import {
   PanelLeft,
   House,
 } from "@lucide/vue"
-import Button from "./ui/button.vue"
+import Button from "./spanui/components/button.vue"
 defineProps<{ active: string }>()
 defineEmits<{ action: [id: string] }>()
 const items = [

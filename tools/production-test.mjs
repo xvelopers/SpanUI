@@ -139,7 +139,7 @@ try {
     new Uint8Array(await (await get(archive)).arrayBuffer())
   )
   assert.ok(
-    templateFiles["preview.html"] && templateFiles["ui/layouts/app-shell.vue"]
+    templateFiles["preview.html"] && templateFiles["spanui/layouts/app-shell.vue"]
   )
   const fold = page.frameLocator('iframe[title="FoldPDF preview"]')
   await fold.getByRole("heading", { name: "Start" }).waitFor()

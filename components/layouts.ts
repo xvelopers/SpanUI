@@ -120,20 +120,12 @@ export function isDashboardWidget(id: string) {
   return dashboardWidgetIds.some((slug) => slug === id)
 }
 
-// The optional split export keeps widgets with layouts and shares component files.
+// Layouts and dashboard widgets share component dependencies.
 export function splitFile(id: string) {
   return (layoutIds.includes(id) ? "layouts/" : "components/") + id
 }
 
-export function splitLayoutSource(source: string) {
-  return source.replace(
-    /(from ["'])\.\/([\w-]+)(?=(?:\.vue)?["'])/g,
-    (_, prefix, id) =>
-      prefix + (layoutIds.includes(id) ? "./" + id : "../" + splitFile(id))
-  )
-}
-
-// Shared paths for modular downloads, the file viewer and the CLI.
+// Preserve old projects configured before split folders became the default.
 export function uiFile(file: string) {
   const id = file.split(".")[0]
   return layoutIds.includes(id) && !isDashboardWidget(id)
@@ -141,8 +133,15 @@ export function uiFile(file: string) {
     : file
 }
 
+export function projectSuffix(id: string) {
+  return layoutIds.includes(id) ? "-modular.txt" : "-project.txt"
+}
+
 export function projectFile(file: string) {
   // Form helpers stay beside the entry point. Icons are shared by all UI files.
   if (file.endsWith(".ts") && file !== "icons.ts") return file
-  return "ui/" + uiFile(file)
+  const id = file.split(".")[0]
+  return (
+    "spanui/" + (id === "icons" ? file : splitFile(id) + file.slice(id.length))
+  )
 }

@@ -1,15 +1,15 @@
 import { frameworks, type Framework } from "../../components/frameworks.ts"
 
 // Keep the docs, Get Code and the downloaded README in sync.
-const importCSS = 'import "./theme.css"'
+const importCSS = 'import "./spanui/theme.css"'
 export const themeSetup = {
   react: { entry: "src/main.tsx", code: importCSS },
   vue: { entry: "src/main.ts", code: importCSS },
   svelte: { entry: "src/main.ts", code: importCSS },
-  angular: { entry: "src/styles.css", code: '@import "./theme.css";' },
+  angular: { entry: "src/styles.css", code: '@import "./spanui/theme.css";' },
   html: {
     entry: "index.html",
-    code: '<link rel="stylesheet" href="./theme.css">',
+    code: '<link rel="stylesheet" href="./spanui/theme.css">',
   },
 } satisfies Record<Framework, { entry: string; code: string }>
 
@@ -21,11 +21,8 @@ export function appFile(framework: AppFramework) {
     : "src/App." + frameworks[framework].extension
 }
 
-// CLI installations use components/ui. Create archives use components.
-export function buttonExample(
-  framework: AppFramework,
-  directory: "components/ui" | "components"
-) {
+export function buttonExample(framework: AppFramework) {
+  const directory = "spanui/components"
   const examples = {
     svelte: `<script lang="ts">
   import Button from "./${directory}/button.svelte"
