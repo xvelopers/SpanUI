@@ -1,3 +1,5 @@
+import { onKey, openMenu } from "./select"
+
 export function setup(root: HTMLDivElement) {
   const controller = new AbortController()
   const { signal } = controller
@@ -42,6 +44,74 @@ export function setup(root: HTMLDivElement) {
     cursor = monthStart(shift(monthStart(cursor), months < 0 ? -1 : 32))
     render(true)
   }
+  function dropdown(
+    unit: "month" | "year",
+    selected: number,
+    values: { value: number; label: string }[],
+    choose: (value: number) => void
+  ) {
+    const wrapper = document.createElement("span")
+    wrapper.className = "ui-calendar-select"
+    const trigger = document.createElement("button")
+    trigger.type = "button"
+    trigger.className = "ui-select"
+    trigger.dataset.size = "sm"
+    trigger.dataset.calendarUnit = unit
+    trigger.role = "combobox"
+    trigger.setAttribute("aria-label", unit === "month" ? "Month" : "Year")
+    trigger.setAttribute("aria-haspopup", "listbox")
+    trigger.setAttribute("aria-expanded", "false")
+    const label = document.createElement("span")
+    label.textContent = values.find((item) => item.value === selected)?.label ?? ""
+    trigger.append(label)
+    const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+    chevron.setAttribute("aria-hidden", "true")
+    chevron.setAttribute("width", "16")
+    chevron.setAttribute("height", "16")
+    chevron.setAttribute("viewBox", "0 0 24 24")
+    chevron.setAttribute("fill", "none")
+    chevron.setAttribute("stroke", "currentColor")
+    chevron.setAttribute("stroke-width", "2")
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path")
+    path.setAttribute("d", "m6 9 6 6 6-6")
+    chevron.append(path)
+    trigger.append(chevron)
+
+    const menu = document.createElement("div")
+    menu.className = "ui-select-menu"
+    menu.setAttribute("role", "listbox")
+    menu.setAttribute("aria-label", unit === "month" ? "Months" : "Years")
+    menu.setAttribute("popover", "auto")
+    menu.dataset.alignItem = "false"
+    const id = `calendar-${unit}-${Math.random().toString(36).slice(2)}`
+    menu.id = id
+    trigger.setAttribute("aria-controls", id)
+    trigger.popoverTargetElement = menu
+
+    values.forEach(({ value, label: text }) => {
+      const option = document.createElement("div")
+      option.setAttribute("role", "option")
+      option.tabIndex = -1
+      option.dataset.value = String(value)
+      option.textContent = text
+      option.setAttribute("aria-selected", String(value === selected))
+      option.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "mouse") option.focus({ preventScroll: true })
+      })
+      option.addEventListener("click", () => {
+        menu.hidePopover()
+        choose(value)
+      })
+      menu.append(option)
+    })
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault()
+      openMenu(trigger, menu)
+    })
+    trigger.addEventListener("keydown", (event) => onKey(event, trigger, menu))
+    wrapper.append(trigger, menu)
+    return wrapper
+  }
   function render(focus = false) {
     const first = monthStart(cursor)
     let length = 28
@@ -53,34 +123,29 @@ export function setup(root: HTMLDivElement) {
     header.setAttribute("aria-live", "polite")
     const caption = document.createElement("span")
     if (root.hasAttribute("data-dropdown")) {
-      for (const unit of ["month", "year"] as const) {
-        const select = document.createElement("select")
-        const year = first.getFullYear()
-        const isMonth = unit === "month"
-        select.setAttribute("aria-label", isMonth ? "Month" : "Year")
-        const start = isMonth ? 0 : year - 100
-        const end = isMonth ? 11 : year + 20
-        for (let i = start; i <= end; i++) {
-          const text = isMonth
-            ? new Date(year, i, 1).toLocaleDateString(locale, {
-                month: "short",
-              })
-            : String(i)
-          select.add(new Option(text, String(i)))
-        }
-        select.value = String(isMonth ? first.getMonth() : year)
-        select.onchange = () => {
-          cursor = new Date(
-            isMonth ? year : Number(select.value),
-            isMonth ? Number(select.value) : first.getMonth(),
-            1,
-            12
-          )
-          render()
-          calendar.querySelectorAll("select")[isMonth ? 0 : 1]?.focus()
-        }
-        caption.append(select)
-      }
+      const year = first.getFullYear()
+      const months = Array.from({ length: 12 }, (_, value) => ({
+        value,
+        label: new Date(year, value, 1).toLocaleDateString(locale, {
+          month: "short",
+        }),
+      }))
+      const years = Array.from({ length: 121 }, (_, index) => {
+        const value = year - 100 + index
+        return { value, label: String(value) }
+      })
+      const month = dropdown("month", first.getMonth(), months, (value) => {
+        cursor = new Date(year, value, 1, 12)
+        render()
+        calendar.querySelector<HTMLButtonElement>('[data-calendar-unit="month"]')?.focus()
+      })
+      const yearSelect = dropdown("year", year, years, (value) => {
+        cursor = new Date(value, first.getMonth(), 1, 12)
+        render()
+        calendar.querySelector<HTMLButtonElement>('[data-calendar-unit="year"]')?.focus()
+      })
+      caption.className = "ui-calendar-caption"
+      caption.append(month, yearSelect)
     } else caption.textContent = monthFormat.format(first)
     header.append(
       createButton("", "Previous month", () => move(-1)),
@@ -169,6 +234,9 @@ export function setup(root: HTMLDivElement) {
       }
       days.append(day)
     }
+    calendar
+      .querySelectorAll<HTMLElement>(".ui-select-menu:popover-open")
+      .forEach((menu) => menu.hidePopover())
     calendar.replaceChildren(header, days)
     const active =
       days.querySelector<HTMLButtonElement>('button[tabindex="0"]:enabled') ??

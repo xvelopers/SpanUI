@@ -19,15 +19,36 @@ async function inlineStyles(framework, file, source) {
       "Missing stylesheet import in " + file
     )
     const escaped = css.replace(/\\|`|\$\{/g, "\\$&")
-    return source.replace(
+    source = source.replace(
       statement,
       () => "const css = /* CSS */ `\n" + escaped + "`"
     )
+    if (id === "calendar") {
+      const select = await read("styles/select.css")
+      const importSelect = 'import selectCss from "../styles/select.css?raw"'
+      assert.ok(source.includes(importSelect), "Missing Select stylesheet in " + file)
+      const escapedSelect = select.replace(/\\|`|\$\{/g, "\\$&")
+      source = source.replace(
+        importSelect,
+        () => "const selectCss = /* CSS */ `\n" + escapedSelect + "`"
+      )
+    }
+    return source
   }
   if (framework === "vue") {
     const block = '<style src="' + path + '"></style>'
     assert.ok(source.includes(block), "Missing stylesheet in " + file)
-    return source.replace(block, () => "<style>\n" + css + "</style>")
+    source = source.replace(block, () => "<style>\n" + css + "</style>")
+    if (id === "calendar") {
+      const select = await read("styles/select.css")
+      const selectBlock = '<style src="../styles/select.css"></style>'
+      assert.ok(source.includes(selectBlock), "Missing Select stylesheet in " + file)
+      source = source.replace(
+        selectBlock,
+        () => "<style>\n" + select + "</style>"
+      )
+    }
+    return source
   }
   throw Error("Missing stylesheet adapter for " + framework)
 }

@@ -271,8 +271,13 @@ const checks = {
     assert.equal(await el.locator("output").innerText(), "Completed")
   },
   async calendar(el) {
-    await el.getByRole("combobox", { name: "Year" }).selectOption("2026")
-    await el.getByRole("combobox", { name: "Month" }).selectOption("5")
+    for (const [name, value] of [["Year", "2026"], ["Month", "5"]]) {
+      const trigger = el.getByRole("combobox", { name })
+      await trigger.click()
+      await el.getByRole("listbox").locator(`[data-value="${value}"]`).click()
+      assert.equal(await trigger.getAttribute("aria-expanded"), "false")
+      assert.ok(await trigger.evaluate((node) => node === document.activeElement))
+    }
     await el.getByRole("button", { name: "Next month" }).click()
     await el.locator("[data-outside=false]").first().click()
     assert.equal(await el.locator("input").inputValue(), "2026-07-01")
@@ -281,6 +286,20 @@ const checks = {
     await el.locator("[data-trigger]").click()
     await el.locator("[aria-current=date]").click()
     assert.match(await el.locator("input").inputValue(), /^\d{4}-\d{2}-\d{2}$/)
+
+    await examplesFor(el)("time")
+    const clock = page.getByRole("button", { name: "Choose time" })
+    const panel = page.getByRole("dialog", { name: "Choose time" })
+    await clock.click()
+    await panel.getByRole("button", { name: "31", exact: true }).click()
+    await panel.getByRole("button", { name: "PM", exact: true }).click()
+    const active = panel.locator('[aria-pressed="true"]')
+    assert.deepEqual(await active.allTextContents(), ["09", "31", "PM"])
+    const highlight = await clock.evaluate((node) => getComputedStyle(node).backgroundColor)
+    assert.ok(await active.evaluateAll((nodes, color) =>
+      nodes.every((node) => getComputedStyle(node).backgroundColor === color), highlight))
+    await panel.getByRole("button", { name: "Done" }).click()
+    assert.equal(await page.locator('input[type="time"]').inputValue(), "21:31")
   },
   async tabs(el) {
     await el.getByRole("tab").first().press("ArrowRight")

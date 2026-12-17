@@ -11,3 +11,4 @@ onUnmounted(() => disconnect?.())
   <div ref="root" class="ui-calendar" data-slot="calendar"><slot /></div>
 </template>
 <style src="../styles/calendar.css"></style>
+<style src="../styles/select.css"></style>
