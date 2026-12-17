@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.5.0...cli-v0.6.0) (2026-12-17)
+
+
+### Features
+
+* **cli:** install every component with add components ([48abf28](https://github.com/xvelopers/SpanUI/commit/48abf284d643b7f714c388db8b8f9fdacf212894))
+
 ## [0.5.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.4.0...cli-v0.5.0) (2026-12-17)
 
 
