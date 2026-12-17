@@ -1,3 +1,4 @@
+import { components } from "@spanui/navigation"
 import { useFramework } from "./framework-provider"
 import { frameworks, isAdapter } from "@spanui/frameworks"
 import { CliCommand, initCommand, AddCommands } from "./cli-command"
@@ -12,9 +13,22 @@ function InstallationGuide() {
   const { framework } = useFramework()
   const { label, version, extension } = frameworks[framework]
   const html = framework === "html"
-  const file = html
-    ? "spanui/components/button.html"
-    : "src/spanui/components/button." + extension
+  const root = html ? "spanui/" : "src/spanui/"
+  const file = root + "components/button." + extension
+  const layouts = isAdapter(framework)
+  const tree = [
+    root,
+    (layouts ? "├── " : "└── ") + "components/",
+    (layouts ? "│   " : "    ") + "├── button." + extension,
+    (layouts ? "│   " : "    ") + "└── card." + extension,
+    ...(layouts
+      ? [
+          "└── layouts/",
+          "    ├── grid." + extension,
+          "    └── metric-card." + extension,
+        ]
+      : []),
+  ].join("\n")
 
   return (
     <>
@@ -35,6 +49,9 @@ function InstallationGuide() {
       <p>
         This creates <code>{file}</code> with the styles included.
       </p>
+
+      <p>Add all {components.length} components without layouts.</p>
+      <CliCommand command="npx spanui@latest add components" />
 
       <h2>3. Use it in {label}</h2>
       {html ? (
@@ -67,6 +84,36 @@ function InstallationGuide() {
         Styling an existing HTML page?{" "}
         <Link href="/docs/css">Use the CSS-only stylesheet</Link>.
       </p>
+      <h2 id="file-structure">File structure</h2>
+      <p>Try this example in a new {label} project.</p>
+      <CliCommand
+        command={
+          layouts
+            ? "npx spanui@latest add button card layout/grid layout/metric-card"
+            : "npx spanui@latest add button card"
+        }
+      />
+      <pre className="guide-snippet source-plain" data-not-typeset>
+        {tree}
+      </pre>
+      {layouts && (
+        <p>
+          Dashboard widgets live in <code>layouts/</code>. Metric Card imports
+          Card from <code>components/</code>. The CLI adds shared dependencies
+          automatically, including <code>icons.ts</code> when needed.
+        </p>
+      )}
+      <p>
+        {html ? "Keep spanui/ beside index.html. " : null}
+        Existing projects keep their <code>spanui.json</code> settings. Use{" "}
+        <code>--dry-run</code> to check paths before writing files.
+      </p>
+      <p>
+        For a theme, copy <code>spanui/</code> from the{" "}
+        <Link href={"/create?framework=" + framework}>Create ZIP</Link>{" "}
+        {html ? "beside index.html" : "into src/"}. Keep <code>theme.css</code>,{" "}
+        <code>icons/</code> and any <code>fonts/</code> together in that folder.
+      </p>
       <details className="setup-option">
         <summary>Install without the CLI</summary>
         <p>
@@ -90,18 +137,15 @@ function InstallationGuide() {
       </details>
       <details className="setup-option">
         <summary>More CLI commands</summary>
-        {isAdapter(framework) && (
+        {layouts && (
           <>
             <p>
               Add specific layouts or install all layouts and dashboard widgets.
             </p>
             <CliCommand command="npx spanui@latest add layout/grid layout/stack" />
             <CliCommand command="npx spanui@latest add layouts" />
-            <p>
-              New projects use <code>src/spanui/components/</code> and{" "}
-              <code>src/spanui/layouts/</code> by default. Existing projects
-              keep their <code>spanui.json</code> settings.
-            </p>
+            <p>Install all components, layouts and widgets together.</p>
+            <CliCommand command="npx spanui@latest add components layouts" />
           </>
         )}
         <p>List available components.</p>

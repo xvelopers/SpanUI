@@ -12,6 +12,14 @@ Run this from your project root with **Node.js 22.12+** and npm.
 npx spanui@latest add button
 ```
 
+To install every component for your framework without layouts, run this command.
+
+```bash
+npx spanui@latest add components
+```
+
+Add `--dry-run` to preview the files. Running `npx spanui@latest` alone shows help and leaves your project unchanged.
+
 SpanUI detects React, Vue, Svelte (`svelte`) and Angular (`@angular/core`) from `package.json`. If none is present, it checks for `index.html`. In an empty folder or a project with multiple frameworks, add a flag to choose the target.
 
 | Target | Default output |
@@ -114,7 +122,7 @@ npx spanui@latest add button card
 npx spanui@latest add layout/grid layout/stack
 ```
 
-To install every React or Vue layout and widget, run `npx spanui@latest add layouts`. Shared dependencies are added automatically.
+To install every React or Vue layout and widget, run `npx spanui@latest add layouts`. Shared dependencies are added automatically. To install all components, layouts and widgets together, run `npx spanui@latest add components layouts`.
 
 The example above creates these files in React. Vue uses `.vue` files.
 

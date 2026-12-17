@@ -82,6 +82,8 @@ try {
     pkg.version
   )
   console.log("PASS installed", packed.filename, packed.size, "bytes")
+  assert.match(invoke(), /spanui add components/)
+  assert.match(reject("view", "components", "-f", "react"), /one component/)
   assert.match(reject("add", "layouts", "-f", "html"), /React or Vue/)
   assert.match(reject("add", "layout/button", "-f", "react"), /Unknown layout/)
   for (const fw of ["react", "vue"]) {
@@ -105,7 +107,16 @@ try {
       /\.\.\/components\/card/
     )
     assert.ok(existsSync(local(dir + "/components/button." + ext)))
+    assert.equal(
+      invoke("add", "components", "layouts", ...opts, "--dry-run")
+        .trim()
+        .split(/\r?\n/).length,
+      componentIds.length + layoutIds.length + 1
+    )
     write(dir + "/components/card." + ext, "my edits")
+    assert.match(reject("add", "components", ...opts), /conflict/)
+    assert.match(invoke(), /spanui add components/)
+    assert.match(reject("view", "components", "-f", "react"), /one component/)
     assert.match(reject("add", "layouts", "badge", ...opts), /conflict/)
     assert.ok(!existsSync(local(dir + "/components/badge." + ext)))
     assert.match(invoke("view", "layout/grid", "-f", fw), /layouts\/grid/)
@@ -140,10 +151,14 @@ try {
       existsSync(local(root + "/components/button." + frameworks[fw].extension))
     )
     const dir = "components/" + fw
-    const args = ["add", ...componentIds, "-f", fw, "-d", dir]
+    const args = ["add", "components", "-f", fw, "-d", dir]
     invoke(...args, "--dry-run")
     assert.ok(!existsSync(local(dir)))
-    invoke(...args)
+    assert.equal(
+      invoke(...args, "button").match(/^create /gm).length,
+      componentIds.length
+    )
+    assert.ok(!existsSync(local(dir + "/layouts")))
     for (const id of componentIds) {
       assert.equal(
         read(dir + "/components/" + id + "." + frameworks[fw].extension),

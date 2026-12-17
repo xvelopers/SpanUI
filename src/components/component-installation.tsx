@@ -3,6 +3,7 @@ import { Tabs } from "@spanui/react/tabs"
 import { SegmentedControl } from "@spanui/react/segmented-control"
 import { frameworks, type Framework } from "@spanui/frameworks"
 import { splitFile } from "@spanui/layouts"
+import Link from "@/components/site-link"
 import { AddCommands } from "./cli-command"
 
 const runners = {
@@ -113,7 +114,8 @@ export function ComponentInstallation({
                 Run this in your project folder. By default, SpanUI creates{" "}
                 <code>{file}</code>.
               </>
-            )}
+            )}{" "}
+            <Link href="/docs/installation#file-structure">File structure</Link>
           </p>
         </div>
         <div role="tabpanel" hidden>

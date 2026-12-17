@@ -110,6 +110,7 @@ try {
   assert.ok(hello.capabilities.tools)
   assert.equal(hello.serverInfo.name, "spanui")
   assert.match(hello.instructions, /src\/spanui\/layouts/)
+  assert.match(hello.instructions, /add components/)
   assert.match(hello.instructions, /add layouts/)
   await send("notifications/initialized", {}, true)
   const { tools } = await send("tools/list", {})
@@ -238,6 +239,7 @@ try {
     assert.match(guide, /npx spanui@latest mcp/)
     for (const phrase of [
       "src/spanui/layouts/",
+      "add components",
       "add layout/grid",
       "add layouts",
       "Include layouts and dashboard widgets",

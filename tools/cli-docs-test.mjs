@@ -2,7 +2,9 @@ import assert from "node:assert/strict"
 import { frameworkIds, frameworks } from "../components/frameworks.ts"
 
 export async function checkCliDocs(browser, base) {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 840 } })
+  const page = await browser.newPage({
+    viewport: { width: 1080, height: 840 },
+  })
   page.setDefaultTimeout(12000)
   try {
     await page.addInitScript(() => {
@@ -75,11 +77,22 @@ export async function checkCliDocs(browser, base) {
         .getByRole("heading", { name: "3. Use it in " + label, exact: true })
         .waitFor()
       await checkAddCommands("npx spanui@latest add button", fw)
+      await copy("npx spanui@latest add components")
+      const tree = await page
+        .locator("#file-structure ~ pre")
+        .first()
+        .innerText()
+      assert.ok(tree.startsWith(fw === "html" ? "spanui/" : "src/spanui/"))
+      assert.ok(tree.includes("components/"))
+      assert.ok(tree.includes("card." + extension))
+      assert.equal(tree.includes("layouts/"), fw === "react" || fw === "vue")
       const guide = page.locator(".guide-article")
       const text = await guide.innerText()
       assert.ok(
         text.includes(
-          (fw === "html" ? "spanui/components/" : "src/spanui/components/") + "button." + extension
+          (fw === "html" ? "spanui/components/" : "src/spanui/components/") +
+            "button." +
+            extension
         )
       )
       for (const other of frameworkIds.filter((id) => id !== fw)) {

@@ -27,6 +27,7 @@ const help = [
   "  spanui search <query>         Find components and layouts by name or intent",
   "  spanui view <id>              Inspect usage and examples, or print --source",
   "  spanui add <id> [id ...]      Copy standalone files and keep local edits",
+  "  spanui add components         Install every component without layouts",
   "  spanui add layout/grid        Install a named React or Vue layout",
   "  spanui add layouts            Install all React or Vue layouts and widgets",
   "  spanui diff <id> [id ...]     Compare local files with the release using Git",
@@ -215,7 +216,8 @@ async function main() {
       dry
     )
   }
-  const index = { ...loadIndex() }
+  const components = loadIndex()
+  const index = { ...components }
   if (isAdapter(framework)) {
     for (const { slug, title, name } of layouts) {
       const base = split ? splitFile(slug) : uiFile(slug)
@@ -262,7 +264,10 @@ async function main() {
   )
   const ids = new Set()
   for (const arg of args) {
-    if (arg === "layouts" || arg.startsWith("layout/")) {
+    if (arg === "components") {
+      check(cmd !== "view", "Use view <component> for one component.")
+      for (const id of Object.keys(components)) ids.add(id)
+    } else if (arg === "layouts" || arg.startsWith("layout/")) {
       check(isAdapter(framework), "Layouts require React or Vue.")
       if (arg === "layouts") {
         check(cmd !== "view", "Use view layout/<id> for one layout.")

@@ -55,6 +55,14 @@ SpanUI detects your framework and saves the settings in `spanui.json`. This step
 npx spanui@latest add button
 ```
 
+To install every component for your framework without layouts, run this command.
+
+```bash
+npx spanui@latest add components
+```
+
+Add `--dry-run` to preview the files. Running `npx spanui@latest` alone shows help and leaves your project unchanged.
+
 This creates an editable file in your project. To preview the destination first, add `--dry-run`.
 
 New projects use `src/spanui/components/` by default, even when you skip `init`. Plain HTML uses `spanui/components/` beside `index.html`. React and Vue also support layouts and dashboard widgets in `src/spanui/layouts/`.
@@ -64,7 +72,7 @@ npx spanui@latest add button card
 npx spanui@latest add layout/grid layout/stack
 ```
 
-To install every React or Vue layout and widget, run `npx spanui@latest add layouts`. Shared dependencies are added automatically.
+To install every React or Vue layout and widget, run `npx spanui@latest add layouts`. Shared dependencies are added automatically. To install all components, layouts and widgets together, run `npx spanui@latest add components layouts`.
 
 **Upgrading from 0.4.x or earlier?** Existing `spanui.json` settings keep their folder structure. No files are moved. If you previously skipped initialization, preview the paths with `npx spanui@latest add button --dry-run`. To keep an older flat install, save your framework and original folder in `spanui.json`, for example `{"framework":"react","dir":"src/components/ui","split":false}`. For an older split install use `"dir": "src/ui"` and `"split": true`.
 
