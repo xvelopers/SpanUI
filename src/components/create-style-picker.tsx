@@ -159,7 +159,7 @@ export function StyleGallery(
       <div className="cr-styles" onKeyDown={moveFocus}>
         {matches.length === 0 && <p role="status">No matching styles</p>}
         {matches.map((style) => {
-          const id = "cr-sample-" + style
+          const id = "cr-sample-" + style.replaceAll(" ", "-")
           if ("framework" in props)
             return (
               <StyleLink

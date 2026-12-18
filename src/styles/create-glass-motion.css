@@ -1,0 +1,37 @@
+/* The editor and its component iframe share these rules. Move only the
+   wallpaper layers so neither scrolling nor the control positions change. */
+:is(#create-preview, html:root)[data-glass-motion] {
+  background-size:
+    126% 122%,
+    120% 118%,
+    130% 124%,
+    cover;
+  animation: cr-glass-drift 18s ease-in-out infinite;
+}
+:is(#create-preview, html:root)[data-glass-motion="paused"] {
+  animation-play-state: paused;
+}
+@keyframes cr-glass-drift {
+  0%,
+  100% {
+    background-position:
+      20% 30%,
+      64% 48%,
+      30% 65%,
+      center;
+  }
+  34% {
+    background-position:
+      76% 10%,
+      28% 42%,
+      65% 28%,
+      center;
+  }
+  68% {
+    background-position:
+      54% 76%,
+      46% 92%,
+      89% 78%,
+      center;
+  }
+}

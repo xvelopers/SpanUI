@@ -21,6 +21,7 @@ import { Select } from "@spanui/react/select"
 import { useFramework } from "@/components/framework-provider"
 import { copyToClipboard } from "@/components/copy-button"
 import { Overview } from "@/components/create-overview"
+import glassMotion from "@/styles/create-glass-motion.css?raw"
 import {
   bases,
   colors,
@@ -48,6 +49,8 @@ import {
   Sun,
   Moon,
   Monitor,
+  Pause,
+  Play,
   SlidersHorizontal,
   X,
   Shapes,
@@ -155,11 +158,22 @@ function FrameworkPicker() {
   )
 }
 
-function Example({ id, preset }: { id: string; preset: Preset }) {
+type Motion = "running" | "paused" | undefined
+
+function Example({
+  id,
+  preset,
+  motion,
+}: {
+  id: string
+  preset: Preset
+  motion: Motion
+}) {
   const { framework } = useFramework()
   const ref = useRef<HTMLIFrameElement>(null)
   const css =
     previewCSS(preset, "html:root") +
+    (motion ? glassMotion : "") +
     "\nhtml:root body {font-family:var(--font-sans);color:var(--foreground)}"
   function styleFrame() {
     const doc = ref.current?.contentDocument
@@ -167,10 +181,12 @@ function Example({ id, preset }: { id: string; preset: Preset }) {
     const style =
       doc.getElementById("create-theme") ?? doc.createElement("style")
     style.id = "create-theme"
-    style.textContent = css
+    if (style.textContent !== css) style.textContent = css
     if (!style.isConnected) doc.head.append(style)
+    if (motion) doc.documentElement.dataset.glassMotion = motion
+    else delete doc.documentElement.dataset.glassMotion
   }
-  useEffect(styleFrame, [css])
+  useEffect(styleFrame, [css, motion])
   return (
     <iframe
       ref={ref}
@@ -190,6 +206,19 @@ function Create() {
   const p = hydrated ? decode(search.preset) : initial
   const preview = hydrated ? (search.preview ?? "overview") : "overview"
   const [expanded, setExpanded] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  useEffect(() => {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)")
+    const followPreference = () => setPlaying(!preference.matches)
+    followPreference()
+    preference.addEventListener("change", followPreference)
+    return () => preference.removeEventListener("change", followPreference)
+  }, [])
+  const motion: Motion =
+    p.style !== "Liquid Glass" ? undefined : playing ? "running" : "paused"
+  const motionLabel = playing
+    ? "Pause background animation"
+    : "Play background animation"
   const dialog = useRef<HTMLDialogElement>(null)
   const [message, setMessage] = useState("")
   const [includeLayouts, setIncludeLayouts] = useState(true)
@@ -266,6 +295,18 @@ function Create() {
               setExpanded(false)
             }}
           />
+          {motion && (
+            <Button
+              variant="outline"
+              size="icon"
+              className="cr-motion"
+              aria-label={motionLabel}
+              title={motionLabel}
+              onClick={() => setPlaying(!playing)}
+            >
+              {playing ? <Pause /> : <Play />}
+            </Button>
+          )}
           <Button
             className="cr-mobile"
             variant="ghost"
@@ -378,16 +419,23 @@ function Create() {
         <style>
           {previewCSS(p, ":is(#create-preview, #cr-current-style)")}
         </style>
+        {motion && <style>{glassMotion}</style>}
         <div
           id="create-preview"
           ref={canvas}
+          data-glass-motion={preview === "overview" ? motion : undefined}
           data-view={preview}
           data-style={p.style}
         >
           {preview === "overview" ? (
             <Overview icons={p.icons} />
           ) : (
-            <Example key={framework + "-" + preview} id={preview} preset={p} />
+            <Example
+              key={framework + "-" + preview}
+              id={preview}
+              preset={p}
+              motion={motion}
+            />
           )}
         </div>
         <SegmentedControl

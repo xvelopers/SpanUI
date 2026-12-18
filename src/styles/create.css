@@ -34,6 +34,13 @@
   grid-template-columns: minmax(0, 1fr);
   padding-top: 0;
 }
+.cr-top:has(.cr-motion) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+.cr-top .cr-motion.ui-button {
+  --btn-height: 38px;
+}
 .cr-top .cr-preview-select {
   width: 100%;
   height: 38px;
@@ -787,6 +794,9 @@
   }
   .cr-top .cr-mobile {
     display: inline-flex;
+  }
+  .cr-top .cr-motion.ui-button {
+    --btn-height: 34px;
   }
   .cr-rail[data-expanded="false"] :is(.cr-scroll, .cr-actions) {
     display: none;

@@ -236,6 +236,53 @@ async function chooseStyle(name) {
   )
   assert.ok(await styleTrigger.evaluate((el) => document.activeElement === el))
 }
+async function checkGlassMotion() {
+  const url = base + "/create?preset=Liquid%20Glass"
+  const play = button("Play background animation")
+  const pause = button("Pause background animation")
+  const state = (el) => getComputedStyle(el).animationPlayState
+  const position = (el) => getComputedStyle(el).backgroundPosition
+  // This suite starts with reduced motion. Explicit playback is still available.
+  await page.goto(url)
+  await play.waitFor()
+  assert.equal(await preview.evaluate(state), "paused")
+  await play.click()
+  await pause.waitFor()
+  const start = await preview.evaluate(position)
+  await page.waitForFunction(
+    (start) =>
+      getComputedStyle(document.querySelector("#create-preview"))
+        .backgroundPosition !== start,
+    start
+  )
+  await pause.click()
+  await play.waitFor()
+  assert.equal(await preview.evaluate(state), "paused")
+  assert.doesNotMatch(themeCSS(decode("Liquid Glass")), /cr-glass-drift/)
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await pause.waitFor()
+  await page.goto(url + "&preview=button")
+  const frame = page.frameLocator("#create-preview iframe")
+  const root = frame.locator("html")
+  await pause.waitFor()
+  await frame.locator('html[data-glass-motion="running"]').waitFor()
+  assert.equal(await root.evaluate(state), "running")
+  await pause.click()
+  await frame.locator('html[data-glass-motion="paused"]').waitFor()
+  assert.equal(await root.evaluate(state), "paused")
+  await play.click()
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await play.waitFor()
+  await page.setViewportSize({ width: 1280, height: 840 })
+  await button("Reset theme").click()
+  await page.locator('#create-preview[data-style="Default"]').waitFor()
+  assert.equal(await page.locator(".cr-motion").count(), 0)
+  await frame.locator("html[data-glass-motion]").waitFor({ state: "detached" })
+  assert.equal(
+    await root.evaluate((el) => getComputedStyle(el).animationName),
+    "none"
+  )
+}
 async function checkStyles() {
   assert.equal(await page.locator(".cr-styles .cr-thumb").count(), 0)
   await styleTrigger.click()
@@ -347,6 +394,7 @@ async function checkStyles() {
     ["Hologram", "Exo 2", "Dark", "14px", "vue"],
     ["Gummy", "Fredoka", "Light", "17px", "html"],
     ["Leather", "Fraunces", "Dark", "10px", "react"],
+    ["Liquid Glass", "Geist", "Light", "10px", "react"],
   ]
   for (const [style, font, mode, height, framework] of styleCases) {
     const preset = decode(style)
@@ -586,6 +634,7 @@ try {
       /repeating-linear-gradient/
     )
   }
+  await checkGlassMotion()
   assert.deepEqual(errors, [])
   console.log(
     "PASS Create dashboard, shared presets, component previews and mobile settings"
