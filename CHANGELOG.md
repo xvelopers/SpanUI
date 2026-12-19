@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.6.1...cli-v0.7.0) (2026-12-18)
+
+
+### Features
+
+* **site:** add Liquid Glass theme with animated customizer previews ([4c76553](https://github.com/xvelopers/SpanUI/commit/4c76553e3b42f9eeca23c52b8f48c997a02f2a35))
+
 ## [0.6.1](https://github.com/xvelopers/SpanUI/compare/cli-v0.6.0...cli-v0.6.1) (2026-12-17)
 
 
