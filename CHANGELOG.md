@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.7.0...cli-v0.8.0) (2026-12-21)
+
+
+### Features
+
+* **site:** add URL design extraction, Breeze and Toolfolk themes ([ca0bc7e](https://github.com/xvelopers/SpanUI/commit/ca0bc7e702337e85149f17a0ac4adca0a99caf80))
+
 ## [0.7.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.6.1...cli-v0.7.0) (2026-12-18)
 
 
