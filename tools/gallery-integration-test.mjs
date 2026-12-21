@@ -169,7 +169,14 @@ try {
       fw
     )
     for (const route of ["theming", "mcp"]) {
-      await page.locator('header nav a[href="/docs/' + route + '"]').click()
+      if (route === "theming") {
+        await page.getByRole("button", { name: "Search documentation" }).click()
+        const search = page.getByRole("dialog")
+        await search.getByRole("combobox").fill("Theming")
+        await search.locator('a[href="/docs/theming"]').click()
+      } else {
+        await page.locator('header nav a[href="/docs/mcp"]').click()
+      }
       await page.waitForURL("**/docs/" + route)
       await page.reload()
       const links = [

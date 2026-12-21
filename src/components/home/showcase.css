@@ -28,6 +28,23 @@
   overflow-clip-margin: 1px;
   padding: var(--preview-padding-block) var(--preview-padding);
 }
+/* Stagger Toolfolk's card colors across the independent showcase columns. */
+.showcase[data-style="Toolfolk"] #home-preview .charts-column > .ui-card:first-child {
+  background-color: var(--card);
+}
+.showcase[data-style="Toolfolk"] #home-preview .forms-column > .ui-card:first-child {
+  background-color: var(--secondary);
+}
+.showcase[data-style="Toolfolk"] #home-preview .messages-column > .ui-card:first-child {
+  background-color: var(--toolfolk-peach);
+}
+.showcase[data-style="Toolfolk"] #home-preview .settings-column > .ui-card:first-child,
+.showcase[data-style="Toolfolk"] #home-preview .charts-column > .ui-card:nth-child(2) {
+  background-color: var(--toolfolk-mint);
+}
+.showcase[data-style="Toolfolk"] #home-preview .messages-column > .ui-card:nth-child(2) {
+  background-color: var(--toolfolk-pink);
+}
 /* Blend the panel into the page behind the examples, even in a contrasting preset. */
 .showcase-preview::before {
   --fade: clamp(12rem, 14vw, 14rem);

@@ -191,11 +191,21 @@ Open [Templates](https://spanui.com/templates) to try the Bloom Studio dashboard
 
 Edit [Bloom Studio](templates/bloom-studio) or [FoldPDF](templates/fold-pdf). The [app shells](templates/apps) for React, Angular, Svelte and HTML use local custom elements backed by the same Vue screens. The runtime is bundled. Edit the included `widgets-src` project and run `npm install` and `npm run build` inside it to rebuild the widgets. Run `npm run generate` from the repository root to package the current modular SpanUI files and build all ten previews and ZIPs. Run `npm run test:templates` to check the downloads.
 
+## Explore design systems
+
+Open [Design](https://spanui.com/design) to try a public HTTPS page or start with a study like [Stripe](https://spanui.com/design/stripe.com). Component preview shows the same interactive overview as Create with the selected theme. Switch to Website preview to inspect detected elements when available or try an illustrative brand example. Copy a color, download DESIGN.md or select Customize to edit the theme in Create. The ZIP uses the framework selected in the header.
+
+The extractor upgrades HTTP links to HTTPS, reads HTML and samples up to 16 linked stylesheets. It matches simple classes and inline styles to headings, actions and cards. It skips scripts and uses available SpanUI fonts, so responsive states and complex selectors may look different. Only the curated entries in [designs.ts](src/lib/designs.ts) get public pages and sitemap entries. Visitor results stay in the current page and are discarded on reload.
+
+The gallery and brand pages are prerendered. For live URL extraction use the included Cloudflare Worker, Vite dev server or local preview server. A static file host alone cannot serve the extraction endpoint.
+
 ## Create a theme
 
-Use [SpanUI Create](https://spanui.com/create) to try a style on the dashboard or an individual component. Start with Default, Minimal, Rounded or Compact, or try [Terminal](https://spanui.com/create?preset=Terminal), [Sketch](https://spanui.com/create?preset=Sketch), [Brutalist](https://spanui.com/create?preset=Brutalist) or [Editorial](https://spanui.com/create?preset=Editorial). Adjust colors, typography, corners and light or dark mode.
+Use [SpanUI Create](https://spanui.com/create) to try a style on the dashboard or an individual component. Start with Default, Minimal, Rounded or Compact, or try [Terminal](https://spanui.com/create?preset=Terminal), [Sketch](https://spanui.com/create?preset=Sketch), [Brutalist](https://spanui.com/create?preset=Brutalist) or [Editorial](https://spanui.com/create?preset=Editorial). Adjust colors, typography, corners and light or dark mode. Under **Advanced colors**, choose a background, card, border, text, muted text or primary button text color. Custom colors apply in both modes and travel with shared presets, copied CSS and ZIPs. Choose **Auto** to restore automatic button text contrast.
 
 Click the style preview in the sidebar to browse large thumbnails. On mobile, open **Customize** first. Search for “game” to compare Adventure, Fantasy, Racing, Pixel, Woodland, Hologram and Gummy. Pick a thumbnail to apply the style, or use the left and right arrow keys on the sidebar preview to cycle through styles.
+
+Try [Toolfolk](https://spanui.com/create?preset=Toolfolk) for cream backgrounds, pastel cards, orange buttons and offset shadows. The ZIP includes DM Sans for text and Bricolage Grotesque for headings. Load both fonts when copying only the CSS. Choosing a different font replaces both.
 
 Try [Origami](https://spanui.com/create?preset=Origami) for paper folds or [Ticket](https://spanui.com/create?preset=Ticket) for perforated edges. For tactile controls, try [Studio](https://spanui.com/create?preset=Studio), [Aqua](https://spanui.com/create?preset=Aqua) or [Leather](https://spanui.com/create?preset=Leather).
 

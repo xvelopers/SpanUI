@@ -382,12 +382,11 @@ export async function checkHomepage(page, base) {
     .getByRole("button", { name: /Switch framework, currently Vue/ })
     .waitFor()
   await button("Menu").click()
+  const mobile = page.locator("#site-menu")
+  await mobile.getByRole("link", { name: "Docs", exact: true }).waitFor()
   assert.equal(
-    await page
-      .locator("#site-menu")
-      .getByRole("link", { name: "Charts" })
-      .getAttribute("href"),
-    "/docs/components/vue/chart"
+    await mobile.getByRole("link", { name: /^(Charts|Theming)$/ }).count(),
+    0
   )
   await page.keyboard.press("Escape")
   await switchFramework("React")
@@ -409,16 +408,21 @@ export async function checkHomepage(page, base) {
     "Components",
     "Blocks",
     "Templates",
-    "Charts",
-    "Theming",
+    "Design",
     "MCP",
     "Blog",
   ])
-  await nav.getByRole("link", { name: "Theming" }).click()
+  await nav.getByRole("link", { name: "Docs" }).click()
+  const docs = page.getByRole("navigation", {
+    name: "Documentation",
+    exact: true,
+  })
+  await docs.getByRole("link", { name: "Theming" }).click()
   await page.waitForURL(base + "/docs/theming")
   await switchFramework("Vue")
   assert.equal(page.url(), base + "/docs/theming")
-  await nav.getByRole("link", { name: "Charts" }).click()
+  await docs.getByRole("button", { name: "Data Display", exact: true }).click()
+  await docs.getByRole("link", { name: "Chart", exact: true }).click()
   await page.waitForURL(base + "/docs/components/vue/chart")
   await switchFramework("React")
   await page.waitForURL(base + "/docs/components/react/chart")

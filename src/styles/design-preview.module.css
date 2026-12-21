@@ -1,0 +1,322 @@
+.shell:global(.ui-tabs) {
+  gap: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.shell {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.bar,
+.inspect,
+.window header,
+.range,
+.row,
+.window footer,
+.actions,
+.tiles {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  padding: 10px 14px;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.bar span {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  margin-left: auto;
+}
+.bar button,
+.stage button {
+  cursor: pointer;
+}
+.headline,
+.intro,
+.row,
+.tile {
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.shell .bar button {
+  padding-inline: 12px;
+  height: 32px;
+}
+.stage {
+  isolation: isolate;
+  container-type: inline-size;
+}
+.stage :global(.cr-grid) {
+  padding: clamp(14px, 3cqw, 38px);
+}
+.hero,
+.canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(28px, 5cqw, 60px) clamp(14px, 4cqw, 48px);
+  background: color-mix(in srgb, var(--muted) 55%, var(--background));
+}
+.headline {
+  max-width: 16em;
+  text-wrap: balance;
+  letter-spacing: -0.054em;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.intro {
+  color: var(--muted-foreground);
+  line-height: 1.45;
+  max-width: 38em;
+  margin-top: 18px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.headline:hover,
+.intro:hover {
+  outline: 1px dashed var(--muted-foreground);
+  outline-offset: 4px;
+}
+.tiles,
+.actions {
+  gap: clamp(10px, 1.3cqw, 16px);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 32px;
+}
+.tile {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+  padding: 16px 8px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 9px;
+  min-height: 110px;
+  width: clamp(98px, 13cqw, 138px);
+  box-shadow: 0 2px 6px #00000005;
+  overflow-wrap: anywhere;
+  transition: box-shadow 0.16s;
+}
+.tile:is(:hover, [aria-pressed="true"]) {
+  box-shadow: 0 0 0 2px var(--foreground);
+}
+.actions :global(.ui-button) {
+  font-size: inherit;
+  font-weight: 600;
+  padding-inline: clamp(15px, 2.4cqw, 30px);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.inspect {
+  justify-content: space-between;
+  padding: 15px 20px;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+.inspect strong {
+  font-weight: 550;
+  color: var(--foreground);
+}
+.canvas {
+  background:
+    radial-gradient(
+      ellipse at 50% 110%,
+      color-mix(in srgb, var(--primary) 12%, transparent),
+      transparent 82%
+    ),
+    var(--muted);
+}
+.window {
+  width: min(100%, 660px);
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: left;
+  overflow: hidden;
+  box-shadow:
+    0 8px 26px #0000000a,
+    0 1px 3px #00000008;
+}
+.window header,
+.row,
+.window footer {
+  padding: 17px clamp(14px, 3cqw, 26px);
+  gap: 10px;
+  font-size: 14px;
+}
+.window header {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.window header > :last-child,
+.row span {
+  margin-left: auto;
+}
+.window header svg,
+.window header i {
+  flex-shrink: 0;
+}
+.window header i {
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 3px);
+}
+.window header i:after {
+  display: none;
+}
+.row,
+.window footer,
+.chart {
+  border-top: 1px solid var(--border);
+}
+.row {
+  width: 100%;
+  text-align: left;
+}
+.row b {
+  font-weight: 500;
+}
+.row[aria-pressed="true"],
+.row:hover {
+  background: var(--accent);
+}
+.row svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.row span,
+.window footer,
+.chart small,
+.chart div {
+  font-weight: 450;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.row i {
+  background: repeating-radial-gradient(
+    circle at 80% 75%,
+    #ecabed,
+    #ff6659 17%,
+    #7436a8 40%,
+    #17182a 60%
+  );
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 6px;
+}
+.row:nth-child(3) i {
+  filter: hue-rotate(70deg);
+}
+.row:nth-child(4) i {
+  filter: hue-rotate(175deg);
+}
+.window[data-brand="Notion"] header {
+  font-size: 23px;
+  padding-block: 28px;
+}
+.window[data-brand="Vercel"] .row b {
+  font-family: var(--font-mono);
+}
+.window[data-brand="Linear"] .row {
+  padding-block: 14px;
+}
+.chart {
+  padding: 24px;
+}
+.chart strong {
+  display: block;
+  font-size: clamp(24px, 4cqw, 36px);
+  letter-spacing: -0.04em;
+}
+.chart strong span {
+  font-size: 13px;
+  color: light-dark(#087555, #68ddbc);
+  background: light-dark(#e2f8f2, #15382f);
+  padding: 4px 7px;
+  letter-spacing: 0;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+.chart svg {
+  width: 100%;
+  height: 130px;
+  margin: 12px auto;
+  background: repeating-linear-gradient(transparent 0 31px, var(--border) 32px);
+}
+.chart div {
+  display: flex;
+  justify-content: space-between;
+}
+@media (max-width: 680px) {
+  .bar span {
+    display: none;
+  }
+  .bar {
+    padding: 8px;
+  }
+  .shell .bar [role="tablist"] {
+    width: 100%;
+  }
+  .shell .bar button {
+    font-size: clamp(12px, 3.4vw, 14px);
+    padding-inline: 4px;
+    height: 36px;
+  }
+}
+@container (max-width:560px) {
+  .tiles,
+  .actions {
+    margin-top: 22px;
+  }
+  .tile {
+    width: clamp(80px, 26cqw, 110px);
+    min-height: 86px;
+    font-size: 12px;
+    gap: 6px;
+    padding: 10px 4px;
+  }
+  .tile svg {
+    width: 23px;
+  }
+  .window header {
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  .row {
+    font-size: 13px;
+  }
+  .row span {
+    font-size: 11px;
+  }
+  .range button {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+  .window header > svg {
+    width: 18px;
+  }
+  .hero .actions :global(.ui-button) {
+    width: 100%;
+  }
+  .actions {
+    width: 100%;
+  }
+  .inspect {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+}

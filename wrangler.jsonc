@@ -15,6 +15,11 @@
   ],
   "ratelimits": [
     {
+      "name": "DESIGN_LIMIT",
+      "namespace_id": "186722",
+      "simple": { "limit": 10, "period": 60 }
+    },
+    {
       "name": "MCP_LIMIT",
       "namespace_id": "186721",
       "simple": { "limit": 120, "period": 60 }

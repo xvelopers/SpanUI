@@ -62,6 +62,15 @@ export const bases = {
     "#181820",
     "#b9b8cb",
   ],
+  Cream: [
+    "#171512",
+    "#494139",
+    "#fffaf0",
+    "#372e25",
+    "#29231d",
+    "#171512",
+    "#e1d8cc",
+  ],
 }
 export const colors = {
   Neutral: ["#171717", "#fafafa"],
@@ -101,6 +110,8 @@ export const fontFallbacks = {
   "Exo 2": "system-ui, sans-serif",
   Figtree: "system-ui, sans-serif",
   "Pixelify Sans": "ui-monospace, monospace",
+  "DM Sans": "Arial, sans-serif",
+  "Bricolage Grotesque": "Arial, sans-serif",
   System: "system-ui, sans-serif",
 }
 export const fonts = keys(fontFallbacks)
@@ -110,6 +121,8 @@ const weightRanges: Partial<Record<(typeof fonts)[number], string>> = {
   Cinzel: "400 900",
   Figtree: "300 900",
   "Pixelify Sans": "400 700",
+  "DM Sans": "100 1000",
+  "Bricolage Grotesque": "200 800",
 }
 export function fontWeights(font: (typeof fonts)[number]) {
   return weightRanges[font] ?? "100 900"
@@ -120,7 +133,40 @@ export function fontAsset(font: keyof typeof fontFallbacks) {
 export const iconSets = ["Lucide", "Tabler"] as const
 export const modes = ["Light", "Dark", "System"] as const
 type Color = keyof typeof colors | `#${string}`
+// Order is part of the shared preset format.
+export const advancedColors = [
+  "background",
+  "foreground",
+  "muted-foreground",
+  "primary-foreground",
+  "border",
+  "card",
+] as const
+export type AdvancedColor = (typeof advancedColors)[number]
 export type ThemeOptions = {
+  overrides?: Partial<Record<AdvancedColor, string>>
+  imported?: {
+    mode: "Light" | "Dark"
+    background?: string
+    foreground?: string
+    muted?: string
+    surface?: string
+    border?: string
+    ink?: string
+    cardRadius?: number
+    buttonRadius?: number
+    controlRadius?: number
+    menu?: {
+      radius?: number
+      padding?: number
+      itemRadius?: number
+      itemHeight?: number
+      background?: string
+      foreground?: string
+      hover?: string
+    }
+    height?: number
+  }
   base: keyof typeof bases
   primary: Color
   chart: Color | "Auto"
@@ -250,7 +296,11 @@ export type StyleDefinition = {
   defaults: Partial<
     Pick<ThemeOptions, "base" | "primary" | "font" | "radius" | "mode">
   >
+  headingFont?: ThemeOptions["font"]
   tokens?: LayoutTokens
   previewBackground?: string
-  rules?: (targets: ReturnType<typeof selectors>) => string
+  rules?: (
+    targets: ReturnType<typeof selectors>,
+    preset: ThemeOptions
+  ) => string
 }

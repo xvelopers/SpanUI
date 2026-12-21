@@ -32,8 +32,13 @@ export function SpanUIHeader() {
     { href: "/standalone/" + framework, title: "Components" },
     { href: blocksPath(adapter), title: "Blocks" },
     { title: "Templates", href: "/templates" },
-    { title: "Charts", href: "/docs/components/" + framework + "/chart" },
-    { href: "/docs/theming", title: "Theming" },
+    { title: "Design", href: "/design" },
+    {
+      title: "Charts",
+      href: "/docs/components/" + framework + "/chart",
+      searchOnly: true,
+    },
+    { href: "/docs/theming", title: "Theming", searchOnly: true },
     { href: "/docs/mcp", title: "MCP" },
     { href: "/blog", title: "Blog" },
   ]
@@ -43,19 +48,23 @@ export function SpanUIHeader() {
     href: "/docs/components/" + framework + "/" + name,
   }))
 
-  const menuLinks = pages.map(({ href, title }) => {
+  const menuLinks = pages.map(({ href, title, searchOnly }) => {
+    if (searchOnly) return null
     const active =
       path === href ||
+      (title === "Design" && path.startsWith("/design/")) ||
       (title === "Docs" &&
-        /^\/docs\/(hooks|composables|utilities|layouts|forms)\//.test(path)) ||
+        (path === "/docs/theming" ||
+          /^\/docs\/(hooks|composables|utilities|layouts|forms)\//.test(
+            path
+          ))) ||
       (title === "Blog" &&
         (path.startsWith("/blog/") ||
           Object.values(comparisons).some((item) => item.href === path))) ||
       (title === "Blocks" &&
         (path.startsWith("/blocks/") || path.startsWith(examples + "/"))) ||
       (title === "Components" &&
-        ((path.startsWith("/docs/components") && !path.endsWith("/chart")) ||
-          path === examples))
+        (path.startsWith("/docs/components") || path === examples))
 
     return (
       <Link

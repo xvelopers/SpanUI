@@ -1,4 +1,5 @@
 import { serveMcp } from "./mcp-http.mjs"
+import { designApi } from "./design-api.mjs"
 import { aliases, sitePaths } from "../src/lib/paths.ts"
 
 import {
@@ -22,6 +23,7 @@ export default {
     }
     const path = url.pathname.replace(/\/$/, "") || "/"
     if (path === "/mcp") return serveMcp(request, env)
+    if (path === "/api/extract-theme") return designApi(request, fetch, env.DESIGN_LIMIT)
     const target = redirects.get(path)
     if (target) {
       url.pathname = target

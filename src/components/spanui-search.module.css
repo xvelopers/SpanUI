@@ -21,7 +21,7 @@
 .trigger > :where(:not(:last-child)) {
   display: none;
 }
-@media (max-width: 1279px) {
+@media (max-width: 1365px) {
   .trigger {
     width: 160px;
   }

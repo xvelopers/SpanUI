@@ -153,9 +153,9 @@
     display: none;
   }
 }
-@media (64rem <= width < 68rem) {
+@media (64rem <= width < 75rem) {
   .site-nav-link {
-    padding-inline: 0.5rem;
+    padding-inline: 0.3rem;
   }
 }
 @media (min-width: 80rem) {

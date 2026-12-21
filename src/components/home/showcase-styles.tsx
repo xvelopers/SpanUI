@@ -27,6 +27,8 @@ import {
   Ticket,
   Trees,
   Waves,
+  Wind,
+  Wrench,
   Zap,
   type LucideIcon,
 } from "lucide-react"
@@ -73,6 +75,8 @@ const marks: Record<Style, [LucideIcon, string, string]> = {
   Gummy: [Candy, "#a4108f", "#ffdaff"],
   Leather: [BriefcaseBusiness, "#ffdda4", "#723e27"],
   "Liquid Glass": [Waves, "#124ece", "#c5e7ff"],
+  Toolfolk: [Wrench, "#171512", "#ff601f"],
+  Breeze: [Wind, "#bd3616", "#ffe4da"],
 }
 
 function Mark({ name }: { name: Style }) {

@@ -89,10 +89,20 @@ async function checkZip(framework, expected) {
   const font = "fonts/" + fontAsset(expected.font) + ".woff2"
   assert.equal(
     strFromU8(files["spanui/theme.css"]),
-    themeCSS(preset, ":root", font)
+    themeCSS(preset, ":root", (face) => "fonts/" + fontAsset(face) + ".woff2")
   )
   assert.ok(files["spanui/" + font].length > 10000)
   assert.ok(files["spanui/fonts/LICENSE.txt"].length > 100)
+  if (preset.style === "Toolfolk" || preset.style === "Breeze") {
+    assert.ok(files["spanui/fonts/bricolage-grotesque.woff2"].length > 10000)
+    assert.ok(
+      files["spanui/fonts/bricolage-grotesque-license.txt"].length > 100
+    )
+    assert.match(
+      strFromU8(files["spanui/theme.css"]),
+      /url\("fonts\/bricolage-grotesque.woff2"\)/
+    )
+  }
   assert.ok(
     files["spanui/icons/wallet.svg"] &&
       files["spanui/icons/LICENSE.txt"] &&
@@ -345,9 +355,11 @@ async function checkStyles() {
     "Gummy",
   ])
   await search.fill("paper")
-  assert.deepEqual(await styleNames(), ["Origami", "Ticket"])
+  assert.deepEqual(await styleNames(), ["Origami", "Ticket", "Toolfolk"])
   await search.fill("audio")
   assert.deepEqual(await styleNames(), ["Studio"])
+  await search.fill("pricekit")
+  assert.deepEqual(await styleNames(), ["Breeze"])
   await search.fill("no matches")
   await page.getByText("No matching styles").waitFor()
   await search.fill("")
@@ -395,6 +407,8 @@ async function checkStyles() {
     ["Gummy", "Fredoka", "Light", "17px", "html"],
     ["Leather", "Fraunces", "Dark", "10px", "react"],
     ["Liquid Glass", "Geist", "Light", "10px", "react"],
+    ["Toolfolk", "DM Sans", "Light", "12px", "react"],
+    ["Breeze", "DM Sans", "Light", "10px", "react"],
   ]
   for (const [style, font, mode, height, framework] of styleCases) {
     const preset = decode(style)
@@ -418,19 +432,77 @@ async function checkStyles() {
         )
       }, font)
     )
+    if (style === "Breeze") {
+      const report = button("View report", preview)
+      const appearance = (el) => {
+        const s = getComputedStyle(el)
+        return [s.backgroundColor, s.color, s.height, s.borderRadius, s.boxShadow, s.transform]
+      }
+      await page.mouse.move(0, 0)
+      const [fill, ink, height, radius, shadow] = await report.evaluate(appearance)
+      assert.equal(fill, "rgb(253, 91, 54)")
+      assert.equal(ink, "rgb(255, 255, 255)")
+      assert.equal(height, "42px")
+      assert.equal(radius, "9px")
+      assert.match(shadow, /inset/)
+      assert.match(shadow, /0px 2px 3px/)
+      await report.hover()
+      assert.notEqual((await report.evaluate(appearance))[0], fill)
+      await page.mouse.down()
+      assert.equal((await report.evaluate(appearance))[5], "matrix(1, 0, 0, 1, 0, 1)")
+      await page.mouse.move(0, 0)
+      await page.mouse.up()
+      assert.doesNotMatch(themeCSS({ ...preset, font: "System" }), /DM Sans|Bricolage/)
+      assert.match(themeCSS({ ...preset, primary: "#fff000" }), /--primary-foreground: light-dark\(#000000, #000000\)/)
+    }
+    if (style === "Toolfolk") {
+      const title = preview.getByRole("heading", { name: "Payout settings" })
+      assert.ok(
+        await title.evaluate(async (el) => {
+          const css = getComputedStyle(el)
+          return (
+            css.fontFamily.includes("Bricolage Grotesque") &&
+            css.fontWeight === "800" &&
+            (await document.fonts.load('800 22px "Bricolage Grotesque"'))
+              .length > 0
+          )
+        })
+      )
+      assert.equal(
+        (await preview.evaluate(backdrop)).backgroundColor,
+        "rgb(255, 250, 240)"
+      )
+      assert.equal(
+        (await button("View report").evaluate(backdrop)).backgroundColor,
+        "rgb(255, 96, 31)"
+      )
+      const slider = preview.getByRole("slider")
+      await slider.press("Home")
+      assert.equal(await slider.inputValue(), "50")
+      assert.equal(
+        await slider.evaluate((el) => getComputedStyle(el).outlineColor),
+        "rgb(9, 95, 191)"
+      )
+      assert.doesNotMatch(
+        themeCSS({ ...preset, font: "System" }),
+        /DM Sans|Bricolage/
+      )
+    }
     await page.locator(".cr-code").click()
-    await modal
-      .getByRole("radio", { name: frameworks[framework].label, exact: true })
-      .check()
-    await button("Copy CSS", modal).click()
-    assert.equal(await page.evaluate(() => window.lastCopy), themeCSS(preset))
-    if (framework === "react" || framework === "vue") {
-      const option = modal.getByRole("checkbox", { name: /Include layouts/ })
-      assert.equal(await option.isChecked(), true)
-      await option.uncheck()
-      await checkZip(framework, preset)
-      await option.check()
-    } else await checkZip(framework, preset)
+    for (const id of ["Toolfolk", "Breeze"].includes(style) ? frameworkIds : [framework]) {
+      await modal
+        .getByRole("radio", { name: frameworks[id].label, exact: true })
+        .check()
+      await button("Copy CSS", modal).click()
+      assert.equal(await page.evaluate(() => window.lastCopy), themeCSS(preset))
+      if (id === "react" || id === "vue") {
+        const option = modal.getByRole("checkbox", { name: /Include layouts/ })
+        assert.equal(await option.isChecked(), true)
+        await option.uncheck()
+        await checkZip(id, preset)
+        await option.check()
+      } else await checkZip(id, preset)
+    }
     await button("Close", modal).click()
   }
   await button("Reset theme").click()
@@ -590,6 +662,67 @@ try {
           document.querySelector("#create-preview").clientWidth
     )
   )
+  for (const framework of ["react", "vue"]) {
+    const show = async (demo) => {
+      await page.goto(
+        base + `/create?preset=Breeze&preview=${demo}&framework=${framework}`
+      )
+      const frame = page.frameLocator("#create-preview iframe")
+      await frame.locator("style#create-theme").waitFor({ state: "attached" })
+      return frame
+    }
+    const table = await show("data-table")
+    await table.locator("th button").first().click()
+    await table.locator('th[aria-sort="ascending"]').waitFor()
+    const row = table.locator("tbody tr:visible").first()
+    const box = row.locator(".ui-checkbox")
+    await box.check()
+    await page.mouse.move(0, 0)
+    assert.equal(await box.evaluate((el) => el.offsetWidth), 18)
+    assert.equal(
+      await table
+        .locator(".ui-table")
+        .evaluate((el) => getComputedStyle(el).borderRadius),
+      "14px"
+    )
+    const background = (el) => getComputedStyle(el).backgroundColor
+    const selected = await row.evaluate(background)
+    await box.uncheck()
+    await page.mouse.move(0, 0)
+    assert.notEqual(await row.evaluate(background), selected)
+
+    const calendar = await show("calendar")
+    const day = calendar.locator('[data-days] button[aria-pressed="true"]')
+    await day.waitFor()
+    const original = await day.textContent()
+    await day.press("ArrowRight")
+    await calendar.locator("[data-days] button:focus").press("Enter")
+    assert.notEqual(await day.textContent(), original)
+    assert.equal(await day.evaluate((el) => el.offsetHeight), 32)
+    assert.equal(
+      await day.evaluate((el) => getComputedStyle(el).borderColor),
+      "rgb(253, 91, 54)"
+    )
+
+    const sidebar = await show("sidebar")
+    const nav = sidebar.locator(".ui-sidebar nav")
+    assert.ok(await nav.evaluate((el) => el.scrollHeight <= el.clientHeight))
+    await sidebar.locator(".ui-sidebar [data-trigger]").click()
+    await sidebar.locator('.ui-sidebar[data-collapsed="true"]').waitFor()
+
+    const dialog = await show("dialog")
+    await button("Open Dialog", dialog).click()
+    const panel = dialog.locator(".ui-dialog-panel[open]")
+    await panel.waitFor()
+    assert.ok(
+      await panel.evaluate((el) => {
+        const footer = el.querySelector("footer")
+        return footer.offsetWidth === el.clientWidth && el.scrollWidth === el.clientWidth
+      })
+    )
+    await page.keyboard.press("Escape")
+    await panel.waitFor({ state: "hidden" })
+  }
   for (const framework of frameworkIds) {
     await page.goto(
       base + "/create?preset=Comic&preview=button-group&framework=" + framework,

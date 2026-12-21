@@ -1,5 +1,6 @@
 // Local verification uses only the deployable static directory.
 import { createServer } from "node:http"
+import { localDesign } from "./design-local.mjs"
 import { statSync, readFileSync, createReadStream, readdirSync } from "node:fs"
 import { extname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -50,6 +51,7 @@ const types = {
 createServer((req, res) => {
   const url = new URL(req.url, "http://127.0.0.1")
   const path = url.pathname.replace(/\/$/, "") || "/"
+  if (path === "/api/extract-theme") return localDesign(req, res)
   if (redirects.has(path)) {
     res.writeHead(307, { Location: redirects.get(path) + url.search })
     return res.end()

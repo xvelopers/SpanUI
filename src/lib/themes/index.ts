@@ -23,6 +23,8 @@ import { Hologram } from "./styles/hologram.ts"
 import { Gummy } from "./styles/gummy.ts"
 import { Leather } from "./styles/leather.ts"
 import { LiquidGlass } from "./styles/liquid-glass.ts"
+import { Toolfolk } from "./styles/toolfolk.ts"
+import { Breeze } from "./styles/breeze.ts"
 
 // Registry keys are the public names in saved links. Order also controls the picker.
 export const styleRegistry = {
@@ -50,6 +52,8 @@ export const styleRegistry = {
   Gummy,
   Leather,
   "Liquid Glass": LiquidGlass,
+  Toolfolk,
+  Breeze,
 }
 export const styles = keys(styleRegistry)
 export type Preset = ThemeOptions & { style: keyof typeof styleRegistry }

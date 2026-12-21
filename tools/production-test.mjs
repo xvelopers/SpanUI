@@ -12,6 +12,7 @@ import { loadEnv } from "vite"
 import { chromium } from "playwright-core"
 import { checkHomepage } from "./homepage-test.mjs"
 import { checkBlog } from "./blog-test.mjs"
+import { checkDesign } from "./design-test.mjs"
 import { checkComparisons } from "./comparisons-test.mjs"
 
 const app = fileURLToPath(new URL("../", import.meta.url))
@@ -55,6 +56,7 @@ try {
   page.on("pageerror", (error) => errors.push(error.message))
   await checkAnalytics(browser, base)
   await checkCliDocs(browser, base)
+  await checkDesign(browser, base)
   await checkHomepage(page, base)
   await checkComparisons(page, base)
   await checkBlog(browser, base)

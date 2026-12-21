@@ -1,4 +1,5 @@
 import { blogPaths } from "./blog.ts"
+import { designs } from "./designs.ts"
 import {
   frameworkIds,
   defaultFramework,
@@ -21,6 +22,8 @@ export function sitePaths() {
   const paths = [
     "/",
     "/create",
+    "/design",
+    ...designs.map(({domain})=>"/design/"+domain),
     "/templates",
     "/blog",
     ...blogPaths.map(({href})=>href),

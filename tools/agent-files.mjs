@@ -100,6 +100,7 @@ export async function publishGuides(index, folder) {
         ") · Use framework " +
         fw
     ),
+    "- [Website design system extractor](/design) matches colors, fonts and spacing from public HTML and CSS. Explore brand studies, download DESIGN.md or select Customize to edit the theme in Create.",
     "- [SpanUI Create](/create) previews themes. Pick a framework, customize colors, fonts and corners, then share a preset link or export theme CSS and a ZIP from Get Code.",
     "- [Color Picker](/docs/components/html/color-picker) supports HEX, RGB, opacity, presets and a native option. HTML uses data-variant for circle, swatch and inline. React and Vue use the variant prop.",
     "",

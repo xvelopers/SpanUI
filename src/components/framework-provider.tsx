@@ -39,6 +39,8 @@ export function FrameworkProvider({ children }: { children: ReactNode }) {
   const shared =
     path === "/" ||
     path === "/templates" ||
+    path === "/design" ||
+    path.startsWith("/design/") ||
     path === "/blog" ||
     path.startsWith("/blog/") ||
     path === comparisons.modest.href ||

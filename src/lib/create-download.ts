@@ -1,7 +1,13 @@
 import { strToU8, unzipSync, zipSync } from "fflate"
 import { isAdapter, frameworks, type Framework } from "@spanui/frameworks"
 import { components } from "@spanui/navigation"
-import { fontAsset, themeCSS, type Preset } from "./create-theme"
+import {
+  fontAsset,
+  fontPath,
+  themeCSS,
+  themeFonts,
+  type Preset,
+} from "./create-theme"
 import { appFile, buttonExample, themeSetup } from "./theme-setup"
 
 async function asset(path: string) {
@@ -34,17 +40,18 @@ export async function download(
     ...unzipSync(icons),
     ...(layouts ? unzipSync(layouts) : {}),
   }
-  let fontUrl = ""
-  const name = fontAsset(p.font)
-  if (name) {
-    fontUrl = "fonts/" + name + ".woff2"
-    files[fontUrl] = await asset(
-      "/standalone/" + name + "-latin-wght-normal.woff2"
-    )
-    files["fonts/LICENSE.txt"] = await asset(
-      "/standalone/" + name + "-license.txt"
-    )
-  }
+  const fontUrl = (font: Preset["font"]) =>
+    "fonts/" + fontAsset(font) + ".woff2"
+  await Promise.all(
+    themeFonts(p).map(async (font, index) => {
+      const name = fontAsset(font)
+      const licenseName = index ? name + "-license.txt" : "LICENSE.txt"
+      files[fontUrl(font)] = await asset(fontPath(font))
+      files["fonts/" + licenseName] = await asset(
+        "/standalone/" + name + "-license.txt"
+      )
+    })
+  )
   files["theme.css"] = strToU8(themeCSS(p, ":root", fontUrl))
   for (const [path, data] of Object.entries(files)) {
     files["spanui/" + path] = data

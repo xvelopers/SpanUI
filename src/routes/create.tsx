@@ -20,6 +20,7 @@ import { SegmentedControl } from "@spanui/react/segmented-control"
 import { Select } from "@spanui/react/select"
 import { useFramework } from "@/components/framework-provider"
 import { copyToClipboard } from "@/components/copy-button"
+import { AdvancedColors } from "@/components/create-advanced-colors"
 import { Overview } from "@/components/create-overview"
 import glassMotion from "@/styles/create-glass-motion.css?raw"
 import {
@@ -36,6 +37,7 @@ import {
   shuffle,
   previewCSS,
   themeCSS,
+  themeFonts,
   palette,
   type Preset,
 } from "@/lib/create-theme"
@@ -215,7 +217,11 @@ function Create() {
     return () => preference.removeEventListener("change", followPreference)
   }, [])
   const motion: Motion =
-    p.style !== "Liquid Glass" ? undefined : playing ? "running" : "paused"
+    p.style !== "Liquid Glass" || p.overrides?.background
+      ? undefined
+      : playing
+        ? "running"
+        : "paused"
   const motionLabel = playing
     ? "Pause background animation"
     : "Play background animation"
@@ -235,6 +241,21 @@ function Create() {
   }, [message])
   function update(patch: Partial<Preset>, target = preview) {
     const next = { ...p, ...patch }
+    if (patch.style || patch.base) next.imported = patch.imported
+    if (next.imported && patch.primary)
+      next.imported = { ...next.imported, ink: undefined }
+    if (next.imported && patch.radius)
+      next.imported = {
+        ...next.imported,
+        buttonRadius: undefined,
+        cardRadius: undefined,
+        controlRadius: undefined,
+        menu: next.imported.menu && {
+          ...next.imported.menu,
+          radius: undefined,
+          itemRadius: undefined,
+        },
+      }
     void navigate({
       replace: true,
       resetScroll: false,
@@ -272,6 +293,7 @@ function Create() {
     }
   }
   const css = themeCSS(p)
+  const fontNames = themeFonts(p).join(" and ")
   const baseColor = (value: Preset["base"]) => bases[value][6]
   const accentColor = (value: Preset["primary"]) =>
     palette(value)[p.mode === "Dark" ? 1 : 0]
@@ -348,6 +370,7 @@ function Create() {
               change={(chart) => update({ chart })}
             />
           </div>
+          <AdvancedColors preset={p} update={update} />
           <div className="cr-group">
             <Choice
               label="Font"
@@ -385,7 +408,7 @@ function Create() {
           <Button
             variant="outline"
             aria-label="Shuffle theme"
-            onClick={() => update(shuffle(p.mode))}
+            onClick={() => update({ ...shuffle(p.mode), overrides: undefined })}
           >
             <Shuffle /> Shuffle
           </Button>
@@ -394,7 +417,7 @@ function Create() {
             size="icon"
             aria-label="Reset theme"
             title="Reset theme"
-            onClick={() => update(initial)}
+            onClick={() => update({ ...initial, overrides: undefined })}
           >
             <RotateCcw />
           </Button>
@@ -417,7 +440,7 @@ function Create() {
       </aside>
       <div className="cr-stage">
         <style>
-          {previewCSS(p, ":is(#create-preview, #cr-current-style)")}
+          {previewCSS(p, ":is(#create-preview, #cr-current-style, #cr-colors)")}
         </style>
         {motion && <style>{glassMotion}</style>}
         <div
@@ -488,7 +511,7 @@ function Create() {
           <p>
             Download all {components.length} {frameworks[framework].label}{" "}
             components with theme.css
-            {p.font === "System" ? "" : ", " + p.font + " font files"} and the{" "}
+            {!fontNames ? "" : ", " + fontNames + " font files"} and the{" "}
             {p.icons} icons from the overview.
           </p>
           {isAdapter(framework) && (
@@ -520,9 +543,9 @@ function Create() {
               : "Copy spanui/ into src/ and import ./spanui/theme.css in " +
                 themeSetup[framework].entry +
                 "."}
-            {p.font !== "System"
+            {fontNames
               ? " If you copy only the CSS, load " +
-                p.font +
+                fontNames +
                 " in your project."
               : ""}
           </p>
