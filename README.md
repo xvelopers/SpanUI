@@ -37,6 +37,12 @@
   <a href="./LICENSE.md">MIT license</a>
 </p>
 
+<div align="center">
+
+[![Sponsor this project](https://pricekit.link/github/cafe/4cf24e.svg?text=Sponsor+this+project&color=10845f&motion=1)](https://pricekit.link/4cf24e)
+
+</div>
+
 ## Installation
 
 Open a terminal in your project folder. You’ll need **Node.js 22.12 or later** and **npm**. You can also [copy components without the CLI](#install-without-the-cli).
