@@ -7,6 +7,7 @@ import { createHash } from "node:crypto"
 import assert from "node:assert/strict"
 import { writeFile } from "node:fs/promises"
 import { basename, posix } from "node:path"
+import { transformSync } from "@babel/core"
 import { compileScript, compileTemplate, parse } from "@vue/compiler-sfc"
 import { build, transform } from "esbuild"
 import { strToU8, zipSync } from "fflate"
@@ -156,13 +157,32 @@ export function createExports(
         inlineTemplate: true,
         genDefaultAs: name,
       })
+      // The parent SFC compiler will emit its own _defineComponent, _openBlock,
+      // and hoists. Rename bindings and their references before embedding.
+      const { code } = transformSync(dep.content, {
+        babelrc: false,
+        configFile: false,
+        parserOpts: { plugins: ["typescript"] },
+        plugins: [
+          () => ({
+            visitor: {
+              Program({ scope }) {
+                for (const binding of Object.keys(scope.bindings)) {
+                  if (binding.startsWith("_"))
+                    scope.rename(binding, name + binding)
+                }
+              },
+            },
+          }),
+        ],
+      })
       source = source.replace(
         "import " + name + ' from "./' + id + '.vue"',
         () =>
           descriptor.scriptSetup.content.includes("import * as Vue from") &&
           source.includes("import * as Vue from")
-            ? dep.content.replace(/^import \* as Vue from "vue"/m, "")
-            : dep.content
+            ? code.replace(/^import \* as Vue from "vue"/m, "")
+            : code
       )
       styles.push(...descriptor.styles.map((s) => s.content))
     }

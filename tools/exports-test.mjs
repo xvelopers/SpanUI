@@ -6,6 +6,7 @@ import { projectSource } from "./exports.mjs"
 import { projectFile } from "../components/layouts.ts"
 import { formModules, formFile } from "./form-files.mjs"
 import assert from "node:assert/strict"
+import { parseSync } from "@babel/core"
 import { build } from "esbuild"
 import { posix } from "node:path"
 import { readFile } from "node:fs/promises"
@@ -167,7 +168,16 @@ for (const framework of adapterIds) {
     assert.doesNotMatch(standalone, /^import .* from ["']\.\//m, key)
     if (modules.has(file)) {
       assert.equal(standalone, await read(key + ".txt"))
-      if (framework === "vue") vueModule(standalone, file)
+      if (framework === "vue") {
+        // Vue can emit duplicate helper imports without reporting an error.
+        const { script } = vueModule(standalone, file)
+        parseSync(script, {
+          filename: file,
+          babelrc: false,
+          configFile: false,
+          parserOpts: { plugins: ["typescript"] },
+        })
+      }
     } else {
       if (framework === "vue" && parts.length) {
         assert.ok(standalone.includes("<template>"), key + " editable template")
