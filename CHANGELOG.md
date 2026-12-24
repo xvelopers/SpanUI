@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/xvelopers/SpanUI/compare/cli-v0.8.0...cli-v0.8.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* isolate Vue compiler helpers in standalone components ([ffe7b40](https://github.com/xvelopers/SpanUI/commit/ffe7b401f921ec45d9feb90932a6a7777eca6116))
+
 ## [0.8.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.7.0...cli-v0.8.0) (2026-12-21)
 
 
