@@ -26,7 +26,7 @@ const help = [
   "  spanui list                   List component and layout IDs",
   "  spanui search <query>         Find components and layouts by name or intent",
   "  spanui view <id>              Inspect usage and examples, or print --source",
-  "  spanui add <id> [id ...]      Copy standalone files and keep local edits",
+  "  spanui add <id> [id ...]      Copy component files and keep local edits",
   "  spanui add components         Install every component without layouts",
   "  spanui add layout/grid        Install a named React or Vue layout",
   "  spanui add layouts            Install all React or Vue layouts and widgets",
@@ -294,6 +294,19 @@ async function main() {
     for (const id of ids)
       if (layoutIds.includes(id)) for (const part of parts[id]) ids.add(part)
   }
+  const modularVue = new Set()
+  if (framework === "vue") {
+    for (const id of ids) {
+      if (!Object.hasOwn(components, id)) continue
+      const { dependencies } = JSON.parse(
+        preview("vue-" + id + "-manifest.json")
+      )
+      if (!dependencies.length) continue
+      modularVue.add(id)
+      if (cmd !== "view")
+        for (const dependency of dependencies) ids.add(dependency)
+    }
+  }
   const entries = [...ids].map((id) => {
     check(
       Object.hasOwn(index, id),
@@ -307,10 +320,12 @@ async function main() {
         api.import = api.import.replace('from "./', 'from "./components/')
     }
     const key = framework + "-" + id
-    const source =
-      split && layoutIds.includes(id)
+    let source =
+      modularVue.has(id) || (split && layoutIds.includes(id))
         ? preview(key + "-modular.txt")
         : preview(key + ".txt")
+    if (split && modularVue.has(id))
+      source = source.replace('from "./icons"', 'from "../icons"')
     return { id, item, api, source }
   })
   if (cmd === "view") {
@@ -341,10 +356,10 @@ async function main() {
     return inspect(file, source)
   })
   if (
-    split &&
     entries.some(
       ({ id, source }) =>
-        layoutIds.includes(id) && source.includes('from "../icons"')
+        (modularVue.has(id) || (split && layoutIds.includes(id))) &&
+        source.includes(split ? 'from "../icons"' : 'from "./icons"')
     )
   ) {
     plan.push(inspect(join(dir, "icons.ts"), preview(framework + "-icons.ts")))

@@ -44,6 +44,8 @@ export default function App() {
 
 ### Vue
 
+Running `npx spanui@latest add dropdown-menu` also installs `button.vue`. The dropdown imports it from `./button.vue`, so edits to the shared button apply to the dropdown.
+
 In `src/App.vue`, use the default export.
 
 ```vue

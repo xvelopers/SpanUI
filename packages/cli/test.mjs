@@ -122,6 +122,25 @@ try {
     assert.match(invoke("view", "layout/grid", "-f", fw), /layouts\/grid/)
     assert.match(invoke("add", "layouts", "-f", fw, "--dry-run"), /grid/)
   }
+  const menus = [
+    "add",
+    "dropdown-menu",
+    "dropdown-menu-trigger",
+    "-f",
+    "vue",
+    "-d",
+    "menus",
+  ]
+  assert.equal(invoke(...menus, "--dry-run").match(/button\.vue/g).length, 1)
+  assert.ok(!existsSync(local("menus")))
+  invoke(...menus)
+  assert.ok(existsSync(local("menus/components/button.vue")))
+  for (const id of ["dropdown-menu", "dropdown-menu-trigger"]) {
+    const source = read("menus/components/" + id + ".vue")
+    assert.match(source, /import Button from "\.\/button\.vue"/)
+    assert.doesNotMatch(source, /_defineComponent|_openBlock/)
+    assert.equal(source, invoke("view", id, "-f", "vue", "--source"))
+  }
   assert.match(invoke("search", "searchable dropdown"), /^combobox /)
   assert.equal(
     invoke("list").trim().split(/\r?\n/).length,
@@ -156,13 +175,23 @@ try {
     assert.ok(!existsSync(local(dir)))
     assert.equal(
       invoke(...args, "button").match(/^create /gm).length,
-      componentIds.length
+      componentIds.length + (fw === "vue" ? 1 : 0)
     )
     assert.ok(!existsSync(local(dir + "/layouts")))
     for (const id of componentIds) {
+      const base = "public/standalone/" + fw + "-" + id
+      const modular =
+        fw === "vue" &&
+        JSON.parse(readFileSync(base + "-manifest.json")).dependencies.length
+      const expected = readFileSync(
+        base + (modular ? "-modular.txt" : ".txt"),
+        "utf8"
+      )
       assert.equal(
         read(dir + "/components/" + id + "." + frameworks[fw].extension),
-        readFileSync("public/standalone/" + fw + "-" + id + ".txt", "utf8")
+        modular
+          ? expected.replace('from "./icons"', 'from "../icons"')
+          : expected
       )
     }
     assert.match(invoke(...args), /^unchanged /)
@@ -239,6 +268,9 @@ try {
     dir: "src/components/ui",
   })
   invoke("add", "button")
+  invoke("add", "dialog")
+  assert.match(read("src/components/ui/dialog.vue"), /from "\.\/icons"/)
+  assert.ok(existsSync(local("src/components/ui/icons.ts")))
   const button = "src/components/ui/button.vue"
   assert.equal(read(button), invoke("view", "button", "--source"))
   invoke("add", "split-layout", "button")
