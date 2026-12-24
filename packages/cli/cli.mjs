@@ -13,6 +13,7 @@ import {
   layouts,
   layoutIds,
   uiFile,
+  projectSuffix,
   splitFile,
   isDashboardWidget,
 } from "../../components/layouts.ts"
@@ -282,29 +283,16 @@ async function main() {
       }
     } else ids.add(arg)
   }
-  // In split mode the layout files share dependencies with the Create ZIP.
-  // Set iteration also visits newly added dependencies, once each.
-  if (
-    split &&
-    isAdapter(framework) &&
-    cmd !== "view" &&
-    [...ids].some((id) => layoutIds.includes(id))
-  ) {
-    const parts = JSON.parse(preview(framework + "-layouts.json"))
-    for (const id of ids)
-      if (layoutIds.includes(id)) for (const part of parts[id]) ids.add(part)
-  }
-  const modularVue = new Set()
-  if (framework === "vue") {
+  // Set iteration visits transitive dependencies exactly once.
+  if (isAdapter(framework) && cmd !== "view") {
+    const layouts = JSON.parse(preview(framework + "-layouts.json"))
     for (const id of ids) {
-      if (!Object.hasOwn(components, id)) continue
-      const { dependencies } = JSON.parse(
-        preview("vue-" + id + "-manifest.json")
-      )
-      if (!dependencies.length) continue
-      modularVue.add(id)
-      if (cmd !== "view")
-        for (const dependency of dependencies) ids.add(dependency)
+      if (!Object.hasOwn(index, id)) continue
+      const dependencies = layoutIds.includes(id)
+        ? layouts[id]
+        : JSON.parse(preview(framework + "-" + id + "-manifest.json"))
+            .dependencies
+      for (const dependency of dependencies) ids.add(dependency)
     }
   }
   const entries = [...ids].map((id) => {
@@ -320,12 +308,17 @@ async function main() {
         api.import = api.import.replace('from "./', 'from "./components/')
     }
     const key = framework + "-" + id
-    let source =
-      modularVue.has(id) || (split && layoutIds.includes(id))
-        ? preview(key + "-modular.txt")
-        : preview(key + ".txt")
-    if (split && modularVue.has(id))
-      source = source.replace('from "./icons"', 'from "../icons"')
+    let source = preview(
+      key + (isAdapter(framework) ? projectSuffix(id) : ".txt")
+    )
+    if (!split && isAdapter(framework)) {
+      // Legacy widgets live beside their dependencies at the root.
+      if (isDashboardWidget(id))
+        source = source
+          .replaceAll('from "../components/', 'from "./')
+          .replaceAll('from "../icons"', 'from "./icons"')
+      else if (!layoutIds.includes(id)) source = preview(key + "-modular.txt")
+    }
     return { id, item, api, source }
   })
   if (cmd === "view") {
@@ -356,11 +349,8 @@ async function main() {
     return inspect(file, source)
   })
   if (
-    entries.some(
-      ({ id, source }) =>
-        (modularVue.has(id) || (split && layoutIds.includes(id))) &&
-        source.includes(split ? 'from "../icons"' : 'from "./icons"')
-    )
+    isAdapter(framework) &&
+    entries.some(({ source }) => /from "\.\.?\/icons"/.test(source))
   ) {
     plan.push(inspect(join(dir, "icons.ts"), preview(framework + "-icons.ts")))
   }

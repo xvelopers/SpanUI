@@ -30,6 +30,13 @@ assert.deepEqual(
 )
 for (const framework of adapterIds) {
   const ext = "." + frameworks[framework].extension
+  const library = unzipSync(
+    await readFile(new URL("create-" + framework + ".zip", root))
+  )
+  assert.equal(
+    strFromU8(library["icons.ts"]),
+    await read(framework + "-icons.ts")
+  )
   const modules = new Map()
   for (const name of converted) {
     const file = name + ext
@@ -44,6 +51,11 @@ for (const framework of adapterIds) {
       assert.ok(copy.includes(css.trim()), file + " must embed the shared CSS")
     }
     assert.equal(await read(framework + "-" + name + "-modular.txt"), code)
+    assert.equal(
+      strFromU8(library["components/" + file]),
+      projectSource(projectFile(file), code),
+      file
+    )
     modules.set(file, code)
   }
   for (const id of layoutIds)

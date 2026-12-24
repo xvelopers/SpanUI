@@ -13,7 +13,11 @@ import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { componentIds } from "../../components/catalog.ts"
 import { layoutIds } from "../../components/layouts.ts"
-import { frameworkIds, frameworks } from "../../components/frameworks.ts"
+import {
+  frameworkIds,
+  frameworks,
+  isAdapter,
+} from "../../components/frameworks.ts"
 
 const cwd = mkdtempSync(join(tmpdir(), "spanui-cli-"))
 const local = (path) => join(cwd, path)
@@ -122,24 +126,54 @@ try {
     assert.match(invoke("view", "layout/grid", "-f", fw), /layouts\/grid/)
     assert.match(invoke("add", "layouts", "-f", fw, "--dry-run"), /grid/)
   }
-  const menus = [
-    "add",
-    "dropdown-menu",
-    "dropdown-menu-trigger",
-    "-f",
-    "vue",
-    "-d",
-    "menus",
-  ]
-  assert.equal(invoke(...menus, "--dry-run").match(/button\.vue/g).length, 1)
-  assert.ok(!existsSync(local("menus")))
-  invoke(...menus)
-  assert.ok(existsSync(local("menus/components/button.vue")))
-  for (const id of ["dropdown-menu", "dropdown-menu-trigger"]) {
-    const source = read("menus/components/" + id + ".vue")
-    assert.match(source, /import Button from "\.\/button\.vue"/)
-    assert.doesNotMatch(source, /_defineComponent|_openBlock/)
-    assert.equal(source, invoke("view", id, "-f", "vue", "--source"))
+  for (const fw of ["react", "vue"]) {
+    const ext = frameworks[fw].extension
+    const dir = "menus-" + fw
+    const menus = [
+      "add",
+      "dropdown-menu",
+      "dropdown-menu-trigger",
+      "-f",
+      fw,
+      "-d",
+      dir,
+    ]
+    assert.equal(
+      invoke(...menus, "--dry-run").match(/button\.(vue|tsx)/g).length,
+      1
+    )
+    assert.ok(!existsSync(local(dir)))
+    invoke(...menus)
+    assert.ok(existsSync(local(dir + "/components/button." + ext)))
+    for (const id of ["dropdown-menu", "dropdown-menu-trigger"]) {
+      const source = read(dir + "/components/" + id + "." + ext)
+      assert.match(source, /import .*Button.* from "\.\/button(?:\.vue)?"/)
+      assert.doesNotMatch(source, /_defineComponent|_openBlock/)
+      assert.equal(source, invoke("view", id, "-f", fw, "--source"))
+    }
+    const flat = "legacy-" + fw
+    write("spanui.json", JSON.stringify({ framework: fw, dir: flat }))
+    invoke(
+      "add",
+      "block-page",
+      "chart-panel",
+      "metric-card",
+      "date-picker",
+      "field-label"
+    )
+    for (const dep of ["card", "layouts/split-layout", "calendar", "label"])
+      assert.ok(existsSync(local(flat + "/" + dep + "." + ext)))
+    for (const id of ["chart-panel", "metric-card"])
+      assert.match(
+        read(flat + "/" + id + "." + ext),
+        /from "\.\/card(?:\.vue)?"/
+      )
+    assert.ok(existsSync(local(flat + "/icons.ts")))
+    assert.match(
+      read(flat + "/layouts/block-page." + ext),
+      /from "\.\/split-layout(?:\.vue)?"/
+    )
+    rmSync(local("spanui.json"))
   }
   assert.match(invoke("search", "searchable dropdown"), /^combobox /)
   assert.equal(
@@ -175,23 +209,14 @@ try {
     assert.ok(!existsSync(local(dir)))
     assert.equal(
       invoke(...args, "button").match(/^create /gm).length,
-      componentIds.length + (fw === "vue" ? 1 : 0)
+      componentIds.length + (isAdapter(fw) ? 1 : 0)
     )
     assert.ok(!existsSync(local(dir + "/layouts")))
     for (const id of componentIds) {
       const base = "public/standalone/" + fw + "-" + id
-      const modular =
-        fw === "vue" &&
-        JSON.parse(readFileSync(base + "-manifest.json")).dependencies.length
-      const expected = readFileSync(
-        base + (modular ? "-modular.txt" : ".txt"),
-        "utf8"
-      )
       assert.equal(
         read(dir + "/components/" + id + "." + frameworks[fw].extension),
-        modular
-          ? expected.replace('from "./icons"', 'from "../icons"')
-          : expected
+        readFileSync(base + (isAdapter(fw) ? "-project.txt" : ".txt"), "utf8")
       )
     }
     assert.match(invoke(...args), /^unchanged /)

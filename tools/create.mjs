@@ -23,7 +23,7 @@ import {
   IconPlus,
 } from "@tabler/icons-react"
 import { componentIds } from "../components/catalog.ts"
-import { layoutIds, splitFile } from "../components/layouts.ts"
+import { layoutIds, splitFile, projectSuffix } from "../components/layouts.ts"
 import {
   frameworkIds,
   frameworks,
@@ -35,8 +35,11 @@ import { fonts, fontAsset } from "../src/lib/themes/tokens.ts"
 export async function publishCreate(dir) {
   for (const id of frameworkIds) {
     const files = {}
+    if (isAdapter(id))
+      files["icons.ts"] = await readFile(dir + "/" + id + "-icons.ts")
     for (const name of componentIds) {
-      const code = await readFile(dir + "/" + id + "-" + name + ".txt", "utf8")
+      const suffix = isAdapter(id) ? projectSuffix(name) : ".txt"
+      const code = await readFile(dir + "/" + id + "-" + name + suffix, "utf8")
       const source =
         id === "html"
           ? `<!doctype html>
@@ -52,9 +55,7 @@ ${code}
     }
     await writeFile(dir + "/create-" + id + ".zip", zipSync(files))
     if (isAdapter(id)) {
-      const extras = {
-        "icons.ts": await readFile(dir + "/" + id + "-icons.ts"),
-      }
+      const extras = {}
       for (const slug of layoutIds) {
         const source = await readFile(
           dir + "/" + id + "-" + slug + "-modular.txt",

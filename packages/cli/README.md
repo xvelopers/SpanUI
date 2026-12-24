@@ -124,7 +124,7 @@ npx spanui@latest add button card
 npx spanui@latest add layout/grid layout/stack
 ```
 
-To install every React or Vue layout and widget, run `npx spanui@latest add layouts`. Shared dependencies are added automatically. To install all components, layouts and widgets together, run `npx spanui@latest add components layouts`.
+To install every React or Vue layout and widget, run `npx spanui@latest add layouts`. React and Vue components and layouts import shared dependencies from local files. The CLI installs each dependency once, including `icons.ts` when needed. To install all components, layouts and widgets together, run `npx spanui@latest add components layouts`.
 
 The example above creates these files in React. Vue uses `.vue` files.
 
