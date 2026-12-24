@@ -1,59 +1,53 @@
 @let p = page();
-<div class="pl-shell">
+<div class="pl-shell pl-sidebar-provider">
   <span-widget name="sidebar"></span-widget>
   <section
     class="pl-dashboard-layout"
     data-shell-inset=""
     data-scroll="content"
   >
-    <header class="pl-page-header">
-      <button
-        class="ui-button"
-        data-variant="ghost"
-        data-size="icon-sm"
-        data-shell-toggle=""
-        aria-label="Toggle sidebar"
-      >
+    <section class="pl-sidebar-inset">
+      <header class="pl-page-header">
         <span-widget name="toggle"></span-widget>
-      </button>
-      <div
-        id="trail"
-        class="row grow"
-        data-page-title=""
-        [hidden]="!p.detail"
-      ></div>
-      <h1 class="grow" [hidden]="p.detail">{{ p.title }}</h1>
-      @if (p.title === "Dashboard") {
-        <button
-          class="ui-button jump"
-          data-variant="outline"
-          aria-label="Search or jump to"
-          (click)="studio.search()"
-        >
-          <span-widget name="searchIcon"></span-widget
-          ><span>Search or jump to...</span><kbd class="ui-kbd">⌘ K</kbd>
-        </button>
-        <button
-          class="ui-button inbox"
-          data-variant="outline"
-          data-size="icon-lg"
-          aria-label="Tasks"
-          (click)="studio.tasks()"
-        >
-          <span-widget name="tasksIcon"></span-widget
-          ><span class="ui-badge" data-variant="destructive">{{
-            p.tasks
-          }}</span>
-        </button>
-      }
-    </header>
-    <main
-      class="pl-page-content workspace"
-      [class.project-view]="p.detail"
-      [attr.data-flush]="p.split"
-    >
-      <span-widget [attr.name]="screen()"></span-widget>
-    </main>
+        <div
+          id="trail"
+          class="row grow"
+          data-page-title=""
+          [hidden]="!p.detail"
+        ></div>
+        <h1 class="grow" [hidden]="p.detail">{{ p.title }}</h1>
+        @if (p.title === "Dashboard") {
+          <button
+            class="ui-button jump"
+            data-variant="outline"
+            aria-label="Search or jump to"
+            (click)="studio.search()"
+          >
+            <span-widget name="searchIcon"></span-widget
+            ><span>Search or jump to...</span><kbd class="ui-kbd">⌘ K</kbd>
+          </button>
+          <button
+            class="ui-button inbox"
+            data-variant="outline"
+            data-size="icon-lg"
+            aria-label="Tasks"
+            (click)="studio.tasks()"
+          >
+            <span-widget name="tasksIcon"></span-widget
+            ><span class="ui-badge" data-variant="destructive">{{
+              p.tasks
+            }}</span>
+          </button>
+        }
+      </header>
+      <main
+        class="pl-page-content workspace"
+        [class.project-view]="p.detail"
+        [attr.data-flush]="p.split"
+      >
+        <span-widget [attr.name]="screen()"></span-widget>
+      </main>
+    </section>
   </section>
   <span-widget name="dialogs"></span-widget>
 </div>

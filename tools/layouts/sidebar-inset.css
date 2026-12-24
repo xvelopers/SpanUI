@@ -1,0 +1,26 @@
+.pl-sidebar-inset {
+  flex: 1;
+  min-width: 0;
+  background: var(--background, light-dark(white, #0a0a0a));
+}
+.pl-dashboard-layout > .pl-sidebar-inset {
+  border-radius: inherit;
+}
+.pl-sidebar-layout > .pl-sidebar-inset,
+.pl-sidebar-layout > .content-row > .pl-sidebar-inset {
+  border-inline-start: 1px solid var(--line);
+}
+.pl-sidebar-layout:is([data-variant="inset"], [data-variant="floating"])
+  .pl-sidebar-inset {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 8px;
+  box-shadow: 0 1px 3px #00000008;
+}
+@media (max-width: 850px) {
+  .pl-sidebar-layout[data-variant] .pl-sidebar-inset {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}

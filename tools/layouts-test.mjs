@@ -35,6 +35,26 @@ const fit = async () => {
   )
   assert.deepEqual(errors, [])
 }
+// Wait for CSS transitions before measuring the rail and its grid track.
+const sidebarWidth = async (width, insetLeft) => {
+  await page.waitForFunction(
+    ([width, left]) => {
+      const nav = document.querySelector(".ui-sidebar")?.getBoundingClientRect()
+      if (nav?.width !== width) return false
+      const inset = document.querySelector("[data-shell-inset]")
+      return (
+        left == null || inset?.getBoundingClientRect().left - nav.left === left
+      )
+    },
+    [width, insetLeft]
+  )
+}
+const customizeWidths = (host) =>
+  host.evaluate((el) => {
+    el.style.setProperty("--sidebar-width", "300px")
+    el.style.setProperty("--sidebar-width-icon", "56px")
+    el.style.setProperty("--sidebar-width-mobile", "270px")
+  })
 const block = (id) => $("[data-block-id=" + id + "]")
 const step = async (id, a) =>
   block(id)
@@ -56,9 +76,9 @@ try {
     await go(prefix + "1.html")
     await page.evaluate(() => localStorage.clear())
     await page.reload()
-    await $("[data-shell-inset] > header").waitFor()
+    await $("[data-shell-inset] > .pl-sidebar-inset > header").waitFor()
     assert.equal((await $("[data-shell-nav]").boundingBox()).width, 280)
-    await checkPageHeader($("[data-shell-inset] > header"))
+    await checkPageHeader($("[data-shell-inset] > .pl-sidebar-inset > header"))
     assert.equal(await $(".metrics .ui-card").count(), 4)
     assert.equal(
       await $(".pl-sidebar-content").evaluate((el) => getComputedStyle(el).gap),
@@ -85,8 +105,12 @@ try {
     )
     await page.reload()
     await $("[data-icons]").waitFor()
-    await $("[data-shell-toggle]").click()
-    await $("[data-nav][aria-label=Team]").click()
+    const shellProvider = $(".pl-sidebar-provider")
+    await customizeWidths(shellProvider)
+    await sidebarWidth(56, 64)
+    await $(".pl-sidebar-rail").click()
+    await sidebarWidth(300, 308)
+    await $(".pl-sidebar-menu-button[aria-label=Team]").click()
     assert.equal(await $("[data-heading]").textContent(), "Team")
     await page.setViewportSize(mobile)
     await $("[data-compact]").waitFor()
@@ -96,7 +120,13 @@ try {
       ),
       1
     )
-    await $("[data-shell-toggle]").click()
+    const shellToggle = $(".pl-sidebar-trigger")
+    await shellToggle.click()
+    await sidebarWidth(270)
+    await $(".pl-sidebar-close").click()
+    await $("[data-shell-nav]").waitFor({ state: "hidden" })
+    assert.ok(await shellToggle.evaluate((el) => el === document.activeElement))
+    await shellToggle.press("Control+b")
     await $("[data-shell-nav]:popover-open [aria-label=Reports]").click()
     await $("[data-shell-nav]").waitFor({ state: "hidden" })
     assert.equal(await $("[data-heading]").textContent(), "Reports")
@@ -105,6 +135,7 @@ try {
     await go(
       "/standalone/" + framework + "-layout-example-dashboard-layout.html"
     )
+    await sidebarWidth(256, 264)
     await $("[data-shell-toggle]").click()
     await page.waitForFunction(
       () => document.querySelector("[data-shell-nav]").offsetWidth === 0
@@ -189,6 +220,13 @@ try {
     console.log("PASS", framework, "panels")
     await page.setViewportSize(desktop)
     await go(prefix + "3.html")
+    await sidebarWidth(240)
+    assert.equal(
+      await $('.pl-sidebar-menu-button[aria-current="page"]').evaluate(
+        (el) => getComputedStyle(el).fontWeight
+      ),
+      "550"
+    )
     const input = $("[name=project]"),
       note = $("[name=notes]")
     await placement("notes", "main")
@@ -299,6 +337,11 @@ try {
     assert.ok((await $("[data-panel]").boundingBox()).y < 100)
     await page.setViewportSize(mobile)
     await fit()
+    await $(".pl-sidebar-trigger").click()
+    await $(
+      ".ui-sidebar:popover-open .pl-sidebar-menu-button[aria-label=Project]"
+    ).click()
+    await $(".ui-sidebar").waitFor({ state: "hidden" })
     await option("notes", "side")
     await placement("notes", "side")
     await $("[data-reset-layout]").click()
@@ -458,6 +501,71 @@ try {
     await page.setViewportSize(mobile)
     await fit()
     assert.deepEqual(await columns(), [2, 3, 4, 3, 2, 1])
+    await page.setViewportSize(desktop)
+    await go("/standalone/" + framework + "-sidebar--collapse-to-icons.html")
+    await sidebarWidth(256)
+    await customizeWidths($(".ui-sidebar"))
+    await sidebarWidth(300)
+    await $("[data-sidebar-trigger]").click()
+    await sidebarWidth(56)
+    await $("[data-sidebar-trigger]").click()
+    await page.setViewportSize(mobile)
+    await sidebarWidth(270)
+    await fit()
+    await page.setViewportSize(desktop)
+    await go(examplePrefix + "sidebar-provider.html")
+    const provider = $(".pl-sidebar-provider")
+    const providerNav = provider.locator(".ui-sidebar")
+    const providerTrigger = provider.locator(".pl-sidebar-trigger")
+    const providerClose = provider.locator(".pl-sidebar-close")
+    await providerTrigger.waitFor()
+    await sidebarWidth(256)
+    await customizeWidths(provider)
+    await sidebarWidth(300)
+    assert.equal(await providerTrigger.getAttribute("aria-expanded"), "true")
+    await provider.locator(".pl-sidebar-rail").click()
+    await sidebarWidth(56)
+    assert.equal(await providerNav.getAttribute("data-collapsed"), "true")
+    assert.equal(
+      await provider.locator(".pl-sidebar-group-label").isVisible(),
+      false
+    )
+    await providerTrigger.press("Control+b")
+    assert.equal(await providerNav.getAttribute("data-collapsed"), "false")
+    await providerTrigger.click()
+    await page.setViewportSize(mobile)
+    await providerNav.waitFor({ state: "hidden" })
+    await providerTrigger.click()
+    await providerClose.waitFor()
+    await sidebarWidth(270)
+    await provider.evaluate((el) =>
+      el.style.removeProperty("--sidebar-width-mobile")
+    )
+    await sidebarWidth(288)
+    assert.ok(
+      await providerClose.evaluate((el) => document.activeElement === el)
+    )
+    await page.keyboard.press("Escape")
+    await providerNav.waitFor({ state: "hidden" })
+    assert.ok(
+      await providerTrigger.evaluate((el) => document.activeElement === el)
+    )
+    await providerTrigger.click()
+    await providerNav.getByRole("button", { name: "Inbox" }).click()
+    await providerNav.waitFor({ state: "hidden" })
+    await page.setViewportSize(desktop)
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".pl-sidebar-provider .ui-sidebar")?.dataset
+          .collapsed === "true"
+    )
+    await fit()
+    console.log(
+      "PASS",
+      framework,
+      "sidebar provider, rail, shortcut, mobile drawer and focus"
+    )
+    await page.setViewportSize(mobile)
     await go(examplePrefix + "sidebar-submenu.html")
     const summaries = $(".pl-sidebar-submenu > summary")
     await summaries.first().hover()
@@ -578,7 +686,9 @@ try {
         await install.getByRole("tab", { name: "Manual" }).click()
         if (["metric-card", "chart-panel"].includes(id)) {
           const file = id + (framework === "vue" ? ".vue" : ".tsx")
-          await article.getByText("spanui/layouts/" + file, { exact: true }).waitFor()
+          await article
+            .getByText("spanui/layouts/" + file, { exact: true })
+            .waitFor()
         }
         await checkExports(
           article.locator("[data-slot=layout-module]"),

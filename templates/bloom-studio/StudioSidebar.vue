@@ -20,7 +20,11 @@ import Sidebar from "./spanui/components/sidebar.vue"
 import SidebarHeader from "./spanui/layouts/sidebar-header.vue"
 import SidebarContent from "./spanui/layouts/sidebar-content.vue"
 import SidebarGroup from "./spanui/layouts/sidebar-group.vue"
-import SidebarMenuItem from "./spanui/layouts/sidebar-menu-item.vue"
+import SidebarGroupLabel from "./spanui/layouts/sidebar-group-label.vue"
+import SidebarMenu from "./spanui/layouts/sidebar-menu.vue"
+import SidebarMenuButton from "./spanui/layouts/sidebar-menu-button.vue"
+import SidebarClose from "./spanui/layouts/sidebar-close.vue"
+import SidebarRail from "./spanui/layouts/sidebar-rail.vue"
 import SidebarFooter from "./spanui/layouts/sidebar-footer.vue"
 import Avatar from "./spanui/components/avatar.vue"
 import Button from "./spanui/components/button.vue"
@@ -87,58 +91,55 @@ const groups = [
         <b class="truncate">Bloom Studio</b>
         <small>Creative studio</small>
       </span>
-      <Badge variant="secondary" class="beta">Pro</Badge>
-      <Button
-        data-close-nav=""
-        variant="ghost"
-        size="icon"
-        class="close"
-        aria-label="Close sidebar"
-      >
-        <X />
-      </Button>
+      <Badge variant="secondary" data-desktop-only>Pro</Badge>
+      <SidebarClose><X /></SidebarClose>
     </SidebarHeader>
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        variant="default"
-        class="create"
-        aria-label="Create"
-        title="Create"
-      >
-        <Plus />
-        <span>Create</span>
-        <ChevronDown />
-      </DropdownMenuTrigger>
-      <DropdownMenuItem
-        v-for="action in ['New project', 'New team']"
-        :key="action"
-        data-close-nav=""
-        @click="panel = action"
-      >
-        {{ action }}
-      </DropdownMenuItem>
-    </DropdownMenu>
+    <SidebarMenu variant="actions">
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          variant="default"
+          class="create"
+          aria-label="Create"
+          title="Create"
+        >
+          <Plus />
+          <span>Create</span>
+          <ChevronDown />
+        </DropdownMenuTrigger>
+        <DropdownMenuItem
+          v-for="action in ['New project', 'New team']"
+          :key="action"
+          data-close-nav=""
+          @click="panel = action"
+        >
+          {{ action }}
+        </DropdownMenuItem>
+      </DropdownMenu>
+    </SidebarMenu>
     <SidebarContent aria-label="Sections">
       <SidebarGroup v-for="group in groups" :key="group.title">
-        <span v-if="group.title" class="group-title">{{ group.title }}</span>
-        <SidebarMenuItem
-          v-for="(icon, label) in group.links"
-          :key="label"
-          data-close-nav=""
-          :aria-label="label"
-          :title="label"
-          :aria-current="label === section ? 'page' : undefined"
-          @click="go(slug(label))"
-        >
-          <component :is="icon" />
-          <span>{{ label }}</span>
-          <span v-if="label === 'Reviews'" class="end">
-            {{ reviews.length }}
-          </span>
-        </SidebarMenuItem>
+        <SidebarGroupLabel v-if="group.title">{{
+          group.title
+        }}</SidebarGroupLabel>
+        <SidebarMenu>
+          <SidebarMenuButton
+            v-for="(icon, label) in group.links"
+            :key="label"
+            :aria-label="label"
+            :title="label"
+            :aria-current="label === section ? 'page' : undefined"
+            @click="go(slug(label))"
+          >
+            <component :is="icon" />
+            <span>{{ label }}</span>
+            <span v-if="label === 'Reviews'" class="end">
+              {{ reviews.length }}
+            </span>
+          </SidebarMenuButton>
+        </SidebarMenu>
       </SidebarGroup>
     </SidebarContent>
-    <SidebarFooter>
+    <SidebarFooter variant="profile">
       <Button
         variant="ghost"
         data-close-nav=""
@@ -155,6 +156,7 @@ const groups = [
         <ChevronsUpDown />
       </Button>
     </SidebarFooter>
+    <SidebarRail />
   </Sidebar>
 </template>
 
@@ -162,55 +164,15 @@ const groups = [
 .logo {
   flex: none;
   width: 40px;
-  height: 40px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   background: white;
   border: 1px solid #e4e6e5;
   border-radius: 25%;
   box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
 }
-#app [data-icons] .logo {
-  width: 32px;
-  height: 32px;
-}
-#app [data-icons] .create svg:last-child,
-#app [data-icons] .profile > svg {
-  display: none;
-}
-#app [data-icons] .ui-avatar {
-  display: inline-grid;
-}
-#app [data-icons] .create,
-#app [data-icons] .profile {
-  justify-content: center;
-  padding-inline: 0;
-}
-#app .create {
-  width: 100%;
-  background: var(--primary);
-  color: white;
-  box-shadow: var(--shadow);
-}
-#app .create:hover {
-  background: #004941;
-}
-.create svg:last-child {
-  opacity: 0.72;
-}
-#app [aria-current="page"] {
-  background: #e5f1ef;
-  color: #002c28;
-}
 .end {
   font-size: 12px;
-}
-#app .profile {
-  height: 44px;
-  width: 100%;
-  text-align: left;
-  font-size: 14px;
-  line-height: 17px;
-}
-#app [data-compact] .beta {
-  display: none;
 }
 </style>

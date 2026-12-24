@@ -240,9 +240,11 @@ for (const framework of adapterIds) {
       id + ext,
       id === "block-page"
         ? ["split-layout"]
-        : ["metric-card", "chart-panel"].includes(id)
-          ? ["card"]
-          : [],
+        : id === "sidebar-trigger"
+          ? ["button"]
+          : ["metric-card", "chart-panel"].includes(id)
+            ? ["card"]
+            : [],
       modules.get(id + ext)
     )
   const previews = JSON.parse(await read(framework + "-layout-examples.json"))
@@ -277,7 +279,28 @@ for (const framework of adapterIds) {
           key + " should reuse shared styles"
         )
         if (name.startsWith("sidebar-")) {
-          assert.ok(parts.includes("sidebar-layout"))
+          const overlay = name === "sidebar-10" || name === "sidebar-13"
+          assert.ok(
+            parts.includes(overlay ? "sidebar-layout" : "sidebar-provider")
+          )
+          for (const part of [
+            "sidebar-menu",
+            "sidebar-inset",
+            ...(overlay ? [] : ["sidebar-trigger", "sidebar-close"]),
+          ])
+            assert.ok(parts.includes(part), key + " " + part)
+          assert.doesNotMatch(
+            source,
+            /function toggleSidebar|function syncNavigation/
+          )
+          if (name === "sidebar-07")
+            for (const part of [
+              "sidebar-rail",
+              "sidebar-menu-button",
+              "sidebar-group-label",
+              "sidebar-menu-sub",
+            ])
+              assert.ok(parts.includes(part), key + " " + part)
           if (name !== "sidebar-12") assert.ok(!css.includes(".ui-calendar"))
           if (name !== "sidebar-13") assert.ok(!css.includes(".settings"))
         }
@@ -285,17 +308,35 @@ for (const framework of adapterIds) {
           for (const id of ["auth-layout", "container"])
             assert.ok(parts.includes(id), key + " " + id)
         }
-        if (name === "layout-01" || name === "dashboard-01") {
+        if (["layout-01", "layout-03", "dashboard-01"].includes(name)) {
           for (const id of [
             "app-shell",
+            "sidebar-provider",
+            "sidebar-trigger",
+            "sidebar-close",
+            "sidebar-rail",
+            "sidebar-content",
+            "sidebar-menu",
+            "sidebar-menu-button",
+            "sidebar-inset",
+          ])
+            assert.ok(parts.includes(id), key + " " + id)
+          assert.ok(!parts.includes("sidebar-menu-item"))
+          assert.doesNotMatch(
+            css,
+            /\.ui-sidebar|\.pl-sidebar-|\[data-(collapsed|view|nav|shell-)/
+          )
+          assert.doesNotMatch(source, /hidePopover|showPopover/)
+        }
+        if (name === "layout-01" || name === "dashboard-01") {
+          for (const id of [
             "dashboard-layout",
             "page-content",
             "page-header",
             "grid",
             "stack",
             "inline",
-            "sidebar-content",
-            "sidebar-menu-item",
+            "sidebar-group-label",
             "sidebar-group",
             "metric-card",
             "chart-panel",
@@ -310,6 +351,7 @@ for (const framework of adapterIds) {
             /\.ui-button\[data-variant=["']?destructive/
           )
           assert.match(single, /\.ui-button\[data-variant=["']?outline/)
+          assert.match(single, /\.ui-button\[data-variant=["']?ghost/)
         }
       }
       if (name.startsWith("form-")) {

@@ -1,0 +1,8 @@
+.pl-sidebar-menu-sub {
+  border-inline-start: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  margin: 2px 0 6px 16px;
+  padding-inline-start: 10px;
+}
+[data-collapsed="true"] .pl-sidebar-menu-sub {
+  display: none;
+}

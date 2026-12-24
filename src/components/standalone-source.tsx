@@ -214,6 +214,17 @@ export function StandaloneSource({
         file={data.file}
         code={data.code}
       />
+      {data.name === "sidebar" &&
+        (data.framework === "react" || data.framework === "vue") && (
+          <p>
+            For the collapsible navigation in sidebar-07, use{" "}
+            <Link href={"/docs/layouts/" + data.framework + "/sidebar-provider"}>
+              SidebarProvider
+            </Link>{" "}
+            with Sidebar. The provider handles the mobile drawer, keyboard
+            shortcut and shared toggle state.
+          </p>
+        )}
       <ComponentInstallation name={data.name} framework={data.framework}>
         <p>
           Copy the code below into <code>src/spanui/components/{data.file}</code>.

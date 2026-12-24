@@ -19,9 +19,12 @@ function staticOptions(id, markup) {
   if (!Object.hasOwn(options, id)) return
   const [tag, prop, fallback] = options[id]
   const used = new Set()
-  const tags = markup.matchAll(new RegExp("<" + tag + "\\b([^>]*)>", "g"))
+  // SidebarTrigger forwards its props to Button with a ghost default.
+  // Read its callers so dynamic variants still retain every button style.
+  const pattern = id === "button" ? "Button|SidebarTrigger" : tag
+  const tags = markup.matchAll(new RegExp("<(" + pattern + ")\\b([^>]*)>", "g"))
   let found = false
-  for (const [, attrs] of tags) {
+  for (const [, name, attrs] of tags) {
     found = true
     // Dynamic bindings and forwarded props require every variant.
     if (
@@ -32,13 +35,18 @@ function staticOptions(id, markup) {
       new RegExp("\\s" + prop + '\\s*=\\s*(?:"([\\w-]+)")?')
     )
     if (match && !match[1]) return
-    used.add(match?.[1] ?? fallback)
+    used.add(match?.[1] ?? (name === "SidebarTrigger" ? "ghost" : fallback))
   }
   if (found) return { prop, used }
 }
 
 export async function blockStyles(parts, source, sources, vue) {
-  const markup = [source, ...parts.map((id) => sources.get(id))].join("\n")
+  const markup = [
+    source,
+    ...parts
+      .filter((id) => id !== "sidebar-trigger")
+      .map((id) => sources.get(id)),
+  ].join("\n")
   const styles = new Map()
   await Promise.all(
     parts.map(async (id) => {

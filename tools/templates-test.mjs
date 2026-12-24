@@ -102,7 +102,15 @@ async function checkTemplate(fw) {
       "page-header",
       "page-content",
       "sidebar",
-      "sidebar-menu-item",
+      "sidebar-provider",
+      "sidebar-trigger",
+      "sidebar-rail",
+      "sidebar-close",
+      "sidebar-group-label",
+      "sidebar-menu",
+      "sidebar-menu-button",
+      "sidebar-inset",
+      "sidebar-footer",
       "card",
       "metric-card",
       "badge",
@@ -154,10 +162,29 @@ async function checkTemplate(fw) {
   )
   const rail = page.locator("[data-shell-nav]")
   const inset = page.locator("[data-shell-inset]")
-  const checkHeader = () => checkPageHeader(inset.locator("> header"))
+  const checkHeader = () =>
+    checkPageHeader(inset.locator("> .pl-sidebar-inset > header"))
   await checkHeader()
   const content = page.locator("main")
-  assert.equal((await rail.boundingBox()).width, 280)
+  assert.equal((await rail.boundingBox()).width, 256)
+  const checkLogo = async (size) => {
+    const box = await rail.locator(".logo").boundingBox()
+    assert.deepEqual([box.width, box.height], [size, size])
+  }
+  await checkLogo(40)
+  assert.equal(await page.locator(".pl-sidebar-provider").count(), 1)
+  assert.equal(await rail.locator(".pl-sidebar-menu-button").count(), 11)
+  assert.equal(await rail.locator(".pl-sidebar-group-label").count(), 2)
+  assert.equal(
+    await content.evaluate((el) => getComputedStyle(el).overflowY),
+    "auto"
+  )
+  assert.equal(
+    await rail
+      .locator('[aria-current="page"]')
+      .evaluate((el) => getComputedStyle(el).backgroundColor),
+    "rgb(229, 241, 239)"
+  )
   assert.deepEqual(
     await inset.evaluate((el) => {
       const style = getComputedStyle(el)
@@ -179,11 +206,11 @@ async function checkTemplate(fw) {
       .evaluate((el) => getComputedStyle(el).backgroundColor),
     "Flower petals should match the Create button"
   )
-  await button("Toggle sidebar").click()
+  await rail.locator(".pl-sidebar-rail").click()
   await page.waitForFunction(
     () => document.querySelector("[data-shell-nav]").clientWidth === 48
   )
-  assert.ok(await rail.locator(".logo").isVisible())
+  await checkLogo(32)
   assert.ok(await rail.locator(".ui-avatar").isVisible())
   assert.equal(await rail.locator("[data-nav] svg:visible").count(), 11)
   assert.equal(
@@ -202,7 +229,7 @@ async function checkTemplate(fw) {
   assert.equal(await rail.getAttribute("data-collapsed"), "true")
   await button("Toggle sidebar").click()
   await page.waitForFunction(
-    () => document.querySelector("[data-shell-nav]").clientWidth === 280
+    () => document.querySelector("[data-shell-nav]").clientWidth === 256
   )
   await button("View").click()
   await page.getByRole("menuitem", { name: "Client" }).click()
@@ -322,8 +349,29 @@ async function checkTemplate(fw) {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.locator("[data-compact]").waitFor()
   assert.equal(await inset.evaluate((el) => getComputedStyle(el).margin), "0px")
-  await button("Toggle sidebar").click()
+  const trigger = page.locator(".pl-sidebar-trigger")
+  await trigger.click()
+  assert.equal((await rail.boundingBox()).width, 288)
+  await checkLogo(40)
+  await rail.locator(".pl-sidebar-close").click()
+  await rail.waitFor({ state: "hidden" })
+  assert.ok(await trigger.evaluate((el) => el === document.activeElement))
+  await trigger.press("Control+b")
+  await button("Create").click()
+  await page.getByRole("menuitem", { name: "New project" }).waitFor()
+  await page.keyboard.press("Escape")
+  await page
+    .getByRole("menuitem", { name: "New project" })
+    .waitFor({ state: "hidden" })
+  await button("Create").click()
+  await page.getByRole("menuitem", { name: "New project" }).click()
+  await page.getByLabel("Project title").waitFor()
+  await rail.waitFor({ state: "hidden" })
+  await page.keyboard.press("Escape")
+  await page.locator("dialog").waitFor({ state: "hidden" })
+  await trigger.click()
   await button("Dashboard").click()
+  await rail.waitFor({ state: "hidden" })
   await page.locator(".metrics").waitFor()
   await checkHeader()
   assert.equal(

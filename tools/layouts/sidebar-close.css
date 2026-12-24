@@ -1,0 +1,11 @@
+.ui-sidebar .pl-sidebar-close {
+  display: none;
+  margin-inline-start: auto;
+}
+.ui-sidebar[data-mobile="true"] .pl-sidebar-close {
+  display: flex;
+}
+.pl-sidebar-close svg {
+  width: 16px;
+  height: 16px;
+}

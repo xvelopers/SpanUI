@@ -37,7 +37,7 @@ const projectStyles =
   `
 .studio .pl-unit .ui-textarea{resize:vertical;min-height:88px}
 .studio .pl-unit .ui-input{width:100%}
-.studio [data-view][aria-current=page]{font-weight:550}
+.studio{--sidebar-active-weight:550}
 .studio .crumb span{color:var(--subtle);border-inline-start:1px solid var(--rule);padding-inline-start:14px}
 @media(max-width:600px){.studio .crumb span,.studio .crumb svg{display:none}}
 `
@@ -83,9 +83,11 @@ const files =
     )
     .join("") +
   "</div>"
-const shell = (body) => `<AppShell storageKey="spanui.demo.project">
- <Sidebar data-shell-nav="" aria-label="Studio"><SidebarHeader><div className="docbrand"><i>${svg("brand")}</i><span>Northwind Studio</span></div></SidebarHeader>
- <SidebarContent aria-label="Workspace">${[
+const shell = (
+  body
+) => `<SidebarProvider storageKey="spanui.demo.project" style="--sidebar-width:15rem"><AppShell>
+ <Sidebar data-shell-nav="" aria-label="Studio"><SidebarHeader><div className="docbrand"><i>${svg("brand")}</i><span>Northwind Studio</span></div><SidebarClose/></SidebarHeader>
+ <SidebarContent aria-label="Workspace"><SidebarMenu>${[
    ["overview", "folder", "Project"],
    ["tasks", "tasks", "Tasks"],
    ["team", "team", "Team"],
@@ -93,24 +95,24 @@ const shell = (body) => `<AppShell storageKey="spanui.demo.project">
  ]
    .map(
      ([id, path, label]) =>
-       '<SidebarMenuItem aria-label="' +
+       '<SidebarMenuButton aria-label="' +
        label +
-       '" data-close-nav="" data-view="' +
+       '" data-view="' +
        id +
        '">' +
        svg(path) +
        "<span>" +
        label +
-       "</span></SidebarMenuItem>"
+       "</span></SidebarMenuButton>"
    )
-   .join("")}</SidebarContent>
+   .join("")}</SidebarMenu></SidebarContent>
  <SidebarFooter><Avatar alt="Alex Morgan" fallback="AM"/><span>Alex Morgan</span></SidebarFooter>
- </Sidebar>
- <header><Button variant="ghost" size="icon-sm" data-shell-toggle="" aria-label="Toggle navigation">${svg("panel")}</Button>
+ <SidebarRail aria-label="Toggle navigation rail"/></Sidebar>
+ <header><SidebarTrigger data-shell-toggle="" aria-label="Toggle navigation">${svg("panel")}</SidebarTrigger>
  <Inline className="crumb"><span>Projects</span>${svg("arrow")}Website launch</Inline>
  <Button className="end" variant="outline" size="sm" data-reset-layout="">${svg("reset")} Reset layout</Button>
  </header>
- <main>${body}</main></AppShell>`
+ <SidebarInset><main>${body}</main></SidebarInset></AppShell></SidebarProvider>`
 const navLogic = `const select=(id:string)=>{
  root.querySelectorAll<HTMLElement>("[data-view]").forEach(b=>b.setAttribute("aria-current",b.dataset.view===id?"page":"false"))
 }

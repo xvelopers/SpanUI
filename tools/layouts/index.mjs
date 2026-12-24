@@ -28,6 +28,13 @@ const blockType = `id:string;title:string;iconPath?:string;placement?:"main"|"si
 const panelType =
   "storageKey?:string;wide?:boolean;leftWidth?:number;rightWidth?:number"
 const definitions = {
+  "sidebar-provider": {
+    name: "SidebarProvider",
+    props: 'storageKey?:string;variant?:"flat"|"floating"|"inset"',
+    fn: "mountSidebar",
+    attrs: 'data-variant={variant ?? "flat"}',
+    html: "CHILDREN",
+  },
   "app-shell": {
     name: "AppShell",
     props: "storageKey?:string",
@@ -94,6 +101,7 @@ const definitions = {
   },
 }
 const classes = {
+  "sidebar-provider": "pl-sidebar-layout pl-sidebar-provider",
   "app-shell": "pl-shell",
   "split-layout": "pl-panels",
   "block-page": "pl-page",
@@ -101,25 +109,32 @@ const classes = {
 }
 export async function layoutSource(id, framework) {
   if (primitives[id]) return primitiveSource(id, framework)
-  const { name, props, fn, attrs, html } = definitions[id]
+  const definition = definitions[id]
+  const { name, fn, attrs, html } = definition
+  const props =
+    definition.props +
+    (id === "sidebar-provider" && framework === "react"
+      ? ";className?:string;style?:React.CSSProperties & Partial<Record<`--${string}`, string | number>>"
+      : "")
   const vue = framework === "vue",
     page = id === "block-page",
     panels = id === "split-layout"
   const css = await readFile(
-    new URL("./" + id + ".css", import.meta.url),
+    new URL(
+      "./" + (id === "sidebar-provider" ? "sidebar-layout" : id) + ".css",
+      import.meta.url
+    ),
     "utf8"
   )
   const logic = fn
     ? await readFile(new URL("./" + id + ".ts", import.meta.url), "utf8")
     : ""
+  const rootClass =
+    id === "sidebar-provider" && !vue
+      ? 'style={style} className={"' + classes[id] + ' " + (className ?? "")}'
+      : 'class="' + classes[id] + '"'
   const root =
-    '<div ref="host" class="' +
-    classes[id] +
-    '" ' +
-    attrs +
-    ">" +
-    html +
-    "</div>"
+    '<div ref="host" ' + rootClass + " " + attrs + ">" + html + "</div>"
   const names = props
     .split(";")
     .map((field) => field.split(":")[0].replace("?", ""))

@@ -12,6 +12,7 @@
   "exclude": ["fixtures/*/widgets-src/**"],
   "include": [
     "fixtures/**/*.tsx",
+    "fixtures/*-widgets/index.ts",
     "fixtures/single-*/module-*.ts",
     "fixtures/**/*.vue",
     "form-persistence.ts",

@@ -3,6 +3,7 @@ import { ListChecks, PanelLeft, Search } from "@lucide/vue"
 import { observe, register } from "./elements"
 import { createRouter } from "./router"
 import { go, panel, tasks } from "./data"
+import SidebarTrigger from "./spanui/layouts/sidebar-trigger.vue"
 import StudioSidebar from "./StudioSidebar.vue"
 import StudioPanels from "./StudioPanels.vue"
 import Dashboard from "./Dashboard.vue"
@@ -23,7 +24,8 @@ function page() {
 register({
   sidebar: () => h(StudioSidebar, { section: section.value }),
   dialogs: () => h(StudioPanels),
-  toggle: () => h(PanelLeft),
+  toggle: () =>
+    h(SidebarTrigger, { "data-shell-toggle": "" }, () => h(PanelLeft)),
   searchIcon: () => h(Search),
   tasksIcon: () => h(ListChecks),
   dashboard: () => h(Dashboard),

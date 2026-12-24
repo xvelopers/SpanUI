@@ -1,6 +1,10 @@
 :root {
   color-scheme: light;
   --primary: #005c54;
+  --sidebar-accent: #e5f1ef;
+  --sidebar-accent-foreground: #002c28;
+  --sidebar-action-hover: #004941;
+  --sidebar-action-shadow: var(--shadow);
   --foreground: #0a0a0a;
   --muted-foreground: #737373;
   --border: #e5e5e5;

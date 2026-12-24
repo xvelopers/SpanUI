@@ -50,3 +50,6 @@
     border-radius: 9px;
   }
 }
+.ui-sidebar[data-mobile="true"] .pl-sidebar-header [data-desktop-only] {
+  display: none;
+}

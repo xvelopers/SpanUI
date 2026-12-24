@@ -317,7 +317,9 @@ async function main() {
         source = source
           .replaceAll('from "../components/', 'from "./')
           .replaceAll('from "../icons"', 'from "./icons"')
-      else if (!layoutIds.includes(id)) source = preview(key + "-modular.txt")
+      else if (layoutIds.includes(id))
+        source = source.replaceAll('from "../components/', 'from "../')
+      else source = preview(key + "-modular.txt")
     }
     return { id, item, api, source }
   })

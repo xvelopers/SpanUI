@@ -41,7 +41,7 @@ export const standalone: Record<string, string> = {
   "navigation-menu":
     "Use a details element per section. Put the trigger text in summary and the actions or links in a div. Use left and right arrows between sections and Escape to close.",
   sidebar:
-    "Set collapsible to icon (default) for a 3rem rail, offcanvas to hide the panel, or none to keep it open. Use a button with data-trigger inside Sidebar, or put a data-sidebar-trigger button beside it with aria-controls matching the sidebar id. Wrap labels in spans and give icon links an aria-label. Ctrl+B or Command+B toggles while focus is on the trigger or inside the sidebar.",
+    "Set --sidebar-width (16rem), --sidebar-width-mobile (18rem) and --sidebar-width-icon (3rem) on Sidebar or a parent. Set collapsible to icon (default) for an icon rail, offcanvas to hide the panel, or none to keep it open. Use a button with data-trigger inside Sidebar, or put a data-sidebar-trigger button beside it with aria-controls matching the sidebar id. Wrap labels in spans and give icon links an aria-label. Ctrl+B or Command+B toggles while focus is on the trigger or inside the sidebar.",
   "code-block":
     "Provide pre and code elements. Add data-copy to a button in figcaption. Wrap individual lines in spans to use data-numbered, data-add and data-remove. Content stays plain text unless you supply highlighted markup.",
   toast:

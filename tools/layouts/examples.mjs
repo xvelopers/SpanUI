@@ -292,7 +292,61 @@ function workspaceSwitcher(vue) {
     `
   )
 }
+function sidebarComposition(title) {
+  return example(
+    title,
+    410,
+    `<SidebarProvider variant="flat">
+  <Sidebar collapsible="icon" aria-label="Workspace">
+    <SidebarHeader><div className="docbrand"><i><LayersIcon /></i><span>Acme Inc.</span></div><SidebarClose /></SidebarHeader>
+    <SidebarContent aria-label="Navigation">
+      <SidebarGroup>
+        <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+        <SidebarMenu>
+          <SidebarMenuButton aria-label="Inbox" aria-current="page"><InboxIcon /><span>Inbox</span></SidebarMenuButton>
+          <SidebarSubmenu open>
+            <summary aria-label="Projects"><FolderIcon /><span>Projects</span><ChevronRightIcon /></summary>
+            <SidebarMenuSub><SidebarMenuButton aria-label="Active">Active</SidebarMenuButton></SidebarMenuSub>
+          </SidebarSubmenu>
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarRail />
+  </Sidebar>
+  <SidebarInset><PageHeader><SidebarTrigger /><h1>Workspace</h1></PageHeader></SidebarInset>
+</SidebarProvider>`,
+    ".pl-sidebar-provider{min-height:340px;border:1px solid var(--border,#8884);border-radius:12px}",
+    selectItem
+  )
+}
 const sidebarExamples = {
+  "sidebar-provider": sidebarComposition(
+    "Manage collapse state and the mobile drawer for one primary sidebar."
+  ),
+  "sidebar-trigger": sidebarComposition(
+    "Toggle the primary sidebar from your page header."
+  ),
+  "sidebar-close": sidebarComposition(
+    "Dismiss the mobile sidebar and return focus to the trigger."
+  ),
+  "sidebar-rail": sidebarComposition(
+    "Toggle icon mode from the inside edge of a sidebar."
+  ),
+  "sidebar-inset": sidebarComposition(
+    "Give the main content its own flexible panel beside navigation."
+  ),
+  "sidebar-menu": sidebarComposition(
+    "Stack sidebar actions and disclosures with consistent spacing."
+  ),
+  "sidebar-menu-button": sidebarComposition(
+    "Display an action with an icon, label and current page state."
+  ),
+  "sidebar-menu-sub": sidebarComposition(
+    "Indent the nested actions of a sidebar disclosure."
+  ),
+  "sidebar-group-label": sidebarComposition(
+    "Label a section of sidebar navigation."
+  ),
   "sidebar-header": {
     ...workspaceSwitcher(false),
     vue: workspaceSwitcher(true).body,

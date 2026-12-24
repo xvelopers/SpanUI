@@ -17,29 +17,35 @@ const guides = {
       "A dashboard with a collapsible sidebar, a compact header and an inset content area.",
     tryIt:
       "Choose Analytics to jump to the visitor chart, or use Quick Create to add a document. Press Ctrl+B or ⌘B inside the preview to toggle the sidebar.",
-    example: `<AppShell storageKey="workspace">
-  <Sidebar collapsible="icon" data-shell-nav="" aria-label="Workspace">
-    <nav>
-      <a href="/projects" aria-label="Projects">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-          <path d="M3 6h7l2 3h9v10H3z" />
-        </svg>
-        <span>Projects</span>
-      </a>
-    </nav>
-  </Sidebar>
-  <section data-shell-inset="">
-    <header>
-      <button type="button" data-shell-toggle="">Menu</button>
-      <h1>Projects</h1>
-    </header>
-    <main>Project content</main>
-  </section>
-</AppShell>`,
+    example: `<SidebarProvider storageKey="workspace">
+  <AppShell>
+    <Sidebar collapsible="icon" data-shell-nav="" aria-label="Workspace">
+      <SidebarHeader><span>Workspace</span><SidebarClose /></SidebarHeader>
+      <SidebarContent>
+        <SidebarMenu>
+          <a href="/projects" aria-label="Projects">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M3 6h7l2 3h9v10H3z" />
+            </svg>
+            <span>Projects</span>
+          </a>
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarRail />
+    </Sidebar>
+    <DashboardLayout>
+      <SidebarInset>
+        <PageHeader><SidebarTrigger /><h1>Projects</h1></PageHeader>
+        <PageContent>Project content</PageContent>
+      </SidebarInset>
+    </DashboardLayout>
+  </AppShell>
+</SidebarProvider>`,
     notes: [
-      "Add data-shell-nav to the sidebar and data-shell-toggle to a button in the header. Place navigation labels in spans and give icon links accessible names.",
+      "Wrap AppShell with SidebarProvider and put storageKey on the provider. Add data-shell-nav to Sidebar. SidebarTrigger and SidebarClose control the same panel.",
+      "AppShell uses the provider widths. Dashboard-01 and Bloom Studio set desktop and mobile widths to 280px. The project workspace uses 15rem on desktop.",
       "Set collapsible on Sidebar. The default icon mode leaves a 3rem rail (48px at the default font size). Choose offcanvas to hide navigation completely or none to keep it open on desktop. Compact screens use the mobile drawer in all three modes.",
-      "Wrap the header and main content in data-shell-inset for the rounded dashboard panel. At 850 px or less, navigation opens in a native popover. Links close it automatically. Add data-close-nav to buttons that should dismiss it.",
+      "Use DashboardLayout for the rounded panel. At 850 px or less, navigation opens in a native popover. Links and SidebarMenuButton close it automatically. Add data-close-nav to buttons that should dismiss it.",
       "Import Sidebar separately for styled navigation. For a flat workspace with a sticky header, place the header, main and optional footer directly inside AppShell. This version switches to icons below 1080 px by default and opens a drawer below 760 px.",
     ],
   },
@@ -294,6 +300,28 @@ export function LayoutGuide({
         <div data-not-typeset>
           <CopySource source={usage} label="Copy usage" />
         </div>
+        {topic.slug === "sidebar-provider" && (
+          <>
+            <h3>Custom widths</h3>
+            <pre>
+              <code>
+                {framework === "vue"
+                  ? `<SidebarProvider style="--sidebar-width: 300px; --sidebar-width-mobile: 270px; --sidebar-width-icon: 56px">
+  <Sidebar />
+  <SidebarInset><SidebarTrigger /></SidebarInset>
+</SidebarProvider>`
+                  : `<SidebarProvider style={{
+  "--sidebar-width": "300px",
+  "--sidebar-width-mobile": "270px",
+  "--sidebar-width-icon": "56px"
+}}>
+  <Sidebar />
+  <SidebarInset><SidebarTrigger /></SidebarInset>
+</SidebarProvider>`}
+              </code>
+            </pre>
+          </>
+        )}
         {info.notes.map((note) => (
           <p key={note}>{note}</p>
         ))}

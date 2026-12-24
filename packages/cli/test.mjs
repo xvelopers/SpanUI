@@ -159,7 +159,13 @@ try {
       "chart-panel",
       "metric-card",
       "date-picker",
-      "field-label"
+      "field-label",
+      "sidebar-trigger"
+    )
+    assert.ok(existsSync(local(flat + "/button." + ext)))
+    assert.match(
+      read(flat + "/layouts/sidebar-trigger." + ext),
+      /from "\.\.\/button(?:\.vue)?"/
     )
     for (const dep of ["card", "layouts/split-layout", "calendar", "label"])
       assert.ok(existsSync(local(flat + "/" + dep + "." + ext)))

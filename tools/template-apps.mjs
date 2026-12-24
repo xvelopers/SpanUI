@@ -38,16 +38,25 @@ async function widgets(slug, vue, pick) {
   }
   const layout = (name) =>
     readFile(join(project, "tools/layouts", name), "utf8")
-  const controller = await layout("app-shell.ts")
+  // Widget shells render the sidebar one level below the framework host.
+  const provider = !!files["spanui/layouts/sidebar-provider.vue"]
+  const controller = await layout(
+    provider ? "sidebar-provider.ts" : "app-shell.ts"
+  )
   files["shell.ts"] =
-    "export " +
-    controller.replace(
-      ":scope > [data-shell-nav]",
-      ":scope > span-widget > [data-shell-nav]"
-    )
+    controller
+      .replace(
+        ":scope > [data-shell-nav]",
+        ":scope > span-widget > [data-shell-nav]"
+      )
+      .replace(":scope > .ui-sidebar", ":scope > span-widget > .ui-sidebar") +
+    (provider
+      ? "\nexport { mountSidebar as mountShell }\n"
+      : "\nexport { mountShell }\n")
   const layouts = [
     "app-shell",
     "dashboard-layout",
+    "sidebar-inset",
     "page-header",
     "page-content",
   ]
@@ -63,8 +72,8 @@ async function widgets(slug, vue, pick) {
     css
       .replaceAll("> [data-shell-nav]", "> span-widget > [data-shell-nav]")
       .replaceAll(
-        "> :is(header, main, footer)",
-        "> span-widget > :is(header, main, footer)"
+        "> :is(header, main, footer, .pl-sidebar-inset)",
+        "> span-widget > :is(header, main, footer, .pl-sidebar-inset)"
       )
       .replaceAll(".pl-shell > header", ".pl-shell > span-widget > header")
       .replaceAll(

@@ -169,6 +169,8 @@ try {
     await page.waitForFunction(
       () => document.querySelector("#dashboard-01 iframe")?.clientWidth === 375
     )
+    // Keep the centered dialog in view as well as the trigger at the top.
+    await dashboard.locator("iframe").scrollIntoViewIfNeeded()
     await frame.getByRole("button", { name: "Toggle sidebar" }).click()
     await frame.getByRole("button", { name: "Quick Create" }).waitFor()
     const close = frame
@@ -179,6 +181,11 @@ try {
       16
     )
     assert.equal(await close.locator("path").count(), 2)
+    await frame.getByRole("button", { name: "Quick Create" }).click()
+    await frame.getByLabel("Document name").waitFor()
+    await frame.locator(".ui-sidebar").waitFor({ state: "hidden" })
+    await frame.getByRole("button", { name: "Cancel" }).click()
+    await frame.locator(".pl-sidebar-trigger:focus").waitFor()
     await dashboard.getByRole("button", { name: "Refresh preview" }).click()
     await dashboard.getByRole("button", { name: "Code", exact: true }).click()
     await dashboard.getByText("Copy file", { exact: true }).click()
@@ -298,7 +305,7 @@ try {
           if (name === "sidebar-04")
             assert.equal(
               await page
-                .locator(".rail")
+                .locator(".pl-sidebar-inset")
                 .evaluate((el) => el.getBoundingClientRect().x),
               8,
               key

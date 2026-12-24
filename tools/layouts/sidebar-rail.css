@@ -1,0 +1,24 @@
+.ui-sidebar .pl-sidebar-rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  padding: 0;
+  width: 7px;
+  cursor: ew-resize;
+  border-radius: 0;
+  background: transparent;
+  z-index: 1;
+}
+.ui-sidebar[data-side="right"] .pl-sidebar-rail {
+  inset-inline: 0 auto;
+}
+.ui-sidebar .pl-sidebar-rail:hover {
+  background: linear-gradient(
+    to left,
+    var(--border, #8885) 1px,
+    transparent 1px
+  );
+}
+.ui-sidebar[data-mobile="true"] .pl-sidebar-rail {
+  display: none;
+}

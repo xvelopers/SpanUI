@@ -311,6 +311,10 @@ try {
         .first()
         .waitFor({ state: "visible", timeout: 2000 })
     }
+    if (isAdapter(framework)) {
+      await field.fill("SidebarMenuButton")
+      assert.equal(await active.innerText(), "Layouts · Sidebar Menu Button")
+    }
     await field.fill("butt")
     assert.equal(await active.innerText(), "Button")
     assert.equal(await active.evaluate((row) => row.offsetTop), 32)

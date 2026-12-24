@@ -1,4 +1,103 @@
+const sidebarComposition = `<SidebarProvider variant="flat">
+  <Sidebar collapsible="icon" aria-label="Workspace">
+    <SidebarHeader><span>Workspace</span><SidebarClose /></SidebarHeader>
+    <SidebarContent aria-label="Navigation">
+      <SidebarGroup>
+        <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+        <SidebarMenu>
+          <SidebarMenuButton aria-label="Inbox"><InboxIcon /><span>Inbox</span></SidebarMenuButton>
+          <SidebarSubmenu open>
+            <summary aria-label="Projects"><FolderIcon /><span>Projects</span><ChevronRightIcon /></summary>
+            <SidebarMenuSub><SidebarMenuButton>Active</SidebarMenuButton></SidebarMenuSub>
+          </SidebarSubmenu>
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarRail />
+  </Sidebar>
+  <SidebarInset><PageHeader><SidebarTrigger />Inbox</PageHeader></SidebarInset>
+</SidebarProvider>`
 export const extraGuides = {
+  "sidebar-provider": {
+    intro:
+      "Manage collapse state and the mobile drawer for one primary sidebar.",
+    tryIt:
+      "Toggle the sidebar, press Ctrl or Command + B, or try the drawer at mobile width.",
+    example: sidebarComposition,
+    notes: [
+      "Place Sidebar and SidebarInset directly inside the provider. Choose flat, inset or floating. Set storageKey to remember desktop collapse.",
+      "Set --sidebar-width (16rem), --sidebar-width-mobile (18rem) and --sidebar-width-icon (3rem) on SidebarProvider or a parent. The drawer stays within the viewport. Offcanvas mode collapses to zero.",
+      "For dashboards, put AppShell directly inside SidebarProvider. AppShell supplies the grid and the provider manages the shared controls. Set --sidebar-padding and --sidebar-gap on a parent to customize the inset dashboard.",
+    ],
+  },
+  "sidebar-trigger": {
+    intro: "Toggle the primary sidebar from your page header.",
+    tryIt: "Use the button to collapse and restore navigation.",
+    example: sidebarComposition,
+    notes: [
+      "The default button includes an icon and accessible name. Pass children to replace its icon.",
+    ],
+  },
+  "sidebar-close": {
+    intro: "Dismiss the mobile sidebar and return focus to the trigger.",
+    tryIt: "Switch to mobile, open navigation and press Close sidebar.",
+    example: sidebarComposition,
+    notes: [
+      "Place inside SidebarHeader. On desktop the close button stays hidden.",
+    ],
+  },
+  "sidebar-rail": {
+    intro: "Toggle icon mode from the inside edge of a sidebar.",
+    tryIt: "Click the sidebar edge to switch between labels and icons.",
+    example: sidebarComposition,
+    notes: [
+      "Place inside an icon sidebar. Keep an accessible SidebarTrigger in the content area.",
+    ],
+  },
+  "sidebar-inset": {
+    intro: "Give the main content its own flexible panel beside navigation.",
+    tryIt: "Collapse the sidebar and watch the content expand.",
+    example: sidebarComposition,
+    notes: [
+      "Use one SidebarInset per provider. The provider variant determines its border and spacing.",
+    ],
+  },
+  "sidebar-menu": {
+    intro: "Stack sidebar actions and disclosures with consistent spacing.",
+    tryIt: "Select Inbox or Projects to change the current page.",
+    example: sidebarComposition,
+    notes: [
+      "Place inside SidebarContent. Add buttons or native links with accessible names.",
+      'Use variant="actions" for a primary button and an optional icon button. Wrap the primary label in a span. Only its icon remains in collapsed mode. For a dropdown trigger, set --sidebar-action-hover and --sidebar-action-shadow on a parent.',
+    ],
+  },
+  "sidebar-menu-button": {
+    intro: "Display an action with an icon, label and current page state.",
+    tryIt: "Choose a page or collapse the sidebar to see the icon.",
+    example: sidebarComposition,
+    notes: [
+      "Use aria-current for the active page and aria-label for the collapsed icon. This button can be used directly inside SidebarMenu. Keep SidebarMenuItem for existing button markup.",
+      "Use --sidebar-accent and --sidebar-accent-foreground for the current page background and text.",
+      "Set --sidebar-active-weight on a parent to change the weight of the current page label. The project workspace uses 550.",
+    ],
+  },
+  "sidebar-menu-sub": {
+    intro: "Indent the nested actions of a sidebar disclosure.",
+    tryIt: "Open Projects to reveal its nested actions.",
+    example: sidebarComposition,
+    notes: [
+      "Place after summary inside SidebarSubmenu. The native disclosure manages its open state.",
+    ],
+  },
+  "sidebar-group-label": {
+    intro: "Label a section of sidebar navigation.",
+    tryIt: "Collapse the sidebar to hide the label.",
+    example: sidebarComposition,
+    notes: [
+      "Use inside SidebarGroup before SidebarMenu. Give the navigation landmark an accessible name.",
+    ],
+  },
+
   "sidebar-submenu": {
     intro: "Group links in a native disclosure.",
     tryIt: "Open Projects or Reports to reveal the nested items.",
@@ -116,7 +215,7 @@ export const extraGuides = {
 </AppShell>`,
     notes: [
       "DashboardLayout marks its section as the inset panel. AppShell handles resizing and navigation.",
-      'The page scrolls by default. Use <DashboardLayout scroll="content"> inside AppShell to keep PageHeader visible while PageContent scrolls. Place both directly inside DashboardLayout.',
+      'The page scrolls by default. Use <DashboardLayout scroll="content"> inside AppShell to keep PageHeader visible while PageContent scrolls. Place both inside DashboardLayout, optionally wrapped together in SidebarInset.',
     ],
   },
   "sidebar-layout": {
@@ -130,7 +229,7 @@ export const extraGuides = {
   </div>
 </SidebarLayout>`,
     notes: [
-      "Use flat, inset or floating. For built-in drawer controls, use AppShell.",
+      "Use flat, inset or floating. For drawer controls use SidebarProvider or AppShell.",
     ],
   },
   "sidebar-header": {
@@ -155,6 +254,7 @@ export const extraGuides = {
   </DropdownMenu>
 </SidebarHeader>`,
     notes: [
+      "Use data-desktop-only for a badge that should make room for SidebarClose on mobile.",
       "Place SidebarHeader inside Sidebar. The full example uses the selected workspace for both the trigger and the checkmark in the menu.",
     ],
   },
@@ -175,6 +275,7 @@ export const extraGuides = {
 </SidebarFooter>`,
     notes: [
       "Place after SidebarContent. The initials remain visible in icon mode.",
+      'Use variant="profile" for an account button with an Avatar, a name in a span and an optional trailing icon. Only the avatar stays visible when collapsed.',
     ],
   },
   "sidebar-group": {

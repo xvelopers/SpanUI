@@ -1,0 +1,30 @@
+.pl-sidebar-menu-button {
+  &[data-nav] {
+    width: 100%;
+    text-align: start;
+    font-weight: 400;
+    gap: 10px;
+    justify-content: flex-start;
+    line-height: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .ui-sidebar[data-collapsed="true"] & {
+    justify-content: center;
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  & svg {
+    flex: none;
+  }
+  .ui-sidebar &[aria-current="page"] {
+    font-weight: var(--sidebar-active-weight, 400);
+    background: var(
+      --sidebar-accent,
+      color-mix(in srgb, currentColor 6%, transparent)
+    );
+    color: var(--sidebar-accent-foreground, inherit);
+  }
+}

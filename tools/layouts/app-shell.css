@@ -1,6 +1,6 @@
 .pl-shell {
   --shell-header: 3.5rem;
-  --shell-width: 15rem;
+  --shell-width: var(--sidebar-width, 16rem);
   display: grid;
   grid-template-columns: var(--shell-width) minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
@@ -28,7 +28,7 @@
 .pl-shell > [data-shell-nav] svg {
   flex: none;
 }
-.pl-shell > :is(header, main, footer) {
+.pl-shell > :is(header, main, footer, .pl-sidebar-inset) {
   grid-column: 2;
   min-width: 0;
 }
@@ -45,7 +45,7 @@
   z-index: 5;
 }
 .pl-shell[data-icons] {
-  --shell-width: 3rem;
+  --shell-width: var(--sidebar-width-icon, 3rem);
 }
 .pl-shell[data-offcanvas] {
   --shell-width: 0px;
@@ -58,9 +58,10 @@
   display: none;
 }
 .pl-shell[data-compact] {
+  --shell-width: min(var(--sidebar-width-mobile, 18rem), 88vw);
   grid-template-columns: minmax(0, 1fr);
 }
-.pl-shell[data-compact] > :is(header, main, footer) {
+.pl-shell[data-compact] > :is(header, main, footer, .pl-sidebar-inset) {
   grid-column: 1;
 }
 .pl-shell[data-compact] > header {
@@ -72,7 +73,7 @@
   inset: 0;
   inset-inline-end: auto;
   margin: 0;
-  width: min(18rem, 88vw);
+  width: var(--shell-width);
   height: 100dvh;
   border: 0;
 }
@@ -98,14 +99,11 @@
   grid-template-rows: 1fr;
   min-width: 0;
 }
-.pl-shell:has(> [data-shell-inset]):not([data-icons], [data-offcanvas]) {
-  --shell-width: 280px;
-}
 .pl-shell:has(> [data-shell-inset]) > [data-shell-nav] {
   grid-row: 1;
   width: var(--shell-width);
-  padding: 14px 16px;
-  gap: 18px;
+  padding: var(--sidebar-padding, 14px 16px);
+  gap: var(--sidebar-gap, 18px);
   border: 0;
   scrollbar-width: thin;
   background: inherit;
@@ -117,9 +115,6 @@
 }
 .pl-shell:has(> [data-shell-inset])[data-offcanvas] > [data-shell-nav] {
   padding-inline: 0;
-}
-.pl-shell:has(> [data-shell-inset])[data-compact] > [data-shell-nav] {
-  width: min(var(--shell-width), 88vw);
 }
 .pl-shell > [data-shell-inset] {
   min-width: 0;
@@ -146,7 +141,8 @@
   border-inline-start: 1px solid var(--shell-line);
   padding-inline-start: 16px;
 }
-.pl-shell > [data-shell-inset] > header small {
+.pl-shell > [data-shell-inset] > header small,
+.pl-shell > [data-shell-inset] > .pl-sidebar-inset > header small {
   margin-inline-start: auto;
   color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
   font-size: 12px;

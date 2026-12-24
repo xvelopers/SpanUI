@@ -1,4 +1,7 @@
 function mountShell(root: HTMLElement, storageKey?: string) {
+  // A surrounding SidebarProvider owns the controls and persistence.
+  if (root.parentElement?.classList.contains("pl-sidebar-provider"))
+    return () => {}
   const nav = root.querySelector<HTMLElement>(":scope > [data-shell-nav]")
   if (!nav) return () => {}
   const controller = new AbortController(),

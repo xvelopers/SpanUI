@@ -6,7 +6,7 @@ For development use Node.js 24 and run npm install, then npm run dev. Run npm ru
 
 App.vue contains the shell and StudioSidebar.vue contains navigation. Edit data.ts for sample records. Editable SpanUI components live in `spanui/components/`, with AppShell, SplitLayout, BlockPage and other layouts in `spanui/layouts/`. No registry, server API or SpanUI site is needed.
 
-AppShell handles the inset panel, sidebar width and mobile drawer. DashboardLayout uses `scroll="content"` to keep the header visible. Split views use PageContent with `flush` so each pane can set its own padding.
+SidebarProvider manages desktop collapse and the mobile drawer. AppShell sets the grid and uses SpanUI’s default sidebar widths. StudioSidebar uses SidebarMenu, SidebarMenuButton, SidebarGroupLabel, SidebarClose and SidebarRail. The Create dropdown uses the actions menu variant and the account uses the profile footer variant. Set the sidebar colors in style.css. DashboardLayout uses `scroll="content"` to keep the header visible. Split views use PageContent with `flush` so each pane can set its own padding.
 
 ## Reusable components in this project
 

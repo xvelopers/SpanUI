@@ -29,3 +29,22 @@
     font-weight: 400;
   }
 }
+.ui-sidebar .pl-sidebar-footer[data-variant="profile"] > button {
+  height: 44px;
+  width: 100%;
+  text-align: start;
+  font-size: 14px;
+  line-height: 17px;
+}
+.ui-sidebar[data-collapsed="true"] .pl-sidebar-footer[data-variant="profile"] {
+  & > button {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  & > button > .ui-avatar {
+    display: inline-grid;
+  }
+  & > button > svg {
+    display: none;
+  }
+}

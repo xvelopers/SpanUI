@@ -40,6 +40,10 @@ export function DocsSearch({
   const [feedback, setFeedback] = React.useState("")
   const [mac, setMac] = React.useState(false)
   const api = apiLinks(framework)
+  const layoutPages = layoutLinks(framework).map(({ title, href }) => ({
+    title: "Layouts · " + title,
+    href,
+  }))
   const links = [
     { title: "Home", href: "/" },
     ...pages,
@@ -51,10 +55,6 @@ export function DocsSearch({
       : []),
     ...formLinks(framework).map(({ title, href }) => ({
       title: "Forms · " + title,
-      href,
-    })),
-    ...layoutLinks(framework).map(({ title, href }) => ({
-      title: "Layouts · " + title,
       href,
     })),
     ...api.map(({ title, section, href }) => ({
@@ -71,6 +71,27 @@ export function DocsSearch({
     if (!links.some((item) => item.href === href)) {
       links.push({ title: frameworks[alternate].label + " docs", href })
     }
+  }
+
+  function pageGroup(label: string, entries: Page[]) {
+    if (!entries.length) return null
+    return (
+      <div role="group" aria-label={label}>
+        {entries.map(({ title, href }) => (
+          <Link
+            key={href}
+            href={href}
+            tabIndex={-1}
+            role="option"
+            data-value=""
+            onClick={() => dialog.current?.close()}
+          >
+            <IconArrowRight size={16} aria-hidden="true" />
+            {title}
+          </Link>
+        ))}
+      </div>
+    )
   }
 
   const open = React.useCallback(() => {
@@ -195,21 +216,7 @@ export function DocsSearch({
             />
           </label>
           <div id={resultsId} role="listbox" aria-label="Search results">
-            <div role="group" aria-label="Pages">
-              {links.map(({ title, href }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  tabIndex={-1}
-                  role="option"
-                  data-value=""
-                  onClick={() => dialog.current?.close()}
-                >
-                  <IconArrowRight size={16} aria-hidden="true" />
-                  {title}
-                </Link>
-              ))}
-            </div>
+            {pageGroup("Pages", links)}
             <div role="group" aria-label="Components">
               {items.map(({ name, title, href }) => (
                 <Link
@@ -225,6 +232,7 @@ export function DocsSearch({
                 </Link>
               ))}
             </div>
+            {pageGroup("Layouts", layoutPages)}
             <div
               role="group"
               aria-label="Search Results"

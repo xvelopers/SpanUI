@@ -59,11 +59,11 @@ function markup(html, vue) {
           .map((rule) => {
             const i = rule.indexOf(":")
             if (i < 1) throw Error("Invalid style " + rule)
+            const name = rule.slice(0, i).trim()
             return [
-              rule
-                .slice(0, i)
-                .trim()
-                .replace(/-([a-z])/g, (_, c) => c.toUpperCase()),
+              name.startsWith("--")
+                ? name
+                : name.replace(/-([a-z])/g, (_, c) => c.toUpperCase()),
               rule.slice(i + 1).trim(),
             ]
           })

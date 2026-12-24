@@ -13,10 +13,17 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    & > header {
+    & > .pl-sidebar-inset {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    & > header,
+    & > .pl-sidebar-inset > header {
       flex: none;
     }
-    & > main {
+    & > main,
+    & > .pl-sidebar-inset > main {
       flex: 1;
       min-height: 0;
       overflow: auto;

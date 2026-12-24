@@ -1,0 +1,7 @@
+.pl-sidebar-trigger {
+  flex: none;
+}
+.pl-sidebar-trigger svg {
+  width: 16px;
+  height: 16px;
+}

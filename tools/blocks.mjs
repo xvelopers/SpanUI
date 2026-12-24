@@ -246,7 +246,9 @@ const sidebarStyles = {
   9: ` & .folders{padding:8px;background:var(--paper);border-inline-end:1px solid var(--line);width:236px}
  & .folders button{margin-top:4px}
  & .folders button:first-child{font-weight:600}`,
-  10: overlay("[popover]") + ` & [popover]{margin:56px 0 0 16px}`,
+  10:
+    overlay("[popover]", "--sidebar-width-mobile:16rem;") +
+    ` & [popover]{margin:56px 0 0 16px}`,
   12:
     ` & .ui-sidebar .ui-calendar header button{min-height:0} & .ui-sidebar .ui-calendar{max-width:100%;border:0;box-shadow:none;background:transparent}` +
     " & [data-collapsed=true] .ui-calendar{display:none}",
@@ -326,20 +328,22 @@ const nested = [
   ["clock", "Releases", ["Changelog", "Migration"]],
 ]
 const leaf = (name, glyph) =>
-  '<SidebarMenuItem aria-label="' +
+  '<SidebarMenuButton aria-label="' +
   name +
   '">' +
   (glyph ? svg(glyph) : "") +
   "<span>" +
   name +
-  "</span></SidebarMenuItem>"
+  "</span></SidebarMenuButton>"
 function branch(name, glyph, children, open = false, kind = "") {
   return (
     '<SidebarSubmenu className="' +
     kind +
     '" ' +
     (open ? "open" : "") +
-    '><summary title="' +
+    '><summary aria-label="' +
+    name +
+    '" title="' +
     name +
     '">' +
     svg(glyph) +
@@ -347,9 +351,9 @@ function branch(name, glyph, children, open = false, kind = "") {
     name +
     "</span>" +
     svg("next") +
-    '</summary><div className="branch">' +
+    '</summary><SidebarMenuSub className="branch">' +
     children +
-    "</div></SidebarSubmenu>"
+    "</SidebarMenuSub></SidebarSubmenu>"
   )
 }
 const links = (items) => items.map(([g, name]) => leaf(name, g)).join("")
@@ -357,31 +361,30 @@ const search =
   '<Input type="search" aria-label="Search navigation" placeholder="Search…"/>'
 const profile =
   '<SidebarFooter><i className="initials">JD</i><span>Jamie Davis<small>jamie@example.com</small></span></SidebarFooter>'
-const sidebarToggle = (attribute) =>
-  '<Button type="button" size="icon-sm" variant="ghost" ' +
-  attribute +
-  '="" aria-label="Toggle sidebar">' +
-  svg("panel") +
-  "</Button>"
-const toggle = sidebarToggle("data-toggle")
-const close =
-  '<button type="button" data-close="" className="mobile-only close" aria-label="Close sidebar">' +
-  svg("close") +
-  "</button>"
+const toggle = "<SidebarTrigger/>"
 const sidebar = (content, attrs = "", head = brand, foot = profile) =>
   "<Sidebar " +
   attrs +
   "><SidebarHeader>" +
   head +
-  close +
+  (attrs.includes('collapsible="none"')
+    ? ""
+    : attrs.includes("data-shell-nav")
+      ? "<SidebarClose>" + svg("close") + "</SidebarClose>"
+      : "<SidebarClose/>") +
   "</SidebarHeader>" +
   content +
   foot +
+  (attrs.startsWith('collapsible="icon"')
+    ? '<SidebarRail aria-label="Toggle navigation rail"/>'
+    : "") +
   "</Sidebar>"
-const nav = (content) =>
+const sidebarContent = (content) =>
   '<SidebarContent aria-label="Workspace">' +
   content +
   '<p className="empty-results" hidden>No matching items</p></SidebarContent>'
+const nav = (content) =>
+  sidebarContent("<SidebarMenu>" + content + "</SidebarMenu>")
 const grid =
   '<div className="loading-grid" aria-hidden="true"><div/><div/><div/><div/></div>'
 const bar = (title, extra = "", action = toggle) =>
@@ -393,55 +396,19 @@ const bar = (title, extra = "", action = toggle) =>
   extra +
   "</PageHeader>"
 const navLogic = `
-const aside=root.querySelector<HTMLElement>(".ui-sidebar")!
 const heading=root.querySelector<HTMLElement>("[data-heading]")!
-const trigger=root.querySelector<HTMLButtonElement>("[data-toggle]")
-const compact=matchMedia("(max-width:850px)")
-let collapsed=false
-function syncNavigation(){
- aside.dataset.collapsed=String(!compact.matches && collapsed)
- if(!compact.matches) aside.dataset.mobile="false"
- trigger?.setAttribute("aria-expanded",String(compact.matches ? aside.dataset.mobile==="true" : !collapsed))
-}
-compact.addEventListener("change",syncNavigation,{signal})
-syncNavigation()
-function toggleSidebar(){
- if(compact.matches){
- aside.dataset.mobile=String(aside.dataset.mobile!=="true")
- trigger?.setAttribute("aria-expanded",aside.dataset.mobile)
- if(aside.dataset.mobile==="true")aside.querySelector<HTMLButtonElement>("[data-close]")?.focus()
- }else{
- if(aside.dataset.collapsible==="none")return
- collapsed=!collapsed
- syncNavigation()
- if(collapsed && aside.dataset.collapsible==="offcanvas" && aside.contains(document.activeElement))trigger?.focus()
- }
-}
-function closeSidebar(){
- if(aside.dataset.mobile!=="true")return
- aside.dataset.mobile="false"
- trigger?.setAttribute("aria-expanded","false")
- trigger?.focus()
-}
-trigger?.addEventListener("click",toggleSidebar,{signal})
-aside.querySelector("[data-close]")?.addEventListener("click",closeSidebar,{signal})
-root.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeSidebar()
- if(trigger&&!event.defaultPrevented&&(event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="b"){event.preventDefault();toggleSidebar()}
-},{signal})
 root.addEventListener("click",event=>{
  const target=event.target as Element
- if(!aside.contains(target)&&!target.closest("[data-toggle]"))closeSidebar()
  const item=target.closest<HTMLElement>("[data-nav]")
  if(!item)return
  root.querySelectorAll("[data-nav]").forEach(node=>node.removeAttribute("aria-current"))
  item.setAttribute("aria-current","page")
  heading.textContent=item.getAttribute("aria-label")
- closeSidebar()
  item.closest<HTMLElement>("[popover]")?.hidePopover()
  item.closest<HTMLDetailsElement>(".flyout")?.removeAttribute("open")
 },{signal})
-const filter=root.querySelector<HTMLInputElement>("input[aria-label='Search navigation']")
+`
+const filterNavigation = `const filter=root.querySelector<HTMLInputElement>("input[aria-label='Search navigation']")
 filter?.addEventListener("input",()=>{
  const term=filter.value.trim().toLowerCase()
  let matches=0
@@ -485,9 +452,9 @@ for (let i = 1; i <= 16; i++) {
             links(items),
             j === 0
           )
-        : '<SidebarGroup><span className="group-title">' +
+        : "<SidebarGroup><SidebarGroupLabel>" +
           name +
-          "</span>" +
+          "</SidebarGroupLabel>" +
           links(items) +
           "</SidebarGroup>"
     )
@@ -534,7 +501,7 @@ for (let i = 1; i <= 16; i++) {
       .join("")
   if (i === 7)
     content =
-      '<SidebarGroup><span className="group-title">Platform</span>' +
+      "<SidebarGroup><SidebarGroupLabel>Platform</SidebarGroupLabel>" +
       [
         ["layers", "Playground", ["History", "Starred", "Settings"]],
         ["chart", "Models", ["Agents", "Providers"]],
@@ -548,7 +515,7 @@ for (let i = 1; i <= 16; i++) {
       "</SidebarGroup>"
   if (i === 7 || i === 16)
     content +=
-      '<SidebarGroup><span className="group-title">Projects</span>' +
+      "<SidebarGroup><SidebarGroupLabel>Projects</SidebarGroupLabel>" +
       links([
         ["folder", "Design system"],
         ["chart", "Analytics"],
@@ -563,7 +530,7 @@ for (let i = 1; i <= 16; i++) {
         ["mail", "Sent"],
         ["file", "Drafts"],
       ]) +
-      '<SidebarGroup><span className="group-title">Labels</span>' +
+      "<SidebarGroup><SidebarGroupLabel>Labels</SidebarGroupLabel>" +
       links([
         ["folder", "Personal"],
         ["folder", "Work"],
@@ -599,7 +566,7 @@ for (let i = 1; i <= 16; i++) {
       leaf("README.md", "file")
   if (i === 12)
     content =
-      '<Calendar><input type="hidden" name="date"/><div data-calendar="" role="group" aria-label="Choose date"/></Calendar><SidebarGroup><span className="group-title">Calendars</span>' +
+      '<Calendar><input type="hidden" name="date"/><div data-calendar="" role="group" aria-label="Choose date"/></Calendar><SidebarGroup><SidebarGroupLabel>Calendars</SidebarGroupLabel>' +
       links([
         ["calendar", "Meetings"],
         ["calendar", "Personal"],
@@ -637,6 +604,9 @@ for (let i = 1; i <= 16; i++) {
   let extra = ""
   let action = toggle
   let logic = navLogic
+  if (hasSearch || i === 12)
+    logic += 'const aside=root.querySelector<HTMLElement>(".ui-sidebar")!\n'
+  if (hasSearch) logic += filterNavigation
   if (i === 9) {
     aside +=
       '<Sidebar collapsible="none" className="folders"><SidebarHeader>Messages</SidebarHeader>' +
@@ -718,24 +688,33 @@ for (let i = 1; i <= 16; i++) {
       svg("next") +
       '<h1 data-heading="">Data fetching</h1></div></PageHeader>'
     : bar(title, "", action)
+  const container = i === 10 || i === 13 ? "SidebarLayout" : "SidebarProvider"
   const body =
-    '<SidebarLayout className="workspace-block ' +
+    "<" +
+    container +
+    (container === "SidebarProvider"
+      ? ' style="--sidebar-width-mobile:16rem"'
+      : "") +
+    ' className="workspace-block ' +
     style +
     '" variant="' +
     (i === 4 ? "floating" : style === "flat" ? "flat" : "inset") +
     '">' +
     extra +
-    '<div className="content-row">' +
+    (i === 16 ? '<div className="content-row">' : "") +
     aside +
-    '<section className="rail">' +
+    "<SidebarInset>" +
     toolbar +
     grid +
-    "</section></div></SidebarLayout>"
+    "</SidebarInset>" +
+    (i === 16 ? "</div>" : "") +
+    "</" +
+    container +
+    ">"
   register("sidebar", i, {
     title: sidebarTitles[i - 1],
     parts: [
       "sidebar",
-      "button",
       ...(hasSearch ? ["input"] : []),
       ...(i === 12 ? ["calendar"] : []),
       ...(i === 13 ? ["checkbox"] : []),
@@ -858,11 +837,11 @@ const table =
     .join("") +
   '</tbody></table></Table><footer><output/><Button variant="outline" size="sm" data-prev="">Previous</Button><Button variant="outline" size="sm" data-next="">Next</Button></footer></DataTable>'
 const dashboardSidebar = sidebar(
-  '<Inline gap="sm" className="create"><Button type="button" data-new="" aria-label="Quick Create">' +
+  '<SidebarMenu variant="actions"><Button type="button" data-new="" data-close-nav="" aria-label="Quick Create">' +
     svg("quick") +
     '<span>Quick Create</span></Button><Button variant="outline" size="icon" data-nav="" aria-label="Inbox">' +
     svg("message") +
-    "</Button></Inline>" +
+    "</Button></SidebarMenu>" +
     nav(
       links([
         ["dashboard", "Dashboard"],
@@ -871,7 +850,7 @@ const dashboardSidebar = sidebar(
         ["projects", "Projects"],
         ["team", "Team"],
       ]) +
-        '<SidebarGroup><span className="group-title">Documents</span>' +
+        "<SidebarGroup><SidebarGroupLabel>Documents</SidebarGroupLabel>" +
         links([
           ["database", "Data Library"],
           ["reports", "Reports"],
@@ -914,29 +893,32 @@ const dashboard = (title, storageKey = "") => ({
   height: 840,
   body:
     '<div className="dashboard">' +
-    (storageKey ? '<AppShell storageKey="' + storageKey + '">' : "<AppShell>") +
+    '<SidebarProvider style="--sidebar-width:280px;--sidebar-width-mobile:280px"' +
+    (storageKey ? ' storageKey="' + storageKey + '"' : "") +
+    ">" +
+    "<AppShell>" +
     dashboardSidebar +
-    '<DashboardLayout className="rail">' +
+    "<DashboardLayout><SidebarInset>" +
     bar(
       "Documents",
       "<small>Acme Inc.</small>",
-      sidebarToggle("data-shell-toggle")
+      '<SidebarTrigger data-shell-toggle="">' +
+        svg("panel") +
+        "</SidebarTrigger>"
     ) +
     '<PageContent className="dashboard-body"><Stack gap="lg">' +
     metrics +
     activity +
     table +
-    '</Stack></PageContent></DashboardLayout></AppShell><Dialog title="Create a document"><form><label>Document name<Input name="title" required maxLength={70}/></label><Inline justify="between"><Button variant="outline" data-cancel="">Cancel</Button><Button type="submit">Create</Button></Inline></form></Dialog></div>',
+    '</Stack></PageContent></SidebarInset></DashboardLayout></AppShell></SidebarProvider><Dialog title="Create a document"><form><label>Document name<Input name="title" required maxLength={70}/></label><Inline justify="between"><Button variant="outline" data-cancel="">Cancel</Button><Button type="submit">Create</Button></Inline></form></Dialog></div>',
   logic: `
  const aside=root.querySelector<HTMLElement>("[data-shell-nav]")!
  const heading=root.querySelector<HTMLElement>("[data-heading]")!
- function closeSidebar(){if(aside.matches(":popover-open"))aside.hidePopover()}
- aside.querySelector("[data-close]")?.addEventListener("click",closeSidebar,{signal})
  ${chartLogic}
  const modal=root.querySelector("dialog")!
  const form=modal.querySelector("form")!
  const table=root.querySelector("table")!
- root.querySelector("[data-new]")!.addEventListener("click",()=>{closeSidebar();modal.showModal()},{signal})
+ root.querySelector("[data-new]")!.addEventListener("click",()=>modal.showModal(),{signal})
  root.querySelector("[data-cancel]")!.addEventListener("click",()=>modal.close(),{signal})
  form.addEventListener("submit",event=>{
  event.preventDefault()
@@ -956,7 +938,6 @@ const dashboard = (title, storageKey = "") => ({
  aside.querySelector("[aria-current]")?.removeAttribute("aria-current")
  b.setAttribute("aria-current","page")
  heading.textContent=name
- closeSidebar()
  const target=["Analytics","Lifecycle"].includes(name)?".activity":name==="Dashboard"?".metrics":"table"
  root.querySelector(target)?.scrollIntoView({block:"center"})
  },{signal}))
@@ -964,15 +945,6 @@ const dashboard = (title, storageKey = "") => ({
   css: `
 .dashboard{
   width:100%;min-width:0;font:inherit;
- & .ui-sidebar .create{flex-wrap:nowrap}
- & .create button:first-child{background:var(--primary,light-dark(black,white));color:var(--primary-foreground,light-dark(white,black));font-weight:500;flex:1}
- & .ui-sidebar .create button+button{flex:none;width:32px;border:1px solid var(--border,light-dark(#e5e5e5,#ffffff1a));background:var(--background,light-dark(white,#0a0a0a));justify-content:center}
- & .ui-sidebar .create button:first-child{justify-content:flex-start;gap:9px;padding-inline:12px}
- & .ui-sidebar[data-collapsed=true] .create button+button{display:none}
- & .ui-sidebar[data-collapsed=true] .create button:first-child{min-width:0;padding-inline:0}
- & .ui-sidebar[data-collapsed=true] :is(header,footer,[data-nav],.create button:first-child){justify-content:center}
-& .ui-sidebar .create .ui-button{height:32px}
-
 }`,
 })
 register(

@@ -1,0 +1,52 @@
+.pl-sidebar-menu {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+}
+.ui-sidebar .pl-sidebar-menu[data-variant="actions"] {
+  display: flex;
+  gap: 8px;
+  & > button {
+    height: 32px;
+  }
+  & > button:first-child {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 9px;
+    padding-inline: 12px;
+    background: var(--primary, light-dark(black, white));
+    color: var(--primary-foreground, light-dark(white, black));
+    font-weight: 500;
+  }
+  & > button[aria-haspopup="menu"] {
+    justify-content: center;
+    gap: 8px;
+    padding-inline: 8px;
+    box-shadow: var(--sidebar-action-shadow, none);
+  }
+  & > button:first-child:hover {
+    background: var(
+      --sidebar-action-hover,
+      var(--primary, light-dark(black, white))
+    );
+  }
+  & > button + button {
+    flex: none;
+    width: 32px;
+    border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+    background: var(--background, light-dark(white, #0a0a0a));
+    justify-content: center;
+  }
+}
+.ui-sidebar[data-collapsed="true"] .pl-sidebar-menu[data-variant="actions"] {
+  & > button:first-child {
+    padding-inline: 0;
+    justify-content: center;
+  }
+  & > button[aria-haspopup="menu"] > svg:last-child:not(:first-child),
+  & > button + button {
+    display: none;
+  }
+}
