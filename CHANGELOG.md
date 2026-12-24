@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.2](https://github.com/xvelopers/SpanUI/compare/cli-v0.8.1...cli-v0.8.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* install Vue dependencies as shared component imports ([e6da2ff](https://github.com/xvelopers/SpanUI/commit/e6da2fffdebc5c48a732366e21e4a0600aa12153))
+
 ## [0.8.1](https://github.com/xvelopers/SpanUI/compare/cli-v0.8.0...cli-v0.8.1) (2026-12-24)
 
 
