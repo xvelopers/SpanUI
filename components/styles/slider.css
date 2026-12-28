@@ -8,16 +8,16 @@
   cursor: pointer;
   background: linear-gradient(
       to right,
-      var(--primary, light-dark(black, #e5e5e5)) var(--fill),
+      var(--primary, light-dark(#171717, #e5e5e5)) var(--fill),
       var(--muted, light-dark(#f5f5f5, #262626)) var(--fill)
     )
     center/100% 4px no-repeat;
-  accent-color: var(--primary, light-dark(black, #e5e5e5));
+  accent-color: var(--primary, light-dark(#171717, #e5e5e5));
 }
 .ui-slider:dir(rtl) {
   background-image: linear-gradient(
     to left,
-    var(--primary, light-dark(black, #e5e5e5)) var(--fill),
+    var(--primary, light-dark(#171717, #e5e5e5)) var(--fill),
     var(--muted, light-dark(#f5f5f5, #262626)) var(--fill)
   );
 }

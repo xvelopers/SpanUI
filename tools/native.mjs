@@ -19,7 +19,7 @@ import { strToU8, zipSync } from "fflate"
 import { frameworks, nativeIds } from "../components/frameworks.ts"
 import { publishFamilies } from "./agent-files.mjs"
 import { symbolName } from "./families.mjs"
-import { inlineBehavior } from "./component-source.mjs"
+import { inlineBehavior, nativeColors } from "./component-source.mjs"
 import { previewHead } from "./preview.mjs"
 import { nativeTemplate } from "./native-template.mjs"
 
@@ -162,7 +162,7 @@ ${script}`
 
 ${markup}
 
-${css ? "<style>\n:global {\n" + css + "}\n</style>" : ""}
+${css ? "<style>\n:global {\n" + nativeColors(css) + "}\n</style>" : ""}
 `
   }
   const angularImports = [

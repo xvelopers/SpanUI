@@ -33,11 +33,11 @@ export default function App() {
               data-page-title=""
               hidden={!page.detail}
             />
-            {!page.detail && <h1 className="grow">{page.title}</h1>}
+            {!page.detail && <h1>{page.title}</h1>}
             {page.title === "Dashboard" && (
               <>
                 <button
-                  className="ui-button jump"
+                  className="ui-button jump" data-search=""
                   data-variant="outline"
                   aria-label="Search or jump to"
                   onClick={studio.search}
@@ -47,9 +47,9 @@ export default function App() {
                   <kbd className="ui-kbd">⌘ K</kbd>
                 </button>
                 <button
-                  className="ui-button inbox"
+                  className="ui-button inbox" data-notification=""
                   data-variant="outline"
-                  data-size="icon-lg"
+                  data-size="icon"
                   aria-label="Tasks"
                   onClick={studio.tasks}
                 >

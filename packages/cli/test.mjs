@@ -10,7 +10,8 @@ import {
   rmSync,
 } from "node:fs"
 import { tmpdir } from "node:os"
-import { join, resolve } from "node:path"
+import { dirname, join, resolve } from "node:path"
+import { decode, styles, themeBundle } from "../../src/lib/create-theme.ts"
 import { componentIds } from "../../components/catalog.ts"
 import { layoutIds } from "../../components/layouts.ts"
 import {
@@ -24,9 +25,9 @@ const local = (path) => join(cwd, path)
 const write = (name, body) => writeFileSync(local(name), body)
 const read = (name) => readFileSync(local(name), "utf8")
 const cli = local("node_modules/spanui/dist/cli.mjs")
-function run(args, fail = false) {
+function run(args, fail = false, folder = cwd) {
   const result = spawnSync(process.execPath, args, {
-    cwd,
+    cwd: folder,
     encoding: "utf8",
     timeout: 120000,
   })
@@ -67,6 +68,7 @@ try {
       "dist/icons/tabler-LICENSE",
       "dist/icons/registry.json",
       "dist/index.json",
+      "dist/themes.json",
       "dist/sources.json",
       "dist/extra.json",
     ].sort()
@@ -86,6 +88,149 @@ try {
     pkg.version
   )
   console.log("PASS installed", packed.filename, packed.size, "bytes")
+  const presets = invoke("list", "themes").trim().split(/\r?\n/)
+  assert.equal(presets.length, styles.length)
+  assert.ok(presets.includes("theme/liquid-glass"))
+  for (const [deps, entry, code, statement] of [
+    [
+      { react: "19" },
+      "src/main.tsx",
+      '"use client";\r\nconst app = <div />\r\n',
+      'import "./spanui/theme.css"',
+    ],
+    [
+      { react: "19", next: "16" },
+      "app/layout.tsx",
+      "export default () => <html />",
+      'import "../src/spanui/theme.css"',
+    ],
+    [
+      { react: "19", next: "16" },
+      "src/pages/_app.jsx",
+      "export default function App() {}",
+      'import "../spanui/theme.css"',
+    ],
+    [
+      { vue: "3" },
+      "src/main.js",
+      'import {createApp} from "vue"\n',
+      'import "./spanui/theme.css"',
+    ],
+    [
+      { svelte: "5" },
+      "src/main.ts",
+      "const value: number = 1",
+      'import "./spanui/theme.css"',
+    ],
+    [
+      { svelte: "5", "@sveltejs/kit": "2" },
+      "src/routes/+layout.svelte",
+      '<script lang="ts">\nlet {children} = $props()\n</script>\n{@render children()}',
+      'import "../spanui/theme.css"',
+    ],
+    [
+      { "@angular/core": "20" },
+      "src/styles.css",
+      "body { color: red; }\n",
+      '@import "./spanui/theme.css";',
+    ],
+    [
+      {},
+      "index.html",
+      "<html><head><title>Home</title></head><body></body></html>",
+      '<link rel="stylesheet" href="./spanui/theme.css">',
+    ],
+  ]) {
+    const root = mkdtempSync(local("theme-"))
+    const file = join(root, entry)
+    const dir = join(root, entry === "index.html" ? "spanui" : "src/spanui")
+    const css = join(dir, "theme.css")
+    const invokeHere = (...args) => run([cli, ...args], false, root)
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, code)
+    writeFileSync(
+      join(root, "package.json"),
+      JSON.stringify({ dependencies: deps })
+    )
+    invokeHere("add", "button")
+    assert.equal(readFileSync(file, "utf8"), code)
+    assert.ok(!existsSync(css))
+    invokeHere("init", "--no-theme")
+    assert.ok(!existsSync(css))
+    assert.match(invokeHere("init", "--dry-run"), /preview update/)
+    assert.ok(!existsSync(css))
+    assert.equal(readFileSync(file, "utf8"), code)
+    invokeHere("init")
+    const connected = readFileSync(file, "utf8")
+    assert.equal(connected.split(statement).length, 2, entry)
+    if (entry === "src/main.tsx")
+      assert.ok(connected.startsWith('"use client";\r\n' + statement + "\r\n"))
+    assert.equal(readFileSync(css, "utf8"), themeBundle(decode("Default")).css)
+    assert.deepEqual(
+      readFileSync(join(dir, "fonts/geist.woff2")),
+      readFileSync("public/standalone/geist-latin-wght-normal.woff2")
+    )
+    assert.doesNotMatch(invokeHere("init"), /update|create/)
+    assert.equal(readFileSync(file, "utf8"), connected)
+    if (entry === "src/main.js") {
+      writeFileSync(file, 'import "@/spanui/theme.css"\n' + code)
+      assert.doesNotMatch(invokeHere("init"), /update|create/)
+      writeFileSync(file, connected)
+      invokeHere("add", "theme/breeze")
+      const breeze = themeBundle(decode("Breeze"))
+      assert.equal(readFileSync(css, "utf8"), breeze.css)
+      for (const face of breeze.faces)
+        assert.deepEqual(
+          readFileSync(join(dir, face.path)),
+          readFileSync("public" + face.src)
+        )
+      assert.doesNotMatch(invokeHere("init"), /update|create/)
+      invokeHere("add", "theme")
+      assert.equal(readFileSync(file, "utf8"), connected)
+      writeFileSync(css, "/* edited theme */")
+      assert.match(
+        run([cli, "add", "theme/compact", "badge"], true, root),
+        /conflict/
+      )
+      assert.equal(readFileSync(css, "utf8"), "/* edited theme */")
+      assert.ok(!existsSync(join(dir, "components/badge.vue")))
+      assert.match(
+        run([cli, "add", "theme/unknown"], true, root),
+        /Unknown theme/
+      )
+      writeFileSync(join(root, "src/index.ts"), "")
+      assert.match(
+        invokeHere("add", "theme", "-d", "src/custom"),
+        /No unambiguous entry/
+      )
+      assert.equal(readFileSync(file, "utf8"), connected)
+    }
+  }
+  const kit = mkdtempSync(local("kit-"))
+  mkdirSync(join(kit, "src/routes"), { recursive: true })
+  writeFileSync(
+    join(kit, "package.json"),
+    '{"devDependencies":{"@sveltejs/kit":"2","svelte":"5"}}'
+  )
+  run([cli, "init"], false, kit)
+  const layoutFile = join(kit, "src/routes/+layout.svelte")
+  const layout = readFileSync(layoutFile, "utf8")
+  assert.match(layout, /import "\.\.\/spanui\/theme\.css"/)
+  const { compile } = await import("svelte/compiler")
+  compile(layout, { filename: layoutFile })
+  assert.doesNotMatch(run([cli, "init"], false, kit), /update|create/)
+  for (const style of styles) {
+    const id = "theme/" + style.toLowerCase().replaceAll(" ", "-")
+    run([cli, "add", id], false, kit)
+    assert.equal(
+      readFileSync(join(kit, "src/spanui/theme.css"), "utf8"),
+      themeBundle(decode(style)).css
+    )
+  }
+  assert.equal(readFileSync(layoutFile, "utf8"), layout)
+  console.log(
+    "PASS theme assets, connections, presets, dry runs, local edits and ambiguous entries"
+  )
   assert.match(invoke(), /spanui add components/)
   assert.match(reject("view", "components", "-f", "react"), /one component/)
   assert.match(reject("add", "layouts", "-f", "html"), /React or Vue/)

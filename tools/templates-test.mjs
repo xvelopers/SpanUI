@@ -7,6 +7,7 @@ import { chromium } from "playwright-core"
 import { checkPageHeader } from "./block-exports-test.mjs"
 import { frameworkIds } from "../components/frameworks.ts"
 import { checkFoldPDF } from "./fold-pdf-test.mjs"
+import { initial, themeBundle } from "../src/lib/create-theme.ts"
 
 const base = new URL("../public/standalone/", import.meta.url)
 const dev = process.argv.includes("--dev")
@@ -93,6 +94,21 @@ async function checkTemplate(fw) {
     ])
       assert.ok(files[file], file)
     assert.ok(!files["spanui/components/metric-card.vue"])
+    assert.equal(
+      Buffer.from(files["spanui/theme.css"]).toString(),
+      themeBundle(initial).css
+    )
+    assert.ok(
+      files["spanui/fonts/geist.woff2"] && files["spanui/fonts/LICENSE.txt"]
+    )
+    for (const [file, bytes] of Object.entries(files)) {
+      if (file.startsWith("spanui/") || !/\.(css|vue)$/.test(file)) continue
+      const source = Buffer.from(bytes).toString()
+      const styles = file.endsWith(".css")
+        ? source
+        : source.split("<style").slice(1).join("")
+      assert.doesNotMatch(styles, /\.(?:ui|pl)-[\w-]+|:root\s*\{|#app\s+/, file)
+    }
     for (const name of [
       "app-shell",
       "dashboard-layout",
@@ -113,6 +129,13 @@ async function checkTemplate(fw) {
       "sidebar-footer",
       "card",
       "metric-card",
+      "grid",
+      "stack",
+      "inline",
+      "item",
+      "table",
+      "card-header",
+      "card-action",
       "badge",
       "dialog",
     ]) {
@@ -153,12 +176,27 @@ async function checkTemplate(fw) {
   await page.locator(".metrics").waitFor()
   await page.locator(".feed .entry").first().waitFor()
   assert.equal(await page.locator(".feed").count(), 2)
+  const metricColumns = () =>
+    page
+      .locator(".metrics")
+      .evaluate(
+        (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length
+      )
+  assert.equal(await metricColumns(), 5)
   assert.equal(
-    await page
-      .locator(".pl-metric-card")
-      .nth(1)
-      .evaluate((el) => getComputedStyle(el).borderLeftWidth),
-    "1px"
+    await page.locator(".pl-metric-card button[data-metric]").count(),
+    5
+  )
+  assert.equal(await page.locator(".feed button.ui-item").count(), 12)
+  assert.equal(await page.locator(".feed .ui-card-action").count(), 2)
+  assert.ok(await page.locator('.feed .ui-badge[data-variant="info"]').count())
+  await page.evaluate(() => document.fonts.ready)
+  assert.ok(
+    await page.evaluate(() =>
+      [...document.fonts].some(
+        (f) => f.family === "Geist" && f.status === "loaded"
+      )
+    )
   )
   const rail = page.locator("[data-shell-nav]")
   const inset = page.locator("[data-shell-inset]")
@@ -183,7 +221,7 @@ async function checkTemplate(fw) {
     await rail
       .locator('[aria-current="page"]')
       .evaluate((el) => getComputedStyle(el).backgroundColor),
-    "rgb(229, 241, 239)"
+    "rgb(245, 245, 245)"
   )
   assert.deepEqual(
     await inset.evaluate((el) => {
@@ -383,13 +421,42 @@ async function checkTemplate(fw) {
       .locator(".feed")
       .first()
       .evaluate((el) => getComputedStyle(el).gap),
-    "0px",
-    "The compact feed must retain its row spacing on mobile"
+    "16px",
+    "The feed should use the default card spacing"
   )
+  assert.equal(await metricColumns(), 2)
+  const metrics = page.locator(".metrics")
+  assert.equal(
+    (await metrics.locator(".pl-metric-card").last().boundingBox()).width,
+    (await metrics.boundingBox()).width
+  )
+  assert.equal(await page.locator(".feed [data-item-meta]:visible").count(), 0)
   assert.equal(
     await page.evaluate(() => document.documentElement.scrollWidth),
     390
   )
+  await trigger.click()
+  await button("Studio guide").click()
+  await rail.waitFor({ state: "hidden" })
+  await button("Prepare a handoff").waitFor()
+  assert.ok(
+    await page
+      .locator('nav[aria-label="Studio guide"] button')
+      .evaluateAll(
+        (rows) =>
+          rows.length > 0 &&
+          rows.every((el) => el.scrollWidth <= el.clientWidth + 1)
+      )
+  )
+  await trigger.click()
+  await button("Projects").click()
+  await rail.waitFor({ state: "hidden" })
+  await page.waitForFunction(
+    () => document.querySelectorAll("thead th").length === 2
+  )
+  await button("View").click()
+  await page.getByRole("menuitem", { name: "Client" }).click()
+  assert.equal(await page.getByRole("columnheader").count(), 3)
   await page.keyboard.press("Control+k")
   await page.locator("dialog input").fill("Canopy")
   await page.locator(".results button").click()

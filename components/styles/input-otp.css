@@ -23,7 +23,7 @@
   box-sizing: border-box;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-inline-end: 0;
   user-select: none;
   font-variant-numeric: tabular-nums;
@@ -32,7 +32,8 @@
   border-radius: var(--radius, 0.625rem) 0 0 var(--radius, 0.625rem);
 }
 .ui-input-otp span:last-child {
-  border-inline-end: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-inline-end: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-radius: 0 var(--radius, 0.625rem) var(--radius, 0.625rem) 0;
 }
 .ui-input-otp:focus-within span[data-active="true"] {

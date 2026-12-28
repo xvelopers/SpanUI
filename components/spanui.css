@@ -106,7 +106,7 @@
     min-width: 0;
     padding: 0.25rem 0.625rem;
     height: 2rem;
-    border: 1px solid var(--input, light-dark(#e5e5e5, #ffffff26));
+    border: 1px solid var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))));
     border-radius: var(--radius, 0.625rem);
     background: light-dark(transparent, #ffffff0b);
     color: inherit;
@@ -130,7 +130,7 @@
   :where(.span-ui input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=button], [type=submit], [type=reset], [type=image])):disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    background-color: color-mix(in oklab, var(--input, light-dark(#e5e5e5, #ffffff26)) 50%, transparent);
+    background-color: color-mix(in oklab, var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%)))) 50%, transparent);
   }
   :where(.span-ui input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=button], [type=submit], [type=reset], [type=image])):focus-visible {
     outline: 0;
@@ -165,7 +165,7 @@
     min-width: 0;
     padding: 0.25rem 0.625rem;
     height: 2rem;
-    border: 1px solid var(--input, light-dark(#e5e5e5, #ffffff26));
+    border: 1px solid var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))));
     border-radius: var(--radius, 0.625rem);
     background: light-dark(transparent, #ffffff0b);
     color: inherit;
@@ -198,7 +198,7 @@
   :where(.span-ui select):disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    background-color: color-mix(in oklab, var(--input, light-dark(#e5e5e5, #ffffff26)) 50%, transparent);
+    background-color: color-mix(in oklab, var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%)))) 50%, transparent);
   }
   :where(.span-ui select):focus-visible {
     outline: 0;
@@ -266,7 +266,7 @@
       min-width: max(anchor-size(width), 9rem);
       padding: 4px;
       background: var(--popover, light-dark(white, #171717));
-      color: var(--popover-foreground, light-dark(#000, #fafafa));
+      color: var(--popover-foreground, light-dark(#0a0a0a, #fafafa));
       border: 0;
       border-radius: var(--radius, 0.625rem);
       box-shadow: 0 0 0 1px light-dark(#0001, #fff2), 0 4px 10px -2px #0002;
@@ -292,13 +292,13 @@
     }
   }
   :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset])) {
-    --btn-bg: var(--primary, light-dark(#000, #e5e5e5));
-    --btn-fg: var(--foreground, light-dark(#000, #fafafa));
+    --btn-bg: var(--primary, light-dark(#171717, #e5e5e5));
+    --btn-fg: var(--foreground, light-dark(#0a0a0a, #fafafa));
     --btn-muted: var(--muted, light-dark(#f5f5f5, #262626));
-    --btn-ring: var(--ring, #a1a1a1);
+    --btn-ring: var(--ring, light-dark(#a1a1a1, #737373));
     --btn-danger: var(--destructive, light-dark(#dc2626, #ff6467));
     --btn-radius: var(--radius, 0.625rem);
-    --btn-height: 2rem;
+    --btn-height: var(--button-height, 2rem);
     --btn-icon: 1rem;
     --btn-inset: 0.5rem;
     display: inline-flex;
@@ -338,8 +338,8 @@
     background-color: color-mix(in oklab, var(--btn-bg) 80%, transparent);
   }
   :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-variant=outline] {
-    border-color: var(--border, light-dark(#e5e5e5, #ffffff26));
-    background-color: var(--background, light-dark(#fff, #ffffff0b));
+    border-color: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
+    background-color: var(--background, light-dark(#fff, #0a0a0a));
   }
   :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-variant=outline]:is(:hover, [aria-expanded=true]),
   :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-variant=ghost]:is(:hover, [aria-expanded=true]) {
@@ -347,7 +347,7 @@
   }
   :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-variant=secondary] {
     background-color: var(--secondary, var(--btn-muted));
-    color: var(--secondary-foreground, var(--btn-fg));
+    color: var(--secondary-foreground, light-dark(#171717, #fafafa));
   }
   :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-variant=secondary]:hover {
     background-color: color-mix(in oklch, var(--secondary, var(--btn-muted)), var(--btn-fg) 5%);
@@ -394,6 +394,9 @@
   :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset])):has([data-icon=inline-start]) {
     padding-inline-start: var(--btn-inset);
   }
+  :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-size=icon] {
+    --btn-height: 2rem;
+  }
   :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-size^=icon] {
     width: var(--btn-height);
     padding: 0;
@@ -423,11 +426,11 @@
     opacity: 0.5;
   }
   :where(.dark, [data-theme=dark]) :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-variant=outline] {
-    border-color: var(--input, #ffffff26);
-    background-color: color-mix(in oklab, var(--input, #ffffff26) 30%, transparent);
+    border-color: var( --input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))) );
+    background-color: color-mix(in oklab, var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%)))) 30%, transparent);
   }
   :where(.dark, [data-theme=dark]) :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-variant=outline]:hover {
-    background-color: color-mix(in oklab, var(--input, #ffffff26) 50%, transparent);
+    background-color: color-mix(in oklab, var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%)))) 50%, transparent);
   }
   :where(.dark, [data-theme=dark]) :where(.span-ui :is(button, input[type=button], input[type=submit], input[type=reset]))[data-variant=ghost]:hover {
     background-color: color-mix(in oklab, var(--btn-muted) 50%, transparent);

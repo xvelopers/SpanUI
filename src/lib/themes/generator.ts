@@ -1,11 +1,10 @@
 import { styleRegistry, type Preset } from "./index.ts"
+import { isDefaultNeutral, themeBase, themePalette } from "./styles/default.ts"
 import {
   advancedColors,
-  bases,
   fontFallbacks,
   fontWeights,
   layout,
-  palette,
   radii,
   selectors,
 } from "./tokens.ts"
@@ -63,9 +62,11 @@ export function themeCSS(
   scope = ":root",
   fontUrl?: (font: Preset["font"]) => string
 ) {
-  const [fg, muted, soft, deep, card, night, gray] = bases[p.base]
-  const primary = palette(p.primary)
-  const chart = p.chart === "Auto" ? primary : palette(p.chart)
+  const [fg, muted, soft, deep, card, night, gray] = themeBase(p)
+  const neutral = isDefaultNeutral(p)
+  const neutralAction = neutral && p.primary === "Neutral"
+  const primary = themePalette(p, p.primary)
+  const chart = p.chart === "Auto" ? primary : themePalette(p, p.chart)
   const pair = (a: string, b: string) => `light-dark(${a}, ${b})`
   const fonts = themeFonts(p)
   const load = fontUrl
@@ -103,6 +104,30 @@ export function themeCSS(
     )
   const definition = styleRegistry[p.style]
   const tokens = { ...layout, ...definition.tokens }
+  const primaryInk = neutralAction
+    ? pair("#fafafa", "#171717")
+    : sourced(
+        source?.ink,
+        ink(
+          primary[0],
+          p.overrides?.card ?? "#ffffff",
+          p.overrides?.background ?? "#ffffff"
+        ),
+        ink(
+          primary[1],
+          p.overrides?.card ?? card,
+          p.overrides?.background ?? night
+        )
+      )
+  const border = neutral
+    ? pair("#e5e5e5", "rgb(255 255 255 / 10%)")
+    : source?.border && source.mode === p.mode
+      ? source.border
+      : `color-mix(in srgb, var(--foreground) ${tokens.borderContrast}%, var(--card))`
+  const accentText =
+    neutral && !p.overrides?.foreground
+      ? pair("#171717", "#fafafa")
+      : "var(--foreground)"
   const buttonRadius =
     actionRadius != null
       ? actionRadius + "px"
@@ -186,6 +211,18 @@ ${scope} .ui-switch::before { box-shadow: var(--switch-shadow); }`,
   const scheme = p.mode === "System" ? "light dark" : p.mode.toLowerCase()
   return (
     load +
+    (scope === ":root"
+      ? `:where(body) {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+`
+      : "") +
     `${scope} {
   color-scheme: ${scheme};
   --font-sans: ${fontStack(p.font)};
@@ -201,23 +238,25 @@ ${scope} .ui-switch::before { box-shadow: var(--switch-shadow); }`,
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: ${pair(primary[0], primary[1])};
-  --primary-foreground: ${sourced(source?.ink, ink(primary[0], p.overrides?.card ?? "#ffffff", p.overrides?.background ?? "#ffffff"), ink(primary[1], p.overrides?.card ?? card, p.overrides?.background ?? night))};
+  --primary-foreground: ${primaryInk};
   --secondary: ${sourced(source?.surface, soft, deep)};
-  --secondary-foreground: var(--foreground);
+  --secondary-foreground: ${accentText};
   --muted: var(--secondary);
   --muted-foreground: ${sourced(source?.muted, muted, gray)};
-  --accent: color-mix(in srgb, var(--primary) 12%, var(--card));
-  --accent-foreground: var(--foreground);
-  --border: ${source?.border && source.mode === p.mode ? source.border : "color-mix(in srgb, var(--foreground) " + tokens.borderContrast + "%, var(--card))"};
-  --input: var(--border);
-  --ring: var(--primary);
+  --accent: ${neutralAction ? "var(--muted)" : "color-mix(in srgb, var(--primary) 12%, var(--card))"};
+  --accent-foreground: ${accentText};
+  --border: ${border};
+  --input: ${neutral && !p.overrides?.border ? pair("#e5e5e5", "rgb(255 255 255 / 15%)") : "var(--border)"};
+  --ring: ${neutralAction ? pair("#a1a1a1", "#737373") : "var(--primary)"};
   --chart-1: ${pair(chart[0], chart[1])};
-  --sidebar: var(--muted);
+  --sidebar: ${neutral ? pair("#fafafa", "#171717") : "var(--muted)"};
   --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-primary: ${neutralAction ? pair("#171717", "oklch(0.488 0.243 264.376)") : "var(--primary)"};
+  --sidebar-primary-foreground: ${neutralAction ? "#fafafa" : "var(--primary-foreground)"};
   --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
   font-family: var(--font-sans);
   color: var(--foreground);
   background: var(--background);

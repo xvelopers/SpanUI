@@ -1,7 +1,6 @@
 import { createApp, watch, type App, type VNode } from "vue"
 import { mountShell } from "./shell"
 import "./layout.css"
-import "@fontsource-variable/figtree"
 
 export function register(views: Record<string, () => VNode>) {
   let nextId = 0

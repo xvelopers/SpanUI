@@ -1,11 +1,11 @@
 .ui-button {
-  --btn-bg: var(--primary, light-dark(#000, #e5e5e5));
-  --btn-fg: var(--foreground, light-dark(#000, #fafafa));
+  --btn-bg: var(--primary, light-dark(#171717, #e5e5e5));
+  --btn-fg: var(--foreground, light-dark(#0a0a0a, #fafafa));
   --btn-muted: var(--muted, light-dark(#f5f5f5, #262626));
-  --btn-ring: var(--ring, #a1a1a1);
+  --btn-ring: var(--ring, light-dark(#a1a1a1, #737373));
   --btn-danger: var(--destructive, light-dark(#dc2626, #ff6467));
   --btn-radius: var(--radius, 0.625rem);
-  --btn-height: 2rem;
+  --btn-height: var(--button-height, 2rem);
   --btn-icon: 1rem;
   --btn-inset: 0.5rem;
   display: inline-flex;
@@ -45,8 +45,8 @@
   background-color: color-mix(in oklab, var(--btn-bg) 80%, transparent);
 }
 .ui-button[data-variant="outline"] {
-  border-color: var(--border, light-dark(#e5e5e5, #ffffff26));
-  background-color: var(--background, light-dark(#fff, #ffffff0b));
+  border-color: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
+  background-color: var(--background, light-dark(#fff, #0a0a0a));
 }
 .ui-button[data-variant="outline"]:is(:hover, [aria-expanded="true"]),
 .ui-button[data-variant="ghost"]:is(:hover, [aria-expanded="true"]) {
@@ -54,7 +54,7 @@
 }
 .ui-button[data-variant="secondary"] {
   background-color: var(--secondary, var(--btn-muted));
-  color: var(--secondary-foreground, var(--btn-fg));
+  color: var(--secondary-foreground, light-dark(#171717, #fafafa));
 }
 .ui-button[data-variant="secondary"]:hover {
   background-color: color-mix(
@@ -105,6 +105,9 @@
 .ui-button:has([data-icon="inline-start"]) {
   padding-inline-start: var(--btn-inset);
 }
+.ui-button[data-size="icon"] {
+  --btn-height: 2rem;
+}
 .ui-button[data-size^="icon"] {
   width: var(--btn-height);
   padding: 0;
@@ -134,17 +137,20 @@
   opacity: 0.5;
 }
 :where(.dark, [data-theme="dark"]) .ui-button[data-variant="outline"] {
-  border-color: var(--input, #ffffff26);
+  border-color: var(
+    --input,
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%)))
+  );
   background-color: color-mix(
     in oklab,
-    var(--input, #ffffff26) 30%,
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%)))) 30%,
     transparent
   );
 }
 :where(.dark, [data-theme="dark"]) .ui-button[data-variant="outline"]:hover {
   background-color: color-mix(
     in oklab,
-    var(--input, #ffffff26) 50%,
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%)))) 50%,
     transparent
   );
 }

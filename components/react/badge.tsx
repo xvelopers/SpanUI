@@ -5,6 +5,10 @@ type BadgeProps = React.ComponentProps<"span"> & {
   variant?:
     | "default"
     | "secondary"
+    | "success"
+    | "warning"
+    | "info"
+    | "pending"
     | "destructive"
     | "outline"
     | "ghost"

@@ -1,6 +1,13 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util"
-import { lstatSync, readFileSync, mkdirSync, writeFileSync } from "node:fs"
+import {
+  lstatSync,
+  readFileSync,
+  mkdirSync,
+  writeFileSync,
+  renameSync,
+  unlinkSync,
+} from "node:fs"
 import { join, dirname } from "node:path"
 import { spawnSync } from "node:child_process"
 import { search } from "../../tools/mcp-search.mjs"
@@ -18,13 +25,17 @@ import {
   isDashboardWidget,
 } from "../../components/layouts.ts"
 import { loadIndex, preview, read } from "./registry.mjs"
+import { themeEntry } from "./theme-entry.mjs"
 
 const version = read("../package.json").version
 const help = [
   "SpanUI " + version + "  https://spanui.com",
   "",
-  "  spanui init                   Save the framework and folder in spanui.json",
+  "  spanui init                   Save spanui.json and connect the application theme",
+  "  spanui add theme              Install the default theme and local Geist fonts",
+  "  spanui add theme/breeze       Install or switch to a named preset",
   "  spanui list                   List component and layout IDs",
+  "  spanui list themes            List available theme presets",
   "  spanui search <query>         Find components and layouts by name or intent",
   "  spanui view <id>              Inspect usage and examples, or print --source",
   "  spanui add <id> [id ...]      Copy component files and keep local edits",
@@ -37,6 +48,7 @@ const help = [
   "  --framework, -f   react, vue, svelte, angular or html (auto-detected when possible)",
   "  --dir, -d         Root directory (default src/spanui, or spanui for HTML)",
   "  --split           Use components/ and layouts/ in a legacy directory",
+  "  --no-theme        Only save configuration during init",
   "  --dry-run         Preview init or add without writing",
   "  --source          Print just the source with view",
   "  --help, -h        Show help",
@@ -98,18 +110,37 @@ function destination(dir) {
   return parts.join("/") || "."
 }
 
-function inspect(file, source) {
+function inspect(file, source, replace) {
   const stat = lstatSync(file, { throwIfNoEntry: false })
   check(
     !stat || stat.isFile(),
     "Expected a regular file without symlinks at " + file
   )
-  const status = !stat
-    ? "create"
-    : readFileSync(file, "utf8") === source
-      ? "unchanged"
-      : "conflict"
-  return { file, source, status }
+  if (!stat) return { file, source, status: "create" }
+  const contents = readFileSync(file)
+  if (contents.equals(Buffer.from(source)))
+    return { file, source, status: "unchanged" }
+  const previous = contents.toString("utf8")
+  if (replace?.(previous)) return { file, source, previous, status: "update" }
+  return { file, source, status: "conflict" }
+}
+
+function updateFile({ file, previous, source }) {
+  const stat = lstatSync(file)
+  check(
+    stat.isFile() &&
+      stat.nlink === 1 &&
+      readFileSync(file, "utf8") === previous,
+    "Expected an unchanged regular file at " + file
+  )
+  const temp = file + ".spanui-" + process.pid
+  writeFileSync(temp, source, { flag: "wx", mode: stat.mode })
+  try {
+    renameSync(temp, file)
+  } catch (error) {
+    unlinkSync(temp)
+    throw error
+  }
 }
 
 function apply(plan, dry) {
@@ -117,8 +148,12 @@ function apply(plan, dry) {
     console.log((dry ? "preview " : "") + status, file)
   check(
     !plan.some((p) => p.status === "conflict"),
-    "Local changes preserved. Nothing written. Compare with spanui diff or choose another folder."
+    "Local changes preserved. Nothing written. Check the conflicting paths or choose another folder."
   )
+  for (const { file, status } of plan) {
+    if (status === "update")
+      check(lstatSync(file).nlink === 1, "Cannot edit a linked file at " + file)
+  }
   if (dry) return
   for (const { file, source, status } of plan) {
     if (status !== "create") continue
@@ -126,6 +161,51 @@ function apply(plan, dry) {
     mkdirSync(parent, { recursive: true })
     writeFileSync(file, source, { flag: "wx" })
   }
+  for (const item of plan) if (item.status === "update") updateFile(item)
+}
+
+function installTheme(framework, dir, requested) {
+  const { themes, assets } = read("themes.json")
+  const file = join(dir, "theme.css")
+  const names = Object.keys(themes)
+  const known = (css) => names.find((key) => themes[key].css === css)
+  const current = lstatSync(file, { throwIfNoEntry: false })
+  check(!current || current.isFile(), "Expected a regular file at " + file)
+  const old = current && known(readFileSync(file, "utf8"))
+  // Re-running init should keep the selected preset. Only an explicit theme
+  // command may switch a stylesheet that still matches a bundled preset.
+  const name = requested ?? old ?? "default"
+  check(
+    Object.hasOwn(themes, name),
+    "Unknown theme " + name + ". Run spanui list themes."
+  )
+  const { css, faces } = themes[name]
+  const plan = [inspect(file, css, known)]
+  destination(join(dir, "fonts"))
+  const previous = old && themes[old].faces[0]
+  for (const face of faces) {
+    plan.push(
+      inspect(join(dir, face.path), Buffer.from(assets[face.src], "base64"))
+    )
+    const license = inspect(
+      join(dir, face.licensePath),
+      assets[face.license],
+      (text) =>
+        previous &&
+        face.licensePath === previous.licensePath &&
+        text === assets[previous.license]
+    )
+    // Keep the license for a previously installed font when switching styles.
+    if (license.status === "update") {
+      const archive = previous.path.replace(/\.woff2$/, "-license.txt")
+      if (!faces.some((f) => f.licensePath === archive))
+        plan.push(inspect(join(dir, archive), license.previous))
+    }
+    plan.push(license)
+  }
+  const entry = themeEntry(framework, file, { destination, jsonFile })
+  if (entry) plan.push(entry)
+  return plan
 }
 
 function diff({ file, source, status }) {
@@ -153,6 +233,7 @@ async function main() {
       dir: { type: "string", short: "d" },
       "dry-run": { type: "boolean" },
       split: { type: "boolean" },
+      "no-theme": { type: "boolean" },
       source: { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
@@ -170,6 +251,7 @@ async function main() {
     "Unknown command. Run spanui --help."
   )
   const dry = opts["dry-run"]
+  check(!opts["no-theme"] || cmd === "init", "Use --no-theme with init.")
   check(
     !dry || ["init", "add"].includes(cmd),
     "Use --dry-run with init or add."
@@ -213,6 +295,7 @@ async function main() {
             2
           ) + "\n"
         ),
+        ...(opts["no-theme"] ? [] : installTheme(framework, dir)),
       ],
       dry
     )
@@ -243,7 +326,14 @@ async function main() {
     }
   }
   if (cmd === "list") {
-    check(!args.length, "Usage: spanui list")
+    if (args.length === 1 && args[0] === "themes")
+      return console.log(
+        Object.keys(read("themes.json").themes)
+          .map((name) => "theme/" + name)
+          .sort()
+          .join("\n")
+      )
+    check(!args.length, "Usage: spanui list [themes]")
     return console.log(Object.keys(index).sort().join("\n"))
   }
   if (cmd === "search") {
@@ -264,8 +354,15 @@ async function main() {
     "Usage: spanui " + cmd + " <component>"
   )
   const ids = new Set()
+  let theme
   for (const arg of args) {
-    if (arg === "components") {
+    if (arg === "theme" || arg.startsWith("theme/")) {
+      check(
+        cmd === "add" && theme === undefined,
+        "Use spanui add with one theme at a time."
+      )
+      theme = arg === "theme" ? "default" : arg.slice(6).toLowerCase()
+    } else if (arg === "components") {
       check(cmd !== "view", "Use view <component> for one component.")
       for (const id of Object.keys(components)) ids.add(id)
     } else if (arg === "layouts" || arg.startsWith("layout/")) {
@@ -357,6 +454,7 @@ async function main() {
     plan.push(inspect(join(dir, "icons.ts"), preview(framework + "-icons.ts")))
   }
   if (cmd === "diff") return plan.forEach(diff)
+  if (theme !== undefined) plan.push(...installTheme(framework, dir, theme))
   apply(plan, dry)
 }
 

@@ -1,0 +1,6 @@
+:root {
+  --primary: light-dark(#005c54, #5eead4);
+  --primary-foreground: light-dark(#fff, #042f2e);
+  --sidebar-accent: light-dark(#e3f2ef, #134e4a);
+  --sidebar-accent-foreground: light-dark(#005c54, #ccfbf1);
+}

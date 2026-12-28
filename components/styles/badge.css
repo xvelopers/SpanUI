@@ -22,7 +22,7 @@
     color 0.15s;
 }
 .ui-badge[data-variant="default"] {
-  background: var(--primary, light-dark(#000, #e5e5e5));
+  background: var(--primary, light-dark(#171717, #e5e5e5));
   color: var(--primary-foreground, light-dark(#fafafa, #171717));
 }
 .ui-badge[data-variant="secondary"] {
@@ -37,7 +37,7 @@
   background: color-mix(in oklab, var(--badge-danger) 20%, transparent);
 }
 .ui-badge[data-variant="outline"] {
-  border-color: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-color: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
 }
 .ui-badge[data-variant="ghost"]:hover {
   background: var(--muted, light-dark(#f5f5f5, #262626));
@@ -76,4 +76,26 @@
   .ui-badge:focus-visible {
     outline: 2px solid Highlight;
   }
+}
+.ui-badge[data-variant="success"] {
+  --badge-tone: var(--success, light-dark(#166534, #86efac));
+}
+.ui-badge[data-variant="warning"] {
+  --badge-tone: var(--warning, light-dark(#92400e, #fcd34d));
+}
+.ui-badge[data-variant="info"] {
+  --badge-tone: var(--info, light-dark(#1e40af, #93c5fd));
+}
+.ui-badge[data-variant="pending"] {
+  --badge-tone: var(--pending, light-dark(#6b21a8, #d8b4fe));
+}
+.ui-badge:is(
+  [data-variant="success"],
+  [data-variant="info"],
+  [data-variant="pending"],
+  [data-variant="warning"]
+) {
+  color: var(--badge-tone);
+  background: color-mix(in srgb, var(--badge-tone) 10%, transparent);
+  border-color: color-mix(in srgb, var(--badge-tone) 18%, transparent);
 }

@@ -10,7 +10,7 @@
     border-radius: 8px;
     text-align: start;
     font-weight: 400;
-    gap: 10px;
+    gap: 8px;
     justify-content: flex-start;
     line-height: 20px;
     white-space: nowrap;
@@ -25,7 +25,10 @@
     flex: none;
   }
   & summary:hover {
-    background: color-mix(in srgb, currentColor 6%, transparent);
+    background: var(
+      --sidebar-hover,
+      color-mix(in srgb, currentColor 4%, transparent)
+    );
   }
   & summary::-webkit-details-marker {
     display: none;
@@ -37,7 +40,8 @@
     transform: rotate(90deg);
   }
   & > .branch {
-    border-inline-start: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+    border-inline-start: 1px solid
+      var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
     margin: 2px 0 6px 16px;
     padding-inline-start: 10px;
   }

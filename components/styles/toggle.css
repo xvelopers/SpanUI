@@ -24,7 +24,8 @@
     border-color 0.15s;
 }
 .ui-toggle[data-variant="outline"] {
-  border: 1px solid var(--input, light-dark(#e5e5e5, #ffffff26));
+  border: 1px solid
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))));
 }
 .ui-toggle[data-size="sm"] {
   height: 1.75rem;
@@ -65,9 +66,13 @@
   background: var(--muted, light-dark(#f5f5f5, #262626));
 }
 .ui-toggle:focus-visible {
-  border-color: var(--ring, #a1a1a1);
+  border-color: var(--ring, light-dark(#a1a1a1, #737373));
   box-shadow: 0 0 0 3px
-    color-mix(in oklab, var(--ring, #a1a1a1) 50%, transparent);
+    color-mix(
+      in oklab,
+      var(--ring, light-dark(#a1a1a1, #737373)) 50%,
+      transparent
+    );
 }
 .ui-toggle[aria-invalid="true"] {
   border-color: var(--destructive, #dc2626);

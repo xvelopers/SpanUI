@@ -25,6 +25,10 @@ async function widgets(slug, vue, pick) {
   const files = {}
   for (const [name, bytes] of Object.entries(vue)) {
     if (name === "App.vue" || name === "main.ts") continue
+    if (name === "spanui/theme.css" || name.startsWith("spanui/fonts/")) {
+      files[name] = bytes
+      continue
+    }
     if (/\.(vue|ts)$/.test(name) || name.startsWith("licenses/")) {
       files[name] = bytes
         .toString()
@@ -92,7 +96,7 @@ async function widgets(slug, vue, pick) {
     type: "module",
     private: true,
     scripts: { build: "vue-tsc --noEmit && vite build" },
-    dependencies: pick("vue", "@lucide/vue", "@fontsource-variable/figtree"),
+    dependencies: JSON.parse(vue["package.json"].toString()).dependencies,
     devDependencies: pick(
       "vite",
       "@vitejs/plugin-vue",

@@ -1,5 +1,12 @@
 import { build } from "esbuild"
-import { chmod, copyFile, mkdir, readdir, writeFile } from "node:fs/promises"
+import {
+  chmod,
+  copyFile,
+  mkdir,
+  readdir,
+  readFile,
+  writeFile,
+} from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import assert from "node:assert/strict"
 import { componentIds } from "../../components/catalog.ts"
@@ -10,11 +17,26 @@ import {
 } from "../../components/frameworks.ts"
 import { layoutIds } from "../../components/layouts.ts"
 import { loadIndex, preview } from "../../tools/catalog-files.mjs"
+import { decode, styles, themeBundle } from "../../src/lib/create-theme.ts"
 
 const local = (file) => fileURLToPath(new URL(file, import.meta.url))
 const dist = local("dist")
 await mkdir(dist + "/icons", { recursive: true })
 const index = await loadIndex()
+// Pre-render the same presets as Create. A font used by several styles is
+// packed once, and component-only installs never have to read this file.
+const themes = {}
+const assets = {}
+for (const style of styles) {
+  const key = style.toLowerCase().replaceAll(" ", "-")
+  const bundle = themeBundle(decode(style))
+  themes[key] = bundle
+  for (const { src, license } of bundle.faces) {
+    assets[src] ??= await readFile(local("../../public" + src), "base64")
+    assets[license] ??= await readFile(local("../../public" + license), "utf8")
+  }
+}
+await writeFile(dist + "/themes.json", JSON.stringify({ themes, assets }))
 const sources = {}
 assert.deepEqual(Object.keys(index).sort(), [...componentIds].sort())
 for (const id of componentIds) {

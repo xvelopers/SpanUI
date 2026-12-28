@@ -7,6 +7,7 @@ import vue from "@vitejs/plugin-vue"
 import { publishApps } from "./template-apps.mjs"
 import { zipSync } from "fflate"
 import { iconModule, iconNames } from "./icons.mjs"
+import { initial, themeBundle } from "../src/lib/create-theme.ts"
 
 const project = fileURLToPath(new URL("../", import.meta.url))
 const output = join(project, "public/standalone")
@@ -43,6 +44,18 @@ async function publishTemplate(slug) {
   for (const name of await readdir(source))
     await add(name, await read(join(source, name)))
   await add("spanui/icons.ts", iconModule("vue", [...icons]))
+  if (slug === "bloom-studio") {
+    const { css, faces } = themeBundle(initial)
+    files["spanui/theme.css"] = Buffer.from(css)
+    for (const face of faces) {
+      files["spanui/" + face.path] = await readFile(
+        join(project, "public", face.src)
+      )
+      files["spanui/" + face.licensePath] = await readFile(
+        join(project, "public", face.license)
+      )
+    }
+  }
   const { dependencies, devDependencies: dev } = JSON.parse(
     await read(join(project, "package.json"))
   )
@@ -59,7 +72,11 @@ async function publishTemplate(slug) {
       build: "vue-tsc --noEmit && vite build",
       preview: "vite preview",
     },
-    dependencies: pick("vue", "@lucide/vue", "@fontsource-variable/figtree"),
+    dependencies: pick(
+      "vue",
+      "@lucide/vue",
+      ...(files["spanui/theme.css"] ? [] : ["@fontsource-variable/figtree"])
+    ),
     devDependencies: pick(
       "vite",
       "@vitejs/plugin-vue",

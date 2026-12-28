@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Item from "./spanui/components/item.vue"
 import { ref, computed } from "vue"
 import {
   Users,
@@ -86,27 +87,29 @@ function save() {
           New team
         </Button>
       </div>
-      <InputGroup>
-        <Search />
-        <Input
-          v-model="filter"
-          type="search"
-          aria-label="Filter teams"
-          placeholder="Filter teams"
-        />
-      </InputGroup>
+      <div class="team-filter">
+        <InputGroup>
+          <Search />
+          <Input
+            v-model="filter"
+            type="search"
+            aria-label="Filter teams"
+            placeholder="Filter teams"
+          />
+        </InputGroup>
+      </div>
       <div class="team-list">
-        <Button
+        <Item
+          as="button"
           v-for="(t, i) in teams"
           v-show="t.name.toLowerCase().includes(filter.toLowerCase())"
           :key="i"
-          variant="ghost"
           :aria-pressed="t === team"
           @click="selectedTeam = i"
         >
           <Avatar :alt="t.name" :fallback="initials(t.name)" />
-          <span class="grow">
-            <span class="truncate">{{ t.name }}</span>
+          <span data-item-content>
+            <strong>{{ t.name }}</strong>
             <small class="truncate">
               <template v-if="t.members.length">
                 {{ t.members.length }}
@@ -116,7 +119,7 @@ function save() {
               <u>{{ t.age }}</u>
             </small>
           </span>
-        </Button>
+        </Item>
         <p
           v-if="
             !teams.some((t) =>
@@ -169,11 +172,7 @@ function save() {
             <small>{{ item.id }}</small>
           </span>
         </div>
-        <Badge
-          v-else-if="column === 'role'"
-          variant="secondary"
-          :class="item.role"
-        >
+        <Badge v-else-if="column === 'role'" :status="item.role">
           <Crown v-if="item.role === 'Lead'" />
           {{ item.role }}
         </Badge>
@@ -228,16 +227,8 @@ function save() {
 .team-heading {
   margin: 0 var(--gutter) 12px;
 }
-#app .teams .ui-input-group {
-  height: 36px;
-  flex: none;
+.team-filter {
   margin: 0 var(--gutter) 16px;
-  padding: 0 12px;
-}
-#app .ui-input-group .ui-input {
-  padding: 0;
-  box-shadow: none;
-  outline: 0;
 }
 .team-list {
   overflow: auto;
@@ -245,41 +236,11 @@ function save() {
   scrollbar-width: thin;
   scrollbar-gutter: stable;
 }
-#app .team-list .ui-button {
-  height: 56px;
-  width: 100%;
-  justify-content: start;
-  text-align: left;
-  gap: 12px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 10px;
-  margin-bottom: 4px;
-}
-#app .team-list .ui-avatar {
-  height: 36px;
-  width: 36px;
-  font-size: 12px;
-}
-#app .team-list [aria-pressed="true"] {
-  background: #e6f4f2;
-  color: #003e38;
-}
-#app .team-list [aria-pressed="true"] .ui-avatar {
-  background: var(--primary);
-  color: white;
-}
 .teams .intro .row {
   flex-wrap: wrap;
 }
 .members .person {
   gap: 12px;
-}
-#app .members .ui-avatar {
-  background: #f5f5f5;
-  color: inherit;
-  font-size: 12px;
-  border-radius: 50%;
 }
 @container (max-width: 925px) {
   .team-list {
@@ -288,17 +249,12 @@ function save() {
 }
 @container (max-width: 800px) {
   .team-list {
-    display: flex;
     gap: 6px;
     padding: 0 12px 10px;
     overflow-x: auto;
-  }
-  #app .team-list .ui-button {
-    width: auto;
-    max-width: 230px;
-    height: 46px;
-    gap: 8px;
-    margin: 0;
+    grid-auto-flow: column;
+    display: grid;
+    grid-auto-columns: max-content;
   }
   .team-list small {
     display: none;

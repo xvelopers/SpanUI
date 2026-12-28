@@ -275,7 +275,7 @@
   }
 }
 .pl-page [data-act="handle"]:is(:hover, :focus-visible) {
-  color: var(--foreground, light-dark(#262626, #eee));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
   background: var(--pl-tint);
 }
 .pl-page [data-act="handle"]:focus-visible {
@@ -326,7 +326,7 @@
 }
 .pl-page[data-moving] [data-insert="empty"] {
   background: color-mix(in srgb, var(--pl-drop) 15%, transparent);
-  color: var(--foreground, light-dark(#262626, #eee));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
 }
 .pl-page [data-insert]:not([data-insert="empty"]) {
   position: relative;

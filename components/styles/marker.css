@@ -21,10 +21,11 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  background: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   margin-inline: 4px;
 }
 .ui-marker[data-variant="bordered"] {
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-bottom: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
 }

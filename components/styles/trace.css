@@ -12,10 +12,11 @@
   border-radius: 6px;
 }
 .ui-trace summary:hover {
-  color: var(--foreground, light-dark(#000, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
 }
 .ui-trace details > :not(summary) {
-  border-inline-start: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-inline-start: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   padding-inline-start: 14px;
   margin: 8px 0 0 4px;
 }
@@ -25,5 +26,5 @@
 }
 .ui-trace strong {
   font-weight: 500;
-  color: var(--foreground, light-dark(#000, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
 }

@@ -1,4 +1,5 @@
 import { primitives, primitiveSource } from "./primitives.mjs"
+import { nativeColors } from "../component-source.mjs"
 import { readFile } from "node:fs/promises"
 import { format } from "prettier"
 export { layoutIds } from "../../components/layouts.ts"
@@ -200,7 +201,7 @@ export async function layoutSource(id, framework) {
  }
  </script>
  <template>${template}</template>
- <style>${css}</style>`
+ <style>${nativeColors(css)}</style>`
   } else {
     const slots = page
       ? ["list", "left"]

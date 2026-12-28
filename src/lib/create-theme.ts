@@ -29,6 +29,21 @@ export function fontPath(font: Preset["font"]) {
   return "/standalone/" + fontAsset(font) + "-latin-wght-normal.woff2"
 }
 
+// The CLI and Create ZIPs ship the same stylesheet, relative URLs and licenses.
+export function themeBundle(p: Preset) {
+  const path = (font: Preset["font"]) => "fonts/" + fontAsset(font) + ".woff2"
+  return {
+    css: themeCSS(p, ":root", path),
+    faces: themeFonts(p).map((font, index) => ({
+      src: fontPath(font),
+      path: path(font),
+      license: "/standalone/" + fontAsset(font) + "-license.txt",
+      licensePath:
+        "fonts/" + (index ? fontAsset(font) + "-license.txt" : "LICENSE.txt"),
+    })),
+  }
+}
+
 // Keep the picker, overview and component frames in sync without exporting their backdrop.
 export function previewCSS(p: Preset, scope: string) {
   const css = themeCSS(p, scope, fontPath)

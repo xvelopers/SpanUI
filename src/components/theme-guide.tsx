@@ -20,6 +20,13 @@ export default function ThemeGuide() {
 
   return (
     <>
+      <p>
+        Run <code>npx spanui@latest add theme</code> to install Default or{" "}
+        <code>npx spanui@latest add theme/breeze</code> to install Breeze.
+        Both include local fonts and connect the stylesheet when the CLI
+        recognizes the app entry. The theme applies to the whole page.
+        For a custom theme, follow the steps below.
+      </p>
       <div className="theme-gallery-heading">
         <h2>1. Choose a style</h2>
         <Button

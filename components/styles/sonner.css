@@ -52,7 +52,7 @@
     --popover-foreground,
     var(--foreground, light-dark(#0a0a0a, #fafafa))
   );
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   box-shadow: 0 4px 12px #0000001a;
   border-radius: var(--radius, 0.625rem);
   height: var(--height);
@@ -90,8 +90,8 @@
     system-ui,
     sans-serif;
   cursor: pointer;
-  color: var(--primary-foreground, light-dark(white, #171717));
-  background: var(--primary, light-dark(black, #e5e5e5));
+  color: var(--primary-foreground, light-dark(#fafafa, #171717));
+  background: var(--primary, light-dark(#171717, #e5e5e5));
   margin-inline-start: auto;
   border-radius: 4px;
   padding: 0 8px;
@@ -108,7 +108,7 @@
   padding: 0;
   color: var(--foreground, light-dark(#0a0a0a, #fafafa));
   background: var(--background, light-dark(white, #0a0a0a));
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   opacity: 0;
 }
 .ui-sonner [data-notice] [aria-label]:focus-visible {

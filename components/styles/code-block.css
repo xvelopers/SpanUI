@@ -3,7 +3,7 @@
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-radius: calc(var(--radius, 0.625rem) * 1.4);
   overflow: hidden;
   background: light-dark(#fafafa, #171717);
@@ -15,7 +15,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-bottom: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   font-family: monospace;
 }
 .ui-code-block button {

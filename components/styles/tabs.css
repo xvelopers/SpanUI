@@ -52,14 +52,14 @@
 }
 .ui-tabs [role="tab"][aria-selected="true"] {
   background: var(--background, light-dark(#fff, #0a0a0a));
-  color: var(--foreground, light-dark(#000, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
   box-shadow: 0 1px 3px #0001;
 }
 .ui-tabs[data-variant="line"] [role="tablist"] {
   background: transparent;
 }
 .ui-tabs[data-variant="line"] [aria-selected="true"] {
-  border-bottom-color: var(--primary, light-dark(black, #e5e5e5));
+  border-bottom-color: var(--primary, light-dark(#171717, #e5e5e5));
   border-radius: 0;
   box-shadow: none;
 }

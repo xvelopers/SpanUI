@@ -1,6 +1,6 @@
 .ui-separator {
   flex-shrink: 0;
-  background: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  background: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
 }
 .ui-separator[aria-orientation="horizontal"] {
   width: 100%;

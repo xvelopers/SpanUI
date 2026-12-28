@@ -4,6 +4,15 @@ import { readFile } from "node:fs/promises"
 const root = new URL("../components/", import.meta.url)
 const read = (path) => readFile(new URL(path, root), "utf8")
 
+// Vite can lower light-dark() to variables initialized only by a global
+// color-scheme declaration. Component-only installs have no such declaration.
+// Tell the CSS compiler to preserve native colors in supported browsers.
+export function nativeColors(css) {
+  return css.includes("light-dark(")
+    ? "@supports (color: light-dark(black, white)) {\n" + css + "\n}\n"
+    : css
+}
+
 // The site uses Vite's raw CSS imports and Vue supports external style blocks.
 // Downloads embed the same stylesheet in both standalone and modular files.
 async function inlineStyles(framework, file, source) {
@@ -38,14 +47,14 @@ async function inlineStyles(framework, file, source) {
   if (framework === "vue") {
     const block = '<style src="' + path + '"></style>'
     assert.ok(source.includes(block), "Missing stylesheet in " + file)
-    source = source.replace(block, () => "<style>\n" + css + "</style>")
+    source = source.replace(block, () => "<style>\n" + nativeColors(css) + "</style>")
     if (id === "calendar") {
       const select = await read("styles/select.css")
       const selectBlock = '<style src="../styles/select.css"></style>'
       assert.ok(source.includes(selectBlock), "Missing Select stylesheet in " + file)
       source = source.replace(
         selectBlock,
-        () => "<style>\n" + select + "</style>"
+        () => "<style>\n" + nativeColors(select) + "</style>"
       )
     }
     return source

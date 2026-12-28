@@ -4,12 +4,16 @@ withDefaults(
     variant?:
       | "default"
       | "secondary"
+      | "success"
+      | "warning"
+      | "info"
+      | "pending"
       | "destructive"
       | "outline"
       | "ghost"
       | "link"
   }>(),
-  { variant: "default" },
+  { variant: "default" }
 )
 </script>
 

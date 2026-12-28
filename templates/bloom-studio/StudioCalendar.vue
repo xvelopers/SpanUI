@@ -41,6 +41,7 @@ const events = reactive([
 ])
 </script>
 <script setup lang="ts">
+import Item from "./spanui/components/item.vue"
 import { computed, ref } from "vue"
 import { Plus, Pencil, CalendarDays } from "@lucide/vue"
 import StudioDialog from "./StudioDialog.vue"
@@ -165,19 +166,21 @@ function remove() {
     </StudioCard>
     <template v-if="upcoming.length">
       <h2 class="upcoming">Upcoming</h2>
-      <Button
+      <Item
+        as="button"
         v-for="date in upcoming"
         :key="date"
-        variant="ghost"
         class="next"
         @click="goToDate(date)"
       >
         <CalendarDays />
-        <span>{{ title(date) }}</span>
-        <small class="end truncate">
-          {{ sorted.find((e) => e.date === date)?.title }}
-        </small>
-      </Button>
+        <span data-item-content>
+          <strong>{{ title(date) }}</strong>
+          <small class="end truncate">
+            {{ sorted.find((e) => e.date === date)?.title }}
+          </small>
+        </span>
+      </Item>
     </template>
   </SplitLayout>
   <StudioDialog
@@ -222,12 +225,9 @@ function remove() {
 .picker .row {
   margin-bottom: 16px;
 }
-.ui-calendar,
-[data-calendar] {
-  width: 100%;
-}
+
 .event {
-  padding: 18px;
+  padding-block: 4px;
   gap: 16px;
   overflow-wrap: anywhere;
 }
@@ -235,20 +235,12 @@ function remove() {
   color: var(--primary);
 }
 .event + .event {
-  border-top: var(--studio-divider);
+  border-top: 1px solid var(--border);
 }
 .event small {
   margin-top: 4px;
 }
 .upcoming {
   margin: 28px 0 12px;
-}
-#app .next {
-  display: flex;
-  width: 100%;
-  height: auto;
-  min-height: 44px;
-  justify-content: start;
-  flex-wrap: wrap;
 }
 </style>

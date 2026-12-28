@@ -1,7 +1,7 @@
 .pl-sidebar-menu {
   display: grid;
   align-content: start;
-  gap: 3px;
+  gap: 0;
   min-width: 0;
 }
 .ui-sidebar .pl-sidebar-menu[data-variant="actions"] {
@@ -13,12 +13,16 @@
   & > button:first-child {
     flex: 1;
     min-width: 0;
-    justify-content: flex-start;
-    gap: 9px;
+    justify-content: center;
+    gap: 8px;
     padding-inline: 12px;
-    background: var(--primary, light-dark(black, white));
-    color: var(--primary-foreground, light-dark(white, black));
+    background: var(--primary, light-dark(#171717, #e5e5e5));
+    color: var(--primary-foreground, light-dark(#fafafa, #171717));
     font-weight: 500;
+  }
+  & > button > svg {
+    width: 16px;
+    height: 16px;
   }
   & > button[aria-haspopup="menu"] {
     justify-content: center;
@@ -29,13 +33,13 @@
   & > button:first-child:hover {
     background: var(
       --sidebar-action-hover,
-      var(--primary, light-dark(black, white))
+      var(--primary, light-dark(#171717, #e5e5e5))
     );
   }
   & > button + button {
     flex: none;
     width: 32px;
-    border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+    border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
     background: var(--background, light-dark(white, #0a0a0a));
     justify-content: center;
   }

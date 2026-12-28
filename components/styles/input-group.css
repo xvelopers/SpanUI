@@ -7,7 +7,8 @@
   gap: 8px;
   padding-inline: 10px;
   border-radius: var(--radius, 0.625rem);
-  border: 1px solid var(--input, var(--border, light-dark(#e5e5e5, #ffffff1a)));
+  border: 1px solid
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))));
   background: light-dark(transparent, #ffffff0b);
   color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
   font-size: 0.875rem;
@@ -28,7 +29,7 @@
   min-width: 0;
   flex: 1;
   font: inherit;
-  color: var(--foreground, light-dark(#000, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
   background: transparent;
   border: none;
   box-shadow: none;
@@ -44,7 +45,7 @@
   height: 1rem;
 }
 .ui-input-group:focus-within {
-  border-color: var(--ring, #a1a1a1);
+  border-color: var(--ring, light-dark(#a1a1a1, #737373));
   box-shadow: 0 0 0 3px #a1a1a180;
 }
 .ui-input-group:has([aria-invalid="true"]) {

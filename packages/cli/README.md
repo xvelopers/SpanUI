@@ -4,6 +4,14 @@ Add editable UI components to **React, Vue, Svelte, Angular or plain HTML** proj
 
 [Components](https://spanui.com/standalone/react) · [Blocks](https://spanui.com/blocks) · [Templates](https://spanui.com/templates) · [Theme editor](https://spanui.com/create) · [GitHub](https://github.com/xvelopers/SpanUI)
 
+## App setup
+
+Run `npx spanui@latest init` in a new app for a local `theme.css`, Geist fonts and one stylesheet import. This applies a page-wide font, zero body margin, border-box sizing and system colors. Use `--dry-run` to inspect the plan. For components only, skip initialization or use `init --no-theme` to save just the settings.
+
+Use `npx spanui@latest add theme` for Default or `npx spanui@latest add theme/breeze` for a named style. Run `npx spanui@latest list themes` for preset names. Switching presets replaces an unmodified bundled theme. Edited files cause a conflict before anything is written. Keep the local font files and their licenses together with the stylesheet.
+
+The CLI recognizes common React, Vue and Svelte entry modules, Next.js layouts and custom App files, SvelteKit root layouts, Angular global stylesheets and HTML pages. In SvelteKit it creates a missing root layout when the routes directory exists. If it cannot safely choose an entry, it prints the import to add. Import the theme once per app.
+
 ## Add a button
 
 Run this from your project root with **Node.js 22.12+** and npm.

@@ -57,18 +57,22 @@
 }
 .ui-stepper :is([aria-current="step"], [data-done="true"] button) b {
   background: var(--primary, light-dark(#171717, #e5e5e5));
-  color: var(--primary-foreground, light-dark(white, #171717));
+  color: var(--primary-foreground, light-dark(#fafafa, #171717));
 }
 .ui-stepper button:focus-visible {
   outline: none;
 }
 .ui-stepper button:focus-visible b {
-  outline: 2px solid var(--ring, #a1a1a1);
+  outline: 2px solid var(--ring, light-dark(#a1a1a1, #737373));
   outline-offset: 2px;
 }
 .ui-stepper button:enabled:hover b {
   box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--ring, #a1a1a1) 24%, transparent);
+    color-mix(
+      in srgb,
+      var(--ring, light-dark(#a1a1a1, #737373)) 24%,
+      transparent
+    );
 }
 .ui-stepper strong,
 .ui-stepper small {

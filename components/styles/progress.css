@@ -13,11 +13,11 @@
   background: transparent;
 }
 .ui-progress::-webkit-progress-value {
-  background: var(--primary, light-dark(#000, #e5e5e5));
+  background: var(--primary, light-dark(#171717, #e5e5e5));
   transition: width 0.15s;
 }
 .ui-progress::-moz-progress-bar {
-  background: var(--primary, light-dark(#000, #e5e5e5));
+  background: var(--primary, light-dark(#171717, #e5e5e5));
 }
 .ui-progress:indeterminate {
   appearance: auto;

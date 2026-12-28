@@ -1,3 +1,4 @@
+import "@fontsource-variable/figtree"
 import { h } from "vue"
 import { ArrowLeft, Plus } from "@lucide/vue"
 import { observe, register } from "./elements"

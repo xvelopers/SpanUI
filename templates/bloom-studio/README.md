@@ -6,7 +6,7 @@ For development use Node.js 24 and run npm install, then npm run dev. Run npm ru
 
 App.vue contains the shell and StudioSidebar.vue contains navigation. Edit data.ts for sample records. Editable SpanUI components live in `spanui/components/`, with AppShell, SplitLayout, BlockPage and other layouts in `spanui/layouts/`. No registry, server API or SpanUI site is needed.
 
-SidebarProvider manages desktop collapse and the mobile drawer. AppShell sets the grid and uses SpanUI’s default sidebar widths. StudioSidebar uses SidebarMenu, SidebarMenuButton, SidebarGroupLabel, SidebarClose and SidebarRail. The Create dropdown uses the actions menu variant and the account uses the profile footer variant. Set the sidebar colors in style.css. DashboardLayout uses `scroll="content"` to keep the header visible. Split views use PageContent with `flush` so each pane can set its own padding.
+SidebarProvider manages desktop collapse and the mobile drawer. AppShell sets the grid and uses SpanUI’s default sidebar widths. StudioSidebar uses SidebarMenu, SidebarMenuButton, SidebarGroupLabel, SidebarClose and SidebarRail. The Create dropdown uses the actions menu variant and the account uses the profile footer variant. The sidebar uses the SpanUI Default theme and the bundled Geist font. DashboardLayout uses `scroll="content"` to keep the header visible. Split views use PageContent with `flush` so each pane can set its own padding.
 
 ## Reusable components in this project
 
@@ -19,6 +19,6 @@ SidebarProvider manages desktop collapse and the mobile drawer. AppShell sets th
 
 Project details uses the movable sections from layout-03. Choose Projects beside the project ID to open a searchable third column. Drag the grips, use the arrow keys on a grip, or open a section menu to move it between the main column, side panel and links. The browser remembers section positions and panel widths across projects. Choose Reset layout from any section menu to restore the defaults. Attachments stay in the current tab.
 
-Each screen and component keeps its styles in a scoped style block. StudioCard.vue and StudioBadge.vue customize SpanUI for Bloom Studio. Detail.vue and ProjectCards.vue define the eight project blocks. Records.vue handles the shared table. Use style.css for theme values, typography, shared controls and layout utilities.
+The dashboard uses Stack, Grid, MetricCard, CardHeader and interactive Item rows. StudioBadge maps record statuses to semantic Badge variants. Records.vue manages filters, sorting and pagination using Table’s toolbar, scrolling viewport and footer. Edit spanui/theme.css for theme values. App-specific layouts live in style.css, shell.css and scoped page styles.
 
 This is a front-end example with fictional records. Edits and calendar events last until reload. Use the sidebar toggle or Ctrl+B to switch between labels and icons on desktop. Connect your own storage and access controls before using real data.

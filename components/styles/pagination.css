@@ -39,7 +39,7 @@
   pointer-events: none;
 }
 .ui-pagination [aria-current="page"] {
-  border-color: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-color: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   background: var(--background, light-dark(#fff, #0a0a0a));
 }
 .ui-pagination [aria-disabled="true"] {

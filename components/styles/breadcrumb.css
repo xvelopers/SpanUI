@@ -35,5 +35,5 @@
 }
 .ui-breadcrumb a:hover,
 .ui-breadcrumb [aria-current="page"] {
-  color: var(--foreground, light-dark(#000, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
 }

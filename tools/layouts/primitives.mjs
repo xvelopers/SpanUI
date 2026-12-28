@@ -1,4 +1,5 @@
 import { format } from "prettier"
+import { nativeColors } from "../component-source.mjs"
 import { readFile } from "node:fs/promises"
 
 const gap = '"sm"|"md"|"lg"'
@@ -11,7 +12,13 @@ export const primitives = {
       align: '"start"|"center"',
     },
   },
-  grid: { props: { gap, columns: "1|2|3|4", responsive: "boolean" } },
+  grid: {
+    props: {
+      gap,
+      columns: '1|2|3|4|5|"auto"|"wide-start"|"wide-end"',
+      responsive: "boolean",
+    },
+  },
   container: { props: { size: '"sm"|"md"|"lg"|"full"' } },
   "page-header": { tag: "header" },
   "page-content": { tag: "main", props: { flush: "boolean" } },
@@ -51,7 +58,7 @@ export const primitives = {
   "sidebar-submenu": { tag: "details" },
   "sidebar-group": { tag: "section" },
   "sidebar-menu-item": { tag: "button", attrs: 'type="button" data-nav=""' },
-  "metric-card": { tag: "Card", attrs: 'size="lg"' },
+  "metric-card": { tag: "Card" },
   "chart-panel": { tag: "Card", attrs: 'size="lg"' },
 }
 
@@ -85,7 +92,7 @@ export async function primitiveSource(id, framework) {
  ${decl ? "defineProps<{" + decl + "}>()" : ""}
  </script>
  <template><${tag} class="pl-${id}" ${attrs} ${bindings}>${fallback ? "<slot>" + fallback + "</slot>" : "<slot/>"}</${tag}></template>
- <style>${css}</style>`
+ <style>${nativeColors(css)}</style>`
     : `import * as React from "react"
  ${component ? "import { " + tag + ' } from "./' + file + '"' : ""}
  const css=\`${css}\`

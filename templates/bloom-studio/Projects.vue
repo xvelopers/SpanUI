@@ -2,15 +2,16 @@
 import { Plus } from "@lucide/vue"
 import Badge from "./StudioBadge.vue"
 import Button from "./spanui/components/button.vue"
+import Inline from "./spanui/layouts/inline.vue"
 import Records from "./Records.vue"
 import { projects, panel, stages, dateLabel, go } from "./data"
 const columns = [
   { key: "title", label: "Title", width: "26.5%" },
   { key: "status", label: "Status", width: "8.5%" },
-  { key: "stage", label: "Stage", width: "9.6%" },
-  { key: "client", label: "Client", width: "31.4%" },
-  { key: "created", label: "Created", width: "12%" },
-  { key: "modified", label: "Modified", width: "12%" },
+  { key: "stage", minWidth: 480, label: "Stage", width: "9.6%" },
+  { key: "client", minWidth: 610, label: "Client", width: "31.4%" },
+  { key: "created", minWidth: 870, label: "Created", width: "12%" },
+  { key: "modified", minWidth: 720, label: "Modified", width: "12%" },
 ] as const
 </script>
 <template>
@@ -34,17 +35,16 @@ const columns = [
     @open="go('projects/' + $event.id)"
   >
     <template #default="{ item, column }">
-      <div v-if="column === 'title'" class="row">
+      <Inline v-if="column === 'title'" gap="sm">
         <span v-if="item.overdue" class="dot" aria-label="Overdue"></span>
         <a :href="'#/projects/' + item.id">{{ item.title }}</a>
-        <Badge v-if="item.tasks.length" class="count" title="Open tasks">
+        <Badge v-if="item.tasks.length" variant="warning" title="Open tasks">
           {{ item.tasks.length }}
         </Badge>
-      </div>
+      </Inline>
       <Badge
         v-else-if="column === 'stage' || column === 'status'"
-        variant="secondary"
-        :class="[column, item[column]]"
+        :status="item[column]"
       >
         {{ item[column] }}
       </Badge>

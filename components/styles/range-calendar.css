@@ -2,7 +2,7 @@
   box-sizing: border-box;
   width: min(100%, 490px);
   container-type: inline-size;
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-radius: calc(var(--radius, 0.625rem) * 0.8);
   padding: 12px;
   color: var(--foreground, light-dark(#0a0a0a, #fafafa));
@@ -43,7 +43,7 @@
 .ui-range-calendar header button {
   height: 28px;
   width: 28px;
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   box-shadow: 0 1px 2px #0001;
   color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
   flex-shrink: 0;
@@ -61,7 +61,7 @@
   background: var(--muted, light-dark(#f5f5f5, #262626));
 }
 .ui-range-calendar button:focus-visible {
-  outline: 2px solid var(--ring, #a1a1a1);
+  outline: 2px solid var(--ring, light-dark(#a1a1a1, #737373));
   outline-offset: 1px;
   position: relative;
   z-index: 1;
@@ -111,7 +111,7 @@
 .ui-range-calendar td button[data-edge="true"],
 .ui-range-calendar td button[data-edge="true"]:hover {
   background: var(--primary, light-dark(#171717, #e5e5e5));
-  color: var(--primary-foreground, light-dark(white, #171717));
+  color: var(--primary-foreground, light-dark(#fafafa, #171717));
   font-weight: 500;
 }
 .ui-range-calendar td[data-in="true"] button:not([data-edge="true"]):hover {

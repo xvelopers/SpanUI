@@ -13,7 +13,8 @@
   text-align: start;
 }
 .ui-table tr {
-  border-bottom: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-bottom: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   transition: background 0.15s;
 }
 .ui-table tbody tr:last-child {
@@ -41,10 +42,90 @@
   font-weight: 500;
 }
 .ui-table tfoot {
-  border-top: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-top: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   font-weight: 500;
 }
 .ui-table caption {
   margin-top: 16px;
   color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+.ui-table:has(> [data-table-viewport]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  overflow: visible;
+  container-type: inline-size;
+}
+.ui-table > [data-table-viewport] {
+  overflow-x: auto;
+  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-radius: var(--radius, 0.625rem);
+}
+.ui-table > :is([data-table-toolbar], [data-table-pagination]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.ui-table > [data-table-toolbar] > input {
+  width: min(17.5rem, 100%);
+}
+.ui-table > [data-table-toolbar] .ui-select {
+  width: min(9.5rem, 100%);
+}
+.ui-table > [data-table-toolbar] [data-filter] {
+  border-style: dashed;
+}
+.ui-table > [data-table-toolbar] [data-table-actions] {
+  margin-inline-start: auto;
+}
+.ui-table > [data-table-pagination] {
+  gap: 1rem;
+  justify-content: flex-end;
+  font-size: 0.8125rem;
+}
+.ui-table > [data-table-pagination] > p {
+  margin: 0;
+  margin-inline-end: auto;
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+.ui-table > [data-table-pagination] > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ui-table > [data-table-pagination] .ui-select {
+  width: 4.5rem;
+}
+.ui-table [data-table-viewport] th:has(button) {
+  padding-block: 4px;
+}
+.ui-table [data-table-viewport] th > button {
+  padding-inline: 0.25rem;
+}
+.ui-table [data-table-viewport] th:not([aria-sort]) > button svg {
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+.ui-table [data-table-viewport] td[colspan] {
+  text-align: center;
+  white-space: normal;
+  height: 5rem;
+  color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+}
+.ui-table [data-table-viewport] tr:has(a[href]) {
+  cursor: pointer;
+}
+@container (max-width:38rem) {
+  .ui-table > [data-table-toolbar] > input {
+    width: 100%;
+  }
+  .ui-table > [data-table-pagination] {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .ui-table > [data-table-toolbar] .ui-select {
+    width: 7.5rem;
+  }
 }

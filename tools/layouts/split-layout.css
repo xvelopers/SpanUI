@@ -1,8 +1,8 @@
 .pl-panels {
-  --pl-border: var(--border, light-dark(#e5e5e5, #ffffff20));
+  --pl-border: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   --pl-paper: var(--background, light-dark(white, #0a0a0a));
-  --pl-tint: var(--muted, light-dark(#f5f5f5, #202020));
-  --pl-muted: var(--muted-foreground, light-dark(#737373, #a3a3a3));
+  --pl-tint: var(--muted, light-dark(#f5f5f5, #262626));
+  --pl-muted: var(--muted-foreground, light-dark(#737373, #a1a1a1));
   display: grid;
   grid-template-columns: var(--list-width, 0px) minmax(0, 1fr) var(
       --panel-width,
@@ -13,7 +13,7 @@
   min-width: 0;
   width: 100%;
   min-height: calc(100dvh - var(--shell-header, 0px));
-  color: var(--foreground, light-dark(#171717, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
   background: var(--pl-paper);
   font-size: 14px;
 }

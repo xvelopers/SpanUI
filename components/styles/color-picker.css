@@ -1,9 +1,10 @@
 .ui-color-picker {
-  --cp-border: var(--border, light-dark(#e4e4e7, #ffffff24));
-  --cp-muted: var(--muted-foreground, light-dark(#71717a, #a1a1aa));
-  --cp-bg: var(--popover, light-dark(#fff, #1c1c1e));
+  --cp-border: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
+  --cp-muted: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+  --cp-bg: var(--popover, light-dark(white, #171717));
   --cp-check: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0/10px 10px;
-  --cp-ring: 0 0 0 2px var(--cp-bg), 0 0 0 4px var(--ring, #999);
+  --cp-ring:
+    0 0 0 2px var(--cp-bg), 0 0 0 4px var(--ring, light-dark(#a1a1a1, #737373));
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
@@ -12,7 +13,7 @@
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--foreground, light-dark(#18181b, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
 }
 .ui-color-picker *,
 .ui-color-picker {
@@ -39,7 +40,7 @@
   cursor: pointer;
 }
 .ui-color-picker :is(button, input):focus-visible {
-  outline: 2px solid var(--ring, #888);
+  outline: 2px solid var(--ring, light-dark(#a1a1a1, #737373));
   outline-offset: 2px;
 }
 .ui-color-picker:has(> input:disabled) {
@@ -60,7 +61,7 @@
   display: inline-flex;
   gap: 9px;
   align-items: center;
-  background: var(--background, light-dark(#fff, #ffffff08));
+  background: var(--background, light-dark(#fff, #0a0a0a));
   padding: 6px 10px 6px 7px;
   border: 1px solid var(--cp-border);
   border-radius: var(--radius, 9px);
@@ -286,7 +287,7 @@
 .ui-color-picker [data-fields] label input {
   width: 3.3ch;
   text-align: end;
-  color: var(--foreground, light-dark(#18181b, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
 }
 .ui-color-picker [data-fields] label:focus-within {
   box-shadow: var(--cp-ring);

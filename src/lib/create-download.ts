@@ -1,13 +1,7 @@
 import { strToU8, unzipSync, zipSync } from "fflate"
 import { isAdapter, frameworks, type Framework } from "@spanui/frameworks"
 import { components } from "@spanui/navigation"
-import {
-  fontAsset,
-  fontPath,
-  themeCSS,
-  themeFonts,
-  type Preset,
-} from "./create-theme"
+import { themeBundle, type Preset } from "./create-theme"
 import { appFile, buttonExample, themeSetup } from "./theme-setup"
 
 async function asset(path: string) {
@@ -40,19 +34,14 @@ export async function download(
     ...unzipSync(icons),
     ...(layouts ? unzipSync(layouts) : {}),
   }
-  const fontUrl = (font: Preset["font"]) =>
-    "fonts/" + fontAsset(font) + ".woff2"
+  const { css, faces } = themeBundle(p)
   await Promise.all(
-    themeFonts(p).map(async (font, index) => {
-      const name = fontAsset(font)
-      const licenseName = index ? name + "-license.txt" : "LICENSE.txt"
-      files[fontUrl(font)] = await asset(fontPath(font))
-      files["fonts/" + licenseName] = await asset(
-        "/standalone/" + name + "-license.txt"
-      )
+    faces.map(async (face) => {
+      files[face.path] = await asset(face.src)
+      files[face.licensePath] = await asset(face.license)
     })
   )
-  files["theme.css"] = strToU8(themeCSS(p, ":root", fontUrl))
+  files["theme.css"] = strToU8(css)
   for (const [path, data] of Object.entries(files)) {
     files["spanui/" + path] = data
     delete files[path]
@@ -111,6 +100,8 @@ ${buttonExample(framework).replace(/^/gm, "    ")}`
   files["README.md"] = strToU8(`# SpanUI for ${frameworks[framework].label}
 
 ${instructions}
+
+The theme sets the page font, colors, border-box sizing and zero body margin. Skip the stylesheet and fonts for component-only use.
 
 The icons folder contains the ${p.icons} SVGs from the dashboard. Use them wherever you need an icon. Built-in control glyphs stay with their components.
 

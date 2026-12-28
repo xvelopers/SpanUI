@@ -1,4 +1,5 @@
 import { h } from "vue"
+import "./spanui/theme.css"
 import { ListChecks, PanelLeft, Search } from "@lucide/vue"
 import { observe, register } from "./elements"
 import { createRouter } from "./router"

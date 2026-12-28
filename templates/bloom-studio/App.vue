@@ -47,10 +47,11 @@ onUnmounted(() => disconnect())
               class="row grow"
               data-page-title
             ></div>
-            <h1 v-if="!project" class="grow">{{ section }}</h1>
+            <h1 v-if="!project">{{ section }}</h1>
             <template v-if="section === 'Dashboard'">
               <Button
                 class="jump"
+                data-search=""
                 variant="outline"
                 aria-label="Search or jump to"
                 @click="panel = 'Search'"
@@ -61,8 +62,9 @@ onUnmounted(() => disconnect())
               </Button>
               <Button
                 class="inbox"
+                data-notification=""
                 variant="outline"
-                size="icon-lg"
+                size="icon"
                 aria-label="Tasks"
                 @click="go('my-tasks?scope=all')"
               >

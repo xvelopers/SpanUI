@@ -14,13 +14,14 @@
   align-items: center;
   padding: 4px 8px;
   min-height: 36px;
-  border: 1px solid var(--input, var(--border, light-dark(#e5e5e5, #ffffff1a)));
+  border: 1px solid
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))));
   border-radius: calc(var(--radius, 0.625rem) * 0.8);
   box-shadow: 0 1px 3px #0001;
   background: light-dark(transparent, #ffffff0d);
 }
 .ui-tags-input > div:focus-within {
-  outline: 2px solid var(--ring, #a1a1a1);
+  outline: 2px solid var(--ring, light-dark(#a1a1a1, #737373));
   outline-offset: 1px;
 }
 .ui-tags-input span {
@@ -72,7 +73,7 @@
   list-style: none;
   padding: 4px;
   margin: 4px 0;
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-radius: var(--radius, 0.625rem);
   box-shadow: 0 3px 8px #0002;
   background: var(--background, light-dark(white, #0a0a0a));

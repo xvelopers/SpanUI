@@ -38,9 +38,9 @@ import {
   previewCSS,
   themeCSS,
   themeFonts,
-  palette,
   type Preset,
 } from "@/lib/create-theme"
+import { themeBase, themePalette } from "@/lib/themes/styles/default"
 import {
   Check,
   Link2,
@@ -294,9 +294,8 @@ function Create() {
   }
   const css = themeCSS(p)
   const fontNames = themeFonts(p).join(" and ")
-  const baseColor = (value: Preset["base"]) => bases[value][6]
   const accentColor = (value: Preset["primary"]) =>
-    palette(value)[p.mode === "Dark" ? 1 : 0]
+    themePalette(p, value)[p.mode === "Dark" ? 1 : 0]
   return (
     <div className="cr-shell" data-not-typeset>
       <h1 className="cr-hidden">SpanUI Create</h1>
@@ -350,7 +349,7 @@ function Create() {
               icon={
                 <i
                   className="cr-dot"
-                  style={{ background: baseColor(p.base) }}
+                  style={{ background: themeBase(p)[6] }}
                 />
               }
               change={(base) => update({ base })}

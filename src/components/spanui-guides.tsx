@@ -36,12 +36,19 @@ function InstallationGuide() {
         Add a button to your {label} project. Run these commands in the project
         folder with Node.js 22.12 or later.
       </p>
-      <h2>1. Save your settings (optional)</h2>
+      <h2>1. Set up an app (optional)</h2>
       <CliCommand command={initCommand} />
       <p>
-        SpanUI detects your framework automatically. Run this once to save your
-        defaults in <code>spanui.json</code>. If detection fails, add{" "}
+        This saves <code>spanui.json</code>, installs <code>theme.css</code> and
+        local Geist fonts, and adds one import when SpanUI finds your app entry.
+        The theme sets the page font, colors, box sizing and zero body margin.
+        Preview changes with <code>--dry-run</code>. If detection fails, add{" "}
         <code>-f {framework}</code>.
+      </p>
+      <p>
+        Already have a design system? Skip this step or use{" "}
+        <code>init --no-theme</code> to save settings only. Add the theme later
+        with <code>npx spanui@latest add theme</code>.
       </p>
 
       <h2>2. Add a button</h2>
@@ -517,7 +524,8 @@ export function Guide({ name }: { name: string }) {
       <h2>Quick start</h2>
       <p>
         Run these commands in your {frameworks[framework].label} project with
-        Node.js 22.12 or later.
+        Node.js 22.12 or later. Skip the first command to add a component
+        without installing a global theme.
       </p>
       <CliCommand command={initCommand} />
       <AddCommands name="button" framework={framework} />

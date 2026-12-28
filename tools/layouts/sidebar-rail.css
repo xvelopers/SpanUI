@@ -15,7 +15,7 @@
 .ui-sidebar .pl-sidebar-rail:hover {
   background: linear-gradient(
     to left,
-    var(--border, #8885) 1px,
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%))) 1px,
     transparent 1px
   );
 }

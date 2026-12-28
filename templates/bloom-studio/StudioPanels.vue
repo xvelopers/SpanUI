@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Item from "./spanui/components/item.vue"
 import { ref, computed } from "vue"
 import Button from "./spanui/components/button.vue"
 import StudioDialog from "./StudioDialog.vue"
@@ -71,14 +72,11 @@ function jump(result: { index?: number; path: string }) {
         autofocus
       />
       <div class="results">
-        <Button
-          v-for="r in results"
-          :key="r.label"
-          variant="ghost"
-          @click="jump(r)"
-        >
-          {{ r.label }}
-        </Button>
+        <Item as="button" v-for="r in results" :key="r.label" @click="jump(r)">
+          <span data-item-content>
+            <span>{{ r.label }}</span>
+          </span>
+        </Item>
         <p v-if="!results.length">No matches found.</p>
       </div>
     </template>
@@ -95,9 +93,5 @@ function jump(result: { index?: number; path: string }) {
   max-height: 50vh;
   gap: 2px;
   grid-template-columns: minmax(0, 1fr);
-}
-#app .results button {
-  justify-content: start;
-  overflow: hidden;
 }
 </style>

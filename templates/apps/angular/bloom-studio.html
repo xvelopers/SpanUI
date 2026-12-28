@@ -15,10 +15,10 @@
           data-page-title=""
           [hidden]="!p.detail"
         ></div>
-        <h1 class="grow" [hidden]="p.detail">{{ p.title }}</h1>
+        <h1 [hidden]="p.detail">{{ p.title }}</h1>
         @if (p.title === "Dashboard") {
           <button
-            class="ui-button jump"
+            class="ui-button jump" data-search=""
             data-variant="outline"
             aria-label="Search or jump to"
             (click)="studio.search()"
@@ -27,9 +27,9 @@
             ><span>Search or jump to...</span><kbd class="ui-kbd">⌘ K</kbd>
           </button>
           <button
-            class="ui-button inbox"
+            class="ui-button inbox" data-notification=""
             data-variant="outline"
-            data-size="icon-lg"
+            data-size="icon"
             aria-label="Tasks"
             (click)="studio.tasks()"
           >

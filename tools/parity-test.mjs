@@ -40,8 +40,16 @@ async function inspectBatch({
   matched,
   colorScheme,
 }) {
+  // Vue and Svelte guard native light-dark() against build-time rewriting.
+  // Compare every nested rule only when that exact guard is active.
   const normalize = (sheet) =>
-    Array.from(sheet.cssRules, (rule) => rule.cssText.replace(/\s+/g, " "))
+    Array.from(sheet.cssRules).flatMap((rule) =>
+      rule.type === CSSRule.SUPPORTS_RULE &&
+      rule.conditionText === "(color: light-dark(black, white))" &&
+      CSS.supports(rule.conditionText)
+        ? normalize(rule)
+        : [rule.cssText.replace(/\s+/g, " ")]
+    )
   const nextFrame = () =>
     new Promise((resolve) => requestAnimationFrame(resolve))
   async function inspect(id, fw, expected) {

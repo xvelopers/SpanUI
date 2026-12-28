@@ -25,7 +25,8 @@
   width: 1rem;
   height: 1rem;
   margin: 0;
-  border: 1px solid var(--input, var(--border, light-dark(#e5e5e5, #ffffff1a)));
+  border: 1px solid
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))));
   border-radius: 100%;
   background: light-dark(transparent, #ffffff0b);
 }
@@ -33,9 +34,9 @@
   background: radial-gradient(
     circle,
     var(--background, light-dark(#fff, #0a0a0a)) 0 3px,
-    var(--foreground, light-dark(#000, #fafafa)) 3.5px
+    var(--foreground, light-dark(#0a0a0a, #fafafa)) 3.5px
   );
-  border-color: var(--foreground, light-dark(#000, #fafafa));
+  border-color: var(--foreground, light-dark(#0a0a0a, #fafafa));
 }
 .ui-radio-group input:focus-visible {
   outline: 3px solid #a1a1a180;

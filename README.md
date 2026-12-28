@@ -53,7 +53,9 @@ Open a terminal in your project folder. You’ll need **Node.js 22.12 or later**
 npx spanui@latest init
 ```
 
-SpanUI detects your framework and saves the settings in `spanui.json`. This step is optional. If detection fails, add `-f react`, `-f vue`, `-f svelte`, `-f angular` or `-f html`.
+For a new app, `init` saves the framework and folder in `spanui.json`, installs `theme.css` with local Geist fonts, and adds one import to a recognized entry file. The theme sets the page margin to zero, applies border-box sizing and follows the system color scheme. Preview the changes with `--dry-run`. If detection fails, add `-f react`, `-f vue`, `-f svelte`, `-f angular` or `-f html`.
+
+For components only, skip this step or run `npx spanui@latest init --no-theme` to save settings without changing your app. You can install the default theme later with `npx spanui@latest add theme` or choose a preset with `npx spanui@latest add theme/breeze`. The CLI preserves edited stylesheets and prints setup instructions when it cannot identify a single entry file.
 
 ### 2. Add a button
 
@@ -79,6 +81,8 @@ npx spanui@latest add layout/grid layout/stack
 ```
 
 To install every React or Vue layout and widget, run `npx spanui@latest add layouts`. Shared dependencies are added automatically. To install all components, layouts and widgets together, run `npx spanui@latest add components layouts`.
+
+React and Vue `AppShell` use `--font-sans` with a system fallback. The shell includes no font files or page resets. The CLI and the theme builder generate the same `theme.css` and `fonts/` for a given preset.
 
 **Upgrading from 0.4.x or earlier?** Existing `spanui.json` settings keep their folder structure. No files are moved. If you previously skipped initialization, preview the paths with `npx spanui@latest add button --dry-run`. To keep an older flat install, save your framework and original folder in `spanui.json`, for example `{"framework":"react","dir":"src/components/ui","split":false}`. For an older split install use `"dir": "src/ui"` and `"split": true`.
 

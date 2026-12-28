@@ -80,6 +80,41 @@ try {
     assert.equal((await $("[data-shell-nav]").boundingBox()).width, 280)
     await checkPageHeader($("[data-shell-inset] > .pl-sidebar-inset > header"))
     assert.equal(await $(".metrics .ui-card").count(), 4)
+    // Exercise the shipped defaults without relying on the preview's Geist face
+    // or the intrinsic dimensions of the example icons.
+    const defaults = await page.evaluate(async () => {
+      const shell = document.querySelector(".pl-shell")
+      const menu = shell.querySelector(".pl-sidebar-menu-button")
+      const icon = menu.querySelector("svg")
+      const metric = shell.querySelector(".pl-metric-card strong")
+      const badge = document.createElement("span")
+      badge.className = "ui-badge"
+      badge.textContent = "2"
+      menu.append(badge)
+      const original = menu.getAttribute("aria-current")
+      menu.setAttribute("aria-current", "page")
+      const result = {
+        fallback: getComputedStyle(menu).fontFamily.includes("system-ui"),
+        icon: getComputedStyle(icon).width,
+        weight: getComputedStyle(menu).fontWeight,
+        trailing: badge.getBoundingClientRect().right >
+          menu.getBoundingClientRect().right - 16,
+        spacing: getComputedStyle(metric).marginBottom,
+        action: getComputedStyle(shell.querySelector("[data-new]")).justifyContent,
+      }
+      badge.remove()
+      if (original === null) menu.removeAttribute("aria-current")
+      else menu.setAttribute("aria-current", original)
+      return result
+    })
+    assert.deepEqual(defaults, {
+      fallback: true,
+      icon: "16px",
+      weight: "500",
+      trailing: true,
+      spacing: "12px",
+      action: "center",
+    })
     assert.equal(
       await $(".pl-sidebar-content").evaluate((el) => getComputedStyle(el).gap),
       "3px"

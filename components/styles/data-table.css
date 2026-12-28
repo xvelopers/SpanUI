@@ -8,7 +8,7 @@
 }
 .ui-data-table > div {
   overflow: auto;
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-radius: var(--radius, 0.625rem);
 }
 .ui-data-table tr:has(:checked) {

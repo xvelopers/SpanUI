@@ -134,7 +134,7 @@ export const standalone: Record<string, string> = {
   "radio-group":
     'Give native radios a shared name and unique values. The browser manages arrow keys, focus and form submission. Use orientation="horizontal" for a row.',
   table:
-    'Wrap a native table for horizontal scrolling. Use caption, thead, tbody and tfoot for accessible structure. Mark selected rows with data-state="selected".',
+    'Wrap a native table for horizontal scrolling. Use caption, thead, tbody and tfoot for accessible structure. For controls, place a data-table-toolbar row, a data-table-viewport div wrapping the table and a data-table-pagination footer inside Table. Add data-filter to filter triggers and aria-sort on sorted column headers. Mark selected rows with data-state="selected".',
   typography:
     "Wrap semantic prose, headings, lists, quotes, links and inline code. Use data-lead on introductions and data-muted on supporting text.",
   collapsible:
@@ -161,13 +161,13 @@ export const standalone: Record<string, string> = {
     "Set dir to rtl, ltr or auto. Browser direction inheritance applies to descendants, including native form elements.",
   empty:
     "Use header for an optional icon, title and description. Place actions after the header.",
-  item: "Use an optional image, a content div and actions. Variant accepts default, outline or muted. Size accepts default, sm and xs.",
+  item: "Use an optional image, a content div and actions. In React and Vue set as to button or a for an interactive row. Use data-item-content for the title and description and data-item-meta for a timestamp. Wrap rows in a data-item-list container to hide optional metadata at narrow widths. Variant accepts default, outline or muted. Size accepts default, sm and xs.",
   "scroll-area":
     "Set a bounded width or height. The native scroll container supports keyboard navigation, touch and horizontal content. Provide an accessible label.",
   select:
     "Pass items with label, value and optional group or disabled. Set alignItemWithTrigger to false to open next to the button. Use value with onValueChange or defaultValue in React and v-model in Vue 3.5+. Set name to include the selection in FormData and required to reject empty values. Reset restores the initial selection. If you control the value in React, reset it in the parent. Use arrow keys, Home, End or type to find an option. Enter selects and Escape cancels. The dropdown uses the browser Popover API.",
   badge:
-    'Set variant to default, secondary, destructive, outline, ghost or link. Add data-icon="inline-start" or data-icon="inline-end" to an inline SVG for compact spacing.',
+    'Set variant to default, secondary, destructive, outline, ghost, link, success, warning, info or pending. Add data-icon="inline-start" or data-icon="inline-end" to an inline SVG for compact spacing.',
   skeleton:
     "Give the placeholder the dimensions of the content it replaces. The pulse follows reduced motion preferences. Set aria-busy on the live content region.",
   spinner:

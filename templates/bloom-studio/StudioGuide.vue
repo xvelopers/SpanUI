@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Item from "./spanui/components/item.vue"
 import { computed } from "vue"
 import {
   ArrowRight,
@@ -128,16 +129,16 @@ const topic = computed(
     <template #left>
       <nav aria-label="Studio guide">
         <h2>Studio guide</h2>
-        <Button
+        <Item
+          as="button"
           v-for="t in topics"
           :key="t.id"
-          variant="ghost"
           :aria-current="topic === t ? 'page' : undefined"
           @click="go('studio-guide?topic=' + t.id)"
         >
           <component :is="t.icon" />
           {{ t.title }}
-        </Button>
+        </Item>
       </nav>
     </template>
     <article>
@@ -167,14 +168,6 @@ nav {
 nav h2 {
   margin-bottom: 12px;
 }
-#app nav button {
-  justify-content: start;
-  height: 38px;
-}
-#app nav button[aria-current] {
-  background: #e5f1ef;
-  color: #003e38;
-}
 article {
   max-width: 680px;
 }
@@ -183,7 +176,7 @@ article {
   gap: 16px;
   margin-bottom: 24px;
   padding-bottom: 24px;
-  border-bottom: var(--studio-divider);
+  border-bottom: 1px solid var(--border);
 }
 .step p {
   line-height: 1.6;
@@ -191,7 +184,8 @@ article {
 }
 @container (max-width:800px) {
   nav {
-    display: flex;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
     overflow-x: auto;
   }
   nav h2 {

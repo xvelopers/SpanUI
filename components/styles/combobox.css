@@ -8,7 +8,8 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   border-radius: var(--radius, 0.625rem);
-  border: 1px solid var(--input, light-dark(#e5e5e5, #ffffff26));
+  border: 1px solid
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))));
   background: light-dark(transparent, #ffffff0b);
 }
 .ui-combobox:focus-within {
@@ -79,7 +80,7 @@
   border: none;
   border-radius: var(--radius, 0.625rem);
   background: var(--popover, light-dark(white, #171717));
-  color: var(--popover-foreground, light-dark(#171717, #fafafa));
+  color: var(--popover-foreground, light-dark(#0a0a0a, #fafafa));
   box-shadow:
     0 0 0 1px #8883,
     0 4px 12px #0002;

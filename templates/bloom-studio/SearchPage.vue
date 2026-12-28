@@ -121,17 +121,18 @@ function submit(reset = false) {
           </Field>
         </div>
         <div class="row">
-          <Button
-            variant="outline"
-            class="toggle"
-            size="lg"
-            aria-controls="search-filters"
-            :aria-expanded="expanded"
-            @click="expanded = !expanded"
-          >
-            <SlidersHorizontal />
-            Filters
-          </Button>
+          <div class="toggle">
+            <Button
+              variant="outline"
+              size="lg"
+              aria-controls="search-filters"
+              :aria-expanded="expanded"
+              @click="expanded = !expanded"
+            >
+              <SlidersHorizontal />
+              Filters
+            </Button>
+          </div>
           <Button type="submit" class="grow" size="lg">
             <Search />
             Search
@@ -170,17 +171,7 @@ function submit(reset = false) {
 .filters {
   padding: 0 var(--gutter) 24px;
 }
-#app .filters :deep(.ui-select),
-.ui-input-group {
-  width: 100%;
-  height: 36px;
-}
-#app .ui-input-group .ui-input {
-  box-shadow: none;
-  padding: 0;
-  outline: 0;
-}
-#app .toggle {
+.toggle {
   display: none;
 }
 .intro p {
@@ -191,7 +182,7 @@ function submit(reset = false) {
     gap: 12px;
     padding-bottom: 16px;
   }
-  #app .toggle {
+  .toggle {
     display: inline-flex;
   }
   .advanced {

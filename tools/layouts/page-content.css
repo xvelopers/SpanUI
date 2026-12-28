@@ -8,3 +8,21 @@
     padding: 0;
   }
 }
+
+:where(.pl-page-content) :where(h1, h2) {
+  margin: 0;
+  font-family: var(--font-heading, inherit);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+:where(.pl-page-content) h1 {
+  font-size: 24px;
+  line-height: 32px;
+}
+.pl-page-content :where(h2):not(.ui-card *) {
+  font-size: 18px;
+  line-height: 26px;
+}
+:where(.pl-page-content) h1 + p {
+  margin-block-start: 4px;
+}

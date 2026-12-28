@@ -5,7 +5,8 @@
   min-width: 0;
   padding: 0.25rem 0.625rem;
   height: 2rem;
-  border: 1px solid var(--input, light-dark(#e5e5e5, #ffffff26));
+  border: 1px solid
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))));
   border-radius: var(--radius, 0.625rem);
   background: light-dark(transparent, #ffffff0b);
   color: inherit;
@@ -40,7 +41,7 @@
   cursor: not-allowed;
   background-color: color-mix(
     in oklab,
-    var(--input, light-dark(#e5e5e5, #ffffff26)) 50%,
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%)))) 50%,
     transparent
   );
 }
@@ -115,7 +116,7 @@
     min-width: max(anchor-size(width), 9rem);
     padding: 4px;
     background: var(--popover, light-dark(white, #171717));
-    color: var(--popover-foreground, light-dark(#000, #fafafa));
+    color: var(--popover-foreground, light-dark(#0a0a0a, #fafafa));
     border: 0;
     border-radius: var(--radius, 0.625rem);
     box-shadow:

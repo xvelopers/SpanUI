@@ -20,7 +20,7 @@
 }
 .ui-carousel > button {
   padding: 0;
-  border-color: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-color: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-radius: 50%;
   font-size: 1.25rem;
 }

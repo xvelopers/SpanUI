@@ -1,7 +1,10 @@
 .ui-multi-select {
-  --ms-muted: var(--muted-foreground, light-dark(#6b6b6b, #a1a1a1));
+  --ms-muted: var(--muted-foreground, light-dark(#737373, #a1a1a1));
   --ms-radius: calc(var(--radius, 0.625rem) * 0.65);
-  --ms-border: var(--input, light-dark(#e5e5e5, #ffffff26));
+  --ms-border: var(
+    --input,
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%)))
+  );
   width: min(20rem, 100%);
   min-width: 0;
   box-sizing: border-box;
@@ -22,9 +25,13 @@
   padding-inline: 4px;
 }
 .ui-multi-select:focus-within {
-  border-color: var(--ring, #a1a1a1);
+  border-color: var(--ring, light-dark(#a1a1a1, #737373));
   box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--ring, #a1a1a1) 50%, transparent);
+    color-mix(
+      in srgb,
+      var(--ring, light-dark(#a1a1a1, #737373)) 50%,
+      transparent
+    );
 }
 .ui-multi-select:has(input[aria-invalid="true"]) {
   border-color: var(--destructive, #dc2626);
@@ -129,7 +136,7 @@
   border: none;
   border-radius: var(--radius, 0.625rem);
   background: var(--popover, light-dark(white, #171717));
-  color: var(--popover-foreground, light-dark(#171717, #fafafa));
+  color: var(--popover-foreground, light-dark(#0a0a0a, #fafafa));
   box-shadow:
     0 0 0 1px #8883,
     0 4px 12px #0002;

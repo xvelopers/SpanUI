@@ -1,5 +1,5 @@
 .ui-segmented-control {
-  --segment-fg: var(--foreground, light-dark(#171717, #fafafa));
+  --segment-fg: var(--foreground, light-dark(#0a0a0a, #fafafa));
   --segment-bg: var(--background, light-dark(#fff, #0a0a0a));
   --segment-radius: var(--radius, 0.625rem);
   --segment-padding: 1rem;

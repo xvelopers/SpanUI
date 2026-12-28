@@ -95,24 +95,20 @@ const columns = computed(() => {
           <component :is="icons[item.kind]" />
         </span>
         <span class="grow">
-          <Button
-            variant="link"
+          <button
+            type="button"
             class="name truncate"
             :title="item.name"
             @click.stop="openEntry(item)"
           >
             {{ item.name }}
-          </Button>
+          </button>
           <small v-if="item.context" class="truncate" :title="item.context">
             {{ item.context }}
           </small>
         </span>
       </div>
-      <Badge
-        v-else-if="column === 'detail'"
-        variant="secondary"
-        :class="item.detail"
-      >
+      <Badge v-else-if="column === 'detail'" :status="item.detail">
         {{ item.detail }}
       </Badge>
       <small v-else-if="column === 'modified'">
@@ -155,7 +151,9 @@ const columns = computed(() => {
 .identity .grow {
   width: 0;
 }
-#app .name {
+.name {
+  background: transparent;
+  cursor: pointer;
   display: block;
   max-width: 100%;
   height: auto;
@@ -172,7 +170,7 @@ const columns = computed(() => {
 }
 .actions {
   justify-content: flex-end;
-  color: var(--soft);
+  color: var(--muted-foreground);
 }
 .tile.Review,
 .tile.Team {
@@ -186,18 +184,6 @@ const columns = computed(() => {
 .tile.Asset {
   background: #f2ecfc;
   color: #7742ab;
-}
-#app .ui-badge.Overdue {
-  color: #bb222a;
-  background: #ffe8eb;
-}
-#app .ui-badge.High,
-#app .ui-badge.Pending {
-  color: #964500;
-  background: #fff2cf;
-}
-:deep(.ui-table .empty) {
-  white-space: normal;
 }
 @container (max-width:600px) {
   .identity {

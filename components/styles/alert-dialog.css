@@ -7,7 +7,7 @@
   margin: auto;
   padding: 1rem;
   background: var(--background, light-dark(#fff, #0a0a0a));
-  color: var(--foreground, light-dark(#000, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
   border: 0;
   border-radius: calc(var(--radius, 0.625rem) * 1.4);
   box-shadow:
@@ -106,7 +106,8 @@
     var(--muted, light-dark(#f5f5f5, #262626)) 50%,
     transparent
   );
-  border-top: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-top: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
 }
 .ui-alert-dialog-panel h2 {
   line-height: 24px;

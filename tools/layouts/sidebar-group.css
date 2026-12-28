@@ -4,7 +4,7 @@
   & > .group-title {
     font-size: 12px;
     font-weight: 500;
-    color: var(--muted-foreground, light-dark(#737373, #a1a1a1));
+    color: color-mix(in srgb, currentColor 70%, transparent);
     margin: 14px 8px 4px;
     line-height: 24px;
   }

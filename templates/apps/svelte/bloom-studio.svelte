@@ -34,10 +34,10 @@
           data-page-title=""
           hidden={!page.detail}
         ></div>
-        <h1 class="grow" hidden={page.detail}>{page.title}</h1>
+        <h1 hidden={page.detail}>{page.title}</h1>
         {#if page.title === "Dashboard"}
           <button
-            class="ui-button jump"
+            class="ui-button jump" data-search=""
             data-variant="outline"
             aria-label="Search or jump to"
             onclick={studio.search}
@@ -47,9 +47,9 @@
             ><kbd class="ui-kbd">⌘ K</kbd>
           </button>
           <button
-            class="ui-button inbox"
+            class="ui-button inbox" data-notification=""
             data-variant="outline"
-            data-size="icon-lg"
+            data-size="icon"
             aria-label="Tasks"
             onclick={studio.tasks}
           >

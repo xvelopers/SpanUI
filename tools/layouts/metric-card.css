@@ -1,5 +1,5 @@
 .pl-metric-card {
-  --line: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  --line: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   --paper: var(--background, light-dark(white, #0a0a0a));
   --soft: var(--muted-foreground, light-dark(#737373, #a1a1a1));
   &.ui-card {
@@ -7,6 +7,9 @@
       var(--paper),
       color-mix(in srgb, currentColor 6%, var(--paper))
     );
+  }
+  & strong:not(:last-child) {
+    margin-bottom: 12px;
   }
   & .metric-label {
     display: flex;
@@ -19,7 +22,7 @@
     color: var(--soft);
   }
   & .metric-label .ui-badge {
-    color: var(--foreground, light-dark(black, white));
+    color: var(--foreground, light-dark(#0a0a0a, #fafafa));
     border: 1px solid var(--line);
     border-radius: 8px;
     padding: 1px 7px;
@@ -46,12 +49,74 @@
     line-height: 32px;
     font-weight: 600;
     letter-spacing: -0.03em;
-    margin: 5px 0 24px;
+    margin: 4px 0 0;
   }
   & .detail {
     margin-bottom: 5px;
   }
   & .detail svg {
     flex: none;
+  }
+}
+.pl-metric-card:has(> [data-metric]) {
+  container-type: inline-size;
+}
+.pl-metric-card > [data-metric] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 0.75rem;
+  min-width: 0;
+  text-align: start;
+}
+.pl-metric-card > button[data-metric] {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding-block: 0;
+}
+.pl-metric-card > button[data-metric]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.pl-metric-card > button[data-metric]:hover [data-metric-label] {
+  text-decoration: underline;
+}
+.pl-metric-card [data-metric] > svg {
+  grid-column: 1;
+  grid-row: 1/4;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.5rem;
+  border-radius: var(--radius, 0.625rem);
+  background: var(--muted, light-dark(#f5f5f5, #262626));
+}
+.pl-metric-card [data-metric] > :not(svg) {
+  grid-column: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pl-metric-card [data-metric]:not(:has(> svg)) > * {
+  grid-column: 1/-1;
+}
+.pl-metric-card [data-metric] > strong {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
+}
+.pl-metric-card [data-metric] > :is([data-metric-label], small) {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--soft);
+}
+@container (max-width: 11.5rem) {
+  .pl-metric-card [data-metric] > svg {
+    display: none;
+  }
+  .pl-metric-card [data-metric] > :not(svg) {
+    grid-column: 1/-1;
   }
 }

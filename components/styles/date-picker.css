@@ -14,7 +14,7 @@
   justify-content: space-between;
   text-align: start;
   padding: 0 10px;
-  border-color: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-color: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-radius: var(--radius, 0.625rem);
 }
 .ui-date-picker [data-trigger]::after {

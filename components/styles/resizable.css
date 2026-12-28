@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: minmax(0, var(--split, 50%)) 1px minmax(0, 1fr);
   overflow: hidden;
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-radius: var(--radius, 0.625rem);
   font-size: 0.875rem;
 }
@@ -17,7 +17,7 @@
   place-items: center;
   cursor: col-resize;
   touch-action: none;
-  background: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  background: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   z-index: 1;
 }
 .ui-resizable > [role="separator"]:before {
@@ -34,7 +34,7 @@
   border-radius: 4px;
   width: 10px;
   height: 16px;
-  background: var(--border, light-dark(#e5e5e5, #ffffff1a));
+  background: var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
 }
 .ui-resizable[data-direction="vertical"] > [role="separator"] {
   cursor: row-resize;

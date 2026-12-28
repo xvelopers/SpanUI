@@ -6,7 +6,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   border-radius: var(--radius, 0.625rem);
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   overflow: hidden;
 }
 .ui-command input {
@@ -31,7 +31,7 @@
   padding: 4px;
   overflow: auto;
   background: var(--card, light-dark(white, #171717));
-  color: var(--foreground, light-dark(#000, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
 }
 .ui-command [role="option"] {
   position: relative;
@@ -72,7 +72,7 @@
     var(--muted, light-dark(#f5f5f5, #262626)) 70%,
     transparent
   );
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   border-radius: 10px;
 }
 .ui-command label svg {
@@ -89,7 +89,8 @@
   display: none;
 }
 .ui-command [role="group"] + [role="group"] {
-  border-top: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-top: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   margin-top: 4px;
 }
 .ui-command [role="group"]::before {

@@ -1,7 +1,7 @@
 .ui-typography {
   max-width: 65ch;
   line-height: 1.75;
-  color: var(--foreground, light-dark(#000, #fafafa));
+  color: var(--foreground, light-dark(#0a0a0a, #fafafa));
   overflow-wrap: anywhere;
 }
 .ui-typography :is(h1, h2, h3, h4) {
@@ -18,7 +18,8 @@
 }
 .ui-typography h2 {
   font-size: 1.875rem;
-  border-bottom: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-bottom: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   padding-bottom: 8px;
 }
 .ui-typography h3 {
@@ -35,7 +36,8 @@
 }
 .ui-typography blockquote {
   margin: 1.5rem 0;
-  border-inline-start: 2px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-inline-start: 2px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   padding-inline-start: 1.5rem;
   font-style: italic;
 }
@@ -69,7 +71,7 @@
   border-collapse: collapse;
 }
 .ui-typography :is(td, th) {
-  border: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border: 1px solid var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
   padding: 8px 16px;
   text-align: start;
 }

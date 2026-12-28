@@ -132,7 +132,7 @@ export const extraGuides = {
   },
   grid: {
     intro:
-      "Lay out one to four equal columns with optional responsive stacking.",
+      "Use one to five equal columns, automatically fitted columns or a 2:1 split.",
     tryIt:
       "Compare the fixed column counts, then switch to mobile to see the responsive grid stack.",
     example: `<Grid columns={4} gap="lg" responsive>
@@ -142,7 +142,7 @@ export const extraGuides = {
   <div>4</div>
 </Grid>`,
     notes: [
-      "With responsive enabled, three and four columns switch to two at 1180 px and all columns stack at 640 px. Without it, the column count stays fixed.",
+      "Use auto to fit columns to the available space. The minimum width defaults to 12rem and accepts --grid-min. Use wide-start or wide-end for a wider first or last column. Enable responsive to stack a split or reduce fixed column counts on smaller screens.",
     ],
   },
   container: {
@@ -167,7 +167,7 @@ export const extraGuides = {
 </PageHeader>`,
     notes: [
       "The header renders a native header element. AppShell connects the toggle to the sidebar.",
-      "PageHeader stays 56px tall. A direct h1 gets a centered 16px divider. For breadcrumbs, add data-page-title to their wrapper to use the same divider.",
+      "Add data-search to a labeled search button with an icon, span and kbd. Only the icon remains on mobile. Use data-notification on a button with a count badge. PageHeader stays 56px tall. A direct h1 gets a centered 16px divider. For breadcrumbs, add data-page-title to their wrapper to use the same divider.",
     ],
   },
   "page-content": {
@@ -254,7 +254,7 @@ export const extraGuides = {
   </DropdownMenu>
 </SidebarHeader>`,
     notes: [
-      "Use data-desktop-only for a badge that should make room for SidebarClose on mobile.",
+      "Use an image or SVG followed by a data-brand span containing a strong name and small subtitle. Collapsing keeps the logo visible. Use data-desktop-only for a badge that should make room for SidebarClose on mobile.",
       "Place SidebarHeader inside Sidebar. The full example uses the selected workspace for both the trigger and the checkmark in the menu.",
     ],
   },
@@ -308,7 +308,7 @@ export const extraGuides = {
   </CardContent>
 </MetricCard>`,
     notes: [
-      "MetricCard uses Card. The modular ZIP includes Card. Import CardContent and Badge separately for this usage.",
+      "For a clickable metric, pass a native button with data-metric containing an optional SVG, a span with data-metric-label, a strong value and a small description. MetricCard uses Card. The modular ZIP includes Card. Import CardContent and Badge separately for this usage.",
     ],
   },
   "chart-panel": {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Item from "./spanui/components/item.vue"
 import { computed, ref, onMounted } from "vue"
 import {
   ChevronRight,
@@ -151,6 +152,7 @@ async function copy() {
       class="end"
       variant="ghost"
       size="icon-sm"
+      data-page-secondary
       aria-label="Discard changes"
       @click="discard"
     >
@@ -182,7 +184,7 @@ async function copy() {
       <Check v-if="copied" />
       <Copy v-else />
     </Button>
-    <Badge :class="draft.status">
+    <Badge :status="draft.status">
       <span class="dot" />
       {{ draft.status }}
     </Badge>
@@ -232,19 +234,19 @@ async function copy() {
         <small v-if="changed">
           Save or discard changes before switching projects.
         </small>
-        <Button
+        <Item
+          as="button"
           v-for="p in matches"
           :key="p.id"
-          variant="ghost"
           :aria-current="p.id === project.id ? 'page' : undefined"
           :disabled="changed && p.id !== project.id"
           @click="switchProject(p.id)"
         >
-          <span class="grow">
+          <span data-item-content>
             <span class="truncate">{{ p.title }}</span>
             <small class="truncate">{{ p.client || p.id }}</small>
           </span>
-        </Button>
+        </Item>
         <p v-if="!matches.length">No projects found.</p>
       </nav>
     </template>
@@ -266,10 +268,12 @@ async function copy() {
         </Button>
       </template>
       <div class="fields">
-        <Field>
-          <FieldLabel for="description">Description</FieldLabel>
-          <Textarea id="description" v-model="draft.description" />
-        </Field>
+        <div class="description">
+          <Field>
+            <FieldLabel for="description">Description</FieldLabel>
+            <Textarea :rows="4" id="description" v-model="draft.description" />
+          </Field>
+        </div>
         <Field v-for="f in fields" :key="f.key">
           <FieldLabel :for="f.key">{{ f.label }}</FieldLabel>
           <Select
@@ -362,22 +366,12 @@ async function copy() {
 <style scoped>
 #trail a,
 #trail svg {
-  color: var(--soft);
-}
-#trail .ui-input {
-  max-width: 320px;
-}
-#trail .ui-button[data-size="icon-xs"] {
-  margin-left: -6px;
-  opacity: 0.65;
-}
-#trail .ui-button:disabled {
-  opacity: 0.46;
+  color: var(--muted-foreground);
 }
 .summary {
   min-height: 47px;
   flex: none;
-  border-bottom: var(--studio-divider);
+  border-bottom: 1px solid var(--border);
   padding: 8px 24px;
   font-size: 12px;
   gap: 12px;
@@ -391,7 +385,7 @@ async function copy() {
 .summary :where(svg) {
   width: 14px;
   height: 14px;
-  color: var(--soft);
+  color: var(--muted-foreground);
 }
 .summary .dot {
   display: inline-block;
@@ -400,36 +394,11 @@ async function copy() {
   border-radius: 50%;
   background: currentColor;
 }
-#app .summary .project-id {
-  font: 12px monospace;
-  background: #fafafa;
-  height: 26px;
-  padding: 0 7px;
-  gap: 6px;
-  --btn-icon: 12px;
-}
-#app .switcher[aria-expanded="true"],
-#app .project-list [aria-current="page"] {
-  background: #e5f1ef;
-  color: #003e38;
-}
 .project-list {
   display: grid;
   gap: 4px;
   padding: 0 12px 16px;
   grid-template-columns: minmax(0, 1fr);
-}
-.project-list h2,
-.project-list .ui-input {
-  margin: 0 0 10px;
-}
-#app .project-list button {
-  height: 48px;
-  text-align: start;
-  line-height: 18px;
-}
-.project-list .truncate {
-  display: block;
 }
 .project-board :deep([data-stacked]) .project-list {
   max-height: 250px;
@@ -439,34 +408,13 @@ async function copy() {
 .deliverables {
   padding: 0 var(--unit-pad) var(--unit-pad);
 }
-.project-board
-  :deep(.pl-unit:not([data-placement="main"]) > [data-body][data-flush]) {
-  padding-top: var(--unit-pad);
-}
 .fields {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: 16px;
 }
-.fields .ui-field:first-child {
-  flex-basis: 100%;
-}
-.fields .ui-field {
-  flex: 1 1 max(208px, 50% - 8px);
-  gap: 12px;
-}
-#app .fields .ui-field-label {
-  font-weight: 400;
-  line-height: 20px;
-}
-.fields .ui-textarea {
-  height: 96px;
-  resize: vertical;
-}
-.fields :deep(.ui-select),
-.fields .ui-input {
-  width: 100%;
-  height: 36px;
+.description {
+  grid-column: 1/-1;
 }
 .deliverable {
   padding: 12px 0;
@@ -479,8 +427,8 @@ async function copy() {
   margin-top: 4px;
 }
 .deliverable .tile {
-  background: #f5f5f5;
-  color: var(--soft);
+  background: var(--muted);
+  color: var(--muted-foreground);
 }
 @container (max-width: 799px) {
   .summary {
@@ -488,23 +436,6 @@ async function copy() {
   }
   .summary .end {
     margin: 0;
-  }
-}
-@media (max-width: 530px) {
-  #trail a {
-    font-size: 12px;
-  }
-  #trail .ui-button[data-size="icon-sm"] {
-    display: none;
-  }
-  #trail .ui-button[data-variant="default"] {
-    margin-left: auto;
-    padding-inline: 6px;
-    font-size: 12px;
-  }
-  #trail .ui-input {
-    width: 0;
-    flex: 1;
   }
 }
 </style>

@@ -8,7 +8,8 @@
   flex-shrink: 0;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--input, light-dark(#e5e5e5, #ffffff26));
+  border: 1px solid
+    var(--input, var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 15%))));
   border-radius: 4px;
   width: 1rem;
   height: 1rem;
@@ -24,8 +25,8 @@
 }
 .ui-checkbox:checked,
 .ui-checkbox:indeterminate {
-  background: var(--primary, light-dark(#000, #e5e5e5));
-  border-color: var(--primary, light-dark(#000, #e5e5e5));
+  background: var(--primary, light-dark(#171717, #e5e5e5));
+  border-color: var(--primary, light-dark(#171717, #e5e5e5));
 }
 .ui-checkbox {
   justify-items: center;
@@ -35,7 +36,7 @@
   box-sizing: border-box;
   width: 0.35rem;
   height: 0.62rem;
-  border: solid var(--primary-foreground, light-dark(white, #171717));
+  border: solid var(--primary-foreground, light-dark(#fafafa, #171717));
   border-width: 0 1.6px 1.6px 0;
   transform: translateY(-1px) rotate(45deg);
 }
@@ -43,7 +44,7 @@
   content: "";
   width: 0.6rem;
   height: 2px;
-  background: var(--primary-foreground, light-dark(white, #171717));
+  background: var(--primary-foreground, light-dark(#fafafa, #171717));
   border: 0;
   transform: none;
 }

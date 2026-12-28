@@ -87,8 +87,8 @@ const groups = [
           stroke-width="1.5"
         />
       </svg>
-      <span class="grow">
-        <b class="truncate">Bloom Studio</b>
+      <span data-brand>
+        <span>Bloom Studio</span>
         <small>Creative studio</small>
       </span>
       <Badge variant="secondary" data-desktop-only>Pro</Badge>
@@ -132,9 +132,9 @@ const groups = [
           >
             <component :is="icon" />
             <span>{{ label }}</span>
-            <span v-if="label === 'Reviews'" class="end">
+            <Badge v-if="label === 'Reviews'" variant="secondary">
               {{ reviews.length }}
-            </span>
+            </Badge>
           </SidebarMenuButton>
         </SidebarMenu>
       </SidebarGroup>
@@ -159,20 +159,3 @@ const groups = [
     <SidebarRail />
   </Sidebar>
 </template>
-
-<style scoped>
-.logo {
-  flex: none;
-  width: 40px;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  background: white;
-  border: 1px solid #e4e6e5;
-  border-radius: 25%;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
-}
-.end {
-  font-size: 12px;
-}
-</style>

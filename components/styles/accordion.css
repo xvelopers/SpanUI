@@ -4,7 +4,8 @@
   line-height: 1.25rem;
 }
 .ui-accordion details:not(:last-child) {
-  border-bottom: 1px solid var(--border, light-dark(#e5e5e5, #ffffff1a));
+  border-bottom: 1px solid
+    var(--border, light-dark(#e5e5e5, rgb(255 255 255 / 10%)));
 }
 .ui-accordion summary {
   display: flex;
