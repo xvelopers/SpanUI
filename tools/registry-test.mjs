@@ -9,6 +9,7 @@ import {
   guides,
 } from "../components/navigation.ts"
 import { blogPaths } from "../src/lib/blog.ts"
+import { designs } from "../src/lib/designs.ts"
 import { aliases, sitePaths } from "../src/lib/paths.ts"
 
 const paths = new Set(sitePaths())
@@ -46,6 +47,8 @@ assert.equal(
 const shared = new Set([
   "/",
   "/create",
+  "/design",
+  ...designs.map(({ domain }) => "/design/" + domain),
   "/templates",
   "/blog",
   ...blogPaths.map(({ href }) => href),
@@ -59,12 +62,15 @@ for (const path of paths) {
     const next = frameworkPath(path, target)
     assert.ok(paths.has(next), path + " links to missing " + next)
     assert.equal(frameworkOf(next), target, next)
-    // Shared routes have no framework segment. Create stores its selection in the query.
+    // Shared pages keep their URL. Their alternate docs links open the target gallery.
+    if (shared.has(path)) {
+      assert.equal(next, "/standalone/" + target, path)
+      continue
+    }
     if (
-      shared.has(path) ||
-      (!["react", "vue"].includes(target) &&
-        next === "/standalone/" + target &&
-        !/^\/standalone\/[^/]+$/.test(path))
+      !["react", "vue"].includes(target) &&
+      next === "/standalone/" + target &&
+      !/^\/standalone\/[^/]+$/.test(path)
     )
       continue
     assert.equal(frameworkPath(next, current), path)

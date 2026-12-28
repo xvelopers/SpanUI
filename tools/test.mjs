@@ -736,37 +736,54 @@ try {
     console.log("PASS", name)
   }
   console.log(converted.length + " pairs rendered in isolation.")
-  for (const framework of ["react", "vue"]) {
-    for (const [suffix, mode, width] of [
-      ["collapse-to-icons", "icon", 48],
-      ["offcanvas", "offcanvas", 0],
-      ["fixed-sidebar", "none", 256],
-    ]) {
-      await page.goto(base + "/" + framework + "-sidebar--" + suffix + ".html")
-      const aside = page.locator(".ui-sidebar")
-      await aside.waitFor()
-      assert.equal(await aside.getAttribute("data-collapsible"), mode)
-      const trigger = page.locator("[data-sidebar-trigger]")
-      if (mode === "none") {
-        await aside.locator("a").first().press("Control+b")
-        assert.equal(await aside.evaluate((el) => el.offsetWidth), 256)
-        assert.equal(await trigger.count(), 0)
-        continue
+  for (const [viewport, expandedWidth] of [
+    [640, 288],
+    [1024, 256],
+  ]) {
+    await page.setViewportSize({ width: viewport, height: 288 })
+    for (const framework of ["react", "vue"]) {
+      for (const [suffix, mode, width] of [
+        ["collapse-to-icons", "icon", 48],
+        ["offcanvas", "offcanvas", 0],
+        ["fixed-sidebar", "none", expandedWidth],
+      ]) {
+        await page.goto(
+          base + "/" + framework + "-sidebar--" + suffix + ".html"
+        )
+        const aside = page.locator(".ui-sidebar")
+        await aside.waitFor()
+        assert.equal(await aside.getAttribute("data-collapsible"), mode)
+        const trigger = page.locator("[data-sidebar-trigger]")
+        if (mode === "none") {
+          await aside.locator("a").first().press("Control+b")
+          assert.equal(
+            await aside.evaluate((el) => el.offsetWidth),
+            expandedWidth
+          )
+          assert.equal(await trigger.count(), 0)
+          continue
+        }
+        await trigger.click()
+        await page.waitForFunction(
+          (w) => document.querySelector(".ui-sidebar").offsetWidth === w,
+          width
+        )
+        assert.equal(await trigger.getAttribute("aria-expanded"), "false")
+        assert.equal(await aside.isVisible(), mode === "icon")
+        await trigger.press("Control+b")
+        await page.waitForFunction(
+          (w) => document.querySelector(".ui-sidebar").offsetWidth === w,
+          expandedWidth
+        )
+        assert.equal(await trigger.getAttribute("aria-expanded"), "true")
       }
-      await trigger.click()
-      await page.waitForFunction(
-        (w) => document.querySelector(".ui-sidebar").offsetWidth === w,
-        width
+      console.log(
+        "PASS",
+        framework,
+        viewport,
+        "sidebar collapse modes and keyboard toggle"
       )
-      assert.equal(await trigger.getAttribute("aria-expanded"), "false")
-      assert.equal(await aside.isVisible(), mode === "icon")
-      await trigger.press("Control+b")
-      await page.waitForFunction(
-        () => document.querySelector(".ui-sidebar").offsetWidth === 256
-      )
-      assert.equal(await trigger.getAttribute("aria-expanded"), "true")
     }
-    console.log("PASS", framework, "sidebar collapse modes and keyboard toggle")
   }
   const examples = []
   for (const framework of ["react", "vue"]) {
