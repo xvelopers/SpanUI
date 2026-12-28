@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.9.0](https://github.com/xvelopers/SpanUI/compare/cli-v0.8.2...cli-v0.9.0) (2026-12-28)
+
+
+### Features
+
+* share composable sidebars across layouts, blocks and Bloom Studio ([3fb255e](https://github.com/xvelopers/SpanUI/commit/3fb255eed29a31b81f0f8e32bd7097320a53146e))
+* unify SpanUI defaults and rebuild Bloom with shared dashboard components ([d36d759](https://github.com/xvelopers/SpanUI/commit/d36d7598fb38b53f19783cfe8ff69840cc18fe40))
+
+
+### Bug Fixes
+
+* share React and Vue dependencies across CLI installs and Create ZIPs ([6579400](https://github.com/xvelopers/SpanUI/commit/6579400c47bc7777e599c3afbe1c6c4af3d1ee35))
+
 ## [0.8.2](https://github.com/xvelopers/SpanUI/compare/cli-v0.8.1...cli-v0.8.2) (2026-12-24)
 
 
